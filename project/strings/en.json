@@ -83,5 +83,10 @@
   "analysis.part.new-marina": "Sahl Hasheesh New Marina",
   "analysis.part.medical-center": "Marina Medical Center",
   "view.fullscreen.enter": "Full screen",
-  "view.fullscreen.exit": "Leave full screen"
+  "view.fullscreen.exit": "Leave full screen",
+  "altitude.masterplan.name": "Masterplan",
+  "view.frame.masterplan-1": "View 1",
+  "view.frame.masterplan-2": "View 2",
+  "view.frame.masterplan-3": "View 3",
+  "region.view-masterplan.label": "View masterplan"
 }

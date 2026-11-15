@@ -6,5 +6,53 @@
     "variants": {
       "day": "region-day"
     }
+  },
+  "masterplan-1": {
+    "kind": "tiled",
+    "width": 5760,
+    "height": 5760,
+    "variants": {
+      "day": "masterplan-1-day"
+    },
+    "tileSize": 512,
+    "maxZoom": 4,
+    "homeView": {
+      "x": 0,
+      "y": 0,
+      "width": 5760,
+      "height": 5760
+    }
+  },
+  "masterplan-2": {
+    "kind": "tiled",
+    "width": 5760,
+    "height": 5760,
+    "variants": {
+      "day": "masterplan-2-day"
+    },
+    "tileSize": 512,
+    "maxZoom": 4,
+    "homeView": {
+      "x": 0,
+      "y": 0,
+      "width": 5760,
+      "height": 5760
+    }
+  },
+  "masterplan-3": {
+    "kind": "tiled",
+    "width": 5760,
+    "height": 5760,
+    "variants": {
+      "day": "masterplan-3-day"
+    },
+    "tileSize": 512,
+    "maxZoom": 4,
+    "homeView": {
+      "x": 0,
+      "y": 0,
+      "width": 5760,
+      "height": 5760
+    }
   }
 }

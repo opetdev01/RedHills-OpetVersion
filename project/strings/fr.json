@@ -84,5 +84,10 @@
   "analysis.part.new-marina": "Nouvelle marina de Sahl Hasheesh",
   "analysis.part.medical-center": "Centre médical Marina",
   "view.fullscreen.enter": "Plein écran",
-  "view.fullscreen.exit": "Quitter le plein écran"
+  "view.fullscreen.exit": "Quitter le plein écran",
+  "altitude.masterplan.name": "Plan directeur",
+  "view.frame.masterplan-1": "Vue 1",
+  "view.frame.masterplan-2": "Vue 2",
+  "view.frame.masterplan-3": "Vue 3",
+  "region.view-masterplan.label": "Voir le plan directeur"
 }

@@ -30,5 +30,29 @@
         }
       ]
     }
+  },
+  "masterplan-1": {
+    "day": {
+      "kind": "tiles",
+      "path": "tiles/masterplan-1-day-b4230a81",
+      "tileSize": 512,
+      "maxZoom": 4
+    }
+  },
+  "masterplan-2": {
+    "day": {
+      "kind": "tiles",
+      "path": "tiles/masterplan-2-day-a448ad9a",
+      "tileSize": 512,
+      "maxZoom": 4
+    }
+  },
+  "masterplan-3": {
+    "day": {
+      "kind": "tiles",
+      "path": "tiles/masterplan-3-day-c910d62c",
+      "tileSize": 512,
+      "maxZoom": 4
+    }
   }
 }

@@ -12,11 +12,19 @@
 export const redHillsMapPresentation = {
   ladder: [
     { id: 'region', labelKey: 'altitude.region.name', frames: ['region'] },
+    { id: 'masterplan', labelKey: 'altitude.masterplan.name', frames: ['masterplan-1', 'masterplan-2', 'masterplan-3'] },
   ],
   /** The variant a frame must carry for its altitude to be offered at all. */
   defaultVariant: 'day',
   variantKeys: { day: 'view.variant.day' },
-  frameKeys: {},
+  /** The masterplan's three views, offered as a switch. */
+  frameKeys: {
+    'masterplan-1': 'view.frame.masterplan-1',
+    'masterplan-2': 'view.frame.masterplan-2',
+    'masterplan-3': 'view.frame.masterplan-3',
+  },
+  /** The map opens on the region, and the masterplan loads only when a visitor goes down to it. */
+  opensAt: 'region',
   layerKeys: {
     'L1.1-site-outline': 'analysis.layer.site-outline',
     'L1.2-destinations': 'analysis.layer.destinations',
@@ -36,6 +44,8 @@ export const redHillsMapPresentation = {
     'L1.2-destinations-new-marina',
     'L1.2-destinations-medical-center',
   ],
+  /** The site outline is a way down to the masterplan. */
+  layerWays: [{ layer: 'L1.1-site-outline', to: 'masterplan', labelKey: 'region.view-masterplan.label' }],
   /** The places are chosen among, one at a time, by tapping each one's mark. */
   choices: {
     region: [

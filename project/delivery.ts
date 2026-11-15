@@ -15,6 +15,15 @@ const PLACES = ['helipad', 'old-town', 'new-marina', 'medical-center'] as const
 export const redHillsMapDelivery = {
   frames: {
     region: { kind: 'still', variants: { day: 'region-day' } },
+    /*
+     * Phase 01's three camera views (render team, 2026-11-15). Square on
+     * purpose: the map crops to fill, so a phone shows a centred upright strip
+     * and a laptop a centred band, from the same render. Tiled: a visitor
+     * zooms in towards the buildings. Draft renders; the finals keep these angles.
+     */
+    'masterplan-1': { kind: 'tiled', variants: { day: 'masterplan-1-day' } },
+    'masterplan-2': { kind: 'tiled', variants: { day: 'masterplan-2-day' } },
+    'masterplan-3': { kind: 'tiled', variants: { day: 'masterplan-3-day' } },
   },
   /*
    * The UI team's Region (2026-11-08/09): the site, each place's road from it,

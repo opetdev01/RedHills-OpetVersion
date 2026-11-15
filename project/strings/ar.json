@@ -92,5 +92,10 @@
   "analysis.part.new-marina": "مارينا سهل حشيش الجديدة",
   "analysis.part.medical-center": "مركز مارينا الطبي",
   "view.fullscreen.enter": "ملء الشاشة",
-  "view.fullscreen.exit": "الخروج من ملء الشاشة"
+  "view.fullscreen.exit": "الخروج من ملء الشاشة",
+  "altitude.masterplan.name": "المخطط العام",
+  "view.frame.masterplan-1": "المنظر 1",
+  "view.frame.masterplan-2": "المنظر 2",
+  "view.frame.masterplan-3": "المنظر 3",
+  "region.view-masterplan.label": "عرض المخطط العام"
 }
