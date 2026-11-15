@@ -1,0 +1,14 @@
+@import './theme/tokens.css';
+
+/* The map fills the window; the engine's controls position themselves. */
+html,
+body,
+#root {
+  block-size: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--map-background);
+  font-family: var(--map-font);
+}

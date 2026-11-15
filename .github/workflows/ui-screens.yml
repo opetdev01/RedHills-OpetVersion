@@ -1,0 +1,67 @@
+# Written by map-init. "New screen to design", without anybody saying so.
+#
+# On every push to the main branch: map-ui compares the screens the map can
+# show with the push before, and opens an issue labelled ui for each screen
+# that is new or changed — its name, its stylesheet, its classes, and this
+# commit's preview on Vercel.
+name: New screens to design
+
+on:
+  push:
+
+permissions:
+  contents: read
+  issues: write
+  deployments: read
+
+jobs:
+  screens:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The engine is private: the install script reads its key, kept as the ENGINE_TOKEN secret.
+      - name: Install, the engine included
+        env:
+          GITHUB_ENGINE_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+        run: sh scripts/vercel-install.sh
+      - name: The screens before this push
+        run: |
+          git show "${{ github.event.before }}:project/data/ui-screens.json" > "$RUNNER_TEMP/before.json" 2>/dev/null \
+            || echo '{"screens":[]}' > "$RUNNER_TEMP/before.json"
+      # Vercel reports its deployment of this commit to GitHub; waited for, ten minutes at most.
+      - name: This commit's preview
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=""
+          for attempt in $(seq 1 30); do
+            id=$(gh api "repos/${{ github.repository }}/deployments?sha=${{ github.sha }}" --jq '.[0].id // empty')
+            if [ -n "$id" ]; then
+              url=$(gh api "repos/${{ github.repository }}/deployments/$id/statuses" --jq '[.[] | select(.state == "success")][0].environment_url // empty')
+            fi
+            [ -n "$url" ] && break
+            sleep 20
+          done
+          echo "url=${url:-${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}}" >> "$GITHUB_OUTPUT"
+      - name: What is new or changed
+        run: >
+          npx map-ui --since "$RUNNER_TEMP/before.json"
+          --issues "$RUNNER_TEMP/issues.json"
+          --preview "${{ steps.preview.outputs.url }}"
+          --commit "${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
+      - name: An issue for each
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create ui --description "A screen to design" --color 6EA8FE --force
+          jq -c '.[]' "$RUNNER_TEMP/issues.json" | while read -r issue; do
+            gh issue create --label ui --title "$(echo "$issue" | jq -r .title)" --body "$(echo "$issue" | jq -r .body)"
+          done

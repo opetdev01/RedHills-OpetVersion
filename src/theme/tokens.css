@@ -1,0 +1,47 @@
+/*
+ * The map's look, as values: colours, the font, corners and shadows (map-init).
+ *
+ * Every control the engine draws reads these, so changing one here restyles
+ * every control that uses it. These are the engine's own values: as written,
+ * this file changes nothing. Corners are counted in --map-unit, the map's size
+ * unit, so they scale with the screen; a fixed px value is fine too.
+ *
+ * Read UI-TEAM.md before editing. Words never go here: they are in the
+ * catalogues, in every language.
+ */
+
+:root {
+  /* The page */
+  --map-background: #0b0d10; /* behind the map, seen while it loads */
+  --map-font: system-ui, sans-serif; /* every word the controls show */
+  --map-page: #10131a; /* the screen shown when the map cannot open */
+
+  /* Panels — the ladder, the view switch, the layers, the zoom buttons, a building’s card */
+  --map-panel: rgb(16 19 26 / 78%); /* a panel’s background */
+  --map-panel-line: rgb(255 255 255 / 14%); /* a panel’s border */
+  --map-panel-divider: rgb(255 255 255 / 12%); /* a line between two parts of a panel */
+  --map-ink: #eef0f4; /* words on a panel */
+  --map-ink-muted: rgb(238 240 244 / 62%); /* quieter words on a panel: a heading over its choices */
+  --map-hover: rgb(255 255 255 / 10%); /* a choice under the pointer */
+  --map-accent: #6ea8fe; /* the chosen choice, and a ticked box */
+  --map-accent-ink: #0d1017; /* words on the chosen choice */
+  --map-focus: #6ea8fe; /* the ring round a choice reached by keyboard */
+
+  /* Pills — sound, language, Start, the chat’s button — and the chat */
+  --map-pill: rgb(10 13 18 / 0.55); /* a pill’s background */
+  --map-pill-hover: rgb(10 13 18 / 0.75); /* a pill under the pointer */
+  --map-pill-line: rgb(255 255 255 / 0.6); /* a pill’s border */
+  --map-pill-ink: #fff; /* words on a pill, and in the chat */
+  --map-pill-focus: #fff; /* the ring round a pill reached by keyboard */
+  --map-sheet: rgb(10 13 18 / 0.92); /* the open chat’s background */
+
+  /* Corners */
+  --map-radius: calc(10 * var(--map-unit)); /* a panel’s corners */
+  --map-radius-control: calc(6 * var(--map-unit)); /* a choice’s corners inside a panel */
+  --map-radius-pill: 999px; /* a pill’s ends */
+  --map-radius-sheet: calc(14 * var(--map-unit)); /* the open chat’s corners */
+
+  /* Shadows */
+  --map-shadow: none; /* under a panel */
+  --map-shadow-raised: 0 calc(8 * var(--map-unit)) calc(24 * var(--map-unit)) rgb(0 0 0 / 0.35); /* under the open chat */
+}

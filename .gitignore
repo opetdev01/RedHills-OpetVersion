@@ -1,0 +1,26 @@
+node_modules/
+dist/
+
+# The base renders. Hundreds of megabytes, and the pipeline regenerates from
+# them rather than reading them at run time.
+assets/source/
+
+# Delivered video: as heavy as the renders, and re-encoded from, not served.
+assets/clips/
+
+# Delivered 3D models: heavy, and simplified and compressed from, not served.
+assets/scenes/
+
+# The asset commands' notes about this working copy's output — whether a
+# render or a film needs encoding again. Not served, and not a fact about the
+# repository.
+.asset-cache.json
+.clips-cache.json
+.scenes-cache.json
+.spins-cache.json
+.cards-cache.json
+
+# Everything under public/ is committed, and must be: it is exactly what the
+# site serves. A deploy runs `npm run build`, which never runs the asset
+# commands — and cannot, because the masters above are in no repository — so
+# ignoring any of it deploys a map without its pictures.

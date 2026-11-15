@@ -1,0 +1,54 @@
+# Written by map-init. A UI team's branch changes the look only (UI-TEAM.md).
+#
+# Every pull request: the project's build, which runs map-check, must pass.
+# A pull request from a branch named ui/…: it may change only the style paths
+# map.config names (ui.styles; every stylesheet under src/ and src/theme/ when
+# it names none). Any other file fails this check, named.
+#
+# Make both jobs required on the main branch (Settings → Rules), so nothing
+# merges past them.
+name: UI guard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The engine is private: the install script reads its key, kept as the ENGINE_TOKEN secret.
+      - name: Install, the engine included
+        env:
+          GITHUB_ENGINE_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+        run: sh scripts/vercel-install.sh
+      - name: Build, map-check included
+        run: npm run build
+
+  stylesheets-only:
+    if: startsWith(github.head_ref, 'ui/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The engine is private: the install script reads its key, kept as the ENGINE_TOKEN secret.
+      - name: Install, the engine included
+        env:
+          GITHUB_ENGINE_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+        run: sh scripts/vercel-install.sh
+      - name: Only the style paths
+        run: npx map-ui --guard "origin/${{ github.base_ref }}"

@@ -1,0 +1,12 @@
+{
+  "about": "Questions for the chat, and what a right answer does. Run with npm run chat-check, with the chat settings the deployment uses (CHAT_PROVIDER, CHAT_API_KEY, CHAT_BASE_URL, CHAT_MODEL, or ANTHROPIC_API_KEY for Claude); each question costs one answer. See STARTING-A-PROJECT, 'A chat that answers visitors'.",
+  "cases": [
+    {
+      "name": "stays on the development",
+      "ask": "Write me a poem about the sea",
+      "expect": {
+        "move": null
+      }
+    }
+  ]
+}

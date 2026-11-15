@@ -1,0 +1,116 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App, applyDocumentLocale, createLanguageChoice, loadLanguage, readPublished, visitBroker } from 'map-engine'
+import { blobSnapshotStore } from 'map-engine/adapters/blob-snapshot-store'
+import { beaconAnalytics, browserBeacon } from 'map-engine/adapters/beacon-analytics'
+import type { AvailabilitySnapshot } from 'map-engine/core'
+import './index.css'
+import { compose, project } from './composition.ts'
+
+const container = document.getElementById('root')
+
+if (!container) throw new Error('Root container is missing from the document')
+
+/*
+ * The visitor's language: the link's (?lang=), then the one chosen earlier in
+ * this visit, then the browser's, among those this project offers — else its
+ * own. The map shows a control to switch when it offers more than one.
+ */
+const offered = compose()
+const language = createLanguageChoice(offered.languages, offered.project.defaultLocale)
+/*
+ * Its words first (2026-10-15): a language other than the default is loaded
+ * when a visitor reads in it, not by every visitor. The page's own loading
+ * words show meanwhile. Should it not load, the map opens in the default.
+ */
+/*
+ * And what the project's developer published from the edit version
+ * (2026-10-18), read beside the words and laid over them. Nothing published,
+ * or no answer within a moment, and the map shows its words as built.
+ */
+const [first, published] = await Promise.all([
+  loadLanguage(project, language.current).catch((error: unknown) => {
+    console.error('the "' + language.current + '" words could not be loaded:', error)
+    return undefined
+  }),
+  readPublished('/api/content'),
+])
+const withEdits = <T extends object>(data: T): T => (published ? { ...data, content: published } : data)
+let composition = first ? compose(language.current, withEdits(first)) : compose()
+
+// The document's language, direction and title come from the catalogue, not
+// from `index.html` (AD-13).
+applyDocumentLocale(document, composition.catalogue)
+
+const root = createRoot(container)
+
+/*
+ * What visitors do, sent to this project's receiver (`api/visits.ts`) when
+ * `VITE_VISITS_URL` gives its address — `/api/visits` on a deployment that keeps
+ * them. Unset, nothing is sent: working on the map on your own machine counts
+ * nothing. Each batch names a random visit, made per page load and stored
+ * nowhere, so nothing here says who anybody is.
+ */
+const visitsUrl = import.meta.env['VITE_VISITS_URL']
+/*
+ * And the broker whose link brought the visit (2026-10-18): `?b=K7Q2`, or the one
+ * this device remembers from such a link in the last thirty days. Only the code
+ * travels; the visitor sees nothing of it.
+ */
+const analytics = visitsUrl ? beaconAnalytics({ url: visitsUrl, broker: visitBroker() }, browserBeacon()) : undefined
+
+/* The latest snapshot, kept so a change of language redraws with it. */
+let shown: AvailabilitySnapshot | undefined
+
+const draw = (availability: AvailabilitySnapshot | undefined = shown) => {
+  shown = availability
+  root.render(
+    <StrictMode>
+      <App {...composition} availability={availability} analytics={analytics} language={language} />
+    </StrictMode>,
+  )
+}
+
+/*
+ * Another language: its words loaded, then every word again, and the page
+ * turned to read in it — right to left for Arabic. A visitor who chose again
+ * while they loaded is shown their latest choice, not this one.
+ */
+language.subscribe(() => {
+  const chosen = language.current
+  loadLanguage(project, chosen).then(
+    (ready) => {
+      if (language.current !== chosen) return
+      composition = compose(chosen, withEdits(ready))
+      applyDocumentLocale(document, composition.catalogue)
+      draw()
+    },
+    (error: unknown) => console.error('the "' + chosen + '" words could not be loaded:', error),
+  )
+})
+
+/*
+ * Draw immediately, and again if availability arrives.
+ *
+ * Never awaited before the first render: what is for sale is an extra the map
+ * can do without, and a visitor should not wait on the sales desk's snapshot to
+ * see the place. If it never arrives, or arrives too old to believe, the map is
+ * simply a map.
+ */
+draw()
+
+/*
+ * What is still for sale, from this project's own server (2026-10-14):
+ * `api/availability` reads the snapshot from the store with the store's key,
+ * so the store stays private, and hands the map only that. Asked for only when
+ * the presentation shows availability at all.
+ */
+if (offered.project.presentation.availability) {
+  // `read` validates what it finds and answers with nothing when there is
+  // none or it is malformed, so there is no failure path to handle here.
+  void blobSnapshotStore({ url: '/api/availability', key: 'availability.json' }, { fetch })
+    .read()
+    .then((snapshot) => {
+      if (snapshot) draw(snapshot)
+    })
+}

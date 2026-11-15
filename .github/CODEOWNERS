@@ -1,0 +1,9 @@
+# Written by map-init: who approves what (UI-TEAM.md).
+#
+# Replace the two names below with your GitHub team or account names, then
+# turn on "Require review from Code Owners" for the main branch. The last
+# matching line wins: the look needs the UI team, everything else the owner.
+
+*                  @your-org/project-owner
+src/**/*.css       @your-org/ui-team
+src/theme/         @your-org/ui-team

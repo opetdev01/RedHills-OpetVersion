@@ -1,0 +1,61 @@
+{
+  "language": "en",
+  "name": "Company name",
+  "story": "A short paragraph: who the developer is, what it builds, what it cares about.",
+  "founded": "1998",
+  "logo": "logo.png",
+  "board": [
+    {
+      "name": "Full name",
+      "role": "Role",
+      "photo": "board-1.jpg"
+    }
+  ],
+  "completed": [
+    {
+      "name": "Project name",
+      "location": "Location",
+      "year": "2019",
+      "size": "240 homes",
+      "delivered": "March 2019",
+      "image": "completed-1.jpg"
+    }
+  ],
+  "inProgress": [
+    {
+      "name": "Project name",
+      "location": "Location",
+      "delivered": "2027"
+    }
+  ],
+  "upcoming": [
+    {
+      "name": "Project name",
+      "location": "Location"
+    }
+  ],
+  "facts": [
+    {
+      "value": "The developer’s own figure",
+      "label": "what it counts"
+    }
+  ],
+  "awards": [
+    {
+      "name": "Award",
+      "year": "2022"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Partner name"
+    }
+  ],
+  "press": [
+    {
+      "outlet": "Publication",
+      "headline": "Headline",
+      "date": "May 2024"
+    }
+  ]
+}

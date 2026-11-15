@@ -1,0 +1,47 @@
+{
+  "name": "red-hills-map",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "check": "map-check",
+    "weigh": "map-weigh",
+    "broker": "map-broker",
+    "profile": "map-profile",
+    "profile-translate": "map-profile-translate",
+    "assets": "map-assets",
+    "layers": "map-layers",
+    "clips": "map-clips",
+    "scenes": "map-scenes",
+    "cards": "map-cards",
+    "chat-check": "map-chat-check",
+    "ui": "map-ui"
+  },
+  "dependencies": {
+    "map-engine": "github:Opet-Studios/map-engine",
+    "@vercel/functions": "3.9.11",
+    "leaflet": "1.9.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.4.3",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.22",
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@vitejs/plugin-react": "6.1.0",
+    "sharp": "0.35.4",
+    "svgo": "4.0.2",
+    "typescript": "6.0.3",
+    "vite": "8.2.2"
+  }
+}
