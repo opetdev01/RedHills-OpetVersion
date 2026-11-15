@@ -1,5 +1,5 @@
 {
-  "app.shell.name": "Red Hills Map",
+  "app.shell.name": "Red Hills",
   "app.shell.loading": "جارٍ التحميل…",
   "app.shell.noscript": "تحتاج هذه الخريطة إلى JavaScript لتعمل.",
   "app.shell.failed.title": "الخريطة غير متاحة",
@@ -82,6 +82,10 @@
   "sales.homes.available.few": "{available} من {count} وحدات متاحة",
   "sales.homes.available.many": "{available} من {count} وحدة متاحة",
   "sales.homes.available.other": "{available} من {count} وحدة متاحة",
-  "altitude.red-hills-map.name": "Red Hills Map",
-  "view.variant.day": "نهار"
+  "view.variant.day": "نهار",
+  "altitude.region.name": "المنطقة",
+  "analysis.layer.route-helipad": "مهبط الطائرات المروحية",
+  "analysis.layer.route-old-town": "المدينة القديمة",
+  "analysis.layer.route-marina": "مارينا سهل حشيش الجديدة",
+  "analysis.layer.route-medical-center": "مركز مارينا الطبي"
 }

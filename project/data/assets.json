@@ -1,0 +1,34 @@
+{
+  "region": {
+    "day": {
+      "kind": "image",
+      "widths": [
+        {
+          "width": 750,
+          "avifPath": "images/region-day-750w-84c4e3ac.avif",
+          "webpPath": "images/region-day-750w-10fd3d82.webp"
+        },
+        {
+          "width": 1280,
+          "avifPath": "images/region-day-1280w-8ff37de9.avif",
+          "webpPath": "images/region-day-1280w-c134da4d.webp"
+        },
+        {
+          "width": 1920,
+          "avifPath": "images/region-day-1920w-db9dd514.avif",
+          "webpPath": "images/region-day-1920w-cd15d9cd.webp"
+        },
+        {
+          "width": 2560,
+          "avifPath": "images/region-day-2560w-8183a3f5.avif",
+          "webpPath": "images/region-day-2560w-d87ed55c.webp"
+        },
+        {
+          "width": 4096,
+          "avifPath": "images/region-day-4096w-f7e94226.avif",
+          "webpPath": "images/region-day-4096w-525fb9a7.webp"
+        }
+      ]
+    }
+  }
+}

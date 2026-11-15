@@ -1,0 +1,50 @@
+{
+  "route-helipad": {
+    "frame": "region",
+    "layer": "route-helipad",
+    "kind": "vector",
+    "path": "layers/route-helipad-78a5b2be.svg",
+    "target": {
+      "x": 1562.98,
+      "y": 921,
+      "width": 405.76,
+      "height": 294.24
+    }
+  },
+  "route-old-town": {
+    "frame": "region",
+    "layer": "route-old-town",
+    "kind": "vector",
+    "path": "layers/route-old-town-4f696fd2.svg",
+    "target": {
+      "x": 2032.5,
+      "y": 1262.49,
+      "width": 172.76,
+      "height": 236.51
+    }
+  },
+  "route-marina": {
+    "frame": "region",
+    "layer": "route-marina",
+    "kind": "vector",
+    "path": "layers/route-marina-f5166475.svg",
+    "target": {
+      "x": 2027.5,
+      "y": 1262.49,
+      "width": 487.26,
+      "height": 375.51
+    }
+  },
+  "route-medical-center": {
+    "frame": "region",
+    "layer": "route-medical-center",
+    "kind": "vector",
+    "path": "layers/route-medical-center-e9f34f1e.svg",
+    "target": {
+      "x": 1643,
+      "y": 1275.94,
+      "width": 437.56,
+      "height": 809.16
+    }
+  }
+}

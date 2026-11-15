@@ -1,5 +1,5 @@
 {
-  "app.shell.name": "Red Hills Map",
+  "app.shell.name": "Red Hills",
   "app.shell.loading": "Loading…",
   "app.shell.noscript": "This map needs JavaScript to run.",
   "app.shell.failed.title": "The map is unavailable",
@@ -73,6 +73,10 @@
   "sales.price.from": "From {price}",
   "sales.homes.available.one": "{available} of {count} home available",
   "sales.homes.available.other": "{available} of {count} homes available",
-  "altitude.red-hills-map.name": "Red Hills Map",
-  "view.variant.day": "Day"
+  "view.variant.day": "Day",
+  "altitude.region.name": "Region",
+  "analysis.layer.route-helipad": "Helipad",
+  "analysis.layer.route-old-town": "Old Town",
+  "analysis.layer.route-marina": "Sahl Hasheesh New Marina",
+  "analysis.layer.route-medical-center": "Marina Medical Center"
 }

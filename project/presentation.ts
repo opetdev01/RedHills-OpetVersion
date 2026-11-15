@@ -11,12 +11,17 @@
  */
 export const redHillsMapPresentation = {
   ladder: [
-    { id: 'red-hills-map', labelKey: 'altitude.red-hills-map.name', frames: ['redHillsMap'] },
+    { id: 'region', labelKey: 'altitude.region.name', frames: ['region'] },
   ],
   /** The variant a frame must carry for its altitude to be offered at all. */
   defaultVariant: 'day',
   variantKeys: { day: 'view.variant.day' },
   frameKeys: {},
-  layerKeys: {},
+  layerKeys: {
+    'route-helipad': 'analysis.layer.route-helipad',
+    'route-old-town': 'analysis.layer.route-old-town',
+    'route-marina': 'analysis.layer.route-marina',
+    'route-medical-center': 'analysis.layer.route-medical-center',
+  },
   partKeys: {},
 } as const

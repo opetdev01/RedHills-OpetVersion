@@ -11,7 +11,12 @@
  */
 export const redHillsMapDelivery = {
   frames: {
-    redHillsMap: { kind: 'still', variants: { day: 'red-hills-map-day' } },
+    region: { kind: 'still', variants: { day: 'region-day' } },
   },
-  layers: {},
+  layers: {
+    'route-helipad': { frame: 'region' },
+    'route-old-town': { frame: 'region' },
+    'route-marina': { frame: 'region' },
+    'route-medical-center': { frame: 'region' },
+  },
 } as const

@@ -1,5 +1,5 @@
 {
-  "app.shell.name": "Red Hills Map",
+  "app.shell.name": "Red Hills",
   "app.shell.loading": "Wird geladen …",
   "app.shell.noscript": "Diese Karte benötigt JavaScript.",
   "app.shell.failed.title": "Die Karte ist nicht verfügbar",
@@ -74,6 +74,10 @@
   "sales.price.from": "Ab {price}",
   "sales.homes.available.one": "{available} von {count} Wohnung verfügbar",
   "sales.homes.available.other": "{available} von {count} Wohnungen verfügbar",
-  "altitude.red-hills-map.name": "Red Hills Map",
-  "view.variant.day": "Tag"
+  "view.variant.day": "Tag",
+  "altitude.region.name": "Region",
+  "analysis.layer.route-helipad": "Hubschrauberlandeplatz",
+  "analysis.layer.route-old-town": "Altstadt",
+  "analysis.layer.route-marina": "Neue Marina Sahl Hasheesh",
+  "analysis.layer.route-medical-center": "Medizinisches Zentrum Marina"
 }
