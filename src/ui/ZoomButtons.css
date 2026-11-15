@@ -1,0 +1,11 @@
+/*
+ * The zoom pair in the bottom-right column. Its discs are the column's own
+ * (`MapCorner.css`, `.corner-column__button`); what is the zoom buttons' alone
+ * lives here (moved unchanged, 2026-10-27).
+ */
+
+/* At a limit a zoom button is off, and looks it. */
+.corner-column__button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}

@@ -76,8 +76,13 @@
   "sales.homes.available.other": "Disponibles : {available} sur {count} logements",
   "view.variant.day": "Jour",
   "altitude.region.name": "Région",
-  "analysis.layer.route-helipad": "Héliport",
-  "analysis.layer.route-old-town": "Vieille ville",
-  "analysis.layer.route-marina": "Nouvelle marina de Sahl Hasheesh",
-  "analysis.layer.route-medical-center": "Centre médical de la marina"
+  "analysis.layer.site-outline": "Contour du site",
+  "analysis.layer.destinations": "Lieux à proximité",
+  "analysis.layer.connections": "Itinéraires",
+  "analysis.part.helipad": "Héliport",
+  "analysis.part.old-town": "Vieille ville",
+  "analysis.part.new-marina": "Nouvelle marina de Sahl Hasheesh",
+  "analysis.part.medical-center": "Centre médical Marina",
+  "view.fullscreen.enter": "Plein écran",
+  "view.fullscreen.exit": "Quitter le plein écran"
 }

@@ -1,8 +1,8 @@
 {
   "region": {
     "kind": "still",
-    "width": 4096,
-    "height": 2304,
+    "width": 3840,
+    "height": 2160,
     "variants": {
       "day": "region-day"
     }

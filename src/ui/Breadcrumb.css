@@ -1,0 +1,272 @@
+/*
+ * The chrome's unit, one unit of the 4096-wide canvas scaled to the window.
+ * Kept from master when the design branch's breadcrumb came in (2026-10-28):
+ * `index.css`, the menu, the place card and the 3D studio still count in it.
+ */
+:root {
+  /*
+   * The floor is a readable minimum, not the artwork's (2026-10-01): at 0.3 the
+   * menus' words were 10.8 px on a 1024-wide tablet. At 0.4 they are 14.4 px;
+   * from about 1640 px wide up nothing changes, so the design's proportions hold
+   * wherever there is room for them.
+   */
+  --chrome-u: clamp(0.4px, calc(100vw / 4096), 0.75px);
+}
+
+/*
+ * The toolbar, top left (redesign of 2026-10-26).
+ *
+ * The way you came — the breadcrumb, drawn as a segmented path whose current
+ * rung is a raised white segment — then the search field (`BuildingSearch.css`)
+ * and the dock in the trailing slot, each in a glass capsule of its own
+ * (2026-10-27, Nour).
+ */
+
+.breadcrumb-bar {
+  position: absolute;
+  inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-start: calc(var(--wg-edge) + var(--map-safe-top, 0px));
+  /* Over the menu (10) and the cards (11): search's results open downward over them. */
+  z-index: 12;
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  /* Apart, not joined (2026-10-27, Nour): the path, the search and the dock each their own glass capsule. */
+  gap: var(--wg-gap);
+  min-block-size: var(--wg-control);
+  max-inline-size: calc(100vw - 2 * var(--wg-edge) - 2 * var(--map-safe-inline, 0px));
+  font-family: var(--wg-font);
+  animation: wg-fade var(--wg-medium) var(--wg-ease);
+}
+
+.breadcrumb-bar__after:empty {
+  display: none;
+}
+
+.breadcrumb-bar__after {
+  display: flex;
+  align-items: center;
+  gap: var(--wg-gap);
+  min-inline-size: 0;
+}
+
+/* The path: a glass capsule of its own. */
+.breadcrumb {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--wg-control);
+  padding: calc(6 * var(--wg-u));
+  background: var(--wg-material);
+  border-radius: var(--wg-radius-pill);
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+}
+
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--wg-u));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--wg-u));
+}
+
+/*
+ * A rung: a segment of the path. The rungs you can go back to are quiet; the
+ * one you are on is a raised white segment in navy — the toolbar's single
+ * point of emphasis.
+ */
+.breadcrumb__rung {
+  box-sizing: border-box;
+  min-block-size: calc(var(--wg-control) - 12 * var(--wg-u));
+  margin: 0;
+  padding: 0 calc(28 * var(--wg-u));
+  background: transparent;
+  border: none;
+  border-radius: var(--wg-radius-pill);
+  cursor: pointer;
+
+  color: var(--wg-text-2);
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    background-color var(--wg-fast) var(--wg-ease),
+    color var(--wg-fast) var(--wg-ease),
+    box-shadow var(--wg-fast) var(--wg-ease);
+}
+
+@media (hover: hover) {
+  .breadcrumb__rung:not([aria-current='true']):hover {
+    background: var(--wg-fill);
+    color: var(--wg-ink);
+  }
+}
+
+.breadcrumb__rung[aria-current='true'] {
+  background: var(--wg-raised);
+  box-shadow: var(--wg-shadow-raised);
+  color: var(--wg-accent);
+  font-weight: 700;
+}
+
+.breadcrumb__rung:active {
+  background: var(--wg-fill-2);
+}
+
+.breadcrumb__rung:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+/* Arabic letters join; spacing them apart breaks the words. */
+:lang(ar) .breadcrumb__rung {
+  letter-spacing: normal;
+}
+
+/* Right to left, the separators point the way the trail is read. */
+[dir='rtl'] .breadcrumb__chevron {
+  transform: scaleX(-1);
+}
+
+.breadcrumb__chevron {
+  flex: none;
+  inline-size: max(12px, calc(26 * var(--wg-u)));
+  block-size: max(12px, calc(26 * var(--wg-u)));
+  fill: none;
+  stroke: var(--wg-text-3);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A finger needs the platform minimum, whatever the toolbar's proportions. */
+@media (pointer: coarse) {
+  .breadcrumb-bar,
+  .breadcrumb {
+    min-block-size: 48px;
+  }
+
+  .breadcrumb__rung {
+    min-block-size: 40px;
+  }
+}
+
+/* A phone: the toolbar runs the width of the screen, the search a round button at its end. */
+@media (max-width: 40rem) {
+  .breadcrumb-bar {
+    inset-inline: calc(0.625rem + var(--map-safe-inline, 0px));
+    inset-block-start: calc(0.625rem + var(--map-safe-top, 0px));
+    justify-content: space-between;
+    max-inline-size: none;
+  }
+
+  .breadcrumb {
+    padding: 4px;
+  }
+
+  .breadcrumb__rung {
+    padding: 0 0.75rem;
+    font-size: clamp(0.6875rem, 3.1vw, 0.8125rem);
+    letter-spacing: 0.04em;
+  }
+
+  .breadcrumb__chevron {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumb-bar {
+    animation: none;
+  }
+}
+
+/*
+ * A phone, smaller (2026-10-28, Nour): the top line is 36px tall, and the ⋯
+ * button (`MoreMenu.tsx`) holds its end, so the toolbar stops short of it.
+ * A finger still gets 44px on each rung, reaching past the drawn line.
+ */
+@media (max-width: 40rem) {
+  .breadcrumb-bar {
+    inset-inline-end: calc(0.625rem + 36px + 0.5rem + var(--map-safe-inline, 0px));
+    gap: 0.5rem;
+  }
+
+  .breadcrumb-bar__after {
+    flex: none;
+  }
+
+  .breadcrumb-bar,
+  .breadcrumb {
+    min-block-size: 36px;
+  }
+
+  .breadcrumb {
+    padding: 3px;
+  }
+
+  /* A long word on a narrow phone ("Plan directeur" at 360px): the way back shortens, never the place you are. */
+  .breadcrumb ol,
+  .breadcrumb li {
+    min-inline-size: 0;
+  }
+
+  .breadcrumb li:has([aria-current='true']) {
+    flex: none;
+  }
+
+  .breadcrumb__rung {
+    position: relative;
+    min-inline-size: 0;
+    min-block-size: 30px;
+    padding: 0 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .breadcrumb__rung::after {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+  }
+}
+
+/*
+ * A long path (Nour, 2026-11-01): the way back shortens first. A narrow window
+ * keeps the last three steps, a phone the last two: where you are and the one
+ * step back.
+ */
+@media (max-width: 62rem) {
+  .breadcrumb li:not(:nth-last-child(-n + 3)) {
+    display: none;
+  }
+
+  .breadcrumb li:nth-last-child(3) .breadcrumb__chevron {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .breadcrumb li:not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+
+  .breadcrumb li:nth-last-child(2) .breadcrumb__chevron {
+    display: none;
+  }
+}

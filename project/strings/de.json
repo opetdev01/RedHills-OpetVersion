@@ -76,8 +76,13 @@
   "sales.homes.available.other": "{available} von {count} Wohnungen verfügbar",
   "view.variant.day": "Tag",
   "altitude.region.name": "Region",
-  "analysis.layer.route-helipad": "Hubschrauberlandeplatz",
-  "analysis.layer.route-old-town": "Altstadt",
-  "analysis.layer.route-marina": "Neue Marina Sahl Hasheesh",
-  "analysis.layer.route-medical-center": "Medizinisches Zentrum Marina"
+  "analysis.layer.site-outline": "Grundstücksumriss",
+  "analysis.layer.destinations": "Orte in der Nähe",
+  "analysis.layer.connections": "Routen",
+  "analysis.part.helipad": "Hubschrauberlandeplatz",
+  "analysis.part.old-town": "Altstadt",
+  "analysis.part.new-marina": "Sahl Hasheesh New Marina",
+  "analysis.part.medical-center": "Marina Medical Center",
+  "view.fullscreen.enter": "Vollbild",
+  "view.fullscreen.exit": "Vollbild beenden"
 }

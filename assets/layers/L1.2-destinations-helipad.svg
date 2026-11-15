@@ -1,0 +1,8 @@
+<svg width="3840" height="2160" viewBox="0 0 3840 2160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- the place -->
+<circle cx="1557.2" cy="877" r="12" fill="#1B87B5"/>
+<!-- the dashed line to its name (measured as the mark's pin) -->
+<path d="M1593.2 874H1763.2V880H1593.2Z" fill="#1B87B5"/>
+<!-- where the name starts (it runs right); the map sizes it to the words -->
+<rect x="1763.2" y="835" width="4" height="84" rx="2" fill="#1B87B5"/>
+</svg>

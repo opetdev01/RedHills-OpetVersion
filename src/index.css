@@ -1,14 +1,807 @@
 @import './theme/tokens.css';
 
-/* The map fills the window; the engine's controls position themselves. */
+/*
+ * The page the map fills.
+ *
+ * Every altitude is a full-bleed image with controls over it (UX §7): the
+ * render is the composition, not a picture inside a document. Without a height
+ * on the chain from `html` down to `#root`, the viewer's own `height: 100%`
+ * resolves against nothing and collapses — which is exactly how the first
+ * build of Story 2.2 rendered a 15360-pixel masterplan as a small box in the
+ * corner of a white page.
+ *
+ * This file is layout only. How the product *looks* — type, palette, the
+ * ladder's real treatment — is DESIGN.md's, and is not invented here.
+ */
+
 html,
 body,
 #root {
-  block-size: 100%;
+  height: 100%;
   margin: 0;
+  padding: 0;
 }
 
 body {
+  /* Behind the render while its tiles arrive. Dark rather than white: a light
+     page flashes against imagery that is mostly not, and the flash reads as a
+     fault on a showroom screen. */
   background: var(--map-background);
+  color: #eef0f4;
   font-family: var(--map-font);
+  /*
+   * No `touch-action` or `user-scalable` suppression anywhere in this file.
+   * NFR-7: the visitor's own browser zoom is never taken away. Leaflet claims
+   * the gestures inside its own container and leaves the page's alone.
+   */
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+/*
+ * One unit of Region's own 3840-wide design canvas, scaled to the window.
+ *
+ * The Region screens are drawn at 3840, where Masterplan is drawn at 4096,
+ * so Region's own controls — the View Masterplan button and the place card — count in
+ * this unit rather than `--chrome-u`. Declared here, once, because both use it
+ * and neither owns it. The floor is the building card's: below it the copy on a
+ * card stops being readable.
+ */
+:root {
+  --region-u: clamp(0.5px, calc(100vw / 3840), 0.8px);
+}
+
+/*
+ * A set of buildings lit from the menu.
+ *
+ * Measured from the design team's `Screens/MasterPlan 3–9`: a lit building
+ * wears **its own land-use colour at half strength**, and every other building
+ * is left exactly as the render draws it. Nothing is dimmed: the screens are
+ * pixel-identical outside the lit set.
+ *
+ * A building outside the set is not out of play — it still answers hover, focus
+ * and a click (NFR-10), and under the pointer it takes its own colour like any
+ * other.
+ */
+/*
+ * Every building knows its own colour.
+ *
+ * The engine puts `data-group` and `data-category` on each outline (engine
+ * `1e0e789`) — this project's own ids and keys, passed through untouched. So a
+ * building carries the land use it is filed under, and one table below gives
+ * each land use its colour. Every state then asks the building rather than the
+ * page: resting, under the pointer, lit from the menu, chosen.
+ *
+ * Before this the colour was told to the page — by the menu for a lit set, by
+ * the card for a chosen building — because the outline could not say what it
+ * was. Hover had no such moment, so every building shared one hover colour,
+ * which is what Karim asked to fix on 2026-09-16.
+ *
+ * The two residential groups are their own colours; the facilities take theirs
+ * from the land use they are filed under. The colours are the hover labels' and
+ * the menu's, as re-delivered on 2026-10-04, with Services and
+ * Hospitality changed on 2026-10-06.
+ */
+#root .mapview__hotspot[data-group='residential-a'],
+#root .stillview__hotspot[data-group='residential-a'] { --land: #994c00; }
+
+#root .mapview__hotspot[data-group='residential-b'],
+#root .stillview__hotspot[data-group='residential-b'] { --land: #dfba76; }
+
+#root .mapview__hotspot[data-category='category.services.name'],
+#root .stillview__hotspot[data-category='category.services.name'] { --land: #0358b5; }
+
+#root .mapview__hotspot[data-category='category.hospitality.name'],
+#root .stillview__hotspot[data-category='category.hospitality.name'] { --land: #4da481; }
+
+#root .mapview__hotspot[data-category='category.commercial.name'],
+#root .stillview__hotspot[data-category='category.commercial.name'] { --land: #07a3ce; }
+
+/*
+ * Softer edges (2026-10-27, Nour): every building's outline feathered by about
+ * half a pixel and its corners rounded, so a lit building reads as painted on
+ * the render rather than cut out of it. Colours are untouched.
+ */
+.mapview .mapview__hotspot,
+.stillview .stillview__hotspot {
+  filter: blur(0.6px);
+  stroke-linejoin: round;
+}
+
+/*
+ * Under the pointer: its own colour, lighter than a building that was chosen,
+ * so pointing at one and picking it do not look the same.
+ */
+#root .mapview .mapview__hotspot:hover,
+#root .mapview .mapview__hotspot:focus-visible,
+#root .stillview .stillview__hotspot:hover,
+#root .stillview .stillview__hotspot:focus-visible {
+  fill: var(--land, #6ea8fe);
+  fill-opacity: 0.3;
+  stroke-opacity: 0;
+}
+
+/* Chosen: the same colour at the strength the design's screens measure. */
+#root .mapview .mapview__hotspot.is-selected,
+#root .stillview .stillview__hotspot[data-selected='true'] {
+  fill: var(--land, #6ea8fe);
+  fill-opacity: 0.5;
+  stroke-opacity: 0;
+}
+
+#root .mapview[data-highlighting='true'] .mapview__hotspot,
+#root .stillview[data-highlighting='true'] .stillview__hotspot {
+  fill-opacity: 0;
+  stroke-opacity: 0;
+}
+
+#root .mapview[data-highlighting='true'] .mapview__hotspot[data-highlighted='true'],
+#root .stillview[data-highlighting='true'] .stillview__hotspot[data-highlighted='true'] {
+  fill: var(--land, #ff9d00);
+  fill-opacity: 0.5;
+  stroke-opacity: 0;
+}
+
+/*
+ * A building pressed while a set is lit (Nour, 2026-11-02): it stays lit whether
+ * it is one of the set or not, stronger than the rest, and outlined.
+ */
+#root .mapview[data-highlighting='true'] .mapview__hotspot.is-selected,
+#root .stillview[data-highlighting='true'] .stillview__hotspot[data-selected='true'] {
+  fill: var(--land, #6ea8fe);
+  fill-opacity: 0.75;
+  stroke: #fff;
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+/*
+ * A building outside the lit set still answers the pointer.
+ *
+ * Stated again here because the rule above it — the one that leaves unlit
+ * buildings as the render draws them — is the more specific of the two while a
+ * set is lit, and would otherwise paint nothing under the pointer. A building
+ * that cannot be seen to respond reads as one that cannot be pressed (NFR-10),
+ * and it can.
+ */
+#root .mapview[data-highlighting='true'] .mapview__hotspot:hover,
+#root .mapview[data-highlighting='true'] .mapview__hotspot:focus-visible,
+#root .stillview[data-highlighting='true'] .stillview__hotspot:hover,
+#root .stillview[data-highlighting='true'] .stillview__hotspot:focus-visible {
+  fill: var(--land, #6ea8fe);
+  fill-opacity: 0.3;
+  stroke-opacity: 0;
+}
+
+/*
+ * Among a lit set, the chosen one keeps a thin outline.
+ *
+ * The colour is the same land use either way — what separates it from its
+ * neighbours is the edge, not a different hue.
+ */
+#root .mapview[data-highlighting='true'] .mapview__hotspot.is-selected,
+#root .stillview[data-highlighting='true'] .stillview__hotspot[data-selected='true'] {
+  fill: var(--land, #ffffff);
+  fill-opacity: 0.5;
+  stroke: #ffffff;
+  stroke-opacity: 0.9;
+  stroke-width: 3;
+}
+
+/*
+ * An overlay arrives in 500 ms rather than the engine's 200 (Karim,
+ * 2026-09-23): long enough to read as arriving rather than blinking. Set when
+ * Site's picture quietened under its overlays; Site went on 2026-10-25, and the
+ * pace stayed for Region's.
+ *
+ * Arrival only. A leaving overlay keeps the engine's 200 ms, because the
+ * engine takes the element away on its own timer and a longer fade would be
+ * cut off part-drawn.
+ */
+#root .layerstack .layerstack__layer:not([data-revealing='true']):not([data-leaving='true']) {
+  animation-duration: 500ms;
+}
+
+/*
+ * How long a Region route takes to draw itself, and at what pace, is no longer
+ * set here: `revealPace` in `project/presentation.ts` has the engine play each
+ * route at one even pace, the longest in 1.8 s. **Do not put an
+ * `animation-duration` on a revealing overlay here** — it would override every
+ * route's own length and the pace would be lost (the engine's note).
+ */
+
+/*
+ * The sound button belongs to the intro alone (Karim, 2026-09-27).
+ *
+ * On the intro it is how a visitor hears the intro's music — a browser plays
+ * nothing until it is tapped. Pressing Start turns sound on by itself, so on
+ * the map the button was only a mute for the films between altitudes, and it
+ * sat over the day/night switch. The engine draws it on both and tells the
+ * project nothing about which is showing, so it is hidden here once the intro
+ * screen (`[data-intro]`) has left the page.
+ */
+#root:not(:has([data-intro])) .sound-toggle {
+  display: none;
+}
+
+/*
+ * The chat's button (Karim, 2026-10-06), bottom-right: the one corner no menu
+ * or card of West Gate's uses. It keeps the design's margins — 120 units in from
+ * the side, 80 up from the bottom, as the breadcrumb and the day/night switch
+ * sit — and the breadcrumb's height, so it reads as one of the map's controls.
+ * On a phone it sits at the same 0.5rem from the edges as everything else.
+ */
+#root .chat-panel__open {
+  /* The right edge is the left's (Nour, 2026-10-29): the breadcrumb's --wg-edge. */
+  inset-inline-end: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-end: calc(80 * var(--chrome-u) + var(--map-safe-bottom, 0px));
+  box-sizing: border-box;
+  inline-size: calc(88 * var(--chrome-u));
+  block-size: calc(88 * var(--chrome-u));
+
+  /*
+   * A filled blue disc (Marsoum light glass, 2026-10-27): the one way to talk
+   * to someone, so it may carry the accent, beneath the glass discs above it.
+   */
+  background: var(--wg-accent-gradient);
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--wg-shadow-accent), 0 0 0 1px rgb(99 65 41 / 10%);
+  color: var(--wg-on-accent);
+  transition:
+    filter var(--wg-fast) var(--wg-ease),
+    transform var(--wg-fast) var(--wg-ease);
+}
+
+/* The glyph at the share of the disc the design's glyphs take, and at their weight. */
+#root .chat-panel__open svg {
+  inline-size: 50%;
+  block-size: 50%;
+}
+
+#root .chat-panel__open svg path {
+  stroke-width: 1.8;
+}
+
+.chat-panel__open:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.chat-panel__open:active {
+  transform: scale(0.94);
+}
+
+#root .chat-panel__open:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 3px;
+}
+
+/* The column's size rule, so the four discs are one size: 44 px on touch, the design's elsewhere. */
+#root .chat-panel__open {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+@media (pointer: coarse) {
+  #root .chat-panel__open {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+@media (max-width: 40rem), (max-height: 30rem) {
+  #root .chat-panel__open {
+    inset-inline-end: calc(0.5rem + var(--map-safe-inline, 0px));
+    inset-block-end: calc(0.5rem + var(--map-safe-bottom, 0px));
+  }
+}
+
+/*
+ * The language control (2026-10-07), in the engine's top-corner group with the
+ * intro's sound button. Placed on the map's top line, at the end the day/night
+ * switch keeps — just before the switch where there is one (the Masterplan),
+ * the line's own 15 apart — and dressed as one of West Gate's: white glass,
+ * navy words, the breadcrumb's height.
+ */
+#root .map-corner {
+  position: absolute;
+  /* The right edge is the left's (Nour, 2026-10-29): the breadcrumb's --wg-edge. */
+  inset-inline-end: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-start: calc(80 * var(--chrome-u) + var(--map-safe-top, 0px));
+  gap: calc(15 * var(--chrome-u));
+}
+
+#root:has(.lighting) .map-corner {
+  inset-inline-end: calc(var(--wg-edge) + (182 + 15) * var(--chrome-u) + var(--map-safe-inline, 0px));
+}
+
+#root .language-switch {
+  box-sizing: border-box;
+  block-size: calc(85 * var(--chrome-u));
+  min-block-size: calc(85 * var(--chrome-u));
+  padding-inline: calc(32 * var(--chrome-u)) calc(56 * var(--chrome-u));
+  /* A glass capsule (Marsoum light glass, 2026-10-27). */
+  background-color: var(--wg-material);
+  border: none;
+  border-radius: var(--wg-radius-pill);
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+  color: var(--wg-ink);
+  font-family: var(--wg-font);
+  font-size: max(13px, calc(32 * var(--chrome-u)));
+  font-weight: 600;
+  transition: background-color var(--wg-fast) var(--wg-ease);
+}
+
+#root .language-switch:hover {
+  background-color: var(--wg-material-hover);
+}
+
+#root .language-switch:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  #root .language-switch {
+    min-block-size: 44px;
+  }
+}
+
+/*
+ * A phone: no room on the top line. The switch sits under the breadcrumb at the
+ * end (`ViewControls.css`), and the menu keeps clear of that column, so the
+ * language goes under the switch — or takes the switch's place where there is
+ * none.
+ */
+@media (max-width: 40rem) {
+  #root .map-corner {
+    inset-inline-end: calc(0.5rem + var(--map-safe-inline, 0px));
+    inset-block-start: calc(0.5rem + 44px + 0.5rem + var(--map-safe-top, 0px));
+  }
+
+  #root:has(.lighting) .map-corner {
+    inset-inline-end: calc(0.5rem + var(--map-safe-inline, 0px));
+    inset-block-start: calc(0.5rem + 44px + 0.5rem + 44px + 0.5rem + var(--map-safe-top, 0px));
+  }
+}
+
+/*
+ * The chat panel (Karim, 2026-10-07): dressed as the menu and the building card,
+ * and placed where it covers nothing.
+ *
+ * It opens in the corner, above the map controls' line (`MapCorner.css`), which
+ * keeps its place while it is open (Nour, 2026-11-04),
+ * and grows upward no further than 30 under the top line of controls
+ * (80 + 85), so the breadcrumb, the menu, the language pill, the day/night
+ * switch and the column all stay clear. While it is open the building card
+ * steps aside, and comes back when it closes: the two share one corner.
+ *
+ * A phone, or a phone on its side, keeps the engine's whole-window sheet,
+ * dressed the same.
+ */
+#root .chat-panel {
+  /* In the corner, above the zoom buttons' line, which it used to lie over (Nour, 2026-11-04). */
+  inset-inline-end: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-end: calc(80 * var(--chrome-u) + var(--wg-control) + 2 * var(--wg-gap) + var(--map-safe-bottom, 0px));
+  inline-size: clamp(20rem, calc(760 * var(--chrome-u)), 26rem);
+  max-block-size: calc(100% - (80 + 85 + 30 + 80) * var(--chrome-u) - var(--wg-control) - 2 * var(--wg-gap) - var(--map-safe-top, 0px) - var(--map-safe-bottom, 0px));
+
+  /* A frosted sheet, as the menu and the building card (Marsoum light glass, 2026-10-27). */
+  background: var(--wg-material-thick);
+  border-radius: var(--wg-radius-sheet);
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+  color: var(--wg-ink);
+  font-family: var(--wg-font);
+  font-size: max(14px, calc(30 * var(--chrome-u)));
+  overflow: hidden;
+  animation: wg-rise var(--wg-medium) var(--wg-ease);
+}
+
+#root:has(.chat-panel) .type-card {
+  display: none;
+}
+
+#root .chat-panel__head {
+  padding-block: 0.75rem;
+  padding-inline: 1.25rem 0.75rem;
+  border-block-end: 1px solid var(--wg-hairline);
+}
+
+#root .chat-panel__title {
+  color: var(--wg-ink);
+  font-size: max(15px, calc(34 * var(--chrome-u)));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Close: a tinted disc with a cross, as the cards' close buttons are. */
+#root .chat-panel__close {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  color: var(--wg-text-2);
+}
+
+#root .chat-panel__close svg {
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  padding: 0.4rem;
+  box-sizing: border-box;
+  background: var(--wg-fill);
+  border-radius: 50%;
+  transition: background-color var(--wg-fast) var(--wg-ease);
+}
+
+#root .chat-panel__log {
+  padding: 1rem 1.25rem;
+  gap: 0.625rem;
+}
+
+/* The guide speaks on the menu's pale blue; the visitor in the breadcrumb's navy. */
+#root .chat-panel__turn {
+  border-radius: 1.125rem;
+  padding: 0.625rem 0.875rem;
+}
+
+/* The guide on white glass, the visitor in blue, each with a tail corner. */
+#root .chat-panel__turn[data-from='guide'] {
+  background: rgb(251 244 239 / 85%);
+  box-shadow: var(--wg-shadow-soft);
+  color: var(--wg-ink);
+  border-end-start-radius: 0.375rem;
+  animation: wg-rise var(--wg-medium) var(--wg-ease);
+}
+
+#root .chat-panel__turn[data-from='visitor'] {
+  background: var(--wg-accent-gradient);
+  color: var(--wg-on-accent);
+  font-weight: 500;
+  border-end-end-radius: 0.375rem;
+  animation: wg-rise var(--wg-medium) var(--wg-ease);
+}
+
+#root .chat-panel__note {
+  color: var(--wg-text-3);
+}
+
+#root .chat-panel__ask {
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 1rem;
+  border-block-start: 1px solid var(--wg-hairline);
+}
+
+/* Typing: a white capsule that takes a blue ring; sending: a blue capsule. */
+#root .chat-panel__input {
+  padding-inline: 1rem;
+  background: rgb(251 244 239 / 80%);
+  border: 1px solid rgb(99 65 41 / 22%);
+  border-radius: 999px;
+  color: var(--wg-ink);
+  font-family: inherit;
+  transition:
+    border-color var(--wg-fast) var(--wg-ease),
+    box-shadow var(--wg-fast) var(--wg-ease);
+}
+
+#root .chat-panel__input::placeholder {
+  color: var(--wg-text-3);
+  opacity: 1;
+}
+
+#root .chat-panel__send {
+  padding-inline: 1.125rem;
+  background: var(--wg-accent-gradient);
+  border-radius: 999px;
+  box-shadow: var(--wg-shadow-accent);
+  color: var(--wg-on-accent);
+  font-family: inherit;
+  font-weight: 700;
+  transition: filter var(--wg-fast) var(--wg-ease);
+}
+
+.chat-panel__send:hover {
+  filter: brightness(1.08);
+}
+
+#root .chat-panel__close:focus-visible,
+#root .chat-panel__send:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+#root .chat-panel__input:focus-visible {
+  outline: none;
+  border-color: var(--wg-blue);
+  box-shadow: 0 0 0 2px rgb(3 124 175 / 25%);
+}
+
+/* The phone sheet: the whole window, square corners, the same dress. */
+:where([data-map-narrow], [data-map-short]) #root .chat-panel {
+  inset: 0;
+  inline-size: auto;
+  max-block-size: none;
+  border-radius: 0;
+  /* Solid: it is the whole window, and nothing behind it should show through. */
+  background: #fff;
+  backdrop-filter: none;
+  font-size: 1rem;
+}
+
+/*
+ * ---- The engine's other controls, in Marsoum light glass (2026-10-27) ----
+ *
+ * Plain selectors: the engine's stylesheets sit in a cascade layer, so these
+ * win without help. Look only; where each control stands is unchanged.
+ */
+
+/*
+ * The intro's Start: a solid blue capsule, the word in DM Sans capitals with
+ * air between the letters, and a disc of white glass at its end holding an
+ * arrow. Under the pointer the arrow slides on; the capsule breathes a soft
+ * light-blue glow.
+ */
+.intro-start__button {
+  --disc: max(36px, calc(72 * var(--wg-u)));
+
+  display: inline-flex;
+  align-items: center;
+  gap: max(14px, calc(28 * var(--wg-u)));
+  box-sizing: border-box;
+  min-block-size: calc(var(--disc) + 12px);
+  padding-block: 6px;
+  padding-inline: max(26px, calc(52 * var(--wg-u))) 6px;
+
+  background: var(--wg-accent-gradient);
+  border: none;
+  border-radius: var(--wg-radius-pill);
+  color: #fff;
+  font-family: var(--wg-font);
+  font-size: max(16px, calc(32 * var(--wg-u)));
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  animation: wg-start-glow 3.2s ease-in-out 1.6s infinite;
+  transition:
+    filter var(--wg-fast) var(--wg-ease),
+    transform var(--wg-fast) var(--wg-ease);
+}
+
+/*
+ * The arrow, in a disc of white glass. Drawn, not read. On a touch screen the
+ * engine makes every button's ::after an absolute tap area; the disc stays in
+ * the row instead, and the capsule is already tall enough for a finger.
+ */
+.intro-start__button::after {
+  content: '';
+  position: static;
+  flex: none;
+  inline-size: var(--disc);
+  block-size: var(--disc);
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6.5 18.5 12 13 17.5'/%3E%3C/svg%3E")
+      center / 48% no-repeat,
+    linear-gradient(160deg, rgb(255 255 255 / 38%), rgb(255 255 255 / 14%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 0 0 1px rgb(255 255 255 / 45%),
+    0 2px 8px rgb(0 20 50 / 20%);
+  backdrop-filter: blur(10px) saturate(160%);
+  transition: background-position var(--wg-medium) var(--wg-ease);
+}
+
+/* Right to left, the arrow points the way the line is read. */
+.intro-start__button:dir(rtl)::after {
+  scale: -1 1;
+}
+
+.intro-start__button:lang(ar) {
+  letter-spacing: normal;
+}
+
+.intro-start__button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.intro-start__button:hover::after {
+  background-position:
+    calc(50% + 3px) 50%,
+    0 0;
+}
+
+.intro-start__button:active {
+  transform: scale(0.97);
+}
+
+/* The map focuses Start as it opens: a fine light-blue line hugging the capsule, not a ring standing off it. */
+.intro-start__button:focus-visible {
+  outline: 1.5px solid rgb(220 236 243 / 85%);
+  outline-offset: 2px;
+}
+
+/* The sound button, on the intro: a glass disc. */
+.sound-toggle {
+  background: var(--wg-material);
+  border: none;
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+  color: var(--wg-blue);
+  transition: background-color var(--wg-fast) var(--wg-ease);
+}
+
+.sound-toggle:hover {
+  background: var(--wg-material-hover);
+}
+
+/*
+ * The view switch: a glass capsule of segments, the chosen one solid blue,
+ * centred in the bottom bar. The engine stands it in the bottom-right corner,
+ * where the chat's button already is, and the two overlapped; centred with
+ * auto margins it clears the corner in either direction of reading.
+ */
+.view-toggle {
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: fit-content;
+  padding: calc(5 * var(--wg-u));
+  background: var(--wg-material);
+  border: none;
+  border-radius: var(--wg-radius-pill);
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+  font-family: var(--wg-font);
+}
+
+.view-toggle__option {
+  border: none;
+  border-radius: var(--wg-radius-pill);
+  color: var(--wg-text-2);
+  font-family: var(--wg-font);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--wg-fast) var(--wg-ease),
+    box-shadow var(--wg-fast) var(--wg-ease),
+    color var(--wg-fast) var(--wg-ease);
+}
+
+@media (hover: hover) {
+  .view-toggle__option:not([aria-pressed='true']):hover {
+    background: var(--wg-fill);
+    color: var(--wg-ink);
+  }
+}
+
+.view-toggle__option[aria-pressed='true'] {
+  background: var(--wg-accent-gradient);
+  box-shadow: var(--wg-shadow-accent);
+  color: var(--wg-on-accent);
+}
+
+.view-toggle__option:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-start__button,
+  .intro-start__button::after,
+  .view-toggle__option {
+    animation: none;
+    transition: none;
+  }
+
+  .intro-start__button:hover,
+  .intro-start__button:active {
+    transform: none;
+  }
+}
+
+/*
+ * The 3D section studio's bottom bar on a phone (2026-10-12): West Gate's
+ * corner column (full screen, the chat) stands in the bottom-right corner,
+ * 0.5rem in and one button wide, so the bar keeps that much clear on each
+ * side and scrolls between. The turn buttons, the apartments list and the
+ * floor framing follow the bar (the engine's --scene-studio-* settings).
+ */
+@media (max-width: 40rem), (max-height: 30rem) {
+  #root .scene-view {
+    --scene-studio-side: calc(0.5rem + max(44px, 88 * var(--chrome-u)) + 0.5rem);
+  }
+}
+
+/*
+ * ---- A phone, smaller (2026-10-28, Nour) ----
+ *
+ * The controls a phone keeps are 36px to the eye and 44px to the finger: the
+ * top corner holds the ⋯ button (`MoreMenu.tsx`) at the end of the top line,
+ * the view switch is 36px tall, and the chat button 44px.
+ */
+@media (max-width: 40rem) {
+  #root .map-corner,
+  #root:has(.lighting) .map-corner {
+    inset-inline-end: calc(0.625rem + var(--map-safe-inline, 0px));
+    inset-block-start: calc(0.625rem + var(--map-safe-top, 0px));
+    gap: 0.5rem;
+  }
+
+  #root .sound-toggle {
+    position: relative;
+    inset: auto;
+    inline-size: 36px;
+    block-size: 36px;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+  }
+
+  #root .sound-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+
+  #root .chat-panel__open {
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+
+  #root .view-orbit {
+    min-block-size: 36px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  #root .view-orbit__step {
+    position: relative;
+    inline-size: 30px;
+    block-size: 30px;
+  }
+
+  #root .view-orbit__step::after,
+  #root .view-toggle__option::after {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+  }
+
+  #root .view-toggle__option {
+    position: relative;
+    min-block-size: 30px;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/*
+ * The bottom bar on a phone's Masterplan (2026-10-28, Nour): the view switch
+ * and the chat button stand on the folded menu sheet (`BuildingsMenu.css`),
+ * and step aside while it is open, so the sheet never runs under them.
+ */
+@media (max-width: 40rem) {
+  #root:has(.buildings-menu:not([data-card='true'])) .view-orbit,
+  #root:has(.buildings-menu:not([data-card='true'])) .chat-panel__open {
+    inset-block-end: calc(var(--sheet-fold) + 0.5rem);
+  }
+
+  #root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .view-orbit,
+  #root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .chat-panel__open {
+    visibility: hidden;
+  }
+}
+
+/* While a building card fills the foot of a phone (2026-10-28, Nour), the bottom bar steps aside for it. */
+@media (max-width: 40rem) {
+  #root:has(.type-card[data-sheet]) .view-orbit,
+  #root:has(.type-card[data-sheet]) .chat-panel__open {
+    visibility: hidden;
+  }
 }

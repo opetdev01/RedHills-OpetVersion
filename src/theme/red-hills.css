@@ -1,0 +1,158 @@
+/*
+ * Red Hills shapes and sea (Nour, 2026-11-09).
+ *
+ * Loaded after every other stylesheet: the dashed line of her concept board,
+ * and the sea (rings where a visitor presses, rings round each place).
+ */
+
+:root {
+  /* The dashed line, in the taupe. */
+  --rh-dash: 1px dashed rgb(184 150 126 / 70%);
+  /* The sea. */
+  --rh-sea: #037caf;
+  --rh-sea-halo: rgb(3 124 175 / 32%);
+}
+
+/*
+ * Direction B, "sun and sea, solid" (Nour, 2026-11-09): cream cards with a
+ * warm soft shadow, brown words, solid round buttons in the blue (what a
+ * visitor acts with) and the taupe (what closes or informs), capsules, and
+ * the dashed line of her concept board between things.
+ */
+
+/* ---- Round icon buttons, solid ---- */
+
+#root .corner-column__button,
+#root .view-orbit__step,
+#root .more__open,
+#root .building-search__open,
+#root .type-card__tool,
+#root .building-page__disc,
+#root .building-page__icon,
+#root .chat-panel__open {
+  border-radius: 50% !important;
+  background: #037caf !important;
+  box-shadow: 0 4px 12px rgb(3 124 175 / 28%) !important;
+  color: #fff !important;
+}
+
+#root .corner-column__button:hover,
+#root .view-orbit__step:hover,
+#root .more__open:hover,
+#root .building-search__open:hover,
+#root .type-card__tool:hover,
+#root .chat-panel__open:hover {
+  background: #00527c !important;
+}
+
+/* The search glass draws its own stroke colour; on the blue it is white. */
+#root .building-search__open svg * {
+  stroke: currentColor !important;
+}
+
+/* Closing is the taupe. */
+#root .place-card__close,
+#root .developer-panel__close,
+#root .progress-panel__close,
+#root .building-page__close,
+#root .sales-sheet__close {
+  border-radius: 50% !important;
+  background: #b8967e !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+/* ---- Rows: white on the cream card, dashed between ---- */
+
+#root .buildings-menu .buildings-menu__rows > li + li {
+  border-block-start: var(--rh-dash);
+}
+
+#root .buildings-menu .buildings-menu__rows {
+  background: #fff;
+  box-shadow: none;
+  border: none;
+}
+
+/* A chosen row: a pale wash of the blue. */
+#root .buildings-menu .buildings-menu__row[aria-pressed='true'] {
+  background: #e6f2f7;
+}
+
+/* ---- Sea: water rings where a visitor presses ---- */
+
+.rh-ripple {
+  position: fixed;
+  z-index: 2147483000;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.rh-ripple::before,
+.rh-ripple::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -4px;
+  inset-block-start: -4px;
+  inline-size: 8px;
+  block-size: 8px;
+  border: 2px solid var(--rh-sea);
+  border-radius: 50%;
+  opacity: 0;
+  animation: rh-ring 700ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.rh-ripple::after {
+  border-width: 1.5px;
+  animation-delay: 140ms;
+}
+
+@keyframes rh-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(9);
+  }
+}
+
+/* ---- Sea: rings spreading from each place on the map ---- */
+
+#root .place-mark__dot::before,
+#root .place-mark__dot::after {
+  content: '';
+  position: absolute;
+  /* From the edge of the point's white ring outwards. */
+  inset: -5px;
+  border-radius: 50%;
+  /* A thin white ring, quiet enough not to crowd the names. */
+  border: 1.5px solid rgb(255 255 255 / 75%);
+  pointer-events: none;
+  animation: rh-pulse 3.6s ease-out infinite;
+}
+
+#root .place-mark__dot::after {
+  animation-delay: 1.8s;
+}
+
+@keyframes rh-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-ripple,
+  #root .place-mark__dot::before,
+  #root .place-mark__dot::after {
+    display: none;
+  }
+}

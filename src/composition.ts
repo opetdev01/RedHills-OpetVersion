@@ -1,6 +1,11 @@
 import { compose as composeProject, asProjectData } from 'map-engine/core'
 import type { AssetManifest, Composition, Frames, LayerAssets, UiKit } from 'map-engine/core'
 import { redHillsMap } from '@project/index.ts'
+import { redHillsMapPresentation } from '@project/presentation.ts'
+import { Ladder } from './ui/Ladder.tsx'
+import { ViewControls } from './ui/ViewControls.tsx'
+import { ZoomButtons } from './ui/ZoomButtons.tsx'
+import './ui/PlaceMarks.css'
 
 /**
  * The composition root: the only place the engine meets this project.
@@ -18,17 +23,37 @@ import { redHillsMap } from '@project/index.ts'
  * against the engine's schemas when they write them, and asProjectData checks
  * them again at start-up.
  */
+const layerAssets = redHillsMap.layerAssets as LayerAssets
+
+/*
+ * Where each road grows from: the middle of the site outline as `npm run
+ * layers` measured it, so a re-export moves it and nothing is typed (AD-2).
+ * An outline the gate refused has no measured region, and then nothing
+ * reveals rather than everything growing from a guessed point.
+ */
+const { from, layers: revealed } = redHillsMapPresentation.reveals
+const measured = layerAssets[from]?.target
+const revealOrigins = measured
+  ? Object.fromEntries(
+      revealed.map((id) => [id, { x: measured.x + measured.width / 2, y: measured.y + measured.height / 2 }]),
+    )
+  : {}
+
 export const project = asProjectData({
   ...redHillsMap,
   frames: redHillsMap.frames as Frames,
   assets: redHillsMap.assets as AssetManifest,
-  layerAssets: redHillsMap.layerAssets as LayerAssets,
+  layerAssets,
+  presentation: { ...redHillsMap.presentation, revealOrigins },
 })
 
 export type { Composition }
 
+/** This project's own controls, over the engine's reference set. */
+const redHillsUi: Partial<UiKit> = { Ladder, ViewControls, Zoom: ZoomButtons }
+
 export const compose = (
   locale?: string,
   data = project,
-  ui: Partial<UiKit> = {},
+  ui: Partial<UiKit> = redHillsUi,
 ): Composition => composeProject(locale, data, ui)

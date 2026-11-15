@@ -5,28 +5,28 @@
       "widths": [
         {
           "width": 750,
-          "avifPath": "images/region-day-750w-84c4e3ac.avif",
-          "webpPath": "images/region-day-750w-10fd3d82.webp"
+          "avifPath": "images/region-day-750w-537f61e7.avif",
+          "webpPath": "images/region-day-750w-588a54ff.webp"
         },
         {
           "width": 1280,
-          "avifPath": "images/region-day-1280w-8ff37de9.avif",
-          "webpPath": "images/region-day-1280w-c134da4d.webp"
+          "avifPath": "images/region-day-1280w-6f598ae8.avif",
+          "webpPath": "images/region-day-1280w-6abd7764.webp"
         },
         {
           "width": 1920,
-          "avifPath": "images/region-day-1920w-db9dd514.avif",
-          "webpPath": "images/region-day-1920w-cd15d9cd.webp"
+          "avifPath": "images/region-day-1920w-52338789.avif",
+          "webpPath": "images/region-day-1920w-827c5719.webp"
         },
         {
           "width": 2560,
-          "avifPath": "images/region-day-2560w-8183a3f5.avif",
-          "webpPath": "images/region-day-2560w-d87ed55c.webp"
+          "avifPath": "images/region-day-2560w-f50aae92.avif",
+          "webpPath": "images/region-day-2560w-d119797d.webp"
         },
         {
-          "width": 4096,
-          "avifPath": "images/region-day-4096w-f7e94226.avif",
-          "webpPath": "images/region-day-4096w-525fb9a7.webp"
+          "width": 3840,
+          "avifPath": "images/region-day-3840w-3da157e0.avif",
+          "webpPath": "images/region-day-3840w-3bf72064.webp"
         }
       ]
     }

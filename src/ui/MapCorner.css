@@ -1,0 +1,158 @@
+/*
+ * The map controls, bottom right (redesign of 2026-10-26).
+ *
+ * One glass capsule — full screen, then zoom out and zoom in — divided by
+ * hairlines, on the bottom bar's line just before the chat button
+ * (`index.css`), which keeps the corner itself. Monoline glyphs, navy.
+ */
+
+.corner-column {
+  position: absolute;
+  inset-inline-end: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-end: calc(var(--wg-edge) + var(--map-safe-bottom, 0px));
+  z-index: 10;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: calc(4 * var(--wg-u));
+
+  background: var(--wg-material);
+  border-radius: var(--wg-radius-pill);
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+}
+
+/*
+ * The chat's button holds the corner: the group stands just before it, on its
+ * bottom line. West Gate's chat button sits 120 units in and 80 up and is 88
+ * across (`index.css`, in `--chrome-u`), so the group is placed from those
+ * rather than from the design branch's own chat button (2026-10-28).
+ */
+#root:has(.chat-panel__open, .chat-panel) .corner-column {
+  inset-inline-end: calc(var(--wg-edge) + 88 * var(--chrome-u) + var(--wg-gap) + var(--map-safe-inline, 0px));
+  inset-block-end: calc(80 * var(--chrome-u) + var(--map-safe-bottom, 0px));
+}
+
+.corner-column__button {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--wg-control) - 8 * var(--wg-u));
+  block-size: calc(var(--wg-control) - 8 * var(--wg-u));
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--wg-navy);
+
+  transition:
+    background-color var(--wg-fast) var(--wg-ease),
+    transform var(--wg-fast) var(--wg-ease);
+}
+
+/* A hairline between neighbours, inset top and bottom. */
+.corner-column__button + .corner-column__button::before,
+.corner-column__zoom > .corner-column__button:first-child::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(-0.5px);
+  inset-block: 28%;
+  inline-size: 1px;
+  background: var(--wg-hairline-strong);
+}
+
+/* The zoom pair's place: its buttons are the group's own children. */
+.corner-column__zoom {
+  display: contents;
+}
+
+.corner-column__button:not(:disabled):hover {
+  background: var(--wg-fill-2);
+}
+
+.corner-column__button:not(:disabled):active {
+  transform: scale(0.9);
+}
+
+.corner-column__button:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 1px;
+}
+
+.corner-column__glyph {
+  inline-size: 50%;
+  block-size: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* At a limit a zoom button is off, and looks it. */
+.corner-column__button:disabled {
+  cursor: default;
+  color: var(--wg-text-3);
+  opacity: 0.45;
+}
+
+/* Nothing in it — no full screen here, and no zoom on this view: nothing drawn. */
+.corner-column:not(:has(button)) {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .corner-column__button {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+/* A phone: a column above the chat button, out of the bottom bar's way. */
+@media (max-width: 40rem), (max-height: 30rem) {
+  .corner-column {
+    flex-direction: column;
+    inset-inline-end: calc(0.625rem + var(--map-safe-inline, 0px));
+    inset-block-end: calc(0.625rem + var(--map-safe-bottom, 0px));
+  }
+
+  #root:has(.chat-panel__open) .corner-column {
+    inset-inline-end: calc(0.625rem + var(--map-safe-inline, 0px));
+    inset-block-end: calc(0.625rem + max(44px, var(--wg-control)) + 0.5rem + var(--map-safe-bottom, 0px));
+  }
+
+  .corner-column__button + .corner-column__button::before,
+  .corner-column__zoom > .corner-column__button:first-child::before {
+    inset-inline: 28%;
+    inset-block: -0.5px auto;
+    inline-size: auto;
+    block-size: 1px;
+  }
+
+  /* An open card takes the foot of a phone: pinch zooms there, so the group steps aside. */
+  #root:has(.type-card, .place-card) .corner-column {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner-column__button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/*
+ * An upright phone (Nour, 2026-10-28): no column. Full screen moved behind
+ * the ⋯ button (`MoreMenu.tsx`), and two fingers zoom the map.
+ */
+@media (max-width: 40rem) {
+  .corner-column {
+    display: none;
+  }
+}

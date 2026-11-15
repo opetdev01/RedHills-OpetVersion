@@ -6,6 +6,12 @@ import { beaconAnalytics, browserBeacon } from 'map-engine/adapters/beacon-analy
 import type { AvailabilitySnapshot } from 'map-engine/core'
 import './index.css'
 import { compose, project } from './composition.ts'
+// Red Hills shapes and sea, after every other stylesheet.
+import './theme/red-hills.css'
+import { startSea } from './ui/sea.ts'
+
+/* Water rings where a visitor presses a button. */
+startSea()
 
 const container = document.getElementById('root')
 

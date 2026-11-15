@@ -84,8 +84,13 @@
   "sales.homes.available.other": "{available} من {count} وحدة متاحة",
   "view.variant.day": "نهار",
   "altitude.region.name": "المنطقة",
-  "analysis.layer.route-helipad": "مهبط الطائرات المروحية",
-  "analysis.layer.route-old-town": "المدينة القديمة",
-  "analysis.layer.route-marina": "مارينا سهل حشيش الجديدة",
-  "analysis.layer.route-medical-center": "مركز مارينا الطبي"
+  "analysis.layer.site-outline": "حدود الموقع",
+  "analysis.layer.destinations": "أماكن قريبة",
+  "analysis.layer.connections": "الطرق",
+  "analysis.part.helipad": "مهبط الطائرات",
+  "analysis.part.old-town": "البلدة القديمة",
+  "analysis.part.new-marina": "مارينا سهل حشيش الجديدة",
+  "analysis.part.medical-center": "مركز مارينا الطبي",
+  "view.fullscreen.enter": "ملء الشاشة",
+  "view.fullscreen.exit": "الخروج من ملء الشاشة"
 }

@@ -9,14 +9,21 @@
  * Every variant is named, including the only one. Name them whatever the render
  * team names its files; the engine has no favourites.
  */
+/** The four places round Red Hills, one list for both drawings of each. */
+const PLACES = ['helipad', 'old-town', 'new-marina', 'medical-center'] as const
+
 export const redHillsMapDelivery = {
   frames: {
     region: { kind: 'still', variants: { day: 'region-day' } },
   },
+  /*
+   * The UI team's Region (2026-11-08/09): the site, each place's road from it,
+   * and each place's mark. Drawn in this order: roads under the marks. The ids
+   * are the delivery's own codes.
+   */
   layers: {
-    'route-helipad': { frame: 'region' },
-    'route-old-town': { frame: 'region' },
-    'route-marina': { frame: 'region' },
-    'route-medical-center': { frame: 'region' },
+    'L1.1-site-outline': { frame: 'region' },
+    'L1.3-connections': { frame: 'region', parts: PLACES },
+    'L1.2-destinations': { frame: 'region', parts: PLACES },
   },
 } as const
