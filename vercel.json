@@ -4,6 +4,11 @@
   "installCommand": "sh scripts/vercel-install.sh",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "tmp/*": false
+    }
+  },
   "headers": [
     {
       "source": "/assets/(.*)",
