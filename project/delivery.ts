@@ -16,16 +16,21 @@
  * read from the artwork by `npm run buildings`; what is written here is only
  * which file draws which building — the one thing artwork cannot say.
  *
- * The files are named `<n>-01`. Views 1 and 2 number the buildings the same
- * way round. View 3 numbers them the other way round, so its own table pairs
- * each file with the building it draws there. Matched by where each building
- * sits around the middle one (11) and by its look; to be confirmed by the
- * design team.
+ * The files are named `<n>-01`, and each view numbers the buildings its own
+ * way, so each view has its own table. The buildings take view 1's numbers.
+ * Matched by the glass-fronted building (view 1's 1, view 2's 7, view 3's 1),
+ * then clockwise round the middle building (11 in every view), and checked by
+ * eye: the three arched blocks with stepped pools, the four slim blocks along
+ * the long pool, the two large white blocks. To be confirmed by the design team.
  */
 const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11'] as const
+const VIEW_2_FILES = {
+  '7-01': 'b01', '8-01': 'b02', '9-01': 'b03', '10-01': 'b04', '1-01': 'b05', '2-01': 'b06',
+  '3-01': 'b07', '4-01': 'b08', '5-01': 'b09', '6-01': 'b10', '11-01': 'b11',
+} as const
 const VIEW_3_FILES = {
-  '7-01': 'b01', '6-01': 'b02', '5-01': 'b03', '4-01': 'b04', '3-01': 'b05', '2-01': 'b06',
-  '1-01': 'b07', '10-01': 'b08', '9-01': 'b09', '8-01': 'b10', '11-01': 'b11',
+  '1-01': 'b01', '10-01': 'b02', '9-01': 'b03', '8-01': 'b04', '7-01': 'b05', '6-01': 'b06',
+  '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10', '11-01': 'b11',
 } as const
 
 export const redHillsBuildings = {
@@ -39,7 +44,7 @@ export const redHillsBuildings = {
       files: Object.fromEntries(BUILDING_IDS.map((id, i) => [`${i + 1}-01`, id])),
       entries: BUILDING_IDS.map((id, i) => ({ id, number: i + 1 })),
       otherFrames: {
-        'masterplan-2': { folders: ['masterplan-2'] },
+        'masterplan-2': { folders: ['masterplan-2'], files: VIEW_2_FILES },
         'masterplan-3': { folders: ['masterplan-3'], files: VIEW_3_FILES },
       },
     },
