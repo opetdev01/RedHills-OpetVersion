@@ -1,0 +1,12 @@
+{
+  "buildingGroups": [
+    {
+      "id": "residential",
+      "nameKey": "building.group.residential",
+      "categoryKey": "building.category.residential",
+      "fields": [
+        "number"
+      ]
+    }
+  ]
+}

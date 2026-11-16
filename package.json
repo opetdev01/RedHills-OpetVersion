@@ -23,12 +23,13 @@
     "cards": "map-cards",
     "chat-check": "map-chat-check",
     "ui": "map-ui",
-    "prepare": "node .githooks/enable.mjs"
+    "prepare": "node .githooks/enable.mjs",
+    "buildings": "map-buildings"
   },
   "dependencies": {
-    "map-engine": "github:Opet-Studios/map-engine",
     "@vercel/functions": "3.9.11",
     "leaflet": "1.9.4",
+    "map-engine": "github:Opet-Studios/map-engine",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "4.4.3",

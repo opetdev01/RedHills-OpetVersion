@@ -1,5 +1,5 @@
 import { compose as composeProject, asProjectData } from 'map-engine/core'
-import type { AssetManifest, Composition, Frames, LayerAssets, UiKit } from 'map-engine/core'
+import type { AssetManifest, Building, BuildingGroup, Composition, Frames, LayerAssets, UiKit } from 'map-engine/core'
 import { redHillsMap } from '@project/index.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { Ladder } from './ui/Ladder.tsx'
@@ -44,6 +44,8 @@ export const project = asProjectData({
   frames: redHillsMap.frames as Frames,
   assets: redHillsMap.assets as AssetManifest,
   layerAssets,
+  buildings: redHillsMap.buildings as readonly Building[],
+  buildingGroups: redHillsMap.buildingGroups as readonly BuildingGroup[],
   presentation: { ...redHillsMap.presentation, revealOrigins },
 })
 

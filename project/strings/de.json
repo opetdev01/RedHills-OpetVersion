@@ -89,5 +89,18 @@
   "view.frame.masterplan-1": "Ansicht 1",
   "view.frame.masterplan-2": "Ansicht 2",
   "view.frame.masterplan-3": "Ansicht 3",
-  "region.view-masterplan.label": "Masterplan ansehen"
+  "region.view-masterplan.label": "Masterplan ansehen",
+  "building.group.residential": "Wohngebäude",
+  "building.category.residential": "Wohnen",
+  "building.b01.name": "Gebäude 1",
+  "building.b02.name": "Gebäude 2",
+  "building.b03.name": "Gebäude 3",
+  "building.b04.name": "Gebäude 4",
+  "building.b05.name": "Gebäude 5",
+  "building.b06.name": "Gebäude 6",
+  "building.b07.name": "Gebäude 7",
+  "building.b08.name": "Gebäude 8",
+  "building.b09.name": "Gebäude 9",
+  "building.b10.name": "Gebäude 10",
+  "building.b11.name": "Gebäude 11"
 }

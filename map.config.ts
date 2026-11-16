@@ -1,5 +1,5 @@
 import type { MapConfig } from 'map-engine/config'
-import { redHillsMapDelivery } from './project/delivery.ts'
+import { redHillsBuildings, redHillsMapDelivery } from './project/delivery.ts'
 import { redHillsMapPresentation } from './project/presentation.ts'
 
 /**
@@ -15,6 +15,8 @@ import { redHillsMapPresentation } from './project/presentation.ts'
 const config: MapConfig = {
   delivery: redHillsMapDelivery,
   presentation: redHillsMapPresentation,
+  /* Phase 01's buildings, on all three masterplan views (`npm run buildings`). */
+  buildings: redHillsBuildings,
   /* Each road grows from the centre of the site outline, traced along its own line. */
   reveals: Object.fromEntries(
     redHillsMapPresentation.reveals.layers.map((id) => [id, { centreOf: redHillsMapPresentation.reveals.from }]),

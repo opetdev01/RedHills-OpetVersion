@@ -9,6 +9,43 @@
  * Every variant is named, including the only one. Name them whatever the render
  * team names its files; the engine has no favourites.
  */
+/**
+ * Phase 01's eleven residential buildings, as the design team drew them over
+ * the three masterplan views (Buildings_svgs, 2026-11-16; taken into
+ * assets/buildings/ by scripts/take-building-outlines.mjs). The outlines are
+ * read from the artwork by `npm run buildings`; what is written here is only
+ * which file draws which building — the one thing artwork cannot say.
+ *
+ * The files are named `<n>-01`. Views 1 and 2 number the buildings the same
+ * way round. View 3 numbers them the other way round, so its own table pairs
+ * each file with the building it draws there. Matched by where each building
+ * sits around the middle one (11) and by its look; to be confirmed by the
+ * design team.
+ */
+const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11'] as const
+const VIEW_3_FILES = {
+  '7-01': 'b01', '6-01': 'b02', '5-01': 'b03', '4-01': 'b04', '3-01': 'b05', '2-01': 'b06',
+  '1-01': 'b07', '10-01': 'b08', '9-01': 'b09', '8-01': 'b10', '11-01': 'b11',
+} as const
+
+export const redHillsBuildings = {
+  frame: 'masterplan-1',
+  groups: {
+    residential: {
+      nameKey: 'building.group.residential',
+      categoryKey: 'building.category.residential',
+      folders: ['masterplan-1'],
+      fields: ['number'],
+      files: Object.fromEntries(BUILDING_IDS.map((id, i) => [`${i + 1}-01`, id])),
+      entries: BUILDING_IDS.map((id, i) => ({ id, number: i + 1 })),
+      otherFrames: {
+        'masterplan-2': { folders: ['masterplan-2'] },
+        'masterplan-3': { folders: ['masterplan-3'], files: VIEW_3_FILES },
+      },
+    },
+  },
+} as const
+
 /** The four places round Red Hills, one list for both drawings of each. */
 const PLACES = ['helipad', 'old-town', 'new-marina', 'medical-center'] as const
 
