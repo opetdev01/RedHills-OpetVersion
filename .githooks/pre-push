@@ -1,0 +1,11 @@
+#!/bin/sh
+# Written by map-init: the check before every push. Refreshed by map-init --update.
+# npm install switches it on (the prepare script sets git's core.hooksPath to .githooks).
+# It runs the project's build — map-check, the typecheck and the bundle — and
+# refuses the push when that fails, so nothing broken reaches the main branch.
+echo "Before the push: npm run build" >&2
+if ! npm run build >&2; then
+  echo "" >&2
+  echo "Push refused: npm run build failed. Fix what it names, commit, and push again." >&2
+  exit 1
+fi

@@ -6,7 +6,10 @@
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
-      "tmp/*": false
+      "tmp/*": false,
+      "*": false,
+      "**": false,
+      "main": true
     }
   },
   "headers": [
@@ -167,5 +170,6 @@
       "path": "/api/summarise-days",
       "schedule": "15 3 * * *"
     }
-  ]
+  ],
+  "ignoreCommand": "sh scripts/vercel-release-only.sh"
 }

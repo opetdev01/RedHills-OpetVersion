@@ -22,7 +22,8 @@
     "scenes": "map-scenes",
     "cards": "map-cards",
     "chat-check": "map-chat-check",
-    "ui": "map-ui"
+    "ui": "map-ui",
+    "prepare": "node .githooks/enable.mjs"
   },
   "dependencies": {
     "map-engine": "github:Opet-Studios/map-engine",

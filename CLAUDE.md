@@ -75,3 +75,30 @@ anything. As things stand: no buildings index panel (the engine supplies the
 list and the "take me there" behaviour through its `Index` slot; the panel is
 this project's to design), no filters, no apartments, no flight animations
 between altitudes, and no layer captions.
+
+<!-- map-engine standard: start. Written by map-init; map-init --update replaces this part only. -->
+## Session rules — the same in every project on the engine
+
+These hold for every Claude session in this folder. `.claude/settings.json`
+and its guard (`.claude/hooks/guard.mjs`) enforce most of them; the rest are
+yours to keep. `DEVELOPER.md` explains each in plain words.
+
+- **Never edit the engine** — not `node_modules/map-engine`, not any checkout
+  of it. Use it only as installed. If the engine blocks something, stop and
+  say so in one line; engine fixes happen in the engine's own session.
+- **Never type a coordinate, size or tile count.** The engine measures the
+  artwork.
+- **`project/` imports nothing.**
+- **Never run the chat against a live AI provider** (`npm run chat-check`
+  with a real key) without asking first.
+- **Never touch another folder.** Work only inside this project's folder;
+  other project folders and shared drives are read, never changed.
+- **Plain language.** Short reports; define a technical term in the same
+  sentence; a short glossary of new terms at the end.
+- **Releasing.** Work is pushed to `main`; Vercel builds only when the
+  last commit of a push has `[release]` in its message. Push without it
+  to save work, with it to put the work live. Commit and push only when asked.
+- **The check before every push** (`.githooks/pre-push`) runs
+  `npm run build` and refuses the push when it fails. Fix the failure; never
+  skip the check.
+<!-- map-engine standard: end -->
