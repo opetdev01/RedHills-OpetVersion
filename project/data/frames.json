@@ -1,10 +1,18 @@
 {
   "region": {
-    "kind": "still",
-    "width": 3840,
-    "height": 2160,
+    "kind": "tiled",
+    "width": 14999,
+    "height": 7499,
     "variants": {
       "day": "region-day"
+    },
+    "tileSize": 512,
+    "maxZoom": 5,
+    "homeView": {
+      "x": 0,
+      "y": 0,
+      "width": 14999,
+      "height": 7499
     }
   },
   "masterplan-1": {

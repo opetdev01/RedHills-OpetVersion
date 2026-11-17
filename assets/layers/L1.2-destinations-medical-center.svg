@@ -1,8 +1,10 @@
-<svg width="3840" height="2160" viewBox="0 0 3840 2160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(4820 2116) scale(1.4465)">
 <!-- the place -->
 <circle cx="1540.3" cy="1954.8" r="12" fill="#1B87B5"/>
 <!-- the dashed line to its name (measured as the mark's pin) -->
 <path d="M1576.3 1951.8H1746.3V1957.8H1576.3Z" fill="#1B87B5"/>
 <!-- where the name starts (it runs right); the map sizes it to the words -->
 <rect x="1746.3" y="1912.8" width="4" height="84" rx="2" fill="#1B87B5"/>
+</g>
 </svg>

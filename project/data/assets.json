@@ -1,34 +1,10 @@
 {
   "region": {
     "day": {
-      "kind": "image",
-      "widths": [
-        {
-          "width": 750,
-          "avifPath": "images/region-day-750w-537f61e7.avif",
-          "webpPath": "images/region-day-750w-588a54ff.webp"
-        },
-        {
-          "width": 1280,
-          "avifPath": "images/region-day-1280w-6f598ae8.avif",
-          "webpPath": "images/region-day-1280w-6abd7764.webp"
-        },
-        {
-          "width": 1920,
-          "avifPath": "images/region-day-1920w-52338789.avif",
-          "webpPath": "images/region-day-1920w-827c5719.webp"
-        },
-        {
-          "width": 2560,
-          "avifPath": "images/region-day-2560w-f50aae92.avif",
-          "webpPath": "images/region-day-2560w-d119797d.webp"
-        },
-        {
-          "width": 3840,
-          "avifPath": "images/region-day-3840w-3da157e0.avif",
-          "webpPath": "images/region-day-3840w-3bf72064.webp"
-        }
-      ]
+      "kind": "tiles",
+      "path": "tiles/region-day-8c811064",
+      "tileSize": 512,
+      "maxZoom": 5
     }
   },
   "masterplan-1": {

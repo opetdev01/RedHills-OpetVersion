@@ -56,7 +56,13 @@ const PLACES = ['helipad', 'old-town', 'new-marina', 'medical-center'] as const
 
 export const redHillsMapDelivery = {
   frames: {
-    region: { kind: 'still', variants: { day: 'region-day' } },
+    /*
+     * The coast round Red Hills (render team, 2026-11-16: "redhills big map2",
+     * the site at its centre). Tiled: a visitor zooms in from the
+     * coast to the site. Its overlays were moved onto it from the earlier,
+     * smaller picture by scripts/fit-region-overlays.mjs.
+     */
+    region: { kind: 'tiled', variants: { day: 'region-day' } },
     /*
      * Phase 01's three camera views (render team, 2026-11-15). Square on
      * purpose: the map crops to fill, so a phone shows a centred upright strip

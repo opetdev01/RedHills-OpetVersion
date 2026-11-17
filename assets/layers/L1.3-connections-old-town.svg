@@ -1,6 +1,8 @@
-<svg width="3840" height="2160" viewBox="0 0 3840 2160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(4820 2116) scale(1.4465)">
 <g transform="scale(0.9375)">
 <path d="M2043.75 1270.5C2044.92 1279.5 2044.72 1307.86 2062.75 1332.5C2077.75 1353 2089.81 1375.68 2085.75 1396.5C2081.75 1417 2078.35 1428.9 2086.75 1450.5L2153.75 1420.5L2186.25 1499L2205.25 1490.5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#005E85"/>
 <circle cx="2038.87" cy="1268.87" r="6.37487" fill="#105F7F" stroke-width="3" stroke="white"/>
+</g>
 </g>
 </svg>
