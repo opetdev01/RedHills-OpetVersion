@@ -85,9 +85,9 @@ body {
  * the menu's, as re-delivered on 2026-10-04, with Services and
  * Hospitality changed on 2026-10-06.
  */
-/* Phase 01's buildings: the design team's own red, as drawn in Buildings_svgs (2026-11-16). */
+/* Phase 01's buildings: the design team's masterplan colour (2026-11-17). */
 #root .mapview__hotspot[data-group='residential'],
-#root .stillview__hotspot[data-group='residential'] { --land: #6d0000; }
+#root .stillview__hotspot[data-group='residential'] { --land: #e96100; }
 
 #root .mapview__hotspot[data-group='residential-a'],
 #root .stillview__hotspot[data-group='residential-a'] { --land: #994c00; }
