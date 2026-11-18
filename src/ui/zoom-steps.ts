@@ -1,0 +1,286 @@
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import frames from '../../project/data/frames.json' with { type: 'json' }
+
+/**
+ * The region's zoom in three whole steps (2026-11-18): from the opening view,
+ * each step half as close again (×1.5, ×2.25, ×3.4), and no further — taken
+ * from the three views the client marked. Every way of zooming moves one whole
+ * step and settles on it: + and −, the mouse wheel, a pinch, a double tap, and
+ * the + and − keys.
+ *
+ * **Built on the engine as installed, from outside it.** The engine has no
+ * setting for steps: its map zooms freely (Leaflet's `zoomSnap: 0`), a button
+ * moves a quarter of a level, and the wheel and a pinch go anywhere up to the
+ * picture's full depth. So this catches those inputs before the map sees them
+ * and asks for each step with one wheel event of exactly the size that step
+ * needs (the inverse of Leaflet's own wheel curve), which the map animates as
+ * one smooth move. Where the map is now is read from its soft backdrop: one
+ * picture of the whole pyramid, so its width on screen over its width in Frame
+ * Space is the map's scale. When the engine gains a steps setting, this file
+ * goes and the setting replaces it.
+ */
+
+/** The altitude whose zoom is stepped, and its frame as the pipeline measured it. */
+const ALTITUDE = 'region'
+const FRAME = frames.region
+/** How many steps past the opening view, and how much closer each one is. */
+const STEPS = 3
+const FACTOR = 1.5
+
+const STEP = Math.log2(FACTOR)
+/** Near enough to a stop to count as on it, in levels. */
+const ON_STOP = 0.04
+/** A step's animation (Leaflet's own 250 ms) and a little after it, during which another is not started. */
+const SETTLE_MS = 400
+/** A wheel gesture ends after this long without a wheel event; one gesture is one step. */
+const WHEEL_GAP_MS = 220
+/** How much a pinch must open or close to count as a step. */
+const PINCH = 1.15
+
+/* ------------------------------------------------------------------------ */
+/* Which altitude is showing — told by the Ladder slot, which is handed it.  */
+
+let altitude: string | undefined
+const altitudeListeners = new Set<() => void>()
+
+export function publishAltitude(id: string | undefined): void {
+  if (id === altitude) return
+  altitude = id
+  for (const listener of altitudeListeners) listener()
+}
+
+const subscribeAltitude = (listener: () => void) => {
+  altitudeListeners.add(listener)
+  return () => {
+    altitudeListeners.delete(listener)
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Where the map is.                                                         */
+
+const container = () => document.querySelector<HTMLElement>('.leaflet-container')
+
+/** The map's zoom now, in levels above the opening view; absent when it cannot be read. */
+function levelNow(): number | undefined {
+  const map = container()
+  const soft = map?.querySelector<HTMLElement>('.mapview__variant .mapview__soft')
+  if (!map || !soft) return undefined
+  const span = FRAME.tileSize * 2 ** FRAME.maxZoom
+  const shown = soft.getBoundingClientRect().width / span
+  const box = map.getBoundingClientRect()
+  const cover = Math.max(box.width / FRAME.homeView.width, box.height / FRAME.homeView.height)
+  if (!(shown > 0) || !(cover > 0)) return undefined
+  return Math.log2(shown / cover)
+}
+
+/* ------------------------------------------------------------------------ */
+/* Moving it.                                                                */
+
+const ours = new WeakSet<Event>()
+let busyUntil = 0
+
+/** Zooms by `delta` levels about `at` (the map's centre by default), as one wheel event the map animates. */
+function zoomBy(delta: number, at?: { x: number; y: number }): void {
+  const map = container()
+  if (!map || Math.abs(delta) < 0.001) return
+  // Leaflet turns wheel pixels into levels as 4·log2(2 / (1 + e^(−px/240))); this is that, inverted.
+  const levels = Math.min(Math.abs(delta), 3.99)
+  const px = -Math.log(2 ** (1 - levels / 4) - 1) * 240
+  const box = map.getBoundingClientRect()
+  const wheel = new WheelEvent('wheel', {
+    // In lines, which Leaflet counts as 20 px whatever the screen's density.
+    deltaY: (-Math.sign(delta) * px) / 20,
+    deltaMode: WheelEvent.DOM_DELTA_LINE,
+    clientX: at?.x ?? box.left + box.width / 2,
+    clientY: at?.y ?? box.top + box.height / 2,
+    bubbles: true,
+    cancelable: true,
+  })
+  ours.add(wheel)
+  map.dispatchEvent(wheel)
+  busyUntil = performance.now() + SETTLE_MS
+}
+
+/** One step in or out, to the next stop from wherever the map is. */
+function step(direction: 1 | -1, at?: { x: number; y: number }): void {
+  if (performance.now() < busyUntil) return
+  const now = levelNow()
+  if (now === undefined) return
+  const target =
+    direction > 0
+      ? Math.min(STEPS, Math.floor(now / STEP + ON_STOP) + 1)
+      : Math.max(0, Math.ceil(now / STEP - ON_STOP) - 1)
+  zoomBy(target * STEP - now, at)
+}
+
+function limits(): { canZoomIn: boolean; canZoomOut: boolean } {
+  const now = levelNow()
+  if (now === undefined) return { canZoomIn: true, canZoomOut: true }
+  return { canZoomIn: now < STEPS * STEP - ON_STOP, canZoomOut: now > ON_STOP }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Catching the map's own ways of zooming, while the stepped altitude shows. */
+
+function onTheMap(target: EventTarget | null): boolean {
+  const map = container()
+  return !!map && target instanceof Node && map.contains(target)
+}
+
+function stop(event: Event): void {
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
+
+const distance = (a: { clientX: number; clientY: number }, b: { clientX: number; clientY: number }) =>
+  Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+
+const middle = (a: { clientX: number; clientY: number }, b: { clientX: number; clientY: number }) => ({
+  x: (a.clientX + b.clientX) / 2,
+  y: (a.clientY + b.clientY) / 2,
+})
+
+function catchZooming(): () => void {
+  let lastWheel = 0
+  let pinch: { from: number; to: number; at: { x: number; y: number } } | undefined
+  const pointers = new Map<number, PointerEvent>()
+
+  const wheel = (event: WheelEvent) => {
+    if (ours.has(event) || !onTheMap(event.target)) return
+    stop(event)
+    const quiet = event.timeStamp - lastWheel > WHEEL_GAP_MS
+    lastWheel = event.timeStamp
+    if (quiet && event.deltaY !== 0) step(event.deltaY < 0 ? 1 : -1, { x: event.clientX, y: event.clientY })
+  }
+
+  const doubleClick = (event: MouseEvent) => {
+    if (!onTheMap(event.target)) return
+    stop(event)
+    step(event.shiftKey ? -1 : 1, { x: event.clientX, y: event.clientY })
+  }
+
+  const key = (event: KeyboardEvent) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !onTheMap(document.activeElement)) return
+    const direction = event.key === '+' || event.key === '=' ? 1 : event.key === '-' || event.key === '_' ? -1 : 0
+    if (!direction) return
+    stop(event)
+    step(direction)
+  }
+
+  // Shift and drag draws a box to zoom into, which would land between stops.
+  const boxZoom = (event: MouseEvent) => {
+    if (event.shiftKey && onTheMap(event.target)) stop(event)
+  }
+
+  // A pinch on a touch screen: the map never sees the second finger, so it pans with one and never pinches.
+  const touchStart = (event: TouchEvent) => {
+    if (!onTheMap(event.target) || event.touches.length < 2) return
+    const [a, b] = [event.touches[0]!, event.touches[1]!]
+    pinch = { from: distance(a, b), to: distance(a, b), at: middle(a, b) }
+    stop(event)
+  }
+  const touchMove = (event: TouchEvent) => {
+    if (!pinch || event.touches.length < 2) return
+    const [a, b] = [event.touches[0]!, event.touches[1]!]
+    pinch.to = distance(a, b)
+    pinch.at = middle(a, b)
+  }
+  const touchEnd = (event: TouchEvent) => {
+    if (!pinch || event.touches.length >= 2) return
+    const ratio = pinch.to / pinch.from
+    if (ratio > PINCH || ratio < 1 / PINCH) step(ratio > 1 ? 1 : -1, pinch.at)
+    pinch = undefined
+  }
+
+  // The same, where the browser reports fingers as pointers rather than touches.
+  const pointerDown = (event: PointerEvent) => {
+    if (event.pointerType !== 'touch' || !onTheMap(event.target)) return
+    pointers.set(event.pointerId, event)
+    if (pointers.size >= 2) {
+      const [a, b] = [...pointers.values()]
+      pinch = { from: distance(a!, b!), to: distance(a!, b!), at: middle(a!, b!) }
+      stop(event)
+    }
+  }
+  const pointerMove = (event: PointerEvent) => {
+    if (!pointers.has(event.pointerId)) return
+    pointers.set(event.pointerId, event)
+    if (pinch && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()]
+      pinch.to = distance(a!, b!)
+      pinch.at = middle(a!, b!)
+    }
+  }
+  const pointerUp = (event: PointerEvent) => {
+    if (!pointers.delete(event.pointerId)) return
+    if (pinch && pointers.size < 2) {
+      const ratio = pinch.to / pinch.from
+      if (ratio > PINCH || ratio < 1 / PINCH) step(ratio > 1 ? 1 : -1, pinch.at)
+      pinch = undefined
+    }
+  }
+
+  const touchNative = 'ontouchstart' in window
+  const listeners: [string, EventListener][] = [
+    ['wheel', wheel as EventListener],
+    ['dblclick', doubleClick as EventListener],
+    ['keydown', key as EventListener],
+    ['mousedown', boxZoom as EventListener],
+    ...(touchNative
+      ? ([
+          ['touchstart', touchStart],
+          ['touchmove', touchMove],
+          ['touchend', touchEnd],
+          ['touchcancel', touchEnd],
+        ] as [string, EventListener][])
+      : ([
+          ['pointerdown', pointerDown],
+          ['pointermove', pointerMove],
+          ['pointerup', pointerUp],
+          ['pointercancel', pointerUp],
+        ] as [string, EventListener][])),
+  ]
+  const options = { capture: true, passive: false }
+  for (const [type, listener] of listeners) window.addEventListener(type, listener, options)
+
+  return () => {
+    for (const [type, listener] of listeners) window.removeEventListener(type, listener, options)
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* For the Zoom slot.                                                        */
+
+/**
+ * The stepped zoom, while its altitude shows: what + and − do, and when each is
+ * off. Absent on every other altitude, which keeps the engine's own zoom.
+ */
+export function useZoomSteps():
+  | { zoomIn: () => void; zoomOut: () => void; canZoomIn: boolean; canZoomOut: boolean }
+  | undefined {
+  const showing = useSyncExternalStore(subscribeAltitude, () => altitude, () => undefined) === ALTITUDE
+  const [state, setState] = useState(limits)
+
+  useEffect(() => {
+    if (!showing) return
+    const release = catchZooming()
+    // The map says nothing outside itself when it zooms, so the buttons look a few times a second.
+    const update = () =>
+      setState((was) => {
+        const now = limits()
+        return now.canZoomIn === was.canZoomIn && now.canZoomOut === was.canZoomOut ? was : now
+      })
+    update()
+    const settle = window.setInterval(update, 250)
+    window.addEventListener('resize', update)
+    return () => {
+      release()
+      window.clearInterval(settle)
+      window.removeEventListener('resize', update)
+    }
+  }, [showing])
+
+  if (!showing) return undefined
+  return { zoomIn: () => step(1), zoomOut: () => step(-1), ...state }
+}

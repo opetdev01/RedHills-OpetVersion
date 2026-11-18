@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import type { AltitudeLadderProps } from 'map-engine/core'
+import { publishAltitude } from './zoom-steps.ts'
 import './Breadcrumb.css'
 
 /**
@@ -23,6 +25,9 @@ function Chevron() {
 }
 
 export function Ladder({ ladder, current, phase, label, onGoTo, title }: AltitudeLadderProps) {
+  // The zoom steps (`zoom-steps.ts`) apply on one altitude only, and this slot is the one told which is showing.
+  useEffect(() => publishAltitude(current), [current])
+
   if (ladder.length === 0) return null
 
   const reached = ladder.slice(0, ladder.findIndex((rung) => rung.id === current) + 1)

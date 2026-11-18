@@ -2,6 +2,7 @@ import { useSyncExternalStore, type ComponentProps } from 'react'
 import { createPortal } from 'react-dom'
 import type { UiKit } from 'map-engine/core'
 import { readSlot, subscribeSlots } from './chrome-slots.ts'
+import { useZoomSteps } from './zoom-steps.ts'
 import './ZoomButtons.css'
 
 /** What the engine hands the slot; the type is reached through the kit it belongs to. */
@@ -19,8 +20,15 @@ type ZoomProps = ComponentProps<UiKit['Zoom']>
  * group holds the full-screen button alone. At a limit a button is off —
  * `disabled`, so a screen reader says so — rather than gone.
  */
-export function ZoomButtons({ onZoomIn, onZoomOut, canZoomIn, canZoomOut, label }: ZoomProps) {
+export function ZoomButtons(props: ZoomProps) {
   const place = useSyncExternalStore(subscribeSlots, readSlot('corner-zoom'), () => undefined)
+  // On the region, + and − step through its three stops (`zoom-steps.ts`); elsewhere they are the engine's.
+  const steps = useZoomSteps()
+  const { label } = props
+  const onZoomIn = steps?.zoomIn ?? props.onZoomIn
+  const onZoomOut = steps?.zoomOut ?? props.onZoomOut
+  const canZoomIn = steps?.canZoomIn ?? props.canZoomIn
+  const canZoomOut = steps?.canZoomOut ?? props.canZoomOut
 
   if (!place) return null
 
