@@ -25,6 +25,15 @@ export const redHillsMapPresentation = {
   },
   /** The map opens on the region, and the masterplan loads only when a visitor goes down to it. */
   opensAt: 'region',
+  /**
+   * The map opens on the intro film, with Start over it (Nour, 2026-11-15).
+   * Start plays `after-start` into the region, which has been loading behind
+   * the film the whole time. The film ends on the region's opening view with
+   * its marks, so the fade onto the map does not jump.
+   */
+  intro: { labelKey: 'intro.start.label', then: 'after-start' },
+  /** The sound control: how a visitor hears the intro's surf before pressing Start. */
+  sound: { labelKey: 'sound.toggle.label' },
   layerKeys: {
     'L1.1-site-outline': 'analysis.layer.site-outline',
     'L1.2-destinations': 'analysis.layer.destinations',

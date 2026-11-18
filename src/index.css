@@ -545,6 +545,31 @@ body {
  */
 
 /*
+ * The Red Hills logo over the intro film (Nour, 2026-11-08; taken in 2026-11-18).
+ *
+ * The film is cropped to fill like every picture here, so the logo is drawn
+ * over it rather than baked in: it stays sharp, and a phone can size it on its
+ * own. It keeps the design's place: 775 of the design's 4096 wide, 34.5 of its
+ * 2304 above the middle, measured from `Intro Logo.png`. `max()` is the film's
+ * drawn width and height once cropped to fill the window. Placed by `left`,
+ * not `inset-inline-start`: its place is the picture's, the same in Arabic.
+ */
+.intro::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: calc(775 / 4096 * max(100vw, 100dvh * 16 / 9));
+  aspect-ratio: 775 / 190;
+  transform: translate(
+    calc(-50% - 2.5 / 4096 * max(100vw, 100dvh * 16 / 9)),
+    calc(-50% + 466 / 2304 * max(100vw * 9 / 16, 100dvh))
+  );
+  background: url('../assets/intro/intro-logo.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+
+/*
  * The intro's Start: a solid blue capsule, the word in DM Sans capitals with
  * air between the letters, and a disc of white glass at its end holding an
  * arrow. Under the pointer the arrow slides on; the capsule breathes a soft

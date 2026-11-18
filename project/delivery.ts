@@ -83,4 +83,22 @@ export const redHillsMapDelivery = {
     'L1.3-connections': { frame: 'region', parts: PLACES },
     'L1.2-destinations': { frame: 'region', parts: PLACES },
   },
+  /*
+   * The intro (Nour, 2026-11-15): aerial waves on a beach, a 6-second loop
+   * behind Start, and a surf sound with no voices. Delivered as Nour's
+   * 1920-wide copies; the source film is not in the delivery.
+   *
+   * After Start (Nour, 2026-11-15, re-cut 2026-11-18): the waves from Nour's
+   * film, dissolving into the region's opening view as a bare picture, then
+   * its marks fading in. Her closer view of the coast is left out. Both
+   * pictures are captured from the map itself at 1920x960 — the opening view's
+   * own 2:1 shape, so the film and the map fill any screen the same way and
+   * the engine's fade onto the map is from the same picture.
+   * Recapture them whenever the region's picture or opening view changes.
+   */
+  clips: {
+    intro: 'intro-loop',
+    introSound: 'intro-sound',
+    transitions: { 'after-start': 'after-start' },
+  },
 } as const

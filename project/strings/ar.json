@@ -110,5 +110,7 @@
   "building.b08.name": "المبنى 8",
   "building.b09.name": "المبنى 9",
   "building.b10.name": "المبنى 10",
-  "building.b11.name": "المبنى 11"
+  "building.b11.name": "المبنى 11",
+  "intro.start.label": "ابدأ",
+  "sound.toggle.label": "الصوت"
 }

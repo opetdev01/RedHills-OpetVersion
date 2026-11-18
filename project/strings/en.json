@@ -101,5 +101,7 @@
   "building.b08.name": "Building 8",
   "building.b09.name": "Building 9",
   "building.b10.name": "Building 10",
-  "building.b11.name": "Building 11"
+  "building.b11.name": "Building 11",
+  "intro.start.label": "START",
+  "sound.toggle.label": "Sound"
 }

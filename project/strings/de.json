@@ -102,5 +102,7 @@
   "building.b08.name": "Gebäude 8",
   "building.b09.name": "Gebäude 9",
   "building.b10.name": "Gebäude 10",
-  "building.b11.name": "Gebäude 11"
+  "building.b11.name": "Gebäude 11",
+  "intro.start.label": "STARTEN",
+  "sound.toggle.label": "Ton"
 }
