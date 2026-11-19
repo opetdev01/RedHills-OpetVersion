@@ -6,6 +6,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b01.name",
       "number": 1,
+      "typeId": "type-a",
+      "areas": {
+        "buaAchieved": 120
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -591,6 +595,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b02.name",
       "number": 2,
+      "typeId": "type-b",
+      "areas": {
+        "buaAchieved": 165
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -1236,6 +1244,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b03.name",
       "number": 3,
+      "typeId": "type-c",
+      "areas": {
+        "buaAchieved": 210
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -1949,6 +1961,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b04.name",
       "number": 4,
+      "typeId": "type-a",
+      "areas": {
+        "buaAchieved": 120
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -2682,6 +2698,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b05.name",
       "number": 5,
+      "typeId": "type-b",
+      "areas": {
+        "buaAchieved": 165
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -3255,6 +3275,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b06.name",
       "number": 6,
+      "typeId": "type-c",
+      "areas": {
+        "buaAchieved": 210
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -4052,6 +4076,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b07.name",
       "number": 7,
+      "typeId": "type-a",
+      "areas": {
+        "buaAchieved": 120
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -4657,6 +4685,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b08.name",
       "number": 8,
+      "typeId": "type-b",
+      "areas": {
+        "buaAchieved": 165
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -5354,6 +5386,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b09.name",
       "number": 9,
+      "typeId": "type-c",
+      "areas": {
+        "buaAchieved": 210
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -5943,6 +5979,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b10.name",
       "number": 10,
+      "typeId": "type-a",
+      "areas": {
+        "buaAchieved": 120
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [
@@ -6512,6 +6552,10 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b11.name",
       "number": 11,
+      "typeId": "type-b",
+      "areas": {
+        "buaAchieved": 165
+      },
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [

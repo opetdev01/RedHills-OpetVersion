@@ -23,6 +23,20 @@ export const redHillsMapPresentation = {
     'masterplan-2': 'view.frame.masterplan-2',
     'masterplan-3': 'view.frame.masterplan-3',
   },
+  /**
+   * Choosing a building on the masterplan flies to it (2026-11-19): zoomed so it
+   * takes half the window's shorter side, a little above the middle. The
+   * engine's own suggested values, until the design team says otherwise.
+   */
+  selection: { zoomTo: { fill: 0.5, at: { x: 0.5, y: 0.42 } } },
+  /**
+   * Each building's name over it, on hover, and kept while it is chosen
+   * (2026-11-19). Set in words in every language, in the engine's own look;
+   * where it rests is read from placeholder drawings until the design team's.
+   */
+  buildingLabels: { words: true },
+  /** On a touch screen, a sideways swipe turns to the masterplan's next view (2026-11-19). */
+  frameSwipe: { on: true },
   /** The map opens on the region, and the masterplan loads only when a visitor goes down to it. */
   opensAt: 'region',
   /**

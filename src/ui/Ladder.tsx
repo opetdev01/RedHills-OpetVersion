@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { AltitudeLadderProps } from 'map-engine/core'
+import { publishLabel } from './words.ts'
 import { publishAltitude } from './zoom-steps.ts'
 import './Breadcrumb.css'
 
@@ -27,6 +28,8 @@ function Chevron() {
 export function Ladder({ ladder, current, phase, label, onGoTo, title }: AltitudeLadderProps) {
   // The zoom steps (`zoom-steps.ts`) apply on some altitudes only, and this slot is the one told which is showing.
   useEffect(() => publishAltitude(current), [current])
+  // The unit card is handed no catalogue (`words.ts`); this slot is, so it passes it on.
+  useEffect(() => publishLabel(label), [label])
 
   if (ladder.length === 0) return null
 

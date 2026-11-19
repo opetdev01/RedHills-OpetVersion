@@ -1,0 +1,127 @@
+/*
+ * The unit card (2026-11-19): a first design in the map's own materials —
+ * the cream glass of the ladder and the controls, the brown ink, the blue
+ * accent — for Noura to rework. Bottom left on a wide screen; along the
+ * bottom on a phone, above the view switch.
+ */
+
+.unit-card {
+  position: absolute;
+  inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-end: calc(var(--wg-edge) + var(--map-safe-bottom, 0px));
+  z-index: 11;
+
+  box-sizing: border-box;
+  inline-size: min(calc(560 * var(--wg-u) + 120px), calc(100vw - 2 * var(--wg-edge)));
+  padding: calc(28 * var(--wg-u) + 6px);
+
+  font-family: var(--wg-font);
+  color: var(--wg-text);
+  background: var(--wg-material);
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+  animation: wg-fade var(--wg-medium) var(--wg-ease);
+}
+
+.unit-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--wg-gap);
+}
+
+.unit-card__name {
+  flex: 1;
+  margin: 0;
+  font-size: var(--wg-type-title);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.unit-card__status {
+  padding: 0.3em 0.9em;
+  font-size: var(--wg-type-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--wg-radius-pill);
+  color: var(--status-ink);
+  background: var(--status-fill);
+}
+
+.unit-card__status[data-status='available'] {
+  --status-ink: #1d6b3a;
+  --status-fill: #dcefe2;
+}
+
+.unit-card__status[data-status='reserved'] {
+  --status-ink: #8a5a00;
+  --status-fill: #f6e8c8;
+}
+
+.unit-card__status[data-status='sold'] {
+  --status-ink: #8c2b1f;
+  --status-fill: #f3dcd8;
+}
+
+.unit-card__close {
+  display: grid;
+  place-items: center;
+  inline-size: var(--wg-control);
+  block-size: var(--wg-control);
+  margin: calc(-8 * var(--wg-u)) calc(-12 * var(--wg-u)) calc(-8 * var(--wg-u)) 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--wg-ink);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  transition: background-color var(--wg-fast) var(--wg-ease);
+}
+
+.unit-card__close:hover {
+  background: var(--wg-fill);
+}
+
+.unit-card__close:focus-visible {
+  outline: var(--wg-focus);
+}
+
+.unit-card__close svg {
+  inline-size: 55%;
+  block-size: 55%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.unit-card__rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wg-gap);
+  margin: calc(24 * var(--wg-u) + 4px) 0 0;
+}
+
+.unit-card__row {
+  padding: calc(16 * var(--wg-u) + 4px) calc(18 * var(--wg-u) + 4px);
+  background: var(--wg-fill);
+  border-radius: var(--wg-radius-control);
+}
+
+.unit-card__row dt {
+  font-size: var(--wg-type-micro);
+  color: var(--wg-dark-gray);
+}
+
+.unit-card__row dd {
+  margin: 0.2em 0 0;
+  font-size: var(--wg-type-body);
+  font-weight: 600;
+}
+
+/* A phone: across the bottom, above the view switch. */
+:where([data-map-narrow]) .unit-card {
+  inset-inline: var(--wg-edge);
+  inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
+  inline-size: auto;
+}

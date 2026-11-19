@@ -5,7 +5,9 @@
       "nameKey": "building.group.residential",
       "categoryKey": "building.category.residential",
       "fields": [
-        "number"
+        "number",
+        "typeId",
+        "areas"
       ]
     }
   ]

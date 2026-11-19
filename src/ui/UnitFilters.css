@@ -1,0 +1,204 @@
+/*
+ * The unit filters and the status badges (2026-11-19): a first design in the
+ * map's own materials, for Noura to rework. The capsule sits under the
+ * ladder, top left; the panel opens beneath it.
+ */
+
+:root {
+  --unit-available: #2f8a50;
+  --unit-reserved: #c58a14;
+  --unit-sold: #b23a2b;
+}
+
+.unit-filters {
+  position: absolute;
+  inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-start: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-top, 0px));
+  z-index: 11;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wg-gap);
+  font-family: var(--wg-font);
+  color: var(--wg-text);
+}
+
+.unit-filters__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-block-size: var(--wg-control);
+  padding: 0 calc(28 * var(--wg-u) + 4px);
+  cursor: pointer;
+
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  color: var(--wg-ink);
+  background: var(--wg-material);
+  border: none;
+  border-radius: var(--wg-radius-pill);
+  box-shadow: var(--wg-shadow);
+  transition: background-color var(--wg-fast) var(--wg-ease);
+}
+
+.unit-filters__toggle:hover,
+.unit-filters__toggle[aria-expanded='true'] {
+  background: var(--wg-material-hover);
+}
+
+.unit-filters__toggle:focus-visible,
+.unit-filters__chip:focus-visible,
+.unit-filters__clear:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+.unit-filters__glyph {
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  fill: none;
+  stroke: var(--wg-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.unit-filters__count {
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.6em;
+  block-size: 1.6em;
+  padding: 0 0.4em;
+  box-sizing: border-box;
+  font-size: var(--wg-type-micro);
+  color: var(--wg-on-accent);
+  background: var(--wg-accent);
+  border-radius: var(--wg-radius-pill);
+}
+
+.unit-filters__panel {
+  box-sizing: border-box;
+  inline-size: min(calc(520 * var(--wg-u) + 120px), calc(100vw - 2 * var(--wg-edge)));
+  padding: calc(24 * var(--wg-u) + 6px);
+  background: var(--wg-material);
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+  animation: wg-fade var(--wg-medium) var(--wg-ease);
+}
+
+.unit-filters__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--wg-gap) * 0.75);
+  margin: 0 0 calc(20 * var(--wg-u) + 4px);
+  padding: 0;
+  border: none;
+}
+
+.unit-filters__group legend {
+  margin-block-end: calc(10 * var(--wg-u) + 2px);
+  padding: 0;
+  font-size: var(--wg-type-micro);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wg-dark-gray);
+}
+
+.unit-filters__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-block-size: max(36px, calc(60 * var(--wg-u)));
+  padding: 0 1.1em;
+  cursor: pointer;
+
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  color: var(--wg-ink);
+  background: transparent;
+  border: 1px solid var(--wg-hairline-strong);
+  border-radius: var(--wg-radius-pill);
+  transition:
+    background-color var(--wg-fast) var(--wg-ease),
+    border-color var(--wg-fast) var(--wg-ease),
+    color var(--wg-fast) var(--wg-ease);
+}
+
+.unit-filters__chip:hover {
+  background: var(--wg-fill);
+}
+
+.unit-filters__chip[aria-pressed='true'] {
+  color: var(--wg-on-accent);
+  background: var(--wg-accent);
+  border-color: var(--wg-accent);
+}
+
+/* The availability choices carry their status's colour as a dot. */
+.unit-filters__chip[data-status]::before {
+  content: '';
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--unit-status);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 70%);
+}
+
+.unit-filters__chip[data-status='available'] { --unit-status: var(--unit-available); }
+.unit-filters__chip[data-status='reserved'] { --unit-status: var(--unit-reserved); }
+.unit-filters__chip[data-status='sold'] { --unit-status: var(--unit-sold); }
+
+.unit-filters__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wg-gap);
+}
+
+.unit-filters__none {
+  font-size: var(--wg-type-secondary);
+  color: var(--wg-dark-gray);
+}
+
+.unit-filters__clear {
+  padding: 0.4em 0.2em;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  color: var(--wg-accent);
+  background: none;
+  border: none;
+}
+
+.unit-filters__clear:disabled {
+  cursor: default;
+  color: var(--wg-gray);
+}
+
+/*
+ * The status badge on each building: a white pill with its status's colour as
+ * a dot. The engine places and scales it; sizes are shares of its own height.
+ */
+.map-badge {
+  gap: 18cqh;
+  padding: 0 26cqh;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  color: #3a2a1d;
+  font-family: var(--wg-font);
+  font-size: 46cqh;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.map-badge::before {
+  content: '';
+  flex: none;
+  inline-size: 34cqh;
+  block-size: 34cqh;
+  border-radius: 50%;
+  background: var(--badge-status, var(--wg-gray));
+}

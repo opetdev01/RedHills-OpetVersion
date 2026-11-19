@@ -1,0 +1,61 @@
+import type { SelectedBuildingProps } from 'map-engine/core'
+import { PLACEHOLDER_UNITS } from '@project/placeholder-units.ts'
+import { useLabel } from './words.ts'
+import './UnitCard.css'
+
+/**
+ * The unit card (2026-11-19), in the engine's `Selection` slot: opened by
+ * choosing a building on the masterplan. A first design, to be reworked by
+ * Noura: the unit's name and status, then its code, area and type.
+ *
+ * Every figure comes from the building's record or the catalogue — the area
+ * and the type as `npm run buildings` wrote them — and a row with nothing to
+ * show is left out rather than shown empty. The figures are placeholders for
+ * now (`project/placeholder-units.ts`).
+ */
+export function UnitCard({ id, name, building, type, onDismiss }: SelectedBuildingProps) {
+  const label = useLabel()
+  if (!label) return null
+
+  const code = label(`building.${id}.code`)
+  const area = building.areas?.buaAchieved
+  const status = PLACEHOLDER_UNITS[id]?.status
+  const locale = document.documentElement.lang || undefined
+
+  const rows: [string, string][] = []
+  if (code !== `building.${id}.code`) rows.push([label('unit.card.code'), code])
+  if (area !== undefined) {
+    rows.push([label('unit.card.area'), `${area.toLocaleString(locale)} ${label('unit.card.area-unit')}`])
+  }
+  if (type) rows.push([label('unit.card.type'), label(type.nameKey)])
+
+  return (
+    <section className="unit-card" aria-label={name} data-map-cover="">
+      <header className="unit-card__head">
+        <h2 className="unit-card__name" role="status" aria-live="polite">
+          {name}
+        </h2>
+        {status ? (
+          <span className="unit-card__status" data-status={status}>
+            {label(`unit.status.${status}`)}
+          </span>
+        ) : null}
+        <button type="button" className="unit-card__close" aria-label={label('unit.card.close')} onClick={onDismiss}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 7l10 10M17 7 7 17" />
+          </svg>
+        </button>
+      </header>
+      {rows.length > 0 ? (
+        <dl className="unit-card__rows">
+          {rows.map(([term, value]) => (
+            <div className="unit-card__row" key={term}>
+              <dt>{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+    </section>
+  )
+}

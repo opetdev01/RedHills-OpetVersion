@@ -4,6 +4,8 @@ import { redHillsMap } from '@project/index.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { Ladder } from './ui/Ladder.tsx'
 import { ViewControls } from './ui/ViewControls.tsx'
+import { UnitCard } from './ui/UnitCard.tsx'
+import { UnitFilters } from './ui/UnitFilters.tsx'
 import { ZoomButtons } from './ui/ZoomButtons.tsx'
 import './ui/PlaceMarks.css'
 
@@ -58,7 +60,14 @@ export type { Composition }
  */
 const NoProductName = () => null
 
-const redHillsUi: Partial<UiKit> = { Ladder, ViewControls, Zoom: ZoomButtons, Shell: NoProductName }
+const redHillsUi: Partial<UiKit> = {
+  Ladder,
+  ViewControls,
+  Zoom: ZoomButtons,
+  Shell: NoProductName,
+  Index: UnitFilters,
+  Selection: UnitCard,
+}
 
 export const compose = (
   locale?: string,

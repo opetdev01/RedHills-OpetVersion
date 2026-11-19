@@ -1,0 +1,16 @@
+{
+  "facilityTypes": [
+    {
+      "id": "type-a",
+      "nameKey": "unit.type.type-a"
+    },
+    {
+      "id": "type-b",
+      "nameKey": "unit.type.type-b"
+    },
+    {
+      "id": "type-c",
+      "nameKey": "unit.type.type-c"
+    }
+  ]
+}

@@ -313,3 +313,8 @@ export function useZoomSteps():
   if (!showing) return undefined
   return { zoomIn: () => step(1), zoomOut: () => step(-1), ...state }
 }
+
+/** The altitude showing now, as the ladder told it; for controls that belong to one altitude. */
+export function useAltitude(): string | undefined {
+  return useSyncExternalStore(subscribeAltitude, () => altitude, () => undefined)
+}
