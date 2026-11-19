@@ -4,6 +4,7 @@ import { redHillsMap } from '@project/index.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { Ladder } from './ui/Ladder.tsx'
 import { ViewControls } from './ui/ViewControls.tsx'
+import { BuildingBadges } from './ui/BuildingBadges.tsx'
 import { ZoomButtons } from './ui/ZoomButtons.tsx'
 import './ui/PlaceMarks.css'
 
@@ -52,7 +53,7 @@ export const project = asProjectData({
 export type { Composition }
 
 /** This project's own controls, over the engine's reference set. */
-const redHillsUi: Partial<UiKit> = { Ladder, ViewControls, Zoom: ZoomButtons }
+const redHillsUi: Partial<UiKit> = { Ladder, ViewControls, Zoom: ZoomButtons, Index: BuildingBadges }
 
 export const compose = (
   locale?: string,

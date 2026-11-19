@@ -2622,6 +2622,18 @@
       ]
     },
     {
+      "name": "BuildingBadges",
+      "from": "project",
+      "source": "src/ui/BuildingBadges.tsx",
+      "stylesheets": [
+        "src/ui/BuildingBadges.css"
+      ],
+      "classes": [],
+      "selectors": [
+        ".map-badge"
+      ]
+    },
+    {
       "name": "Ladder",
       "from": "project",
       "source": "src/ui/Ladder.tsx",

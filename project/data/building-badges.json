@@ -1,0 +1,323 @@
+{
+  "buildingBadges": [
+    {
+      "building": "b01",
+      "rect": {
+        "x": 1417.3,
+        "y": 2455,
+        "width": 327.5,
+        "height": 81.9
+      }
+    },
+    {
+      "building": "b02",
+      "rect": {
+        "x": 1924.4,
+        "y": 2230.9,
+        "width": 325.4,
+        "height": 81.4
+      }
+    },
+    {
+      "building": "b03",
+      "rect": {
+        "x": 2615.4,
+        "y": 2183.9,
+        "width": 360.3,
+        "height": 90.1
+      }
+    },
+    {
+      "building": "b04",
+      "rect": {
+        "x": 3320.3,
+        "y": 2128.6,
+        "width": 368.3,
+        "height": 92.1
+      }
+    },
+    {
+      "building": "b05",
+      "rect": {
+        "x": 4207.4,
+        "y": 1989.7,
+        "width": 173.5,
+        "height": 43.4
+      }
+    },
+    {
+      "building": "b06",
+      "rect": {
+        "x": 3967.3,
+        "y": 2397.2,
+        "width": 235.3,
+        "height": 58.8
+      }
+    },
+    {
+      "building": "b07",
+      "rect": {
+        "x": 3331.9,
+        "y": 2825.6,
+        "width": 274.2,
+        "height": 68.5
+      }
+    },
+    {
+      "building": "b08",
+      "rect": {
+        "x": 2627.8,
+        "y": 3402,
+        "width": 298.8,
+        "height": 74.7
+      }
+    },
+    {
+      "building": "b09",
+      "rect": {
+        "x": 1548.7,
+        "y": 3409.4,
+        "width": 353.1,
+        "height": 88.3
+      }
+    },
+    {
+      "building": "b10",
+      "rect": {
+        "x": 1774.9,
+        "y": 2871.5,
+        "width": 285.4,
+        "height": 71.3
+      }
+    },
+    {
+      "building": "b11",
+      "rect": {
+        "x": 2805.6,
+        "y": 2561,
+        "width": 298.1,
+        "height": 74.5
+      }
+    },
+    {
+      "building": "b01",
+      "rect": {
+        "x": 3603.9,
+        "y": 2255,
+        "width": 343.7,
+        "height": 85.9
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b02",
+      "rect": {
+        "x": 3858.1,
+        "y": 2779.7,
+        "width": 337,
+        "height": 84.3
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b03",
+      "rect": {
+        "x": 3259.2,
+        "y": 3000,
+        "width": 368.4,
+        "height": 92.1
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b04",
+      "rect": {
+        "x": 2510,
+        "y": 3263.4,
+        "width": 457.8,
+        "height": 114.4
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b05",
+      "rect": {
+        "x": 1827.3,
+        "y": 3628.8,
+        "width": 241.3,
+        "height": 60.3
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b06",
+      "rect": {
+        "x": 1730.5,
+        "y": 2959.5,
+        "width": 187.1,
+        "height": 46.8
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b07",
+      "rect": {
+        "x": 2030.2,
+        "y": 2426.8,
+        "width": 184.6,
+        "height": 46.2
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b08",
+      "rect": {
+        "x": 2214.7,
+        "y": 2047.6,
+        "width": 159,
+        "height": 39.7
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b09",
+      "rect": {
+        "x": 2730.4,
+        "y": 1909,
+        "width": 342.6,
+        "height": 85.7
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b10",
+      "rect": {
+        "x": 3007,
+        "y": 2131.5,
+        "width": 254,
+        "height": 63.5
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b11",
+      "rect": {
+        "x": 2666.4,
+        "y": 2612.5,
+        "width": 174.7,
+        "height": 43.7
+      },
+      "frame": "masterplan-2"
+    },
+    {
+      "building": "b01",
+      "rect": {
+        "x": 2850,
+        "y": 3071.7,
+        "width": 420.1,
+        "height": 105
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b02",
+      "rect": {
+        "x": 1757.6,
+        "y": 3237.5,
+        "width": 369,
+        "height": 92.2
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b03",
+      "rect": {
+        "x": 1503.8,
+        "y": 2799.7,
+        "width": 317.4,
+        "height": 79.4
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b04",
+      "rect": {
+        "x": 1309,
+        "y": 2485.8,
+        "width": 288.4,
+        "height": 72.1
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b05",
+      "rect": {
+        "x": 917.8,
+        "y": 2248.7,
+        "width": 401,
+        "height": 100.3
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b06",
+      "rect": {
+        "x": 1962.9,
+        "y": 2238.3,
+        "width": 400.3,
+        "height": 100.1
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b07",
+      "rect": {
+        "x": 2933.3,
+        "y": 2352.5,
+        "width": 427.1,
+        "height": 106.8
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b08",
+      "rect": {
+        "x": 3905.7,
+        "y": 2476,
+        "width": 452.9,
+        "height": 113.2
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b09",
+      "rect": {
+        "x": 4305.2,
+        "y": 2783.3,
+        "width": 495,
+        "height": 123.7
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b10",
+      "rect": {
+        "x": 3553.4,
+        "y": 2805.4,
+        "width": 334.2,
+        "height": 83.5
+      },
+      "frame": "masterplan-3"
+    },
+    {
+      "building": "b11",
+      "rect": {
+        "x": 2419,
+        "y": 2633.8,
+        "width": 424.5,
+        "height": 106.1
+      },
+      "frame": "masterplan-3"
+    }
+  ]
+}
