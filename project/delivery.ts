@@ -33,16 +33,6 @@ const VIEW_3_FILES = {
   '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10', '11-01': 'b11',
 } as const
 
-/**
- * Where a view's placeholder labels or badges are: one file per building,
- * named by its id (2026-11-19). Made from the outlines by
- * scripts/make-placeholder-building-art.mjs until the design team draws them.
- */
-const placeholderArt = (view: string, kind: 'labels' | 'badges') => ({
-  folder: `placeholder/${view}/${kind}`,
-  byBuilding: Object.fromEntries(BUILDING_IDS.map((id) => [id, id])),
-})
-
 export const redHillsBuildings = {
   frame: 'masterplan-1',
   groups: {
@@ -53,22 +43,9 @@ export const redHillsBuildings = {
       fields: ['number'],
       files: Object.fromEntries(BUILDING_IDS.map((id, i) => [`${i + 1}-01`, id])),
       entries: BUILDING_IDS.map((id, i) => ({ id, number: i + 1 })),
-      /* Placeholders until the design team draws them (scripts/make-placeholder-building-art.mjs). */
-      labels: placeholderArt('masterplan-1', 'labels'),
-      badges: placeholderArt('masterplan-1', 'badges'),
       otherFrames: {
-        'masterplan-2': {
-          folders: ['masterplan-2'],
-          files: VIEW_2_FILES,
-          labels: placeholderArt('masterplan-2', 'labels'),
-          badges: placeholderArt('masterplan-2', 'badges'),
-        },
-        'masterplan-3': {
-          folders: ['masterplan-3'],
-          files: VIEW_3_FILES,
-          labels: placeholderArt('masterplan-3', 'labels'),
-          badges: placeholderArt('masterplan-3', 'badges'),
-        },
+        'masterplan-2': { folders: ['masterplan-2'], files: VIEW_2_FILES },
+        'masterplan-3': { folders: ['masterplan-3'], files: VIEW_3_FILES },
       },
     },
   },
