@@ -25,7 +25,7 @@ function Chevron() {
 }
 
 export function Ladder({ ladder, current, phase, label, onGoTo, title }: AltitudeLadderProps) {
-  // The zoom steps (`zoom-steps.ts`) apply on one altitude only, and this slot is the one told which is showing.
+  // The zoom steps (`zoom-steps.ts`) apply on some altitudes only, and this slot is the one told which is showing.
   useEffect(() => publishAltitude(current), [current])
 
   if (ladder.length === 0) return null

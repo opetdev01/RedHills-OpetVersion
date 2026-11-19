@@ -1,12 +1,16 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import frames from '../../project/data/frames.json' with { type: 'json' }
+import { redHillsMapPresentation } from '../../project/presentation.ts'
 
 /**
- * The region's zoom in three whole steps (2026-11-18): from the opening view,
- * each step half as close again (×1.5, ×2.25, ×3.4), and no further — taken
- * from the three views the client marked. Every way of zooming moves one whole
- * step and settles on it: + and −, the mouse wheel, a pinch, a double tap, and
- * the + and − keys.
+ * The region's and the masterplan's zoom in three whole steps (region
+ * 2026-11-18, masterplan 2026-11-19): from the opening view, each step half as
+ * close again (×1.5, ×2.25, ×3.4), and no further — taken from the three views
+ * the client marked on the region. Every way of zooming moves one whole step
+ * and settles on it: + and −, the mouse wheel, a pinch, a double tap, and the
+ * + and − keys. Where a picture is not deep enough for the third step on a
+ * screen (the masterplan on a wide one), the last step is as close as the
+ * picture goes.
  *
  * **Built on the engine as installed, from outside it.** The engine has no
  * setting for steps: its map zooms freely (Leaflet's `zoomSnap: 0`), a button
@@ -20,9 +24,8 @@ import frames from '../../project/data/frames.json' with { type: 'json' }
  * goes and the setting replaces it.
  */
 
-/** The altitude whose zoom is stepped, and its frame as the pipeline measured it. */
-const ALTITUDE = 'region'
-const FRAME = frames.region
+/** The altitudes whose zoom is stepped. */
+const STEPPED: readonly string[] = ['region', 'masterplan']
 /** How many steps past the opening view, and how much closer each one is. */
 const STEPS = 3
 const FACTOR = 1.5
@@ -36,6 +39,25 @@ const SETTLE_MS = 400
 const WHEEL_GAP_MS = 220
 /** How much a pinch must open or close to count as a step. */
 const PINCH = 1.15
+
+type Frame = (typeof frames)[keyof typeof frames]
+
+/**
+ * The frame an altitude's zoom is measured on, as the pipeline measured it.
+ * The masterplan's three views are one size, one depth and one opening view,
+ * so any of them serves; an altitude whose views differ is not stepped,
+ * because the map does not say which of them is showing.
+ */
+function frameOf(id: string | undefined): Frame | undefined {
+  if (!id || !STEPPED.includes(id)) return undefined
+  const rung = redHillsMapPresentation.ladder.find((r) => r.id === id)
+  const views = (rung?.frames ?? []).map((f) => (frames as Record<string, Frame>)[f])
+  const [first] = views
+  if (!first || views.some((v) => !v || JSON.stringify(measures(v)) !== JSON.stringify(measures(first)))) return undefined
+  return first
+}
+
+const measures = ({ width, height, tileSize, maxZoom, homeView }: Frame) => ({ width, height, tileSize, maxZoom, homeView })
 
 /* ------------------------------------------------------------------------ */
 /* Which altitude is showing — told by the Ladder slot, which is handed it.  */
@@ -61,17 +83,25 @@ const subscribeAltitude = (listener: () => void) => {
 
 const container = () => document.querySelector<HTMLElement>('.leaflet-container')
 
-/** The map's zoom now, in levels above the opening view; absent when it cannot be read. */
-function levelNow(): number | undefined {
+/** The map's zoom now and its stops, in levels above the opening view; absent when they cannot be read. */
+function where(): { now: number; stops: number[] } | undefined {
+  const frame = frameOf(altitude)
   const map = container()
   const soft = map?.querySelector<HTMLElement>('.mapview__variant .mapview__soft')
-  if (!map || !soft) return undefined
-  const span = FRAME.tileSize * 2 ** FRAME.maxZoom
+  if (!frame || !map || !soft) return undefined
+  const span = frame.tileSize * 2 ** frame.maxZoom
   const shown = soft.getBoundingClientRect().width / span
   const box = map.getBoundingClientRect()
-  const cover = Math.max(box.width / FRAME.homeView.width, box.height / FRAME.homeView.height)
+  const cover = Math.max(box.width / frame.homeView.width, box.height / frame.homeView.height)
   if (!(shown > 0) || !(cover > 0)) return undefined
-  return Math.log2(shown / cover)
+  // The deepest the map goes is one screen pixel to one pixel of the picture.
+  const deepest = Math.log2(1 / cover)
+  const stops: number[] = []
+  for (let k = 0; k <= STEPS; k++) {
+    const stop = Math.min(k * STEP, deepest)
+    if (stops.length === 0 || stop - stops[stops.length - 1]! > ON_STOP) stops.push(stop)
+  }
+  return { now: Math.log2(shown / cover), stops }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -105,19 +135,18 @@ function zoomBy(delta: number, at?: { x: number; y: number }): void {
 /** One step in or out, to the next stop from wherever the map is. */
 function step(direction: 1 | -1, at?: { x: number; y: number }): void {
   if (performance.now() < busyUntil) return
-  const now = levelNow()
-  if (now === undefined) return
+  const here = where()
+  if (!here) return
+  const { now, stops } = here
   const target =
-    direction > 0
-      ? Math.min(STEPS, Math.floor(now / STEP + ON_STOP) + 1)
-      : Math.max(0, Math.ceil(now / STEP - ON_STOP) - 1)
-  zoomBy(target * STEP - now, at)
+    direction > 0 ? stops.find((stop) => stop > now + ON_STOP) : [...stops].reverse().find((stop) => stop < now - ON_STOP)
+  if (target !== undefined) zoomBy(target - now, at)
 }
 
 function limits(): { canZoomIn: boolean; canZoomOut: boolean } {
-  const now = levelNow()
-  if (now === undefined) return { canZoomIn: true, canZoomOut: true }
-  return { canZoomIn: now < STEPS * STEP - ON_STOP, canZoomOut: now > ON_STOP }
+  const here = where()
+  if (!here) return { canZoomIn: true, canZoomOut: true }
+  return { canZoomIn: here.now < here.stops[here.stops.length - 1]! - ON_STOP, canZoomOut: here.now > ON_STOP }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -253,13 +282,13 @@ function catchZooming(): () => void {
 /* For the Zoom slot.                                                        */
 
 /**
- * The stepped zoom, while its altitude shows: what + and − do, and when each is
+ * The stepped zoom, while a stepped altitude shows: what + and − do, and when each is
  * off. Absent on every other altitude, which keeps the engine's own zoom.
  */
 export function useZoomSteps():
   | { zoomIn: () => void; zoomOut: () => void; canZoomIn: boolean; canZoomOut: boolean }
   | undefined {
-  const showing = useSyncExternalStore(subscribeAltitude, () => altitude, () => undefined) === ALTITUDE
+  const showing = frameOf(useSyncExternalStore(subscribeAltitude, () => altitude, () => undefined)) !== undefined
   const [state, setState] = useState(limits)
 
   useEffect(() => {

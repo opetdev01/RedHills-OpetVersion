@@ -52,7 +52,13 @@ export const project = asProjectData({
 export type { Composition }
 
 /** This project's own controls, over the engine's reference set. */
-const redHillsUi: Partial<UiKit> = { Ladder, ViewControls, Zoom: ZoomButtons }
+/**
+ * The engine's product-name corner is left empty (2026-11-19): the ladder's
+ * first rung already wears the name.
+ */
+const NoProductName = () => null
+
+const redHillsUi: Partial<UiKit> = { Ladder, ViewControls, Zoom: ZoomButtons, Shell: NoProductName }
 
 export const compose = (
   locale?: string,

@@ -22,7 +22,7 @@ type ZoomProps = ComponentProps<UiKit['Zoom']>
  */
 export function ZoomButtons(props: ZoomProps) {
   const place = useSyncExternalStore(subscribeSlots, readSlot('corner-zoom'), () => undefined)
-  // On the region, + and − step through its three stops (`zoom-steps.ts`); elsewhere they are the engine's.
+  // On the region and the masterplan, + and − step through three stops (`zoom-steps.ts`); elsewhere they are the engine's.
   const steps = useZoomSteps()
   const { label } = props
   const onZoomIn = steps?.zoomIn ?? props.onZoomIn
