@@ -29,14 +29,15 @@ import config from '../map.config.ts'
  * | `AVAILABILITY_SNAPSHOT_URL` | where the map reads the snapshot from |
  * | `ALERT_WEBHOOK_URL` | where a failure is reported |
  * | `CRON_SECRET` | a long random secret; Vercel's scheduler sends it, and nothing else runs the job |
+ * | `SHEET_REFRESH_SECRET` | optional (2026-11-19): another long random secret, the one the sales sheet's script sends when a row is edited, so the map shows it at once — apart from `CRON_SECRET`, so it can be changed on its own |
  *
  * The service account needs read access to the sheet — share it with the
  * account's email address, as you would with a colleague.
  */
 // A named GET export, so Vercel runs it as a Web handler; any other method gets Vercel's own 405.
 export async function GET(request: Request): Promise<Response> {
-  // Only the scheduler runs this: anybody else is refused, and told nothing.
-  if (!fromTheScheduler(request, process.env['CRON_SECRET'])) return notTheScheduler()
+  // Only the scheduler, or the sales sheet's script with its own secret, runs this: anybody else is refused, and told nothing.
+  if (!fromTheScheduler(request, process.env['CRON_SECRET']) && !fromTheScheduler(request, process.env['SHEET_REFRESH_SECRET'])) return notTheScheduler()
   const spreadsheetId = process.env['SALES_SHEET_ID']
   const range = process.env['SALES_SHEET_RANGE']
   const serviceAccountJson = process.env['GOOGLE_SERVICE_ACCOUNT']
