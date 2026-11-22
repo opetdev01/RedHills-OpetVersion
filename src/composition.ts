@@ -7,7 +7,11 @@ import { ViewControls } from './ui/ViewControls.tsx'
 import { UnitCard } from './ui/UnitCard.tsx'
 import { UnitFilters } from './ui/UnitFilters.tsx'
 import { ZoomButtons } from './ui/ZoomButtons.tsx'
+import { PlaceTrips } from './ui/PlaceTrips.tsx'
 import './ui/PlaceMarks.css'
+import './ui/place-pins.css'
+import './ui/place-buttons.css'
+import './ui/SiteLogo.css'
 
 /**
  * The composition root: the only place the engine meets this project.
@@ -56,9 +60,10 @@ export type { Composition }
 /** This project's own controls, over the engine's reference set. */
 /**
  * The engine's product-name corner is left empty (2026-11-19): the ladder's
- * first rung already wears the name.
+ * first rung already wears the name. It is always on the page, so it carries
+ * every place card's drive instead (src/ui/PlaceTrips.tsx).
  */
-const NoProductName = () => null
+const NoProductName = PlaceTrips
 
 const redHillsUi: Partial<UiKit> = {
   Ladder,

@@ -1,0 +1,8 @@
+<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- the place (kite-camp): its pin's dot in Location Pins.svg -->
+<circle cx="7389.32" cy="5384.4" r="17.36" fill="#1B87B5"/>
+<!-- from the place to its card (not shown) (measured as the mark's pin) -->
+<path d="M7080.028 5382.4001H7391.3199V5386.3999H7080.028Z" fill="#1B87B5"/>
+<!-- its card, where Location Buttons.svg draws it (it keeps its right edge); the map fits its width to the words -->
+<rect x="6052.5965" y="5354.643" width="1029.4314" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+</svg>

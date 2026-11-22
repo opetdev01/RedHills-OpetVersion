@@ -1,0 +1,19 @@
+<svg width="226.251" height="226.251" viewBox="8120.3 3712.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Location Buttons.svg (Nour, 2026-11-22): old-town's kind; written by scripts/take-region-buttons.mjs -->
+<g filter="url(#filter4_d_2273_1263)">
+<rect x="8129.72" y="3722.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M8214.73 3774.99H8246.09V3806.84H8276.95V3839.91H8246.09V3870.53H8214.73V3839.91H8183.87V3806.84H8214.73V3774.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+</g>
+<defs>
+<filter id="filter4_d_2273_1263" x="8120.3" y="3712.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3.00968" dy="3.00968"/>
+<feGaussianBlur stdDeviation="6.21568"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2273_1263"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2273_1263" result="shape"/>
+</filter>
+</defs>
+</svg>

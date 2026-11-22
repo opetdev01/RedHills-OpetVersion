@@ -1,0 +1,21 @@
+<svg width="228.415" height="254.135" viewBox="7276.79 5143.41 228.415 254.135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Location Pins.svg (Nour, 2026-11-22): kite-camp's pin head; written by scripts/take-region-pins.mjs -->
+<g filter="url(#filter17_d_2271_524)">
+<path d="M7388.44 5163.87C7338.17 5163.87 7297.25 5204.79 7297.25 5255.06C7297.25 5299.49 7324.37 5326.14 7358.51 5350.23L7388.44 5371.97L7418.37 5350.23C7452.51 5326.14 7479.63 5299.49 7479.63 5255.06C7479.63 5204.79 7438.71 5163.87 7388.44 5163.87Z" fill="white"/>
+</g>
+<path d="M7345.84 5259.58C7352.87 5265.21 7359.9 5265.21 7366.94 5259.58C7373.97 5253.96 7381 5253.96 7388.03 5259.58C7395.07 5265.21 7402.1 5265.21 7409.13 5259.58C7416.17 5253.96 7423.2 5253.96 7430.23 5259.58" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7345.84 5289.13C7352.87 5294.75 7359.9 5294.75 7366.94 5289.13C7373.97 5283.5 7381 5283.5 7388.03 5289.13C7395.07 5294.75 7402.1 5294.75 7409.13 5289.13C7416.17 5283.5 7423.2 5283.5 7430.23 5289.13" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7345.84 5230.06C7352.87 5235.68 7359.9 5235.68 7366.94 5230.06C7373.97 5224.43 7381 5224.43 7388.03 5230.06C7395.07 5235.68 7402.1 5235.68 7409.13 5230.06C7416.17 5224.43 7423.2 5224.43 7430.23 5230.06" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<defs>
+<filter id="filter17_d_2271_524" x="7276.79" y="5143.41" width="228.415" height="254.135" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.55744" dy="2.55744"/>
+<feGaussianBlur stdDeviation="11.5085"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2271_524"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2271_524" result="shape"/>
+</filter>
+</defs>
+</svg>

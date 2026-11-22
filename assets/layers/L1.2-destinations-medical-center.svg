@@ -1,10 +1,8 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(4820 2116) scale(1.4465)">
-<!-- the place -->
-<circle cx="1540.3" cy="1954.8" r="12" fill="#1B87B5"/>
-<!-- the dashed line to its name (measured as the mark's pin) -->
-<path d="M1576.3 1951.8H1746.3V1957.8H1576.3Z" fill="#1B87B5"/>
-<!-- where the name starts (it runs right); the map sizes it to the words -->
-<rect x="1746.3" y="1912.8" width="4" height="84" rx="2" fill="#1B87B5"/>
-</g>
+<!-- the place (medical-center): its pin's dot in Location Pins.svg -->
+<circle cx="7018.32" cy="4958.4" r="17.36" fill="#1B87B5"/>
+<!-- from the place to its card (not shown) (measured as the mark's pin) -->
+<path d="M6755.0496 4852.1915H7020.3199V4960.3999H6755.0496Z" fill="#1B87B5"/>
+<!-- its card, where Location Buttons.svg draws it (it keeps its right edge); the map fits its width to the words -->
+<rect x="5434.6377" y="4576.6949" width="1322.4118" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

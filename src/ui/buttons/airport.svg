@@ -1,0 +1,19 @@
+<svg width="226.251" height="226.251" viewBox="1303.3 140.643 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Location Buttons.svg (Nour, 2026-11-22): airport's kind; written by scripts/take-region-buttons.mjs -->
+<g filter="url(#filter9_d_2273_1263)">
+<rect x="1312.72" y="150.064" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M1441.15 286.217L1432.4 246.353L1449.42 229.338C1456.71 222.046 1459.14 212.324 1456.71 207.462C1451.85 205.032 1442.12 207.462 1434.83 214.754L1417.82 231.769L1377.95 223.019C1375.52 222.533 1373.58 223.505 1372.61 225.449L1371.15 227.88C1370.18 230.311 1370.66 232.741 1372.61 234.2L1398.37 251.215L1388.65 265.799H1374.06L1369.2 270.66L1383.79 280.383L1393.51 294.967L1398.37 290.106V275.522L1412.96 265.799L1429.97 291.564C1431.43 293.509 1433.86 293.995 1436.29 293.023L1438.72 292.05C1440.67 290.592 1441.64 288.647 1441.15 286.217Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+</g>
+<defs>
+<filter id="filter9_d_2273_1263" x="1303.3" y="140.643" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3.00968" dy="3.00968"/>
+<feGaussianBlur stdDeviation="6.21568"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2273_1263"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2273_1263" result="shape"/>
+</filter>
+</defs>
+</svg>

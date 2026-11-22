@@ -1,10 +1,8 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(4820 2116) scale(1.4465)">
-<!-- the place -->
-<circle cx="2337" cy="1535.6" r="12" fill="#1B87B5"/>
-<!-- the dashed line to its name (measured as the mark's pin) -->
-<path d="M2373.0 1532.6H2543.0V1538.6H2373.0Z" fill="#1B87B5"/>
-<!-- where the name starts (it runs right); the map sizes it to the words -->
-<rect x="2543.0" y="1493.6" width="4" height="84" rx="2" fill="#1B87B5"/>
-</g>
+<!-- the place (new-marina): its pin's dot in Location Pins.svg -->
+<circle cx="8178.32" cy="4352.4" r="17.36" fill="#1B87B5"/>
+<!-- from the place to its card (not shown) (measured as the mark's pin) -->
+<path d="M8176.3201 4350.4001H8431.4379V4354.3999H8176.3201Z" fill="#1B87B5"/>
+<!-- its card, where Location Buttons.svg draws it (it keeps its left edge); the map fits its width to the words -->
+<rect x="8429.438" y="4329.7113" width="1144.4237" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

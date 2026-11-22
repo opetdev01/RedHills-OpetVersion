@@ -1,0 +1,94 @@
+import { redHillsMap } from '@project/index.ts'
+
+const { layerAssets } = redHillsMap
+
+/**
+ * Place marks that grow and shrink with the map (Nour, 2026-11-18).
+ *
+ * The engine draws each place mark at one fixed size on a zoomable view, while
+ * the roads grow and shrink with the map. This tells the stylesheet how far the
+ * Region is zoomed, so a mark keeps step with its road: `--mark-scale` on the
+ * document is how much to enlarge the engine's mark so its name capsule is
+ * `--mark-base` tall at the opening view, growing and shrinking with the map
+ * between `--mark-min` and `--mark-max`. The three sizes are the stylesheet's
+ * (src/ui/PlaceMarks.css), per screen width; nothing here is a size.
+ *
+ * The zoom is read from the Region picture itself: the site outline's drawn
+ * width against the picture's own, beside the scale at which the opening view
+ * (the whole picture, filling the map) draws it.
+ */
+
+const SITE = 'img.layerstack__layer[src*="L1.1-site-outline"]'
+/** Each place mark's measured artwork, by member: its dot's radius on the picture. */
+const MARKS = 'L1.2-destinations-'
+type Assets = Record<string, { mark?: { dot: { r: number } } } | undefined>
+
+const px = (style: CSSStyleDeclaration, name: string) => Number.parseFloat(style.getPropertyValue(name))
+
+function measure() {
+  const root = document.documentElement
+  const site = document.querySelector<HTMLImageElement>(SITE)
+  const pill = document.querySelector<HTMLElement>('.place-mark__pill')
+  const map = site?.closest<HTMLElement>('.leaflet-container')
+  if (!site?.naturalWidth || !pill || !map) return
+
+  const drawn = site.getBoundingClientRect().width / site.naturalWidth
+  const opening = Math.max(map.clientWidth / site.naturalWidth, map.clientHeight / site.naturalHeight)
+  const zoom = drawn / opening
+
+  const look = getComputedStyle(root)
+  const base = px(look, '--mark-base')
+  const min = px(look, '--mark-min')
+  const max = px(look, '--mark-max')
+  const engine = Number.parseFloat(pill.style.getPropertyValue('--place-mark-pill-height'))
+  if (!(base > 0 && min > 0 && max > 0 && engine > 0)) return
+
+  const wanted = Math.min(max, Math.max(min, base * zoom))
+  root.style.setProperty('--mark-scale', (wanted / engine).toFixed(3))
+  // The engine's capsule height, for parts sized from the names (the site logo, src/ui/SiteLogo.css).
+  root.style.setProperty('--mark-engine-height', `${engine.toFixed(2)}px`)
+  /*
+   * Location pins and cards (Nour, 2026-11-22) are drawn the size she drew
+   * them on the map, and where she drew them, so a place mark grows and
+   * shrinks with the map from its dot: --mark-fit is how much to enlarge the
+   * engine's mark (drawn at one fixed size) to the map's own scale, read from
+   * a dot's drawn width against its radius on the picture; --mark-dot, on each
+   * mark, is where its dot is, to grow from. --pin-fit turns a length on the
+   * picture into one on the engine's dot, inside that scale (PlaceMarks.css).
+   */
+  let fit = 0
+  for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
+    const dot = mark.querySelector<HTMLElement>('.place-mark__dot')
+    const r = (layerAssets as Assets)[`${MARKS}${mark.dataset['member']}`]?.mark?.dot.r
+    const dotPx = Number.parseFloat(dot?.style.width ?? '')
+    if (!dot || !r || !(dotPx > 0)) continue
+    fit = drawn / (dotPx / (2 * r))
+    const x = Number.parseFloat(dot.style.left) + dotPx / 2
+    const y = Number.parseFloat(dot.style.top) + Number.parseFloat(dot.style.height) / 2
+    mark.style.setProperty('--mark-dot', `${x.toFixed(2)}px ${y.toFixed(2)}px`)
+    root.style.setProperty('--pin-fit', (drawn / (dotPx * fit)).toFixed(5))
+  }
+  if (fit > 0) root.style.setProperty('--mark-fit', fit.toFixed(4))
+}
+
+let queued = false
+const soon = () => {
+  if (queued) return
+  queued = true
+  requestAnimationFrame(() => {
+    queued = false
+    measure()
+  })
+}
+
+/** Keep `--mark-scale` current: on every change the map makes, and on resize. */
+export function startMarkScale() {
+  new MutationObserver(soon).observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['style', 'src'],
+  })
+  window.addEventListener('resize', soon)
+  soon()
+}

@@ -1,0 +1,8 @@
+<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- the place (arrival-piazza): its pin's dot in Location Pins.svg -->
+<circle cx="7654.32" cy="4204.4" r="17.36" fill="#1B87B5"/>
+<!-- from the place to its card (not shown) (measured as the mark's pin) -->
+<path d="M7344.8123 4202.4001H7656.3199V4206.3999H7344.8123Z" fill="#1B87B5"/>
+<!-- its card, where Location Buttons.svg draws it (it keeps its right edge); the map fits its width to the words -->
+<rect x="6431.5712" y="4111.7259" width="915.241" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+</svg>

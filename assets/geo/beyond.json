@@ -1,0 +1,7 @@
+{
+  "note": "Places past the Region picture's edge (Nour, 2026-11-18): where each really is, [lon, lat], so its distance can run on from where its road leaves the picture. From OpenStreetMap; to be confirmed by the developer.",
+  "airport": {
+    "name": "Hurghada International Airport (HRG), terminal",
+    "at": [33.7994, 27.1783]
+  }
+}

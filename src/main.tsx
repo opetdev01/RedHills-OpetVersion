@@ -9,9 +9,15 @@ import { compose, project } from './composition.ts'
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
 import { startSea } from './ui/sea.ts'
+import { startMarkScale } from './ui/mark-scale.ts'
+import { startZoomOnChoose } from './ui/zoom-on-choose.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
+/* Place marks that grow and shrink with the map, as their roads do. */
+startMarkScale()
+/* Choosing a place zooms in on it. */
+startZoomOnChoose()
 
 const container = document.getElementById('root')
 
@@ -112,11 +118,28 @@ draw()
  * the presentation shows availability at all.
  */
 if (offered.project.presentation.availability) {
+  const store = blobSnapshotStore({ url: '/api/availability', key: 'availability.json' }, { fetch })
+  let shown: string | undefined
   // `read` validates what it finds and answers with nothing when there is
   // none or it is malformed, so there is no failure path to handle here.
-  void blobSnapshotStore({ url: '/api/availability', key: 'availability.json' }, { fetch })
-    .read()
-    .then((snapshot) => {
-      if (snapshot) draw(snapshot)
+  const ask = () =>
+    void store.read().then((snapshot) => {
+      if (snapshot && snapshot.generatedAt !== shown) {
+        shown = snapshot.generatedAt
+        draw(snapshot)
+      }
     })
+  ask()
+  /*
+   * Asked again every minute while the page is in sight, and as soon as it
+   * comes back into sight (2026-11-19): a home sold in the sales sheet shows
+   * on a map already open, without a reload. The server answers from the
+   * edge's copy, so this costs the store nothing per visitor.
+   */
+  setInterval(() => {
+    if (document.visibilityState === 'visible') ask()
+  }, 60_000)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') ask()
+  })
 }

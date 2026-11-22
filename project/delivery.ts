@@ -84,8 +84,16 @@ export const redHillsBuildings = {
   },
 } as const
 
-/** The four places round Red Hills, one list for both drawings of each. */
-const PLACES = ['helipad', 'old-town', 'new-marina', 'medical-center'] as const
+/**
+ * The places round Red Hills, one list for both drawings of each. The first
+ * four came with the Region (2026-11-08/09); the rest are Nour's "Basemap
+ * roads" (2026-11-18), taken in by scripts/take-region-roads.mjs.
+ */
+const PLACES = [
+  'old-town', 'new-marina', 'medical-center',
+  'arrival-piazza', 'pharaonic-gate', 'kite-camp', 'sahl-hasheesh-medical',
+  'airport', 'sand-city', 'senzo-mall',
+] as const
 
 export const redHillsMapDelivery = {
   frames: {

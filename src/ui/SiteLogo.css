@@ -1,0 +1,40 @@
+/*
+ * The Red Hills logo on the project's site (Nour, 2026-11-18): the white
+ * wordmark (assets/intro/intro-logo.webp, the intro's own) in a brown capsule
+ * with a cream edge, standing over the site outline, so it reads on sand and
+ * on sea alike. It is part of
+ * the site's button (the way down to the masterplan), so pressing it opens the
+ * masterplan too. It keeps step with the place names: 3.4 times a name
+ * capsule's height wide, so it grows and shrinks with them (src/ui/mark-scale.ts).
+ */
+.layer-way[data-layer='L1.1-site-outline']::after {
+  content: '';
+  position: absolute;
+  inset-block-end: calc(100% + var(--logo-gap, 0.25) * var(--mark-engine-height, 12px) * var(--mark-scale, 3));
+  left: 50%;
+  translate: var(--logo-x, -13%) var(--logo-y, 12%); /* a little east of centre, clear of the Pharaonic Gate's point just west of the site */
+  inline-size: calc(var(--logo-size, 4.95) * var(--mark-engine-height, 12px) * var(--mark-scale, 3));
+  aspect-ratio: 775 / 250;
+  border-radius: 999px;
+  background: #634129 url('../../assets/intro/intro-logo.webp') center / 72% auto no-repeat;
+  box-shadow:
+    0 0 0 1.5px rgb(251 244 239 / 85%),
+    0 4px 14px rgb(99 65 41 / 30%);
+  pointer-events: auto;
+  transition: scale var(--wg-medium) var(--wg-ease);
+}
+
+.layer-way[data-layer='L1.1-site-outline']:hover::after {
+  scale: 1.04;
+}
+
+/* The site's words on hover go under it, so the logo stays clear. */
+.layer-way[data-layer='L1.1-site-outline'] .layer-way__tip {
+  inset-block: 100% auto;
+  translate: -50% 0.4em;
+}
+
+/* The logo is not drawn over the intro. */
+#root:has([data-intro]) .layer-way[data-layer='L1.1-site-outline']::after {
+  display: none;
+}

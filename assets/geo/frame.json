@@ -1,0 +1,19 @@
+{
+  "note": "Where the Region base map (assets/source/region-day.webp, 3840x2160) sits on the earth, [lon, lat] at its four corners. Fitted (Nour, 2026-11-15) by matching the roads and coastline of the base map with Esri World Imagery at zoom 16 in 12 patches (11 used), an affine fit; the base map is Google imagery and the 3D Region shows Esri, so this lays our drawings on Esri roads.",
+  "topLeft": [
+    33.8465521,
+    27.0758493
+  ],
+  "topRight": [
+    33.9307133,
+    27.0751859
+  ],
+  "bottomRight": [
+    33.930944,
+    27.0331094
+  ],
+  "bottomLeft": [
+    33.8467828,
+    27.0337731
+  ]
+}

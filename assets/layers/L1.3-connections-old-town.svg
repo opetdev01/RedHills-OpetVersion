@@ -1,8 +1,7 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(4820 2116) scale(1.4465)">
-<g transform="scale(0.9375)">
-<path d="M2043.75 1270.5C2044.92 1279.5 2044.72 1307.86 2062.75 1332.5C2077.75 1353 2089.81 1375.68 2085.75 1396.5C2081.75 1417 2078.35 1428.9 2086.75 1450.5L2153.75 1420.5L2186.25 1499L2205.25 1490.5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#005E85"/>
-<circle cx="2038.87" cy="1268.87" r="6.37487" fill="#105F7F" stroke-width="3" stroke="white"/>
-</g>
+<!-- old town road.svg (Nour, 2026-11-18): the road from the site to old-town -->
+<g transform="scale(0.9999333333333333 0.9998666666666667)">
+<path d="M7590.23 3839.41C7591.81 3851.63 7591.54 3890.14 7616.03 3923.6C7636.4 3951.44 7652.78 3982.24 7647.26 4010.51C7641.83 4038.35 7637.21 4054.51 7648.62 4083.84L7739.6 4043.1L7783.73 4149.69L7809.53 4138.15L7834.84 4102.94" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke="#E96100"/>
+<circle cx="7590" cy="3839" r="19.0369" fill="#E96100" stroke-width="4.07373" stroke="white"/>
 </g>
 </svg>

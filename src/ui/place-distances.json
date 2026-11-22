@@ -1,0 +1,42 @@
+{
+  "airport": {
+    "metres": 23500,
+    "minutes": 22
+  },
+  "arrival-piazza": {
+    "metres": 640,
+    "minutes": 2
+  },
+  "kite-camp": {
+    "metres": 5120,
+    "minutes": 7
+  },
+  "medical-center": {
+    "metres": 2190,
+    "minutes": 4
+  },
+  "new-marina": {
+    "metres": 1770,
+    "minutes": 4
+  },
+  "old-town": {
+    "metres": 870,
+    "minutes": 2
+  },
+  "pharaonic-gate": {
+    "metres": 550,
+    "minutes": 1
+  },
+  "sahl-hasheesh-medical": {
+    "metres": 4980,
+    "minutes": 7
+  },
+  "sand-city": {
+    "metres": 12270,
+    "minutes": 13
+  },
+  "senzo-mall": {
+    "metres": 12290,
+    "minutes": 13
+  }
+}

@@ -3,76 +3,168 @@
 }
 
 /*
- * Red Hills place marks (Nour, 2026-11-09), direction B: a solid blue point
- * in a white ring on the place, a dashed white line out of it, and the name in
- * a cream capsule. The artwork (`L1.2-destinations-*`) draws the three, and the
- * engine puts each where the artwork drew it: its "pin" is the line, and its
- * "pill" only marks where the name starts.
+ * Red Hills place marks (Nour, 2026-11-22): on each place her pin (below),
+ * and beside it her card ("location buttons") — white, rounded, the place's
+ * kind in a cream circle, a thin orange rule, then the name over a car and the
+ * drive. scripts/take-region-buttons.mjs reads the cards from her file: where
+ * each stands, which side of its pin, its kind's circle (src/ui/buttons/), and
+ * the card's proportions, in heights of the card (src/ui/place-buttons.css).
+ * The artwork (`L1.2-destinations-*`) gives the engine the dot and the card's
+ * box; the card is as tall as she drew it and as wide as its words, never
+ * narrower than her narrowest. A card to the left of its pin keeps its right
+ * edge where she drew it.
  *
- * Old Town's name runs to the left, so it does not sit over the Marina's
- * point: its artwork marks where the name ends, and the name is moved back by
- * its own width.
+ * Size: the whole mark — pin and card — is the size she drew it on the map,
+ * growing and shrinking with it from its dot (--mark-fit and --mark-dot,
+ * src/ui/mark-scale.ts), so every card stays where she put it beside its pin.
+ * Every card shows at every zoom, as her file draws them.
  */
+/*
+ * The old name capsule's sizes (Nour, 2026-11-18, 1920 wide; a size smaller on
+ * phones): the cards no longer use them, but the site's logo is still sized
+ * from them (src/ui/SiteLogo.css, through --mark-scale, src/ui/mark-scale.ts).
+ */
+:root {
+  --mark-base: 36px;
+  --mark-min: 34px;
+  --mark-max: 32px;
+}
 
-/* The dashed line, white, with a soft dark edge so it reads over sand too. */
+@media (max-width: 40rem) {
+  :root {
+    --mark-base: 24px;
+    --mark-min: 20px;
+    --mark-max: 34px;
+  }
+}
+
+.place-mark {
+  scale: var(--mark-fit, 1);
+  transform-origin: var(--mark-dot, left center);
+}
+
+/* What joins a place to its card: her connector where she drew one, else nothing. */
 .place-mark__pin {
   border-radius: 0;
   rotate: none;
   scale: none;
-  min-block-size: 2px;
-  background: repeating-linear-gradient(90deg, #fff 0 5px, transparent 5px 9px);
-  filter: drop-shadow(0 0 1.5px rgb(99 65 41 / 70%));
-  z-index: 1;
+  background: var(--btn-link, none) center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
-/* The place: solid blue in a white ring. */
+/* The airport's point (its pin is below, for every other place). */
 .place-mark__dot {
   min-inline-size: 0;
   min-block-size: 0;
   background: #037caf;
   box-shadow:
-    0 0 0 3px #fff,
-    0 2px 8px 3px rgb(99 65 41 / 28%);
-  transition: transform var(--wg-medium) var(--wg-ease);
+    0 0 0 1.3px #fff,
+    0 1px 3.5px 1.3px rgb(99 65 41 / 28%);
+  scale: var(--dot-scale, 1.4);
+  transition: scale var(--wg-medium) var(--wg-ease);
 }
 
-/* The name: a cream capsule, brown words. */
+/* A wider ring round the point that is pressed as the point, so a finger finds it easily. */
+.place-mark__dot::before {
+  content: '';
+  position: absolute;
+  inset: -120%;
+  border-radius: 50%;
+}
+
+/*
+ * The card. --h is its height; every length is a part of it. The name is the
+ * card's own words; the drive under it (--place-trip, src/ui/PlaceTrips.tsx)
+ * follows the car. The type sizes and where each line sits are tuned to
+ * her drawing (--btn-name-size … --btn-trip-gap).
+ */
 .place-mark__pill {
+  --h: var(--place-mark-pill-height);
+  --btn-name-size: 0.28;
+  --btn-name-pad: 0.16;
+  --btn-trip-size: 0.23;
+  --btn-trip-gap: 0.155;
+  --btn-end: calc(var(--btn-after) + var(--btn-arrow-gap, 0) + var(--btn-arrow-w, 0) + var(--btn-arrow-end, 0) - var(--btn-after) * var(--btn-has-arrow, 0));
+
+  display: block;
   inline-size: max-content !important;
-  padding: 0 1.2em;
+  min-inline-size: calc(var(--btn-min-w) * var(--h));
+  padding-block: calc(var(--btn-name-pad) * var(--h)) 0;
+  padding-inline: calc(var(--btn-text-x) * var(--h)) calc(var(--btn-end) * var(--h));
+  translate: calc(var(--btn-keep-right, 0) * (var(--btn-w) * var(--h) - 100%)) 0;
+
+  border: none;
+  border-radius: calc(var(--btn-radius) * var(--h));
+  background-color: #fff;
+  background-image: linear-gradient(#e96100, #e96100), var(--btn-arrow, none);
+  background-repeat: no-repeat;
+  background-size:
+    calc(var(--btn-rule-w) * var(--h)) calc(var(--btn-rule-h) * var(--h)),
+    calc(var(--btn-arrow-w, 0) * var(--h)) calc(var(--btn-arrow-h, 0) * var(--h));
+  background-position:
+    left calc(var(--btn-rule-x) * var(--h)) top calc(var(--btn-rule-y) * var(--h)),
+    right calc(var(--btn-arrow-end, 0) * var(--h)) center;
+  box-shadow: none;
+  color: #00527c;
+  font-family: var(--wg-font);
+  font-size: calc(var(--btn-name-size) * var(--h));
+  font-weight: 600;
+  line-height: 1;
+  text-align: start;
   white-space: nowrap;
 
-  background: #fbf4ef;
-  border: none;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgb(99 65 41 / 24%);
-  color: #634129;
-  font-family: var(--wg-font);
-  font-size: clamp(10px, calc(var(--place-mark-pill-height) * 0.3), 15px);
-  font-weight: 500;
-  transition:
-    background-color var(--wg-fast) var(--wg-ease),
-    color var(--wg-fast) var(--wg-ease);
+  animation: place-card-in 0.5s var(--wg-ease) calc(0.7s + var(--btn-order, 0) * 0.09s) backwards;
+  transition: box-shadow var(--wg-fast) var(--wg-ease);
 }
 
-/* Old Town's name runs left from the end of its line. */
-.place-mark[data-member='old-town'] .place-mark__pill {
-  translate: calc(-100% + 1px) 0;
+/* The place's kind, in its cream circle with its shadow. */
+.place-mark__pill::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--btn-icon-y) * var(--h));
+  inset-inline-start: calc(var(--btn-icon-x) * var(--h));
+  inline-size: calc(var(--btn-icon-size) * var(--h));
+  block-size: calc(var(--btn-icon-size) * var(--h));
+  background: var(--btn-icon) center / 100% 100% no-repeat;
+}
+
+/* The car and the drive, under the name; the card widens for whichever is longer. */
+.place-mark__pill::after {
+  content: var(--place-trip, '');
+  display: block;
+  margin-block-start: calc(var(--btn-trip-gap) * var(--h));
+  padding-inline-start: calc((var(--btn-car-w) + var(--btn-car-gap)) * var(--h));
+  background: var(--btn-car) left center / calc(var(--btn-car-w) * var(--h)) calc(var(--btn-car-h) * var(--h)) no-repeat;
+  font-size: calc(var(--btn-trip-size) * var(--h));
+  font-weight: 400;
+  line-height: calc((var(--btn-trip-bottom) - var(--btn-trip-top)) / var(--btn-trip-size));
+}
+
+/* The airport's card ends in her arrow, after the words, so it keeps their room. */
+.place-mark[data-member='airport'] {
+  --btn-has-arrow: 1;
+}
+
+/* In Arabic the card reads right to left: the circle, the rule and the car on the right, the arrow on the left. */
+:root[dir='rtl'] .place-mark__pill {
+  background-position:
+    right calc(var(--btn-rule-x) * var(--h)) top calc(var(--btn-rule-y) * var(--h)),
+    left calc(var(--btn-arrow-end, 0) * var(--h)) center;
+}
+
+:root[dir='rtl'] .place-mark__pill::after {
+  background-position: right center;
 }
 
 .place-mark:hover .place-mark__pill {
-  background: #fff;
+  box-shadow: 0 calc(0.03 * var(--h)) calc(0.12 * var(--h)) rgb(0 82 124 / 22%);
 }
 
-/* Chosen: the capsule turns the blue. */
+/* Chosen: the card is ringed in the roads' orange. */
 .place-mark[aria-pressed='true'] .place-mark__pill {
-  background: #037caf;
-  color: #fff;
-}
-
-.place-mark:hover .place-mark__dot,
-.place-mark[aria-pressed='true'] .place-mark__dot {
-  transform: scale(1.25);
+  box-shadow:
+    0 0 0 calc(0.02 * var(--h)) #e96100,
+    0 calc(0.03 * var(--h)) calc(0.12 * var(--h)) rgb(0 82 124 / 22%);
 }
 
 .place-mark:focus-visible .place-mark__pill {
@@ -80,28 +172,31 @@
   outline-offset: 3px;
 }
 
-
-/* The drive chip hangs a little lower than the engine's own gap. */
-.place-mark__note {
-  translate: -50% 7px;
+@keyframes place-card-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--btn-keep-right, 0) * (var(--btn-w) * var(--h) - 100%)) calc(0.25 * var(--h));
+  }
 }
 
 /*
-/* Every place's chip stays centred under its pill, now the pill is fitted to its name. */
-@supports (anchor-scope: all) {
-  .place-mark {
-    anchor-scope: --place-pill;
-  }
+ * Hurghada International Airport lies beyond the top of the map (Nour,
+ * 2026-11-18): its road runs off the map with an arrow, and its point is an
+ * arrow up.
+ */
+.place-mark[data-member='airport'] .place-mark__dot {
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
 
-  .place-mark .place-mark__pill {
-    anchor-name: --place-pill;
-  }
-
-  .place-mark .place-mark__note {
-    position-anchor: --place-pill;
-    left: anchor(center) !important;
-    top: anchor(bottom) !important;
-  }
+.place-mark[data-member='airport'] .place-mark__dot::after {
+  content: '';
+  position: absolute;
+  inset: 22% 18% 10%;
+  background: #037caf;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,8 +204,104 @@
     animation: none;
   }
 
-  .place-mark__pin,
   .place-mark__pill {
+    animation: none;
     transition: none;
+  }
+}
+
+/*
+ * Location pins (Nour, 2026-11-22): every place but the airport wears her pin
+ * — a white head with the place's kind drawn in it, on an orange dot in a
+ * white ring that is the place's spot. scripts/take-region-pins.mjs reads them
+ * from her file into src/ui/pins/ and src/ui/place-pins.css, which says which
+ * head each place wears and where it sits, in widths of the dot. The pin is
+ * the size she drew it on the map, times --pin-scale, growing and shrinking
+ * with the map (--pin-fit, src/ui/mark-scale.ts).
+ *
+ * Moving: the heads drop onto their dots one after another when the Region
+ * opens, then float gently, each in its own time; the chosen place's head
+ * stands taller. The sea's ring (src/theme/red-hills.css) still spreads from
+ * each dot; the head takes the place of its second ring.
+ */
+:root {
+  /* Nour, 2026-11-22: as drawn, or a touch larger. */
+  --pin-scale: 1.15;
+}
+
+.place-mark:not([data-member='airport']) .place-mark__dot {
+  background: radial-gradient(
+    circle closest-side,
+    #e96100 calc(var(--pin-core) * 100%),
+    #fff calc(var(--pin-core) * 100% + 0.3px)
+  );
+  box-shadow: 0 0.3px 1.6px rgb(0 0 0 / 25%);
+  scale: calc(var(--pin-canvas) * var(--pin-fit, 0) * var(--pin-scale));
+}
+
+.place-mark:not([data-member='airport']):is(:hover, [aria-pressed='true']) .place-mark__dot {
+  scale: calc(var(--pin-canvas) * var(--pin-fit, 0) * var(--pin-scale) * 1.15);
+}
+
+#root .place-mark:not([data-member='airport']) .place-mark__dot::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  border: 0;
+  border-radius: 0;
+  opacity: 1;
+  transform: none;
+  /* The head is pressed as the place, as the dot is. */
+  pointer-events: auto;
+  left: calc(50% + var(--pin-x) * 100%);
+  top: calc(50% + var(--pin-y) * 100%);
+  inline-size: calc(var(--pin-w) * 100%);
+  block-size: calc(var(--pin-h) * 100%);
+  background: var(--pin-head) center / 100% 100% no-repeat;
+  transform-origin: 50% calc(var(--pin-tip) * 100%);
+  animation:
+    place-pin-drop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.25s + var(--pin-order) * 0.09s) backwards,
+    place-pin-float 3.4s ease-in-out calc(1.2s + var(--pin-order) * -0.37s) infinite;
+  transition: scale var(--wg-medium) var(--wg-ease);
+}
+
+#root .place-mark:not([data-member='airport']):is(:hover, [aria-pressed='true']) .place-mark__dot::after {
+  scale: 1.18;
+}
+
+@keyframes place-pin-drop {
+  from {
+    opacity: 0;
+    translate: 0 -70%;
+    scale: 0.6;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes place-pin-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7%;
+  }
+}
+
+/* Still for those who ask for less motion: the head stands on its dot. */
+@media (prefers-reduced-motion: reduce) {
+  #root .place-mark:not([data-member='airport']) .place-mark__dot::after {
+    display: block;
+    animation: none;
   }
 }

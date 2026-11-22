@@ -1,0 +1,24 @@
+<svg width="228.415" height="254.135" viewBox="7119.79 3354.41 228.415 254.135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Location Pins.svg (Nour, 2026-11-22): pharaonic-gate's pin head; written by scripts/take-region-pins.mjs -->
+<g filter="url(#filter7_d_2271_524)">
+<path d="M7231.44 3374.87C7181.17 3374.87 7140.25 3415.79 7140.25 3466.06C7140.25 3510.49 7167.37 3537.14 7201.51 3561.23L7231.44 3582.97L7261.37 3561.23C7295.51 3537.14 7322.63 3510.49 7322.63 3466.06C7322.63 3415.79 7281.71 3374.87 7231.44 3374.87Z" fill="white"/>
+</g>
+<path d="M7223.54 3494.97V3462.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7228.68 3422.43C7229.94 3421.81 7231.33 3421.49 7232.73 3421.49C7234.13 3421.49 7235.51 3421.81 7236.77 3422.43L7272.78 3440.09C7273.25 3440.32 7273.62 3440.7 7273.84 3441.17C7274.07 3441.64 7274.12 3442.17 7274 3442.68C7273.89 3443.18 7273.6 3443.63 7273.19 3443.96C7272.79 3444.28 7272.28 3444.45 7271.76 3444.45H7193.69C7193.17 3444.45 7192.67 3444.28 7192.26 3443.95C7191.86 3443.63 7191.57 3443.18 7191.45 3442.67C7191.34 3442.17 7191.4 3441.64 7191.62 3441.17C7191.84 3440.7 7192.22 3440.32 7192.68 3440.09L7228.68 3422.43Z" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7241.91 3494.97V3462.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7260.28 3494.97V3462.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7191.4 3513.35H7274.06" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7205.17 3494.97V3462.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<defs>
+<filter id="filter7_d_2271_524" x="7119.79" y="3354.41" width="228.415" height="254.135" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.55744" dy="2.55744"/>
+<feGaussianBlur stdDeviation="11.5085"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2271_524"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2271_524" result="shape"/>
+</filter>
+</defs>
+</svg>

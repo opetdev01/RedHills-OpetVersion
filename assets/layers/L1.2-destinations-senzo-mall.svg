@@ -1,0 +1,8 @@
+<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- the place (senzo-mall): its pin's dot in Location Pins.svg -->
+<circle cx="3188.32" cy="624.4" r="17.36" fill="#1B87B5"/>
+<!-- from the place to its card (not shown) (measured as the mark's pin) -->
+<path d="M3186.3201 622.4001H3397.7735V682.9545H3186.3201Z" fill="#1B87B5"/>
+<!-- its card, where Location Buttons.svg draws it (it keeps its left edge); the map fits its width to the words -->
+<rect x="3395.7736" y="680.9546" width="1179.4214" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+</svg>

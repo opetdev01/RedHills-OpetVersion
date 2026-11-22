@@ -1,0 +1,19 @@
+<svg width="228.415" height="254.135" viewBox="7660.79 5943.41 228.415 254.135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Location Pins.svg (Nour, 2026-11-22): sahl-hasheesh-medical's pin head; written by scripts/take-region-pins.mjs -->
+<g filter="url(#filter1_d_2271_524)">
+<path d="M7772.44 5963.87C7722.17 5963.87 7681.25 6004.79 7681.25 6055.06C7681.25 6099.48 7708.37 6126.14 7742.51 6150.22L7772.44 6171.97L7802.37 6150.22C7836.51 6126.14 7863.63 6099.48 7863.63 6055.06C7863.63 6004.79 7822.71 5963.87 7772.44 5963.87Z" fill="white"/>
+</g>
+<path d="M7756.96 6007.13H7786.89V6037.53H7816.35V6069.1H7786.89V6098.32H7756.96V6069.1H7727.5V6037.53H7756.96V6007.13Z" fill="white" stroke-width="7.67232" stroke-linejoin="round" stroke="#00527C"/>
+<defs>
+<filter id="filter1_d_2271_524" x="7660.79" y="5943.41" width="228.415" height="254.135" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.55744" dy="2.55744"/>
+<feGaussianBlur stdDeviation="11.5085"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2271_524"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2271_524" result="shape"/>
+</filter>
+</defs>
+</svg>
