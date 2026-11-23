@@ -2949,6 +2949,9 @@
       ],
       "classes": [
         "unit-card",
+        "unit-card__action",
+        "unit-card__action--primary",
+        "unit-card__actions",
         "unit-card__close",
         "unit-card__head",
         "unit-card__name",
@@ -2972,7 +2975,14 @@
         ".unit-card__row",
         ".unit-card__row dt",
         ".unit-card__row dd",
-        ":where([data-map-narrow]) .unit-card"
+        ":where([data-map-narrow]) .unit-card",
+        ".unit-card__actions",
+        ".unit-card__action",
+        ".unit-card__action:hover",
+        ".unit-card__action:focus-visible",
+        ".unit-card__action svg",
+        ".unit-card__action--primary",
+        ".unit-card__action--primary:hover"
       ]
     },
     {

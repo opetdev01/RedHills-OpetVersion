@@ -125,3 +125,75 @@
   inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
   inline-size: auto;
 }
+
+/*
+ * The three ways into the unit (2026-11-23), after the design sent: a deep
+ * blue pill to discover it, then two pale outlined pills with their glyphs.
+ */
+.unit-card__actions {
+  display: grid;
+  gap: calc(var(--wg-gap) * 0.6);
+  margin: calc(20 * var(--wg-u) + 4px) 0 0;
+}
+
+.unit-card__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-block-size: max(40px, calc(64 * var(--wg-u)));
+  padding: 0 1.2em;
+  cursor: pointer;
+
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  color: #1c2e5a;
+  background: rgb(255 255 255 / 45%);
+  border: 1px solid rgb(28 46 90 / 22%);
+  border-radius: var(--wg-radius-pill);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%);
+  transition:
+    background-color var(--wg-fast) var(--wg-ease),
+    border-color var(--wg-fast) var(--wg-ease),
+    filter var(--wg-fast) var(--wg-ease);
+}
+
+.unit-card__action:hover {
+  background: rgb(255 255 255 / 75%);
+  border-color: rgb(28 46 90 / 40%);
+}
+
+.unit-card__action:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+.unit-card__action svg {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.unit-card__action--primary {
+  font-size: var(--wg-type-body);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, #1f4da0 0%, #0f2f6e 100%);
+  border-color: #0d2a63;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    0 3px 10px rgb(15 47 110 / 30%);
+}
+
+.unit-card__action--primary:hover {
+  background: linear-gradient(180deg, #1f4da0 0%, #0f2f6e 100%);
+  border-color: #0d2a63;
+  filter: brightness(1.12);
+}
