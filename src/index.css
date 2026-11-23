@@ -253,7 +253,7 @@ body {
   background: var(--wg-accent-gradient);
   border: none;
   border-radius: 50%;
-  box-shadow: var(--wg-shadow-accent), 0 0 0 1px rgb(99 65 41 / 10%);
+  box-shadow: var(--wg-shadow-accent), 0 0 0 1px rgb(0 82 124 / 10%);
   color: var(--wg-on-accent);
   transition:
     filter var(--wg-fast) var(--wg-ease),
@@ -453,10 +453,10 @@ body {
   padding: 0.625rem 0.875rem;
 }
 
-/* The guide on white glass, the visitor in blue, each with a tail corner. */
+/* The guide on the cards' cream, the visitor on white ringed in orange, each with a tail corner. */
 #root .chat-panel__turn[data-from='guide'] {
-  background: rgb(251 244 239 / 85%);
-  box-shadow: var(--wg-shadow-soft);
+  background: #fbf4ef;
+  box-shadow: none;
   color: var(--wg-ink);
   border-end-start-radius: 0.375rem;
   animation: wg-rise var(--wg-medium) var(--wg-ease);
@@ -465,6 +465,8 @@ body {
 #root .chat-panel__turn[data-from='visitor'] {
   background: var(--wg-accent-gradient);
   color: var(--wg-on-accent);
+  /* The visitor's words: white, ringed in the cards' orange (direction A, 2026-11-23). */
+  box-shadow: var(--wg-shadow-accent);
   font-weight: 500;
   border-end-end-radius: 0.375rem;
   animation: wg-rise var(--wg-medium) var(--wg-ease);
@@ -484,7 +486,7 @@ body {
 #root .chat-panel__input {
   padding-inline: 1rem;
   background: rgb(251 244 239 / 80%);
-  border: 1px solid rgb(99 65 41 / 22%);
+  border: 1px solid rgb(0 82 124 / 22%);
   border-radius: 999px;
   color: var(--wg-ink);
   font-family: inherit;
@@ -522,7 +524,7 @@ body {
 #root .chat-panel__input:focus-visible {
   outline: none;
   border-color: var(--wg-blue);
-  box-shadow: 0 0 0 2px rgb(3 124 175 / 25%);
+  box-shadow: 0 0 0 2px rgb(0 82 124 / 25%);
 }
 
 /* The phone sheet: the whole window, square corners, the same dress. */
@@ -570,10 +572,10 @@ body {
 }
 
 /*
- * The intro's Start: a solid blue capsule, the word in DM Sans capitals with
- * air between the letters, and a disc of white glass at its end holding an
- * arrow. Under the pointer the arrow slides on; the capsule breathes a soft
- * light-blue glow.
+ * The intro's Start (Nour, 2026-11-23): deep blue (#00537C), the word in white
+ * capitals, regular not bold, with air between the letters, then a plain white
+ * arrow; the buttons' corners. Under the pointer it lifts and the arrow slides
+ * on; it breathes a soft white glow.
  */
 .intro-start__button {
   --disc: max(36px, calc(72 * var(--wg-u)));
@@ -584,15 +586,16 @@ body {
   box-sizing: border-box;
   min-block-size: calc(var(--disc) + 12px);
   padding-block: 6px;
-  padding-inline: max(26px, calc(52 * var(--wg-u))) 6px;
+  padding-inline: max(26px, calc(52 * var(--wg-u))) max(20px, calc(40 * var(--wg-u)));
 
-  background: var(--wg-accent-gradient);
+  /* Nour, 2026-11-23. */
+  background: #00537c;
   border: none;
-  border-radius: var(--wg-radius-pill);
-  color: #fff;
+  border-radius: calc(var(--btn-radius) * (var(--disc) + 12px) * var(--rh-button-round));
+  color: #ffffff;
   font-family: var(--wg-font);
   font-size: max(16px, calc(32 * var(--wg-u)));
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.26em;
   line-height: 1;
   animation: wg-start-glow 3.2s ease-in-out 1.6s infinite;
@@ -606,23 +609,15 @@ body {
  * engine makes every button's ::after an absolute tap area; the disc stays in
  * the row instead, and the capsule is already tall enough for a finger.
  */
+/* A plain white arrow after the word, no circle (Nour, 2026-11-23). */
 .intro-start__button::after {
   content: '';
   position: static;
   flex: none;
-  inline-size: var(--disc);
-  block-size: var(--disc);
-  border-radius: 50%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6.5 18.5 12 13 17.5'/%3E%3C/svg%3E")
-      center / 48% no-repeat,
-    linear-gradient(160deg, rgb(255 255 255 / 38%), rgb(255 255 255 / 14%));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 70%),
-    inset 0 0 0 1px rgb(255 255 255 / 45%),
-    0 2px 8px rgb(0 20 50 / 20%);
-  backdrop-filter: blur(10px) saturate(160%);
-  transition: background-position var(--wg-medium) var(--wg-ease);
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6.5 18.5 12 13 17.5'/%3E%3C/svg%3E") center / 100% no-repeat;
+  transition: translate var(--wg-medium) var(--wg-ease);
 }
 
 /* Right to left, the arrow points the way the line is read. */
@@ -630,28 +625,31 @@ body {
   scale: -1 1;
 }
 
+
 .intro-start__button:lang(ar) {
   letter-spacing: normal;
 }
 
 .intro-start__button:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.15);
   transform: translateY(-2px);
 }
 
 .intro-start__button:hover::after {
-  background-position:
-    calc(50% + 3px) 50%,
-    0 0;
+  translate: 3px 0;
+}
+
+.intro-start__button:dir(rtl):hover::after {
+  translate: -3px 0;
 }
 
 .intro-start__button:active {
   transform: scale(0.97);
 }
 
-/* The map focuses Start as it opens: a fine light-blue line hugging the capsule, not a ring standing off it. */
+/* The map focuses Start as it opens: a fine white line hugging the card, not a ring standing off it. */
 .intro-start__button:focus-visible {
-  outline: 1.5px solid rgb(220 236 243 / 85%);
+  outline: 1.5px solid rgb(255 255 255 / 85%);
   outline-offset: 2px;
 }
 

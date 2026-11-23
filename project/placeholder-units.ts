@@ -13,7 +13,7 @@
 export const UNIT_TYPES = ['type-a', 'type-b', 'type-c'] as const
 export type UnitType = (typeof UNIT_TYPES)[number]
 
-export const UNIT_STATUSES = ['available', 'reserved', 'sold'] as const
+export const UNIT_STATUSES = ['available', 'reserved', 'sold', 'blocked'] as const
 export type UnitStatus = (typeof UNIT_STATUSES)[number]
 
 export const PLACEHOLDER_UNITS: Readonly<Record<string, { type: UnitType; area: number; status: UnitStatus }>> = {

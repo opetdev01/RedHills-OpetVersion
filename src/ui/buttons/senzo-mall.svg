@@ -1,11 +1,12 @@
-<svg width="226.251" height="226.251" viewBox="3429.3 709.643 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="3466.3 674.643 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): senzo-mall's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter8_d_2273_1263)">
-<rect x="3438.72" y="719.064" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M3523.73 771.99H3555.09V803.835H3585.95V836.905H3555.09V867.526H3523.73V836.905H3492.87V803.835H3523.73V771.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="3475.72" y="684.064" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M3528.64 818.68C3528.33 820.083 3528.33 821.539 3528.66 822.939C3528.98 824.339 3529.62 825.648 3530.52 826.77C3531.42 827.891 3532.56 828.796 3533.86 829.419C3535.15 830.041 3536.57 830.364 3538.01 830.364H3614.81C3616.25 830.364 3617.67 830.041 3618.97 829.419C3620.26 828.796 3621.4 827.891 3622.3 826.77C3623.2 825.648 3623.84 824.339 3624.16 822.939C3624.49 821.539 3624.5 820.083 3624.18 818.68L3614.58 775.476C3614.11 773.344 3612.92 771.438 3611.22 770.071C3609.52 768.704 3607.4 767.959 3605.21 767.959H3547.61C3545.42 767.959 3543.31 768.704 3541.6 770.071C3539.9 771.438 3538.71 773.344 3538.24 775.476L3528.64 818.68Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3557.21 782.356V758.354C3557.21 753.261 3559.23 748.377 3562.83 744.776C3566.43 741.175 3571.32 739.152 3576.41 739.152C3581.5 739.152 3586.39 741.175 3589.99 744.776C3593.59 748.377 3595.61 753.261 3595.61 758.354V782.356" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter8_d_2273_1263" x="3429.3" y="709.643" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter8_d_2273_1263" x="3466.3" y="674.643" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

@@ -95,6 +95,9 @@ const PLACES = [
   'airport', 'sand-city', 'senzo-mall',
 ] as const
 
+/** The most, in megabytes, one served copy of a masterplan turn may weigh. */
+const MASTERPLAN_FILM_CEILING = { phone: 3, desktop: 8 }
+
 export const redHillsMapDelivery = {
   frames: {
     /*
@@ -110,6 +113,7 @@ export const redHillsMapDelivery = {
      * and a laptop a centred band, from the same render. Tiled: a visitor
      * zooms in towards the buildings. Draft renders; the finals keep these angles.
      */
+    /* New renders (2026-11-23: MP01–MP03): the same three angles from a higher camera, showing the site whole. */
     'masterplan-1': { kind: 'tiled', variants: { day: 'masterplan-1-day' } },
     'masterplan-2': { kind: 'tiled', variants: { day: 'masterplan-2-day' } },
     'masterplan-3': { kind: 'tiled', variants: { day: 'masterplan-3-day' } },
@@ -140,6 +144,27 @@ export const redHillsMapDelivery = {
   clips: {
     intro: 'intro-loop',
     introSound: 'intro-sound',
-    transitions: { 'after-start': 'after-start' },
+    transitions: {
+      'after-start': 'after-start',
+      /*
+       * The masterplan's turns between its three views (render team,
+       * 2026-11-23: "1-2_6k_1sec", "2-3_6k_1sec", "3-1_6k_1sec"), one second
+       * each. One film per turn one way; the other way plays it backwards.
+       * Delivered at the renders' own 6K size, which ffmpeg encodes at under 1% of real
+       * time; the map never serves a film wider than 1920, so the files in
+       * assets/clips/ are the delivered films scaled to 1920×1920 first (x264,
+       * CRF 10, near-lossless). Scale them again whenever the films are re-delivered.
+       * Square 6K footage full of fine detail: at the lowest quality the build
+       * serves it is 2.6 MB at phone width and 7.1 MB at desktop width, over the
+       * 0.8 and 1.6 MB defaults, so these
+       * three carry a raised ceiling (see "A film too heavy for its ceiling").
+       */
+      'masterplan-1-to-2': { film: 'masterplan 1-2', ceiling: MASTERPLAN_FILM_CEILING },
+      'masterplan-2-to-3': { film: 'masterplan 2-3', ceiling: MASTERPLAN_FILM_CEILING },
+      'masterplan-3-to-1': { film: 'masterplan 3-1', ceiling: MASTERPLAN_FILM_CEILING },
+      'masterplan-2-to-1': { reverseOf: 'masterplan-1-to-2' },
+      'masterplan-3-to-2': { reverseOf: 'masterplan-2-to-3' },
+      'masterplan-1-to-3': { reverseOf: 'masterplan-3-to-1' },
+    },
   },
 } as const

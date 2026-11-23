@@ -1,13 +1,22 @@
 /*
- * The unit filters and the status badges (2026-11-19): a first design in the
- * map's own materials, for Noura to rework. The capsule sits under the
- * ladder, top left; the panel opens beneath it.
+ * The unit filters (Nour, 2026-11-23, from her picture): under the ladder, top
+ * left, a white Filter units capsule — filled deep blue while a filter is on,
+ * Clear beside it — opening a white card: Find your unit; the unit types as
+ * capsules, filled deep blue when chosen; the availabilities as ticked boxes
+ * with their status's colour; a thin line; then Show N units, deep blue with
+ * white words and an arrow.
  */
 
 :root {
   --unit-available: #2f8a50;
   --unit-reserved: #c58a14;
   --unit-sold: #b23a2b;
+  --unit-blocked: #6b7c88;
+
+  /* Each unit type its own colour from the palette, on its lit buildings and its button (Nour, 2026-11-23). */
+  --unit-type-a: #e96100;
+  --unit-type-b: #00537c;
+  --unit-type-c: #00d9e4;
 }
 
 .unit-filters {
@@ -15,190 +24,401 @@
   inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
   inset-block-start: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-top, 0px));
   z-index: 11;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--wg-gap);
+  max-inline-size: calc(100vw - 2 * var(--wg-edge) - 2 * var(--map-safe-inline, 0px));
   font-family: var(--wg-font);
-  color: var(--wg-text);
-}
-
-.unit-filters__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  min-block-size: var(--wg-control);
-  padding: 0 calc(28 * var(--wg-u) + 4px);
-  cursor: pointer;
-
-  font: inherit;
-  font-size: var(--wg-type-secondary);
-  font-weight: 600;
   color: var(--wg-ink);
-  background: var(--wg-material);
-  border: none;
-  border-radius: var(--wg-radius-pill);
-  box-shadow: var(--wg-shadow);
-  transition: background-color var(--wg-fast) var(--wg-ease);
 }
 
-.unit-filters__toggle:hover,
-.unit-filters__toggle[aria-expanded='true'] {
-  background: var(--wg-material-hover);
-}
-
-.unit-filters__toggle:focus-visible,
-.unit-filters__chip:focus-visible,
-.unit-filters__clear:focus-visible {
-  outline: var(--wg-focus);
-  outline-offset: 2px;
-}
-
-.unit-filters__glyph {
-  inline-size: 1.3em;
-  block-size: 1.3em;
-  fill: none;
-  stroke: var(--wg-accent);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.unit-filters__count {
-  display: grid;
-  place-items: center;
-  min-inline-size: 1.6em;
-  block-size: 1.6em;
-  padding: 0 0.4em;
-  box-sizing: border-box;
-  font-size: var(--wg-type-micro);
-  color: var(--wg-on-accent);
-  background: var(--wg-accent);
-  border-radius: var(--wg-radius-pill);
-}
-
-.unit-filters__panel {
-  box-sizing: border-box;
-  inline-size: min(calc(520 * var(--wg-u) + 120px), calc(100vw - 2 * var(--wg-edge)));
-  padding: calc(24 * var(--wg-u) + 6px);
-  background: var(--wg-material);
-  border-radius: var(--wg-radius-group);
-  box-shadow: var(--wg-shadow);
-  animation: wg-fade var(--wg-medium) var(--wg-ease);
-}
-
-.unit-filters__group {
+.unit-filters__bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--wg-gap) * 0.75);
-  margin: 0 0 calc(20 * var(--wg-u) + 4px);
-  padding: 0;
-  border: none;
+  align-items: center;
+  gap: calc(var(--wg-gap) * 0.6);
 }
 
-.unit-filters__group legend {
-  margin-block-end: calc(10 * var(--wg-u) + 2px);
-  padding: 0;
-  font-size: var(--wg-type-micro);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--wg-dark-gray);
-}
-
+.unit-filters__open,
+.unit-filters__clear,
 .unit-filters__chip {
   display: inline-flex;
+  flex: none;
   align-items: center;
+  justify-content: center;
   gap: 0.5em;
-  min-block-size: max(36px, calc(60 * var(--wg-u)));
+  min-block-size: max(34px, calc(60 * var(--wg-u)));
   padding: 0 1.1em;
   cursor: pointer;
 
   font: inherit;
   font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  white-space: nowrap;
   color: var(--wg-ink);
-  background: transparent;
+  background: #ffffff;
   border: 1px solid var(--wg-hairline-strong);
   border-radius: var(--wg-radius-pill);
   transition:
     background-color var(--wg-fast) var(--wg-ease),
-    border-color var(--wg-fast) var(--wg-ease),
-    color var(--wg-fast) var(--wg-ease);
+    border-color var(--wg-fast) var(--wg-ease);
 }
 
+.unit-filters__open,
+.unit-filters__clear {
+  border-color: var(--wg-hairline);
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.unit-filters__open svg {
+  flex: none;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.unit-filters__open:hover,
+.unit-filters__clear:hover,
 .unit-filters__chip:hover {
-  background: var(--wg-fill);
+  background: var(--wg-material-hover);
 }
 
-.unit-filters__chip[aria-pressed='true'] {
+/* A filter on, or a type chosen: deep blue, white words. */
+.unit-filters__open[data-chosen],
+.unit-filters__open[data-chosen]:hover,
+.unit-filters__chip[aria-pressed='true'],
+.unit-filters__chip[aria-pressed='true']:hover {
   color: var(--wg-on-accent);
-  background: var(--wg-accent);
-  border-color: var(--wg-accent);
+  background: var(--wg-accent-gradient);
+  border-color: var(--wg-accent-gradient);
 }
 
-/* The availability choices carry their status's colour as a dot. */
-.unit-filters__chip[data-status]::before {
+.unit-filters__clear {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.unit-filters :is(button):focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+/* The card. */
+.unit-filters__panel {
+  box-sizing: border-box;
+  inline-size: min(calc(260 * var(--wg-u) + 200px), calc(100vw - 2 * var(--wg-edge) - 2 * var(--map-safe-inline, 0px)));
+  margin-block-start: calc(var(--wg-gap) * 0.6);
+  padding: calc(22 * var(--wg-u) + 10px);
+  background: #ffffff;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+  animation: wg-fade var(--wg-fast) var(--wg-ease);
+}
+
+/* The title, and Clear filters at its end. */
+.unit-filters__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0 0 0.9em;
+}
+
+.unit-filters__clear-all {
+  flex: none;
+  padding: 0.2em 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: var(--wg-ink);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.unit-filters__clear-all:hover {
+  color: var(--wg-text-2);
+}
+
+.unit-filters__heading {
+  margin: 0;
+  font-size: var(--wg-type-title);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.unit-filters__group {
+  margin: 0 0 1.1em;
+  padding: 0;
+  border: none;
+}
+
+.unit-filters__group legend {
+  margin-block-end: 0.55em;
+  padding: 0;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: var(--wg-text-2);
+}
+
+.unit-filters__chips,
+.unit-filters__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--wg-gap) * 0.5) calc(var(--wg-gap) * 0.6);
+}
+
+.unit-filters__chips .unit-filters__chip {
+  flex: 1 1 0;
+  padding-inline: 0.6em;
+}
+
+/* A type's colour as a dot before its name. */
+.unit-filters__chip[data-type]::before {
   content: '';
+  flex: none;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--unit-type);
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+.unit-filters__chip[data-type='type-a'] { --unit-type: var(--unit-type-a); }
+.unit-filters__chip[data-type='type-b'] { --unit-type: var(--unit-type-b); }
+.unit-filters__chip[data-type='type-c'] { --unit-type: var(--unit-type-c); }
+
+/* The availabilities two by two. */
+.unit-filters__checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* An availability: a box, ticked deep blue when chosen, its status's colour, its name. */
+.unit-filters__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-block-size: max(32px, calc(52 * var(--wg-u)));
+  padding: 0 0.3em;
+  cursor: pointer;
+
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--wg-ink);
+  background: transparent;
+  border: none;
+  border-radius: var(--wg-radius-pill);
+}
+
+.unit-filters__tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  border: 1.5px solid var(--wg-hairline-strong);
+  border-radius: 50%;
+}
+
+.unit-filters__tick svg {
+  inline-size: 85%;
+  block-size: 85%;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.unit-filters__item[aria-pressed='true'] .unit-filters__tick {
+  background: var(--wg-accent-gradient);
+  border-color: var(--wg-accent-gradient);
+}
+
+.unit-filters__item[aria-pressed='true'] .unit-filters__tick svg {
+  stroke: var(--wg-on-accent);
+}
+
+.unit-filters__item[data-status]::before {
+  content: '';
+  flex: none;
   inline-size: 0.6em;
   block-size: 0.6em;
   border-radius: 50%;
   background: var(--unit-status);
-  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 70%);
 }
 
-.unit-filters__chip[data-status='available'] { --unit-status: var(--unit-available); }
-.unit-filters__chip[data-status='reserved'] { --unit-status: var(--unit-reserved); }
-.unit-filters__chip[data-status='sold'] { --unit-status: var(--unit-sold); }
+.unit-filters__item[data-status] .unit-filters__tick {
+  order: -1;
+}
 
-.unit-filters__foot {
+.unit-filters__item[data-status='available'] { --unit-status: var(--unit-available); }
+.unit-filters__item[data-status='reserved'] { --unit-status: var(--unit-reserved); }
+.unit-filters__item[data-status='sold'] { --unit-status: var(--unit-sold); }
+.unit-filters__item[data-status='blocked'] { --unit-status: var(--unit-blocked); }
+
+/* Show N units: under a thin line, deep blue, white words, an arrow at its end. */
+.unit-filters__show {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--wg-gap);
-}
-
-.unit-filters__none {
-  font-size: var(--wg-type-secondary);
-  color: var(--wg-dark-gray);
-}
-
-.unit-filters__clear {
-  padding: 0.4em 0.2em;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: max(40px, calc(66 * var(--wg-u)));
+  margin-block-start: 0.4em;
+  padding: 0 2.6em;
   cursor: pointer;
+
   font: inherit;
-  font-size: var(--wg-type-secondary);
+  font-size: var(--wg-type-body);
   font-weight: 600;
-  color: var(--wg-accent);
-  background: none;
+  color: #ffffff;
+  background: var(--rh-navy, #00537c);
   border: none;
+  border-radius: var(--wg-radius-pill);
+  transition: filter var(--wg-fast) var(--wg-ease);
 }
 
-.unit-filters__clear:disabled {
+.unit-filters__panel .unit-filters__group:last-of-type {
+  padding-block-end: 1.1em;
+  border-block-end: 1px solid var(--wg-hairline-strong);
+}
+
+.unit-filters__show:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.unit-filters__show:disabled {
   cursor: default;
-  color: var(--wg-gray);
+  opacity: 0.55;
+}
+
+.unit-filters__show:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  inset: 50% 1.2em auto auto;
+  inset-inline: auto 1.2em;
+  translate: 0 -50%;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.unit-filters__show:dir(rtl)::after {
+  scale: -1 1;
+}
+
+/* A wider screen: the card a little smaller (Nour, 2026-11-23); a phone keeps its own below. */
+@media (min-width: 40.0625rem) {
+  .unit-filters__panel {
+    inline-size: calc(200 * var(--wg-u) + 190px);
+    padding: calc(16 * var(--wg-u) + 8px);
+  }
+
+  .unit-filters__head {
+    margin-block-end: 0.7em;
+  }
+
+  .unit-filters__heading {
+    font-size: var(--wg-type-head);
+  }
+
+  .unit-filters__group {
+    margin-block-end: 0.8em;
+  }
+
+  .unit-filters__group legend {
+    margin-block-end: 0.4em;
+  }
+
+  .unit-filters__chip {
+    min-block-size: max(30px, calc(50 * var(--wg-u)));
+    font-size: var(--wg-type-micro);
+  }
+
+  .unit-filters__item {
+    min-block-size: max(28px, calc(44 * var(--wg-u)));
+    font-size: var(--wg-type-micro);
+  }
+
+  .unit-filters__panel .unit-filters__group:last-of-type {
+    padding-block-end: 0.8em;
+  }
+
+  .unit-filters__show {
+    min-block-size: max(34px, calc(54 * var(--wg-u)));
+    font-size: var(--wg-type-secondary);
+  }
+}
+
+/* A phone: the card the screen's width, the types and availabilities a little tighter. */
+@media (max-width: 40rem) {
+  .unit-filters__panel {
+    padding: 1rem;
+  }
+
+  /* The availabilities two by two. */
+  .unit-filters__checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 0.6rem;
+  }
 }
 
 /*
- * The status badge on each building: a white pill with its status's colour as
- * a dot. The engine places and scales it; sizes are shares of its own height.
+ * The status badge on each building: white, its status's colour as a dot.
+ * One size for every badge on the screen at every zoom (Nour, 2026-11-23):
+ * --badge-h tall (src/ui/badge-scale.ts gives --badge-k, screen pixels per
+ * pixel of the badge's own picture), centred on the box the engine places it
+ * in and free to stand past it; its parts shares of that height; its corners
+ * a little less round than a capsule.
  */
+:root {
+  --badge-h: calc(0.55 * var(--place-card-h));
+}
+
+.map-badge-room {
+  display: grid;
+  place-items: center;
+}
+
+/* The badge's own picture and box do not cut it. */
+svg:has(.map-badge-room),
+foreignObject:has(.map-badge-room) {
+  overflow: visible;
+}
+
 .map-badge {
-  gap: 18cqh;
-  padding: 0 26cqh;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 92%);
-  color: #3a2a1d;
+  --bh: calc(var(--badge-h) / var(--badge-k, 1));
+
+  /* On the roof (Nour, 2026-11-23): raised until its centre is just under the building's top edge (--badge-edge, src/ui/label-lift.ts). */
+  translate: 0 calc(-1 * max(0px, var(--badge-edge, 0px) - 0.9 * var(--badge-h)) / var(--badge-k, 1));
+
+  inline-size: max-content;
+  block-size: var(--bh);
+  overflow: visible;
+  gap: calc(0.18 * var(--bh));
+  padding: 0 calc(0.38 * var(--bh));
+  border-radius: calc(var(--rh-radius, calc(0.32 * var(--badge-h))) / var(--badge-k, 1));
+  background: rgb(255 255 255 / 94%);
+  color: var(--wg-ink);
   font-family: var(--wg-font);
-  font-size: 46cqh;
+  font-size: calc(0.44 * var(--bh));
   font-weight: 600;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  box-shadow: 0 calc(0.06 * var(--bh)) calc(0.25 * var(--bh)) rgb(0 82 124 / 22%);
 }
 
 .map-badge::before {
   content: '';
   flex: none;
-  inline-size: 34cqh;
-  block-size: 34cqh;
+  inline-size: calc(0.34 * var(--bh));
+  block-size: calc(0.34 * var(--bh));
   border-radius: 50%;
   background: var(--badge-status, var(--wg-gray));
 }

@@ -2,7 +2,12 @@
 <!-- Location Buttons.svg (Nour, 2026-11-22): sand-city's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter7_d_2273_1263)">
 <rect x="3581.72" y="245.064" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M3666.73 297.99H3698.09V329.835H3728.95V362.905H3698.09V393.526H3666.73V362.905H3635.87V329.835H3666.73V297.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3672.79 374.621V340.941" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3678.17 298.626C3679.49 297.979 3680.94 297.643 3682.41 297.643C3683.88 297.643 3685.33 297.979 3686.65 298.626L3724.37 317.131C3724.86 317.37 3725.25 317.768 3725.48 318.259C3725.72 318.751 3725.78 319.307 3725.65 319.837C3725.53 320.367 3725.23 320.839 3724.8 321.177C3724.38 321.514 3723.85 321.698 3723.3 321.697H3641.51C3640.97 321.697 3640.44 321.513 3640.02 321.174C3639.59 320.836 3639.29 320.364 3639.17 319.834C3639.05 319.305 3639.11 318.749 3639.34 318.258C3639.57 317.767 3639.97 317.37 3640.45 317.131L3678.17 298.626Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3692.03 374.621V340.941" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3711.28 374.621V340.941" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3639.11 393.875H3725.71" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M3653.54 374.621V340.941" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
 <filter id="filter7_d_2273_1263" x="3572.3" y="235.643" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">

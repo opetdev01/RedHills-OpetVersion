@@ -1,0 +1,47 @@
+/*
+ * Motion for the panels and buttons, in the mood of the coast: the tide
+ * (Nour, 2026-11-23, chosen from three tried — tide, a glint of sun, a breeze;
+ * the trial is kept in .work/backup-motion-trial). The cards rise like a wave
+ * and settle; a press on a button spreads a ring of water, wide and in the
+ * sea's cyan (the rings themselves: src/ui/sea.ts, src/theme/red-hills.css).
+ *
+ * Nothing moves for a visitor who asked for less motion.
+ */
+
+/* The panels that open: the filter's card and the unit's card. */
+@keyframes rh-tide-in {
+  from {
+    opacity: 0;
+    translate: 0 1.6rem;
+  }
+
+  60% {
+    opacity: 1;
+    translate: 0 -0.25rem;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+:is(.unit-filters__panel, .unit-card) {
+  animation: rh-tide-in 0.85s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+}
+
+/* The press's water ring, wider and cyan. */
+.rh-ripple::before,
+.rh-ripple::after {
+  border-color: #00d9e4;
+  animation-duration: 900ms;
+}
+
+.rh-ripple::after {
+  border-width: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.unit-filters__panel, .unit-card) {
+    animation: none;
+  }
+}

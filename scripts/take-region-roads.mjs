@@ -57,7 +57,13 @@ const PLACES = [
 
 const root = path.join(import.meta.dirname, '..')
 const layers = path.join(root, 'assets', 'layers')
-const [source, pinsFile] = process.argv.slice(2)
+/*
+ * --roads-only (2026-11-23): write the roads alone. The marks are now written
+ * by scripts/take-region-pins.mjs and take-region-buttons.mjs, which keep each
+ * mark's dot; this is the way to run it once the places have their pins.
+ */
+const ROADS_ONLY = process.argv.includes('--roads-only')
+const [source, pinsFile] = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 if (!source) {
   console.error('Usage: node scripts/take-region-roads.mjs <folder of road SVGs> [<pins SVG>]')
   process.exit(1)
@@ -124,30 +130,76 @@ function points(d) {
   return out
 }
 
-// ── The marks' shape, read from what is already delivered ────────────────────
-const markModel = readFileSync(path.join(layers, 'L1.2-destinations-medical-center.svg'), 'utf8')
-const mt = groupTransform(markModel)
-const mDot = markModel.match(/<circle[^>]*>/)[0]
-const mLine = markModel.match(/<path[^>]*>/)[0]
-const mName = markModel.match(/<rect[^>]*>/)[0]
-const cx = num(mDot, 'cx'), cy = num(mDot, 'cy')
-const [l1, l2] = points(attr(mLine, 'd').replace(/Z/g, ''))
-const lineYs = points(attr(mLine, 'd').replace(/Z/g, '')).map((p) => p[1])
-// The model's name runs right: every offset below is to the right of its dot.
-const MARK = {
-  colour: attr(mDot, 'fill'),
-  dotR: num(mDot, 'r') * mt.k,
-  lineFrom: (l1[0] - cx) * mt.k,
-  lineTo: (l2[0] - cx) * mt.k,
-  lineTop: (Math.min(...lineYs) - cy) * mt.k,
-  lineBottom: (Math.max(...lineYs) - cy) * mt.k,
-  nameX: (num(mName, 'x') - cx) * mt.k,
-  nameY: (num(mName, 'y') - cy) * mt.k,
-  nameW: num(mName, 'width') * mt.k,
-  nameH: num(mName, 'height') * mt.k,
-  nameRx: num(mName, 'rx') * mt.k,
+/** How many arrows stand along a road to a place beyond the picture, besides the one at its end (Nour, 2026-11-23: "three is enough"). */
+const ARROWS = 3
+
+/** A path as a fine line of points, its curves followed (M L H V C, absolute). */
+function trace(d) {
+  const toks = d.match(/[MLCHVZ]|-?\d*\.?\d+(?:e-?\d+)?/gi)
+  const out = []
+  let cmd, x = 0, y = 0, i = 0
+  while (i < toks.length) {
+    const t = toks[i]
+    if (/[a-z]/i.test(t)) { cmd = t.toUpperCase(); i++; continue }
+    if (cmd === 'M' || cmd === 'L') { x = +toks[i]; y = +toks[i + 1]; i += 2; out.push([x, y]) }
+    else if (cmd === 'H') { x = +toks[i]; i += 1; out.push([x, y]) }
+    else if (cmd === 'V') { y = +toks[i]; i += 1; out.push([x, y]) }
+    else if (cmd === 'C') {
+      const [x1, y1, x2, y2, x3, y3] = toks.slice(i, i + 6).map(Number)
+      for (let k = 1; k <= 24; k++) {
+        const s = k / 24, u = 1 - s
+        out.push([u * u * u * x + 3 * u * u * s * x1 + 3 * u * s * s * x2 + s * s * s * x3, u * u * u * y + 3 * u * u * s * y1 + 3 * u * s * s * y2 + s * s * s * y3])
+      }
+      x = x3; y = y3; i += 6
+    } else throw new Error(`unexpected path command ${cmd}`)
+  }
+  return out
 }
-if (MARK.lineFrom <= 0) throw new Error('the model mark must run its name to the right')
+
+/** The point a given distance along a line of points (held to its ends). */
+function pointAt(line, at) {
+  let walked = 0
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]]
+    const step = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (walked + step >= at && step > 0) {
+      const t = Math.max(0, (at - walked) / step)
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    }
+    walked += step
+  }
+  return line[line.length - 1]
+}
+
+// ── The marks' shape, read from what is already delivered ────────────────────
+// (Not read with --roads-only, which writes no marks.)
+function readMarkModel() {
+  const markModel = readFileSync(path.join(layers, 'L1.2-destinations-medical-center.svg'), 'utf8')
+  const mt = groupTransform(markModel)
+  const mDot = markModel.match(/<circle[^>]*>/)[0]
+  const mLine = markModel.match(/<path[^>]*>/)[0]
+  const mName = markModel.match(/<rect[^>]*>/)[0]
+  const cx = num(mDot, 'cx'), cy = num(mDot, 'cy')
+  const [l1, l2] = points(attr(mLine, 'd').replace(/Z/g, ''))
+  const lineYs = points(attr(mLine, 'd').replace(/Z/g, '')).map((p) => p[1])
+  // The model's name runs right: every offset below is to the right of its dot.
+  const model = {
+    colour: attr(mDot, 'fill'),
+    dotR: num(mDot, 'r') * mt.k,
+    lineFrom: (l1[0] - cx) * mt.k,
+    lineTo: (l2[0] - cx) * mt.k,
+    lineTop: (Math.min(...lineYs) - cy) * mt.k,
+    lineBottom: (Math.max(...lineYs) - cy) * mt.k,
+    nameX: (num(mName, 'x') - cx) * mt.k,
+    nameY: (num(mName, 'y') - cy) * mt.k,
+    nameW: num(mName, 'width') * mt.k,
+    nameH: num(mName, 'height') * mt.k,
+    nameRx: num(mName, 'rx') * mt.k,
+  }
+  if (model.lineFrom <= 0) throw new Error('the model mark must run its name to the right')
+  return model
+}
+const MARK = ROADS_ONLY ? undefined : readMarkModel()
 
 /** The mark's box (dot, line, name start) around a point, for a name running `side`. */
 function markBox([x, y], side, room = 1) {
@@ -204,8 +256,8 @@ for (const place of PLACES) {
     .map((q) => ({ q, gap: Math.hypot(q[0] - line[0][0], q[1] - line[0][1]) }))
     .sort((a, b) => a.gap - b.gap)[0]
   const pinned = pin && pin.gap <= PIN_REACH ? pin.q : null
-  if (pinned && !fits(pinned, place.side, place.room)) throw new Error(`${place.id}: its pin leaves no room for its name on the picture`)
-  const at = pinned ?? fitOnPicture(line, place.side, place.room)
+  if (pinned && !ROADS_ONLY && !fits(pinned, place.side, place.room)) throw new Error(`${place.id}: its pin leaves no room for its name on the picture`)
+  const at = pinned ?? (ROADS_ONLY ? line[0] : fitOnPicture(line, place.side, place.room))
   if (pinned) console.log(`  ${place.id}: on its pin, ${f(pin.gap)} px from its road's drawn end; the road runs on to it`)
   else if (at[0] !== line[0][0] || at[1] !== line[0][1]) {
     console.log(`  ${place.id}: its road runs off the picture's edge; the mark sits where it first fits, ${f(Math.hypot(at[0] - line[0][0], at[1] - line[0][1]))} px back along the road`)
@@ -214,15 +266,35 @@ for (const place of PLACES) {
   // The road: Nour's line and dot as she drew them, scaled onto the picture.
   let arrow = ''
   if (place.beyond) {
-    // Pointing from the road's last turn to its end, as long and wide as four of its widths.
+    // An arrowhead in the road's own look, its tip at `tip`, pointing along (ux, uy): four of its widths long.
+    const w = num(p, 'stroke-width'), L = w * 4, half = w * 2.2
+    const arrowhead = (tip, ux, uy) => {
+      const back = [tip[0] - ux * L, tip[1] - uy * L]
+      const a = [back[0] - uy * half, back[1] + ux * half], b = [back[0] + uy * half, back[1] - ux * half]
+      return `
+<path d="M${f(tip[0])} ${f(tip[1])}L${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}Z" fill="${attr(p, 'stroke')}" stroke="${attr(p, 'stroke')}" stroke-width="${f(w / 2)}" stroke-linejoin="round"/>`
+    }
+    // At the end: pointing from the road's last turn to its end.
     const [tip, from] = [far, (far === first ? pts[1] : pts[pts.length - 2])]
     const len = Math.hypot(tip[0] - from[0], tip[1] - from[1])
-    const ux = (tip[0] - from[0]) / len, uy = (tip[1] - from[1]) / len
-    const w = num(p, 'stroke-width'), L = w * 4, half = w * 2.2
-    const back = [tip[0] - ux * L, tip[1] - uy * L]
-    const a = [back[0] - uy * half, back[1] + ux * half], b = [back[0] + uy * half, back[1] - ux * half]
-    arrow = `
-<path d="M${f(tip[0])} ${f(tip[1])}L${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}Z" fill="${attr(p, 'stroke')}" stroke="${attr(p, 'stroke')}" stroke-width="${f(w / 2)}" stroke-linejoin="round"/>`
+    arrow = arrowhead(tip, (tip[0] - from[0]) / len, (tip[1] - from[1]) / len)
+    /*
+     * And along the way (Nour, 2026-11-23: "arrows along the airport's road, not
+     * one"; then "three is enough"): ARROWS arrowheads, spread evenly along
+     * the road from the site out, each pointing the way the road runs there,
+     * towards the place.
+     */
+    const way = trace(d)
+    const out = dist(way[0]) > dist(way[way.length - 1]) ? [...way].reverse() : way
+    let total = 0
+    for (let i = 1; i < out.length; i++) total += Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1])
+    for (let n = 1; n <= ARROWS; n++) {
+      const along = (total * n) / (ARROWS + 1)
+      // The way the road runs here, read over an arrow's length so a bend does not twist it.
+      const ahead = pointAt(out, along + L / 2), behind = pointAt(out, along - L / 2)
+      const l = Math.hypot(ahead[0] - behind[0], ahead[1] - behind[1])
+      arrow += arrowhead(ahead, (ahead[0] - behind[0]) / l, (ahead[1] - behind[1]) / l)
+    }
   }
   // A pinned place's road runs on, straight, from its drawn end to the pin's dot.
   let roadTag = p
@@ -243,6 +315,10 @@ ${c}
   LOOK ??= {
     stroke: attr(p, 'stroke'), width: num(p, 'stroke-width'),
     dotR: num(c, 'r'), dotFill: attr(c, 'fill'), dotStroke: attr(c, 'stroke'), dotStrokeWidth: num(c, 'stroke-width'),
+  }
+  if (ROADS_ONLY) {
+    console.log(`${place.id.padEnd(22)} road taken`)
+    continue
   }
   if (place.mark === false && !pinned) {
     console.log(`${place.id.padEnd(22)} road taken (mark kept)`)

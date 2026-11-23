@@ -1,5 +1,5 @@
 import { compose as composeProject, asProjectData } from 'map-engine/core'
-import type { AssetManifest, Building, BuildingGroup, Composition, Frames, LayerAssets, UiKit } from 'map-engine/core'
+import type { AssetManifest, Building, BuildingGroup, ClipAssets, Composition, Frames, LayerAssets, UiKit } from 'map-engine/core'
 import { redHillsMap } from '@project/index.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { Ladder } from './ui/Ladder.tsx'
@@ -7,10 +7,11 @@ import { ViewControls } from './ui/ViewControls.tsx'
 import { UnitCard } from './ui/UnitCard.tsx'
 import { UnitFilters } from './ui/UnitFilters.tsx'
 import { ZoomButtons } from './ui/ZoomButtons.tsx'
-import { PlaceTrips } from './ui/PlaceTrips.tsx'
+import { PlaceShell } from './ui/PlaceShell.tsx'
 import './ui/PlaceMarks.css'
 import './ui/place-pins.css'
 import './ui/place-buttons.css'
+import './ui/site-logo.css'
 import './ui/SiteLogo.css'
 
 /**
@@ -49,9 +50,12 @@ export const project = asProjectData({
   ...redHillsMap,
   frames: redHillsMap.frames as Frames,
   assets: redHillsMap.assets as AssetManifest,
+  /* A JSON import widens a backwards film's `backwards: true` to `boolean`; npm run clips validated it. */
+  clipAssets: redHillsMap.clipAssets as ClipAssets,
   layerAssets,
-  buildings: redHillsMap.buildings as readonly Building[],
-  buildingGroups: redHillsMap.buildingGroups as readonly BuildingGroup[],
+  /* No buildings on the masterplan until its new outlines are traced (project/index.ts). */
+  buildings: [] as readonly Building[],
+  buildingGroups: [] as readonly BuildingGroup[],
   presentation: { ...redHillsMap.presentation, revealOrigins },
 })
 
@@ -61,9 +65,10 @@ export type { Composition }
 /**
  * The engine's product-name corner is left empty (2026-11-19): the ladder's
  * first rung already wears the name. It is always on the page, so it carries
- * every place card's drive instead (src/ui/PlaceTrips.tsx).
+ * every place card's drive instead (src/ui/PlaceTrips.tsx), and the airport's
+ * card, held still on the screen (src/ui/AirportCard.tsx).
  */
-const NoProductName = PlaceTrips
+const NoProductName = PlaceShell
 
 const redHillsUi: Partial<UiKit> = {
   Ladder,

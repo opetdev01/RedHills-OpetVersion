@@ -1,11 +1,13 @@
-<svg width="226.251" height="226.251" viewBox="8463.3 4358.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="8432.3 4340.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): new-marina's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter3_d_2273_1263)">
-<rect x="8472.72" y="4368.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M8557.73 4420.99H8589.09V4452.84H8619.95V4485.91H8589.09V4516.53H8557.73V4485.91H8526.87V4452.84H8557.73V4420.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="8441.72" y="4350.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M8532.25 4399.96V4476.16" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8517.01 4501.56C8511.63 4501.56 8506.46 4499.41 8502.65 4495.6C8498.84 4491.79 8496.7 4486.63 8496.7 4481.24C8496.7 4479.89 8497.23 4478.6 8498.18 4477.65C8499.14 4476.69 8500.43 4476.16 8501.78 4476.16H8583.05C8584.39 4476.16 8585.69 4476.69 8586.64 4477.65C8587.59 4478.6 8588.13 4479.89 8588.13 4481.24C8588.13 4486.63 8585.99 4491.79 8582.18 4495.6C8578.37 4499.41 8573.2 4501.56 8567.81 4501.56H8517.01Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8527.98 4402.3C8528.38 4401.67 8528.92 4401.14 8529.54 4400.75C8530.17 4400.35 8530.88 4400.1 8531.62 4400C8532.35 4399.91 8533.1 4399.98 8533.81 4400.21C8534.51 4400.43 8535.16 4400.81 8535.71 4401.32L8586.39 4446.93C8587.16 4447.61 8587.72 4448.51 8587.97 4449.51C8588.22 4450.51 8588.16 4451.57 8587.8 4452.54C8587.44 4453.51 8586.79 4454.34 8585.94 4454.93C8585.09 4455.52 8584.08 4455.83 8583.05 4455.83H8501.78C8500.85 4455.83 8499.94 4455.58 8499.15 4455.1C8498.36 4454.62 8497.71 4453.94 8497.28 4453.12C8496.85 4452.3 8496.65 4451.38 8496.7 4450.45C8496.76 4449.53 8497.07 4448.64 8497.59 4447.87L8527.98 4402.3Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter3_d_2273_1263" x="8463.3" y="4358.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter3_d_2273_1263" x="8432.3" y="4340.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

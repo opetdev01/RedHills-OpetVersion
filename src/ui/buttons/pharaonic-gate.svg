@@ -1,11 +1,16 @@
-<svg width="226.251" height="226.251" viewBox="7533.3 3132.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="5996.3 3265.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): pharaonic-gate's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter6_d_2273_1263)">
-<rect x="7542.72" y="3142.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M7627.73 3194.99H7659.09V3226.84H7689.95V3259.91H7659.09V3290.53H7627.73V3259.91H7596.87V3226.84H7627.73V3194.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="6005.72" y="3275.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M6096.79 3404.62V3370.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6102.17 3328.63C6103.49 3327.98 6104.94 3327.64 6106.41 3327.64C6107.88 3327.64 6109.33 3327.98 6110.65 3328.63L6148.37 3347.13C6148.86 3347.37 6149.25 3347.77 6149.48 3348.26C6149.72 3348.75 6149.78 3349.31 6149.65 3349.84C6149.53 3350.37 6149.23 3350.84 6148.8 3351.18C6148.38 3351.51 6147.85 3351.7 6147.3 3351.7H6065.51C6064.97 3351.7 6064.44 3351.51 6064.02 3351.17C6063.59 3350.84 6063.29 3350.36 6063.17 3349.83C6063.05 3349.3 6063.11 3348.75 6063.34 3348.26C6063.57 3347.77 6063.97 3347.37 6064.45 3347.13L6102.17 3328.63Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6116.03 3404.62V3370.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6135.28 3404.62V3370.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6063.11 3423.88H6149.71" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6077.54 3404.62V3370.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter6_d_2273_1263" x="7533.3" y="3132.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter6_d_2273_1263" x="5996.3" y="3265.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

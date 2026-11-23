@@ -1,13 +1,13 @@
-<svg width="226.251" height="226.251" viewBox="6086.3 5383.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="7728.3 5295.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): kite-camp's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter1_d_2273_1263)">
-<rect x="6095.72" y="5393.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M6152.2 5493.75C6159.57 5499.65 6166.94 5499.65 6174.31 5493.75C6181.68 5487.86 6189.04 5487.86 6196.41 5493.75C6203.78 5499.65 6211.15 5499.65 6218.52 5493.75C6225.88 5487.86 6233.25 5487.86 6240.62 5493.75" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6152.2 5524.7C6159.57 5530.6 6166.94 5530.6 6174.31 5524.7C6181.68 5518.81 6189.04 5518.81 6196.41 5524.7C6203.78 5530.6 6211.15 5530.6 6218.52 5524.7C6225.88 5518.81 6233.25 5518.81 6240.62 5524.7" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6152.2 5462.81C6159.57 5468.71 6166.94 5468.71 6174.31 5462.81C6181.68 5456.92 6189.04 5456.92 6196.41 5462.81C6203.78 5468.71 6211.15 5468.71 6218.52 5462.81C6225.88 5456.92 6233.25 5456.92 6240.62 5462.81" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="7737.72" y="5305.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M7794.2 5405.75C7801.57 5411.65 7808.94 5411.65 7816.31 5405.75C7823.68 5399.86 7831.04 5399.86 7838.41 5405.75C7845.78 5411.65 7853.15 5411.65 7860.52 5405.75C7867.88 5399.86 7875.25 5399.86 7882.62 5405.75" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7794.2 5436.7C7801.57 5442.6 7808.94 5442.6 7816.31 5436.7C7823.68 5430.81 7831.04 5430.81 7838.41 5436.7C7845.78 5442.6 7853.15 5442.6 7860.52 5436.7C7867.88 5430.81 7875.25 5430.81 7882.62 5436.7" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M7794.2 5374.81C7801.57 5380.71 7808.94 5380.71 7816.31 5374.81C7823.68 5368.92 7831.04 5368.92 7838.41 5374.81C7845.78 5380.71 7853.15 5380.71 7860.52 5374.81C7867.88 5368.92 7875.25 5368.92 7882.62 5374.81" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter1_d_2273_1263" x="6086.3" y="5383.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter1_d_2273_1263" x="7728.3" y="5295.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

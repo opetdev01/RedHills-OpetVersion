@@ -1,23 +1,28 @@
 /*
- * The unit card (2026-11-19): a first design in the map's own materials —
- * the cream glass of the ladder and the controls, the brown ink, the blue
- * accent — for Noura to rework. Bottom left on a wide screen; along the
- * bottom on a phone, above the view switch.
+ * The unit card, in the reference's look (Nour, 2026-11-23): a white card with
+ * generous corners and a soft shadow, bottom right beside the map's buttons.
+ * The building's picture across the top (a placeholder for now), the close
+ * cross a white disc on its corner; the name and the status in its colour; the code, area and type in three columns on a
+ * pale panel, each named; then Discover it — deep blue, white words, an arrow —
+ * and the floors and the tour, each a white capsule with its glyph. On a phone
+ * it runs along the bottom, above the view switch.
  */
 
 .unit-card {
   position: absolute;
-  inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-inline-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-inline, 0px));
   inset-block-end: calc(var(--wg-edge) + var(--map-safe-bottom, 0px));
   z-index: 11;
 
   box-sizing: border-box;
-  inline-size: min(calc(560 * var(--wg-u) + 120px), calc(100vw - 2 * var(--wg-edge)));
-  padding: calc(28 * var(--wg-u) + 6px);
+  inline-size: min(calc(330 * var(--wg-u) + 130px), calc(100vw - 2 * var(--wg-edge)));
+  --unit-card-pad: calc(14 * var(--wg-u) + 6px);
+
+  padding: var(--unit-card-pad);
 
   font-family: var(--wg-font);
-  color: var(--wg-text);
-  background: var(--wg-material);
+  color: var(--wg-ink);
+  background: #ffffff;
   border-radius: var(--wg-radius-group);
   box-shadow: var(--wg-shadow);
   animation: wg-fade var(--wg-medium) var(--wg-ease);
@@ -25,32 +30,59 @@
 
 .unit-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--wg-gap);
+  gap: 0.6em;
+}
+
+/* The building's picture, across the top, its corners a little less round than the card's. */
+.unit-card__picture {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  margin: 0 0 calc(12 * var(--wg-u) + 4px);
+  object-fit: cover;
+  border-radius: calc(var(--wg-radius-group) * 0.7);
+}
+
+/* The name's line and the figures stand in the head's own rows: the figures take a whole row. */
+.unit-card__words {
+  display: contents;
+}
+
+.unit-card__title {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
 }
 
 .unit-card__name {
-  flex: 1;
+  min-inline-size: 0;
   margin: 0;
+  overflow: hidden;
   font-size: var(--wg-type-title);
   font-weight: 600;
   line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .unit-card__status {
+  flex: none;
   padding: 0.3em 0.9em;
   font-size: var(--wg-type-micro);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-radius: var(--wg-radius-pill);
+  border-radius: 999px;
   color: var(--status-ink);
   background: var(--status-fill);
 }
 
 .unit-card__status[data-status='available'] {
   --status-ink: #1d6b3a;
-  --status-fill: #dcefe2;
+  --status-fill: #d9f2e1;
 }
 
 .unit-card__status[data-status='reserved'] {
@@ -63,23 +95,32 @@
   --status-fill: #f3dcd8;
 }
 
+.unit-card__status[data-status='blocked'] {
+  --status-ink: #44525c;
+  --status-fill: #e4e9ec;
+}
+
+/* The close cross, a white disc on the picture's corner. */
 .unit-card__close {
+  position: absolute;
+  inset-block-start: calc(var(--unit-card-pad) + 10 * var(--wg-u) + 4px);
+  inset-inline-end: calc(var(--unit-card-pad) + 10 * var(--wg-u) + 4px);
   display: grid;
   place-items: center;
-  inline-size: var(--wg-control);
-  block-size: var(--wg-control);
-  margin: calc(-8 * var(--wg-u)) calc(-12 * var(--wg-u)) calc(-8 * var(--wg-u)) 0;
+  inline-size: calc(var(--wg-control) * 0.8);
+  block-size: calc(var(--wg-control) * 0.8);
   padding: 0;
   cursor: pointer;
   color: var(--wg-ink);
-  background: transparent;
+  background: #ffffff;
   border: none;
   border-radius: 50%;
+  box-shadow: var(--wg-shadow-soft);
   transition: background-color var(--wg-fast) var(--wg-ease);
 }
 
 .unit-card__close:hover {
-  background: var(--wg-fill);
+  background: #f3f7f9;
 }
 
 .unit-card__close:focus-visible {
@@ -87,30 +128,40 @@
 }
 
 .unit-card__close svg {
-  inline-size: 55%;
-  block-size: 55%;
+  inline-size: 60%;
+  block-size: 60%;
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.6;
   stroke-linecap: round;
 }
 
+/*
+ * The figures: three named columns on a pale panel, thin lines between, the
+ * card's whole width.
+ */
 .unit-card__rows {
+  flex: 0 0 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--wg-gap);
-  margin: calc(24 * var(--wg-u) + 4px) 0 0;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: calc(10 * var(--wg-u)) 0 0;
+  padding: calc(10 * var(--wg-u) + 3px) 0;
+  background: #f3f7f9;
+  border-radius: calc(var(--wg-radius-group) * 0.6);
 }
 
 .unit-card__row {
-  padding: calc(16 * var(--wg-u) + 4px) calc(18 * var(--wg-u) + 4px);
-  background: var(--wg-fill);
-  border-radius: var(--wg-radius-control);
+  padding-inline: calc(18 * var(--wg-u) + 4px);
+}
+
+.unit-card__row + .unit-card__row {
+  border-inline-start: 1px solid var(--wg-hairline-strong);
 }
 
 .unit-card__row dt {
   font-size: var(--wg-type-micro);
-  color: var(--wg-dark-gray);
+  color: var(--wg-text-2);
 }
 
 .unit-card__row dd {
@@ -119,49 +170,42 @@
   font-weight: 600;
 }
 
-/* A phone: across the bottom, above the view switch. */
-:where([data-map-narrow]) .unit-card {
-  inset-inline: var(--wg-edge);
-  inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
-  inline-size: auto;
-}
-
 /*
- * The three ways into the unit (2026-11-23), after the design sent: a deep
- * blue pill to discover it, then two pale outlined pills with their glyphs.
+ * The three ways into the unit (2026-11-23): Discover it first, filled deep
+ * blue with white words and an arrow; then the floors and the tour, each a
+ * white capsule with its glyph, one under another.
  */
 .unit-card__actions {
   display: grid;
   gap: calc(var(--wg-gap) * 0.6);
-  margin: calc(20 * var(--wg-u) + 4px) 0 0;
+  margin: calc(14 * var(--wg-u) + 4px) 0 0;
 }
 
 .unit-card__action {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6em;
-  min-block-size: max(40px, calc(64 * var(--wg-u)));
+  gap: 0.55em;
+  min-block-size: max(34px, calc(54 * var(--wg-u)));
   padding: 0 1.2em;
   cursor: pointer;
 
   font: inherit;
   font-size: var(--wg-type-secondary);
-  font-weight: 600;
-  color: #1c2e5a;
-  background: rgb(255 255 255 / 45%);
-  border: 1px solid rgb(28 46 90 / 22%);
-  border-radius: var(--wg-radius-pill);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--wg-ink);
+  background: #ffffff;
+  border: 1px solid var(--wg-hairline-strong);
+  border-radius: 999px;
   transition:
     background-color var(--wg-fast) var(--wg-ease),
-    border-color var(--wg-fast) var(--wg-ease),
     filter var(--wg-fast) var(--wg-ease);
 }
 
 .unit-card__action:hover {
-  background: rgb(255 255 255 / 75%);
-  border-color: rgb(28 46 90 / 40%);
+  background: var(--wg-material-hover);
 }
 
 .unit-card__action:focus-visible {
@@ -170,8 +214,9 @@
 }
 
 .unit-card__action svg {
-  inline-size: 1.25em;
-  block-size: 1.25em;
+  flex: none;
+  inline-size: 1.3em;
+  block-size: 1.3em;
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.8;
@@ -181,19 +226,57 @@
 
 .unit-card__action--primary {
   font-size: var(--wg-type-body);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(180deg, #1f4da0 0%, #0f2f6e 100%);
-  border-color: #0d2a63;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 25%),
-    0 3px 10px rgb(15 47 110 / 30%);
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--rh-navy, #00537c);
+  border-color: var(--rh-navy, #00537c);
 }
 
 .unit-card__action--primary:hover {
-  background: linear-gradient(180deg, #1f4da0 0%, #0f2f6e 100%);
-  border-color: #0d2a63;
-  filter: brightness(1.12);
+  background: var(--rh-navy, #00537c);
+  filter: brightness(1.15);
+}
+
+/* Its arrow, at the end, pointing the way the line is read (on a touch screen the engine makes a button's ::after its tap area; this one is the arrow, the button tall enough already). */
+.unit-card__action--primary::after {
+  content: '';
+  position: absolute;
+  inset: 50% 1.2em auto auto;
+  inset-inline: auto 1.2em;
+  translate: 0 -50%;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.unit-card__action--primary:dir(rtl)::after {
+  scale: -1 1;
+}
+
+/* A phone: along the bottom, above the view switch; the floors and the tour side by side, under Discover it. */
+@media (max-width: 40rem) {
+  .unit-card {
+    inset-inline: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+    inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
+    inline-size: auto;
+  }
+
+  /* A shorter picture, so the card leaves more of the map in view (Nour, 2026-11-23). */
+  .unit-card__picture {
+    aspect-ratio: 5 / 2;
+  }
+
+  .unit-card__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* The phone keeps its buttons as they were when the card shrank on a wide screen. */
+  .unit-card__action {
+    min-block-size: 38px;
+  }
+
+  .unit-card__action--primary {
+    grid-column: 1 / -1;
+  }
 }

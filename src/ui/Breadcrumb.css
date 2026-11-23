@@ -116,10 +116,11 @@
   }
 }
 
+/* Where the visitor is: white, ringed in the cards' orange (direction A, 2026-11-23). */
 .breadcrumb__rung[aria-current='true'] {
   background: var(--wg-raised);
-  box-shadow: var(--wg-shadow-raised);
-  color: var(--wg-accent);
+  box-shadow: var(--wg-shadow-accent);
+  color: var(--wg-ink);
   font-weight: 700;
 }
 

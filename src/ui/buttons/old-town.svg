@@ -1,11 +1,12 @@
-<svg width="226.251" height="226.251" viewBox="8120.3 3712.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="8138.3 3778.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): old-town's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter4_d_2273_1263)">
-<rect x="8129.72" y="3722.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M8214.73 3774.99H8246.09V3806.84H8276.95V3839.91H8246.09V3870.53H8214.73V3839.91H8183.87V3806.84H8214.73V3774.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="8147.72" y="3788.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M8200.64 3922.68C8200.33 3924.08 8200.33 3925.54 8200.66 3926.94C8200.98 3928.34 8201.62 3929.65 8202.52 3930.77C8203.42 3931.89 8204.56 3932.8 8205.86 3933.42C8207.15 3934.04 8208.57 3934.36 8210.01 3934.36H8286.81C8288.25 3934.36 8289.67 3934.04 8290.97 3933.42C8292.26 3932.8 8293.4 3931.89 8294.3 3930.77C8295.2 3929.65 8295.84 3928.34 8296.16 3926.94C8296.49 3925.54 8296.5 3924.08 8296.18 3922.68L8286.58 3879.48C8286.11 3877.34 8284.92 3875.44 8283.22 3874.07C8281.52 3872.7 8279.4 3871.96 8277.21 3871.96H8219.61C8217.43 3871.96 8215.31 3872.7 8213.6 3874.07C8211.9 3875.44 8210.71 3877.34 8210.24 3879.48L8200.64 3922.68Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8229.21 3886.36V3862.35C8229.21 3857.26 8231.23 3852.38 8234.83 3848.78C8238.43 3845.18 8243.32 3843.15 8248.41 3843.15C8253.5 3843.15 8258.39 3845.18 8261.99 3848.78C8265.59 3852.38 8267.61 3857.26 8267.61 3862.35V3886.36" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter4_d_2273_1263" x="8120.3" y="3712.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter4_d_2273_1263" x="8138.3" y="3778.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

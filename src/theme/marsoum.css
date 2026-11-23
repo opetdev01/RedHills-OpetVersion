@@ -112,57 +112,65 @@
    */
   --wg-u: clamp(0.5px, min(calc(0.36px + 0.0125vw), calc(0.25px + 0.04vh)), 0.75px);
 
-  /* ---- Palette: Red Hills (Nour, 2026-11-09), direction B "sun and sea, solid". ---- */
+  /*
+   * ---- Palette: Red Hills, direction A (Nour, 2026-11-23): the place cards' look
+   * (assets/pins/Location Buttons.svg) on every page — white, navy words and
+   * line icons, cream circles, the thin orange line; what is chosen stays white,
+   * ringed in the orange. Before: direction B "sun and sea, solid" (2026-11-09).
+   */
   --rh-brown: #634129;
   --rh-taupe: #b8967e;
   --rh-sand: #edd5c4;
   --rh-cream: #fbf4ef;
   --wg-light-gray: #f2f2f2;
   --wg-gray: #a6a6a6;
-  --wg-dark-gray: #7a5a44;
-  --wg-dark-blue: #634129;
-  --wg-blue: #037caf;
+  --wg-dark-gray: rgb(0 82 124 / 72%);
+  --wg-dark-blue: #00527c;
+  --wg-blue: #00527c;
   --wg-light-blue: #dcecf3;
 
   --wg-ink: var(--wg-dark-blue);
-  --wg-text-2: rgb(99 65 41 / 72%);
-  --wg-text-3: rgb(99 65 41 / 52%);
-  --wg-hairline: rgb(99 65 41 / 10%);
-  --wg-hairline-strong: rgb(99 65 41 / 18%);
-  --wg-fill: rgb(99 65 41 / 5%);
-  --wg-fill-2: rgb(99 65 41 / 9%);
-  /* A chosen row or segment: the light blue, made a touch paler to sit on glass. */
-  --wg-chosen: #e6f2f7;
+  --wg-text-2: rgb(0 82 124 / 72%);
+  --wg-text-3: rgb(0 82 124 / 52%);
+  --wg-hairline: rgb(0 82 124 / 10%);
+  --wg-hairline-strong: rgb(0 82 124 / 18%);
+  --wg-fill: rgb(0 82 124 / 5%);
+  --wg-fill-2: rgb(0 82 124 / 9%);
+  /* A chosen row: the cards' cream. */
+  --wg-chosen: #fbf4ef;
 
-  --wg-accent: var(--wg-blue);
-  --wg-on-accent: #ffffff;
-  /* Barely a gradient: the blue catching the light, as printed ink does. */
-  --wg-accent-gradient: #037caf;
+  /* The cards' orange: the thin line, and the ring round what is chosen. */
+  --wg-accent: #e96100;
+  /* What is chosen, or pressed first, stays white with navy words (--wg-shadow-accent rings it). */
+  --wg-on-accent: #00527c;
+  --wg-accent-gradient: #ffffff;
   /* The accent as numbers, for tints written as rgb() elsewhere. */
-  --wg-accent-rgb: 3 124 175;
+  --wg-accent-rgb: 233 97 0;
 
   /* ---- Materials: frosted white glass over the map. ---- */
-  --wg-material: #fbf4ef;
-  --wg-material-thick: #fbf4ef;
-  --wg-material-hover: #ffffff;
-  --wg-material-solid: #fbf4ef;
+  --wg-material: #ffffff;
+  --wg-material-thick: #ffffff;
+  --wg-material-hover: #fbf4ef;
+  --wg-material-solid: #ffffff;
   --wg-blur: none;
 
   /* ---- Depth. ---- */
   /* Solid, sunlit: a warm soft lift, no hard edge. */
   --wg-shadow:
-    0 0 0 1px rgb(99 65 41 / 5%),
-    0 calc(10 * var(--wg-u)) calc(28 * var(--wg-u)) rgb(99 65 41 / 14%);
+    0 calc(3 * var(--wg-u)) calc(14 * var(--wg-u)) rgb(0 82 124 / 14%);
   --wg-shadow-soft:
-    0 0 0 1px rgb(99 65 41 / 6%),
-    0 calc(2 * var(--wg-u)) calc(10 * var(--wg-u)) rgb(99 65 41 / 10%);
-  --wg-shadow-accent: 0 calc(4 * var(--wg-u)) calc(12 * var(--wg-u)) rgb(3 124 175 / 22%);
+    0 calc(2 * var(--wg-u)) calc(8 * var(--wg-u)) rgb(0 82 124 / 10%);
+  /* The orange ring round what is chosen, as round her chosen card. */
+  --wg-shadow-accent: inset 0 0 0 max(1.5px, calc(3 * var(--wg-u))) #e96100;
 
   /* ---- Corners: sheet, grouped list, control, capsule. ---- */
-  --wg-radius-sheet: max(20px, calc(40 * var(--wg-u)));
-  --wg-radius-group: max(14px, calc(28 * var(--wg-u)));
-  --wg-radius-control: max(10px, calc(20 * var(--wg-u)));
-  --wg-radius-pill: 999px;
+  /* Her card's corners: --btn-radius of its height (src/ui/place-buttons.css), for a panel of a card's height, a control, or a part inside one. */
+  --wg-radius-sheet: calc(var(--btn-radius) * var(--place-card-h));
+  --wg-radius-group: calc(var(--btn-radius) * var(--place-card-h));
+  /* Buttons rounder than her card (Nour, 2026-11-23: "a bigger radius for the buttons", then "rounder"): --rh-button-round times its corner. */
+  --rh-button-round: 2.4;
+  --wg-radius-control: calc(var(--btn-radius) * var(--wg-control) * 0.75 * var(--rh-button-round));
+  --wg-radius-pill: calc(var(--btn-radius) * var(--wg-control) * var(--rh-button-round));
 
   /* ---- Type: Poppins, with Cairo for Arabic. ---- */
   --wg-font: 'Poppins', 'Cairo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -177,22 +185,19 @@
   --wg-fast: 140ms;
   --wg-medium: 220ms;
 
-  --wg-focus: 2px solid var(--wg-blue);
+  --wg-focus: 2px solid #00527c;
 
   /*
    * Brought from the design branch's tokens.css (design/marsoum-light-glass,
    * 2026-10-28) for the search bar, map controls, breadcrumb, day/night and
    * View Masterplan features taken from it.
    */
-  --wg-accent-tint: rgb(220 236 243 / 45%);
-  --wg-navy: var(--wg-accent);
+  --wg-accent-tint: rgb(251 244 239 / 70%);
+  --wg-navy: #00527c;
   --wg-navy-tint: var(--wg-accent-tint);
-  --wg-text: #634129;
-  --wg-raised: #fbf4ef;
-  --wg-shadow-raised:
-    0 0 0 1px rgb(99 65 41 / 6%),
-    0 1px 2px rgb(99 65 41 / 10%),
-    0 calc(4 * var(--wg-u)) calc(12 * var(--wg-u)) rgb(99 65 41 / 10%);
+  --wg-text: #00527c;
+  --wg-raised: #ffffff;
+  --wg-shadow-raised: 0 calc(2 * var(--wg-u)) calc(10 * var(--wg-u)) rgb(0 82 124 / 12%);
   --wg-control: max(34px, calc(72 * var(--wg-u)));
   --wg-control-lg: max(42px, calc(88 * var(--wg-u)));
   --wg-row: max(34px, calc(72 * var(--wg-u)));
@@ -223,19 +228,19 @@
   }
 }
 
-/* The Start button's soft light-blue glow, breathing. */
+/* The Start button's soft white glow, breathing (direction A, 2026-11-23). */
 @keyframes wg-start-glow {
   0%,
   100% {
     box-shadow:
-      0 calc(10 * var(--wg-u)) calc(30 * var(--wg-u)) rgb(99 65 41 / 35%),
-      0 0 0 0 rgb(220 236 243 / 0%);
+      0 calc(6 * var(--wg-u)) calc(24 * var(--wg-u)) rgb(0 40 70 / 30%),
+      0 0 0 0 rgb(255 255 255 / 0%);
   }
 
   50% {
     box-shadow:
-      0 calc(10 * var(--wg-u)) calc(30 * var(--wg-u)) rgb(99 65 41 / 35%),
-      0 0 0 calc(10 * var(--wg-u)) rgb(220 236 243 / 35%);
+      0 calc(6 * var(--wg-u)) calc(24 * var(--wg-u)) rgb(0 40 70 / 30%),
+      0 0 0 calc(10 * var(--wg-u)) rgb(255 255 255 / 35%);
   }
 }
 

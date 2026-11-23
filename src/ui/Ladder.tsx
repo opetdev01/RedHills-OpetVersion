@@ -1,29 +1,22 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import type { AltitudeLadderProps } from 'map-engine/core'
+import logo from '../../assets/intro/intro-logo.webp'
 import { publishLabel } from './words.ts'
 import { publishAltitude } from './zoom-steps.ts'
 import './Breadcrumb.css'
 
 /**
- * The altitude ladder as the UI team drew it (ported from their Red Hills copy,
- * 2026-11-15): one capsule at the top left, a path of rungs — the first wearing
- * the project's name — with the one you are on raised.
- *
- * Only the path to where you are is shown: a rung you have not reached is not
- * on it. The West Gate parts of their breadcrumb (building, 360° and 3D steps,
- * the search slot) are left out until Red Hills has those pages.
+ * The altitude ladder, top left, as Nour's picture (2026-11-23): the Red
+ * Hills logo, in deep blue, which takes the visitor back to the start; a thin
+ * line; then one white capsule holding every page side by side — Location
+ * (the region) and Masterplan — the one you are on filled deep blue. Every
+ * page is always there, so the masterplan can be reached from the region too.
  */
 
-/** The project's name, which the first rung shows in place of its own label. */
+/** The project's name, which the logo carries for a screen reader. */
 const APP_NAME_KEY = 'app.shell.name'
-
-function Chevron() {
-  return (
-    <svg className="breadcrumb__chevron" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M6 3.5 10.5 8 6 12.5" />
-    </svg>
-  )
-}
+/** The first page's name in the bar. */
+const FIRST_RUNG_KEY = 'ladder.rung.location'
 
 export function Ladder({ ladder, current, phase, label, onGoTo, title }: AltitudeLadderProps) {
   // The zoom steps (`zoom-steps.ts`) apply on some altitudes only, and this slot is the one told which is showing.
@@ -33,25 +26,28 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title }: Altitud
 
   if (ladder.length === 0) return null
 
-  const reached = ladder.slice(0, ladder.findIndex((rung) => rung.id === current) + 1)
-
   return (
-    <div className="breadcrumb-bar" data-map-cover="">
+    <div className="breadcrumb-bar" data-map-cover="" data-altitude={current}>
+      {/* Home: the page as it opens, with the intro, in the language chosen. */}
+      <a className="breadcrumb-bar__logo" href={`${location.pathname}${location.search}`} aria-label={label(APP_NAME_KEY)}>
+        <img src={logo} alt="" />
+        <span className="breadcrumb-bar__logo-ink" style={{ '--logo': `url("${logo}")` } as CSSProperties} aria-hidden="true" />
+      </a>
+      <span className="breadcrumb-bar__divider" aria-hidden="true" />
       <nav className="breadcrumb" aria-label={title} data-phase={phase}>
         <ol>
-          {reached.map((rung, index) => {
+          {ladder.map((rung, index) => {
             const isCurrent = rung.id === current
 
             return (
               <li key={rung.id}>
-                {index > 0 ? <Chevron /> : null}
                 <button
                   type="button"
                   className="breadcrumb__rung"
                   aria-current={isCurrent ? 'true' : undefined}
                   onClick={isCurrent ? undefined : () => onGoTo(rung.id)}
                 >
-                  {index === 0 ? label(APP_NAME_KEY) : label(rung.labelKey)}
+                  {index === 0 ? label(FIRST_RUNG_KEY) : label(rung.labelKey)}
                 </button>
               </li>
             )

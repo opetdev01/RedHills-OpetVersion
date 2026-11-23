@@ -2,7 +2,7 @@
 <!-- the place (sahl-hasheesh-medical): its pin's dot in Location Pins.svg -->
 <circle cx="7773.32" cy="6184.4" r="17.36" fill="#1B87B5"/>
 <!-- her connector from the place to its card (measured as the mark's pin) -->
-<path d="M7844.247 5849.38H8141.3072V6030.7479H7844.247Z" fill="#1B87B5"/>
+<path d="M7831.7179 6045.5869H8179.4647V6171.8285H7831.7179Z" fill="#1B87B5"/>
 <!-- its card, where Location Buttons.svg draws it (it keeps its left edge); the map fits its width to the words -->
-<rect x="8102.4598" y="5685.6209" width="1525.3983" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<rect x="8129.458" y="6020.5986" width="1525.3983" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

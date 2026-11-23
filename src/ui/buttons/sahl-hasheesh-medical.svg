@@ -1,11 +1,11 @@
-<svg width="226.251" height="226.251" viewBox="8136.3 5714.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="8163.3 6049.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): sahl-hasheesh-medical's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter0_d_2273_1263)">
-<rect x="8145.72" y="5724.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M8230.73 5776.99H8262.09V5808.84H8292.95V5841.91H8262.09V5872.53H8230.73V5841.91H8199.87V5808.84H8230.73V5776.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="8172.72" y="6059.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M8257.73 6111.99H8289.09V6143.84H8319.95V6176.91H8289.09V6207.53H8257.73V6176.91H8226.87V6143.84H8257.73V6111.99Z" stroke-width="8.03792" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter0_d_2273_1263" x="8136.3" y="5714.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_d_2273_1263" x="8163.3" y="6049.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

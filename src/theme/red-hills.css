@@ -6,21 +6,22 @@
  */
 
 :root {
-  /* The dashed line, in the taupe. */
-  --rh-dash: 1px dashed rgb(184 150 126 / 70%);
+  /* The dashed line, in the navy, faint (direction A, 2026-11-23). */
+  --rh-dash: 1px dashed rgb(0 82 124 / 22%);
   /* The sea. */
   --rh-sea: #037caf;
   --rh-sea-halo: rgb(3 124 175 / 32%);
 }
 
 /*
- * Direction B, "sun and sea, solid" (Nour, 2026-11-09): cream cards with a
- * warm soft shadow, brown words, solid round buttons in the blue (what a
- * visitor acts with) and the taupe (what closes or informs), capsules, and
- * the dashed line of her concept board between things.
+ * Direction A (Nour, 2026-11-23): the place cards' look on every page (the
+ * colours and corners are in src/theme/marsoum.css and tokens.css). A round
+ * button is her card's kind circle: cream, navy line icon, the circle's soft
+ * shadow; under the pointer it turns white. Before: direction B, solid blue
+ * and taupe round buttons (2026-11-09).
  */
 
-/* ---- Round icon buttons, solid ---- */
+/* ---- Round icon buttons: the cards' cream circle ---- */
 
 #root .corner-column__button,
 #root .view-orbit__step,
@@ -31,9 +32,9 @@
 #root .building-page__icon,
 #root .chat-panel__open {
   border-radius: 50% !important;
-  background: #037caf !important;
-  box-shadow: 0 4px 12px rgb(3 124 175 / 28%) !important;
-  color: #fff !important;
+  background: #fbf4ef !important;
+  box-shadow: 1px 1px 3px rgb(0 0 0 / 20%) !important;
+  color: #00527c !important;
 }
 
 #root .corner-column__button:hover,
@@ -42,24 +43,37 @@
 #root .building-search__open:hover,
 #root .type-card__tool:hover,
 #root .chat-panel__open:hover {
-  background: #00527c !important;
+  background: #ffffff !important;
 }
 
-/* The search glass draws its own stroke colour; on the blue it is white. */
+/* The search glass draws its own stroke colour: the navy of the icons. */
 #root .building-search__open svg * {
   stroke: currentColor !important;
 }
 
-/* Closing is the taupe. */
+/* Closing: the same cream circle. */
 #root .place-card__close,
 #root .developer-panel__close,
 #root .progress-panel__close,
 #root .building-page__close,
 #root .sales-sheet__close {
   border-radius: 50% !important;
-  background: #b8967e !important;
+  background: #fbf4ef !important;
   box-shadow: none !important;
-  color: #fff !important;
+  color: #00527c !important;
+}
+
+/* ---- A building's name on the map: a small place card, white and navy, its point white ---- */
+
+#root .label-words {
+  border-radius: calc(var(--btn-radius) * 2.2em * var(--rh-button-round));
+  background: #ffffff;
+  color: #00527c;
+  box-shadow: 0 2px 8px rgb(0 82 124 / 22%);
+}
+
+#root .label-words::after {
+  border-block-start-color: #ffffff;
 }
 
 /* ---- Rows: white on the cream card, dashed between ---- */
@@ -74,9 +88,9 @@
   border: none;
 }
 
-/* A chosen row: a pale wash of the blue. */
+/* A chosen row: the cards' cream. */
 #root .buildings-menu .buildings-menu__row[aria-pressed='true'] {
-  background: #e6f2f7;
+  background: #fbf4ef;
 }
 
 /* ---- Sea: water rings where a visitor presses ---- */
@@ -155,4 +169,430 @@
   #root .place-mark__dot::after {
     display: none;
   }
+}
+
+/*
+ * One margin round the screen (Nour, 2026-11-23): every control at the
+ * screen's edge stands as far in as the airport's card stands down from the
+ * top (src/ui/AirportCard.css), on every page — the breadcrumb, the language,
+ * the zoom buttons, the views' switch, the chat button, the unit card and its
+ * filters. Phones keep their own margins.
+ */
+@media (min-width: 40.0625rem) {
+  :root {
+    --wg-edge: calc(0.4 * var(--place-card-h));
+  }
+
+  #root .map-corner {
+    inset-block-start: calc(var(--wg-edge) + var(--map-safe-top, 0px));
+  }
+
+  #root .chat-panel__open,
+  #root .view-toggle,
+  #root:has(.chat-panel__open, .chat-panel) .corner-column {
+    inset-block-end: calc(var(--wg-edge) + var(--map-safe-bottom, 0px));
+  }
+
+  #root .chat-panel {
+    inset-block-end: calc(var(--wg-edge) + var(--wg-control) + 2 * var(--wg-gap) + var(--map-safe-bottom, 0px));
+  }
+}
+
+/*
+ * ---- The reference's look (Nour, 2026-11-23) ----
+ *
+ * Taken from her reference image, the look only — no words, figures or
+ * artwork change (her pins, place cards, lines, roads and logo stay as she
+ * drew them): white cards with soft shadows and generous corners, capsule
+ * buttons, deep blue (#00537C) words and the main button, the cyan (#00D9E4)
+ * for what is chosen with deep blue words on it. Loaded last, so these values
+ * stand over src/theme/marsoum.css and tokens.css.
+ */
+:root {
+  --rh-navy: #00537c;
+  --rh-cyan: #00d9e4;
+
+  --wg-ink: var(--rh-navy);
+  --wg-text: var(--rh-navy);
+  --wg-dark-blue: var(--rh-navy);
+  --wg-text-2: rgb(0 83 124 / 72%);
+  --wg-text-3: rgb(0 83 124 / 50%);
+  --wg-hairline: rgb(0 83 124 / 10%);
+  --wg-hairline-strong: rgb(0 83 124 / 16%);
+  --wg-fill: rgb(0 83 124 / 5%);
+  --wg-fill-2: rgb(0 83 124 / 9%);
+
+  /* What is chosen: filled deep blue, white words, no ring (Nour, 2026-11-23: no cyan on any button). */
+  --wg-accent-gradient: var(--rh-navy);
+  --wg-on-accent: #ffffff;
+  --wg-shadow-accent: none;
+  --wg-chosen: rgb(0 83 124 / 10%);
+  --wg-material-hover: #f3f7f9;
+
+  /* Soft, wide shadows under white cards. */
+  --wg-shadow: 0 calc(8 * var(--wg-u)) calc(32 * var(--wg-u)) rgb(0 40 60 / 16%);
+  --wg-shadow-soft: 0 calc(3 * var(--wg-u)) calc(14 * var(--wg-u)) rgb(0 40 60 / 12%);
+  --wg-shadow-raised: var(--wg-shadow-soft);
+
+  /*
+   * One corner for every button (Nour, 2026-11-23: "rounded, but not all the
+   * way", then "rounder", then "all buttons round": full capsules): --rh-radius; cards with generous corners.
+   */
+  --rh-radius: 999px;
+  --wg-radius-pill: var(--rh-radius);
+  --wg-radius-control: var(--rh-radius);
+  --wg-radius-group: calc(0.36 * var(--place-card-h));
+  --wg-radius-sheet: calc(0.36 * var(--place-card-h));
+  --map-radius-pill: var(--rh-radius);
+  --map-radius-control: var(--rh-radius);
+  --map-radius: calc(0.36 * var(--place-card-h));
+  --map-radius-sheet: calc(0.36 * var(--place-card-h));
+  --map-ink: var(--rh-navy);
+  --map-pill-ink: var(--rh-navy);
+}
+
+/*
+ * The path, top left, as her picture's bar (Nour, 2026-11-23): one white
+ * capsule holding the pages as wide capsules side by side, no arrows between,
+ * the page you are on filled deep blue with white words.
+ */
+#root .breadcrumb {
+  padding: calc(var(--wg-gap) * 0.35);
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+  backdrop-filter: none;
+}
+
+#root .breadcrumb :is(ol, li) {
+  gap: calc(var(--wg-gap) * 0.25);
+}
+
+#root .breadcrumb__chevron {
+  display: none;
+}
+
+/* The logo, deep blue, the bar's height less a little; its own picture gives its width. */
+#root .breadcrumb-bar__logo {
+  position: relative;
+  display: block;
+  flex: none;
+  block-size: calc(var(--wg-control) * 0.62);
+  border-radius: 0.3em;
+}
+
+#root .breadcrumb-bar__logo img {
+  display: block;
+  block-size: 100%;
+  inline-size: auto;
+  visibility: hidden;
+}
+
+#root .breadcrumb-bar__logo-ink {
+  position: absolute;
+  inset: 0;
+  background: var(--rh-navy);
+  mask: var(--logo) center / contain no-repeat;
+}
+
+/* On the masterplan the logo is white, as drawn, so it reads over that picture, and its line with it (Nour, 2026-11-23). */
+#root .breadcrumb-bar[data-altitude='masterplan'] .breadcrumb-bar__logo-ink,
+#root .breadcrumb-bar[data-altitude='masterplan'] .breadcrumb-bar__divider {
+  background: #ffffff;
+}
+
+#root .breadcrumb-bar__logo:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 4px;
+}
+
+/* The thin line between the logo and the pages. */
+#root .breadcrumb-bar__divider {
+  flex: none;
+  inline-size: 1.5px;
+  block-size: calc(var(--wg-control) * 0.5);
+  background: rgb(0 83 124 / 60%);
+}
+
+#root .breadcrumb__rung {
+  padding-inline: 1.6em;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--rh-navy);
+}
+
+#root .breadcrumb__rung[aria-current='true'] {
+  background: var(--rh-navy);
+  box-shadow: none;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  #root .breadcrumb__rung {
+    padding-inline: 1em;
+  }
+}
+
+/* Round buttons: white discs, deep blue line icons, a soft shadow. */
+#root .corner-column__button,
+#root .view-orbit__step,
+#root .more__open,
+#root .building-search__open,
+#root .type-card__tool,
+#root .building-page__disc,
+#root .building-page__icon,
+#root .chat-panel__open,
+#root .place-card__close,
+#root .developer-panel__close,
+#root .progress-panel__close,
+#root .building-page__close,
+#root .sales-sheet__close {
+  background: #ffffff !important;
+  border-radius: var(--rh-radius) !important;
+  box-shadow: var(--wg-shadow-soft) !important;
+  color: var(--rh-navy) !important;
+}
+
+#root .corner-column__button:not(:disabled):hover,
+#root .chat-panel__open:hover {
+  background: #f3f7f9 !important;
+}
+
+/* The map's buttons, bottom right, as the reference's: separate discs, one above another — zoom in, zoom out, then full screen. */
+#root .corner-column,
+#root .corner-column__zoom {
+  flex-direction: column-reverse;
+  gap: calc(var(--wg-gap) * 0.75);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#root .corner-column__zoom {
+  display: flex;
+}
+
+#root .corner-column__button::before {
+  display: none;
+}
+
+#root .corner-column__button {
+  inline-size: var(--wg-control);
+  block-size: var(--wg-control);
+}
+
+/*
+ * Zoom in and zoom out joined in one white capsule, standing (Nour,
+ * 2026-11-23, from her picture); full screen its own white disc under it.
+ */
+#root .corner-column__zoom {
+  gap: 0;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+#root .corner-column__zoom .corner-column__button {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#root .corner-column__zoom .corner-column__button:not(:disabled):hover {
+  background: #f3f7f9 !important;
+}
+
+/*
+ * The view switch: white, the chosen view filled deep blue — roomy, as her
+ * picture (Nour, 2026-11-23): wide segments, larger words.
+ */
+#root .view-toggle {
+  padding: calc(var(--wg-gap) * 0.35);
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+  backdrop-filter: none;
+}
+
+#root .view-toggle__option {
+  min-block-size: calc(var(--wg-control) * 0.82);
+  padding-inline: 1.6em;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  text-transform: none;
+  color: var(--rh-navy);
+  border-radius: var(--rh-radius);
+}
+
+#root .view-toggle__option[aria-pressed='true'] {
+  color: #ffffff;
+}
+
+@media (max-width: 40rem) {
+  #root .view-toggle__option {
+    min-block-size: 34px;
+    padding-inline: 1.2em;
+    font-size: 0.8125rem;
+  }
+}
+
+/* The intro's Start, the chat's field and send, the unit card's buttons: the one corner. */
+.intro-start__button,
+#root .chat-panel__input,
+#root .chat-panel__send,
+#root .chat-panel__close,
+.unit-card__action,
+.unit-card__close,
+.unit-card__status {
+  border-radius: var(--rh-radius);
+}
+
+/*
+ * A building's name on the masterplan (Nour, 2026-11-23, from her picture): a
+ * white card with the name in deep blue, a thin white line down from it to a
+ * white dot on the building. No icon. --label-stem is the line's length (the
+ * engine stands the card that far above the building's point).
+ */
+#root .label-words {
+  --label-stem: calc(0.7 * var(--place-card-h));
+  --label-dot: calc(0.24 * var(--place-card-h));
+
+  /* Above the building: raised by --label-lift, how far its top edge is above the engine's point (src/ui/label-lift.ts). */
+  translate: var(--label-shift, 0px) calc(-1 * var(--label-lift, 0px));
+
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5em 1.1em;
+  border-radius: var(--rh-radius);
+  color: var(--rh-navy);
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+/* The line. */
+#root .label-words::after {
+  inline-size: 2px;
+  block-size: var(--label-stem);
+  border: 0;
+  background: #ffffff;
+}
+
+/* The dot, on the building's point, at the line's foot. */
+#root .label-words .label-words__dot {
+  display: block;
+  position: absolute;
+  inset-block-start: calc(100% + var(--label-stem) - var(--label-dot) / 2);
+  left: 50%;
+  inline-size: var(--label-dot);
+  block-size: var(--label-dot);
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+/* A phone: the logo and the pages smaller, so the bar keeps clear of the language button. */
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar {
+    justify-content: flex-start;
+    gap: 0.4rem;
+  }
+
+  #root .breadcrumb-bar__logo {
+    block-size: calc(var(--wg-control) * 0.45);
+  }
+
+  #root .breadcrumb-bar__divider {
+    block-size: calc(var(--wg-control) * 0.4);
+  }
+
+  #root .breadcrumb__rung {
+    padding-inline: 0.7em;
+    font-size: 0.75rem;
+  }
+}
+
+/* The place cards and the airport's, full capsules like every button (Nour, 2026-11-23: "try them rounded"). Only their corners change. */
+#root :is(.place-mark__pill, .place-card__pill) {
+  /* A capsule's round end needs room: the words and the arrow kept --rh-card-end (of the card's height) further from it. */
+  --rh-card-end: 0.28;
+
+  padding-inline-end: calc((var(--btn-end) + var(--rh-card-end)) * var(--h));
+  border-radius: 999px;
+  background-position:
+    left calc(var(--btn-rule-x) * var(--h)) top calc(var(--btn-rule-y) * var(--h)),
+    right calc((var(--btn-arrow-end, 0) + var(--rh-card-end)) * var(--h)) center;
+}
+
+/*
+ * The dashed lines from a pin to its card, in the cards' orange (Nour,
+ * 2026-11-23): her line's shape (--btn-link, src/ui/place-buttons.css) is the
+ * mask, the orange its colour. A place with no line has nothing to show.
+ */
+#root .place-mark__pin {
+  background: #e96100;
+  mask: var(--btn-link, linear-gradient(transparent, transparent)) center / 100% 100% no-repeat;
+}
+
+/*
+ * After Start (Nour, 2026-11-23; src/ui/film-cut.ts): the film fades away
+ * before its old place names come in, onto the map at the same view, and the
+ * page's controls come in after it, one after another, then the places.
+ */
+.cliplayer.rh-film-done {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+@keyframes rh-chrome-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@keyframes rh-places-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.rh-chrome-in #root .breadcrumb-bar {
+  animation: rh-chrome-in 0.55s var(--wg-ease) 0.3s both;
+}
+
+.rh-chrome-in #root .place-card,
+.rh-chrome-in .map-corner {
+  animation: rh-chrome-in 0.55s var(--wg-ease) 0.42s both;
+}
+
+.rh-chrome-in #root .corner-column {
+  animation: rh-places-in 0.55s var(--wg-ease) 0.54s both;
+}
+
+.rh-chrome-in #root .leaflet-marker-pane {
+  animation: rh-places-in 0.7s var(--wg-ease) 0.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cliplayer.rh-film-done {
+    transition: none;
+  }
+
+  .rh-chrome-in #root :is(.breadcrumb-bar, .place-card, .corner-column, .leaflet-marker-pane),
+  .rh-chrome-in .map-corner {
+    animation: none;
+  }
+}
+
+/*
+ * The roads' drawing pace (Nour, 2026-11-23: "the far roads faster, the near
+ * ones slower"). The engine gives each road a time in step with its length
+ * (--trace-ms; the longest, project/presentation.ts's revealPace). Here every
+ * road takes a fixed part of a second plus under half its own time, so the
+ * long roads finish sooner and the short ones take longer than before.
+ */
+#root .layerstack__layer[data-tracing='true'][data-ready='true']:not([data-leaving='true']) .layerstack__trace {
+  animation-duration: calc(1200ms + var(--trace-ms, 900ms) * 0.45);
 }

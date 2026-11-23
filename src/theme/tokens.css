@@ -1,7 +1,8 @@
 /*
- * Red Hills (Nour, 2026-11-09): cream panels, brown words, the blue #037caf
- * for what a visitor presses, sand for what is chosen. Palette: #634129,
- * #B8957A, #dcecf3, #037caf, #634129, #ffffff.
+ * Red Hills, direction A (Nour, 2026-11-23): the place cards' look on every
+ * page — white panels, navy words (#00527C), cream (#FBF4EF) for hover and
+ * the icons' circles, and the thin orange (#E96100) round what is chosen.
+ * Before: cream panels, brown words, the blue #037caf (2026-11-09).
  *
  * The map's look, as values: colours, the font, corners and shadows (map-init).
  *
@@ -28,35 +29,33 @@
   --map-page: #f2f2f2; /* the screen shown when the map cannot open */
 
   /* Panels — the ladder, the view switch, the layers, the zoom buttons, a building’s card */
-  --map-panel: #fbf4ef; /* a panel’s background */
-  --map-panel-line: rgb(99 65 41 / 6%); /* a panel’s border */
-  --map-panel-divider: rgb(99 65 41 / 10%); /* a line between two parts of a panel */
-  --map-ink: #634129; /* words on a panel */
-  --map-ink-muted: rgb(99 65 41 / 60%); /* quieter words on a panel: a heading over its choices */
-  --map-hover: rgb(3 124 175 / 8%); /* a choice under the pointer */
-  --map-accent: #037caf; /* the chosen choice, and a ticked box */
+  --map-panel: #ffffff; /* a panel’s background */
+  --map-panel-line: rgb(0 82 124 / 6%); /* a panel’s border */
+  --map-panel-divider: rgb(0 82 124 / 10%); /* a line between two parts of a panel */
+  --map-ink: #00527c; /* words on a panel */
+  --map-ink-muted: rgb(0 82 124 / 60%); /* quieter words on a panel: a heading over its choices */
+  --map-hover: #fbf4ef; /* a choice under the pointer */
+  --map-accent: #e96100; /* the chosen choice, and a ticked box */
   --map-accent-ink: #ffffff; /* words on the chosen choice */
-  --map-focus: #037caf; /* the ring round a choice reached by keyboard */
+  --map-focus: #00527c; /* the ring round a choice reached by keyboard */
 
   /* Pills — sound, language, Start, the chat’s button — and the chat */
-  --map-pill: #fbf4ef; /* a pill’s background */
-  --map-pill-hover: #ffffff; /* a pill under the pointer */
-  --map-pill-line: rgb(99 65 41 / 8%); /* a pill’s border */
-  --map-pill-ink: #634129; /* words on a pill, and in the chat */
-  --map-pill-focus: #037caf; /* the ring round a pill reached by keyboard */
-  --map-sheet: #fbf4ef; /* the open chat’s background */
+  --map-pill: #ffffff; /* a pill’s background */
+  --map-pill-hover: #fbf4ef; /* a pill under the pointer */
+  --map-pill-line: rgb(0 82 124 / 8%); /* a pill’s border */
+  --map-pill-ink: #00527c; /* words on a pill, and in the chat */
+  --map-pill-focus: #00527c; /* the ring round a pill reached by keyboard */
+  --map-sheet: #ffffff; /* the open chat’s background */
 
   /* Corners: rounder, so the chrome reads as light objects floating over the plan */
-  --map-radius: max(16px, calc(16 * var(--map-unit))); /* a panel’s corners */
-  --map-radius-control: max(10px, calc(10 * var(--map-unit))); /* a choice’s corners inside a panel */
-  --map-radius-pill: 999px; /* a pill’s ends */
-  --map-radius-sheet: max(16px, calc(18 * var(--map-unit))); /* the open chat’s corners */
+  --map-radius: calc(var(--btn-radius) * var(--place-card-h)); /* a panel’s corners */
+  --map-radius-control: calc(var(--btn-radius) * var(--wg-control) * 0.75 * var(--rh-button-round)); /* a choice’s corners inside a panel */
+  --map-radius-pill: calc(var(--btn-radius) * var(--wg-control) * var(--rh-button-round)); /* a pill’s ends */
+  --map-radius-sheet: calc(var(--btn-radius) * var(--place-card-h)); /* the open chat’s corners */
 
   /* Shadows: a bright glass edge, a hairline ring, one soft blue lift */
   --map-shadow:
-    0 0 0 1px rgb(99 65 41 / 5%),
-    0 calc(8 * var(--map-unit)) calc(24 * var(--map-unit)) rgb(99 65 41 / 14%); /* under a panel */
+    0 calc(3 * var(--map-unit)) calc(14 * var(--map-unit)) rgb(0 82 124 / 14%); /* under a panel */
   --map-shadow-raised:
-    0 0 0 1px rgb(99 65 41 / 5%),
-    0 calc(14 * var(--map-unit)) calc(36 * var(--map-unit)) rgb(99 65 41 / 18%); /* under the open chat */
+    0 calc(10 * var(--map-unit)) calc(30 * var(--map-unit)) rgb(0 82 124 / 16%); /* under the open chat */
 }

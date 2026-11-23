@@ -35,6 +35,15 @@ export const redHillsMapPresentation = {
    * where it rests is read from placeholder drawings until the design team's.
    */
   buildingLabels: { words: true },
+  /** Each turn between the masterplan's views plays its film (2026-11-23); every pair both ways. */
+  frameMoves: [
+    { from: 'masterplan-1', to: 'masterplan-2', clip: 'masterplan-1-to-2' },
+    { from: 'masterplan-2', to: 'masterplan-3', clip: 'masterplan-2-to-3' },
+    { from: 'masterplan-3', to: 'masterplan-1', clip: 'masterplan-3-to-1' },
+    { from: 'masterplan-2', to: 'masterplan-1', clip: 'masterplan-2-to-1' },
+    { from: 'masterplan-3', to: 'masterplan-2', clip: 'masterplan-3-to-2' },
+    { from: 'masterplan-1', to: 'masterplan-3', clip: 'masterplan-1-to-3' },
+  ],
   /** On a touch screen, a sideways swipe turns to the masterplan's next view (2026-11-19). */
   frameSwipe: { on: true },
   /** The map opens on the region, and the masterplan loads only when a visitor goes down to it. */
@@ -118,5 +127,6 @@ export const redHillsMapPresentation = {
       'L1.3-connections-senzo-mall',
     ],
   },
-  revealPace: { longestMs: 1800, along: 'path' },
+  /** The longest road takes this long to draw; the rest keep its pace (Nour, 2026-11-23: slower, twice the 1.8 s it was). */
+  revealPace: { longestMs: 3600, along: 'path' },
 } as const

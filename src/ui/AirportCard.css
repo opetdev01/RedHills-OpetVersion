@@ -1,0 +1,61 @@
+/*
+ * Hurghada Airport's card, held still on the screen (Nour, 2026-11-23): at the
+ * top of the map, on the Region only, as tall as every place card
+ * (--place-card-h, src/ui/PlaceMarks.css). Its look is every place card's
+ * (src/ui/PlaceMarks.css, place-buttons.css); this is where it stands.
+ */
+/* On phones it stands under the top row (the logo and the language), which fills the top. */
+@media (max-width: 40rem) {
+  #root .place-card {
+    inset-block-start: calc(1.9 * var(--place-card-h));
+  }
+}
+
+.place-card {
+  position: fixed;
+  z-index: 5;
+  inset-block-start: calc(0.4 * var(--place-card-h)); /* the screen's margin, --wg-edge (src/theme/red-hills.css) */
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:root[dir='rtl'] .place-card {
+  translate: 50% 0;
+}
+
+#root:not(:has(.place-mark[data-member='airport'])) .place-card,
+#root:has([data-intro]) .place-card {
+  display: none;
+}
+
+/* Exactly her card (Nour, 2026-11-23): as tall as --h with its padding inside, no shadow. */
+.place-card .place-card__pill {
+  --h: var(--place-card-h);
+  --btn-keep-right: 0;
+  position: relative;
+  box-sizing: border-box;
+  block-size: var(--h);
+  translate: none;
+  box-shadow: none;
+  animation: place-card-in 0.5s var(--wg-ease) 0.9s backwards;
+}
+
+/* Chosen: the airport's card is ringed in the roads' orange (the one thing added to her card). */
+#root:has(.place-mark[data-member='airport'][aria-pressed='true']) .place-card .place-card__pill {
+  box-shadow: 0 0 0 calc(0.02 * var(--h)) #e96100;
+}
+
+.place-card:focus-visible .place-card__pill {
+  outline: 2px solid #037caf;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place-card .place-card__pill {
+    animation: none;
+  }
+}

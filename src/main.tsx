@@ -8,9 +8,13 @@ import './index.css'
 import { compose, project } from './composition.ts'
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
+import './ui/motion.css'
 import { startSea } from './ui/sea.ts'
 import { startMarkScale } from './ui/mark-scale.ts'
 import { startZoomOnChoose } from './ui/zoom-on-choose.ts'
+import { startBadgeScale } from './ui/badge-scale.ts'
+import { startLabelLift } from './ui/label-lift.ts'
+import { startFilmCut } from './ui/film-cut.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -18,6 +22,10 @@ startSea()
 startMarkScale()
 /* Choosing a place zooms in on it. */
 startZoomOnChoose()
+/* Every building's status badge one size on the screen. */
+startBadgeScale()
+startLabelLift()
+startFilmCut()
 
 const container = document.getElementById('root')
 

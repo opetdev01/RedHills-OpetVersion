@@ -1,40 +1,46 @@
 /*
- * The Red Hills logo on the project's site (Nour, 2026-11-18): the white
- * wordmark (assets/intro/intro-logo.webp, the intro's own) in a brown capsule
- * with a cream edge, standing over the site outline, so it reads on sand and
- * on sea alike. It is part of
- * the site's button (the way down to the masterplan), so pressing it opens the
- * masterplan too. It keeps step with the place names: 3.4 times a name
- * capsule's height wide, so it grows and shrinks with them (src/ui/mark-scale.ts).
+ * The Red Hills wordmark over the project's site (Nour, 2026-11-23, "Red Hills
+ * Site location 3"): her blue wordmark with its shadow, joined to the site by
+ * an orange dashed line, where she drew them, growing and shrinking with the
+ * map. scripts/take-site-logo.mjs takes both from her file (src/ui/site-logo.svg)
+ * and where they stand against the site outline (src/ui/site-logo.css). It is
+ * part of the site's button (the way down to the masterplan), so pressing it
+ * opens the masterplan too.
  */
+/* The line (before) and the wordmark (after), two pictures on the same box (src/ui/site-logo-line.svg, site-logo-word.svg). */
+.layer-way[data-layer='L1.1-site-outline']::before,
 .layer-way[data-layer='L1.1-site-outline']::after {
   content: '';
   position: absolute;
-  inset-block-end: calc(100% + var(--logo-gap, 0.25) * var(--mark-engine-height, 12px) * var(--mark-scale, 3));
-  left: 50%;
-  translate: var(--logo-x, -13%) var(--logo-y, 12%); /* a little east of centre, clear of the Pharaonic Gate's point just west of the site */
-  inline-size: calc(var(--logo-size, 4.95) * var(--mark-engine-height, 12px) * var(--mark-scale, 3));
-  aspect-ratio: 775 / 250;
-  border-radius: 999px;
-  background: #634129 url('../../assets/intro/intro-logo.webp') center / 72% auto no-repeat;
-  box-shadow:
-    0 0 0 1.5px rgb(251 244 239 / 85%),
-    0 4px 14px rgb(99 65 41 / 30%);
+  left: var(--logo-left);
+  top: var(--logo-top);
+  inline-size: var(--logo-width);
+  block-size: var(--logo-height);
+  pointer-events: none;
+}
+
+.layer-way[data-layer='L1.1-site-outline']::before {
+  background: url('./site-logo-line.svg') center / 100% 100% no-repeat;
+}
+
+.layer-way[data-layer='L1.1-site-outline']::after {
+  background: url('./site-logo-word.svg') center / 100% 100% no-repeat;
   pointer-events: auto;
-  transition: scale var(--wg-medium) var(--wg-ease);
+  transition: translate var(--wg-medium) var(--wg-ease);
 }
 
+/* On hover the wordmark rises a little; its line stays where it is (Nour, 2026-11-23). */
 .layer-way[data-layer='L1.1-site-outline']:hover::after {
-  scale: 1.04;
+  translate: 0 -2.5%;
 }
 
-/* The site's words on hover go under it, so the logo stays clear. */
+/* No words on hover over the site (Nour, 2026-11-23); the button keeps its name for screen readers. */
 .layer-way[data-layer='L1.1-site-outline'] .layer-way__tip {
-  inset-block: 100% auto;
-  translate: -50% 0.4em;
+  display: none;
 }
 
 /* The logo is not drawn over the intro. */
+#root:has([data-intro]) .layer-way[data-layer='L1.1-site-outline']::before,
 #root:has([data-intro]) .layer-way[data-layer='L1.1-site-outline']::after {
   display: none;
 }

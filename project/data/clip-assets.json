@@ -30,6 +30,123 @@
         }
       ],
       "seconds": 3.2
+    },
+    "masterplan-1-to-2": {
+      "sources": [
+        {
+          "path": "clips/masterplan-1-to-2-960w-2f7f4f8a.mp4",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "path": "clips/masterplan-1-to-2-1920w-7c0359e5.mp4",
+          "width": 1920,
+          "height": 1920
+        }
+      ],
+      "seconds": 0.99,
+      "ceiling": {
+        "phone": 3145728,
+        "desktop": 8388608
+      }
+    },
+    "masterplan-2-to-3": {
+      "sources": [
+        {
+          "path": "clips/masterplan-2-to-3-960w-bc31d38d.mp4",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "path": "clips/masterplan-2-to-3-1920w-441346d7.mp4",
+          "width": 1920,
+          "height": 1920
+        }
+      ],
+      "seconds": 0.99,
+      "ceiling": {
+        "phone": 3145728,
+        "desktop": 8388608
+      }
+    },
+    "masterplan-3-to-1": {
+      "sources": [
+        {
+          "path": "clips/masterplan-3-to-1-960w-bdb2a448.mp4",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "path": "clips/masterplan-3-to-1-1920w-690f4a87.mp4",
+          "width": 1920,
+          "height": 1920
+        }
+      ],
+      "seconds": 0.99,
+      "ceiling": {
+        "phone": 3145728,
+        "desktop": 8388608
+      }
+    },
+    "masterplan-2-to-1": {
+      "sources": [
+        {
+          "path": "clips/masterplan-1-to-2-960w-2f7f4f8a.mp4",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "path": "clips/masterplan-1-to-2-1920w-7c0359e5.mp4",
+          "width": 1920,
+          "height": 1920
+        }
+      ],
+      "seconds": 0.99,
+      "ceiling": {
+        "phone": 3145728,
+        "desktop": 8388608
+      },
+      "backwards": true
+    },
+    "masterplan-3-to-2": {
+      "sources": [
+        {
+          "path": "clips/masterplan-2-to-3-960w-bc31d38d.mp4",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "path": "clips/masterplan-2-to-3-1920w-441346d7.mp4",
+          "width": 1920,
+          "height": 1920
+        }
+      ],
+      "seconds": 0.99,
+      "ceiling": {
+        "phone": 3145728,
+        "desktop": 8388608
+      },
+      "backwards": true
+    },
+    "masterplan-1-to-3": {
+      "sources": [
+        {
+          "path": "clips/masterplan-3-to-1-960w-bdb2a448.mp4",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "path": "clips/masterplan-3-to-1-1920w-690f4a87.mp4",
+          "width": 1920,
+          "height": 1920
+        }
+      ],
+      "seconds": 0.99,
+      "ceiling": {
+        "phone": 3145728,
+        "desktop": 8388608
+      },
+      "backwards": true
     }
   }
 }

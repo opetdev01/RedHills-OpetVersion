@@ -3,6 +3,15 @@
 }
 
 /*
+ * A pin or card near the picture's edge draws past it (Nour, 2026-11-23): the
+ * engine cuts its marks at the picture's edge, which sliced the top off the
+ * pins of the places at the top of the map (Sand City, Senzo Mall).
+ */
+.place-marks {
+  overflow: visible;
+}
+
+/*
  * Red Hills place marks (Nour, 2026-11-22): on each place her pin (below),
  * and beside it her card ("location buttons") — white, rounded, the place's
  * kind in a cream circle, a thin orange rule, then the name over a car and the
@@ -14,11 +23,23 @@
  * narrower than her narrowest. A card to the left of its pin keeps its right
  * edge where she drew it.
  *
- * Size: the whole mark — pin and card — is the size she drew it on the map,
- * growing and shrinking with it from its dot (--mark-fit and --mark-dot,
- * src/ui/mark-scale.ts), so every card stays where she put it beside its pin.
- * Every card shows at every zoom, as her file draws them.
+ * Size (Nour, 2026-11-23): zoomed out, a mark is the size she drew it on the
+ * map; zooming in, it grows until its card is --place-card-h tall on the
+ * screen (as the airport's card is), and keeps that size from there. Its pin
+ * and line keep the size she drew them beside its card. The whole
+ * mark is scaled from its dot (--mark-fit and --mark-dot, src/ui/mark-scale.ts),
+ * so the pin's tip stays on its place while the map zooms under it.
  */
+:root {
+  --place-card-h: 52px;
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --place-card-h: 40px;
+  }
+}
+
 /*
  * The old name capsule's sizes (Nour, 2026-11-18, 1920 wide; a size smaller on
  * phones): the cards no longer use them, but the site's logo is still sized
@@ -78,7 +99,7 @@
  * follows the car. The type sizes and where each line sits are tuned to
  * her drawing (--btn-name-size … --btn-trip-gap).
  */
-.place-mark__pill {
+:is(.place-mark__pill, .place-card__pill) {
   --h: var(--place-mark-pill-height);
   --btn-name-size: 0.28;
   --btn-name-pad: 0.16;
@@ -118,7 +139,7 @@
 }
 
 /* The place's kind, in its cream circle with its shadow. */
-.place-mark__pill::before {
+:is(.place-mark__pill, .place-card__pill)::before {
   content: '';
   position: absolute;
   inset-block-start: calc(var(--btn-icon-y) * var(--h));
@@ -129,7 +150,7 @@
 }
 
 /* The car and the drive, under the name; the card widens for whichever is longer. */
-.place-mark__pill::after {
+:is(.place-mark__pill, .place-card__pill)::after {
   content: var(--place-trip, '');
   display: block;
   margin-block-start: calc(var(--btn-trip-gap) * var(--h));
@@ -141,30 +162,86 @@
 }
 
 /* The airport's card ends in her arrow, after the words, so it keeps their room. */
-.place-mark[data-member='airport'] {
+:is(.place-mark, .place-card)[data-member='airport'] {
   --btn-has-arrow: 1;
 }
 
 /* In Arabic the card reads right to left: the circle, the rule and the car on the right, the arrow on the left. */
-:root[dir='rtl'] .place-mark__pill {
+:root[dir='rtl'] :is(.place-mark__pill, .place-card__pill) {
   background-position:
     right calc(var(--btn-rule-x) * var(--h)) top calc(var(--btn-rule-y) * var(--h)),
     left calc(var(--btn-arrow-end, 0) * var(--h)) center;
 }
 
-:root[dir='rtl'] .place-mark__pill::after {
+:root[dir='rtl'] :is(.place-mark__pill, .place-card__pill)::after {
   background-position: right center;
 }
 
-.place-mark:hover .place-mark__pill {
-  box-shadow: 0 calc(0.03 * var(--h)) calc(0.12 * var(--h)) rgb(0 82 124 / 22%);
+/*
+ * A place's card, and the line that joins it to its pin, show only once its
+ * pin is pressed (Nour, 2026-11-23), and go when another place is chosen. The
+ * card comes in as the place is chosen. Only the pin is pressed while its card
+ * is away, so the empty room where the card stands never takes a press meant
+ * for the map.
+ */
+.place-mark {
+  pointer-events: none;
 }
 
-/* Chosen: the card is ringed in the roads' orange. */
+.place-mark__dot {
+  pointer-events: auto;
+}
+
+.place-mark:not([aria-pressed='true']) :is(.place-mark__pill, .place-mark__pin) {
+  visibility: hidden;
+  animation: none;
+}
+
 .place-mark[aria-pressed='true'] .place-mark__pill {
-  box-shadow:
-    0 0 0 calc(0.02 * var(--h)) #e96100,
-    0 calc(0.03 * var(--h)) calc(0.12 * var(--h)) rgb(0 82 124 / 22%);
+  pointer-events: auto;
+  box-shadow: 0 calc(0.03 * var(--h)) calc(0.12 * var(--h)) rgb(0 82 124 / 22%);
+  animation: place-card-in 0.45s var(--wg-ease) 0.12s backwards;
+}
+
+.place-mark[aria-pressed='true'] .place-mark__pin {
+  animation: place-link-in 0.35s var(--wg-ease) backwards;
+}
+
+/*
+ * On a pointer that hovers (Nour, 2026-11-23, as in Adel's version), a place's
+ * card and line also show while the pointer is on its pin, or on the card once
+ * shown, and on keyboard focus. Phones keep press only.
+ */
+@media (hover: hover) {
+  .place-mark:is(:hover, :focus-visible) :is(.place-mark__pill, .place-mark__pin) {
+    visibility: visible;
+  }
+
+  .place-mark:not([aria-pressed='true']):is(:hover, :focus-visible) .place-mark__pill {
+    pointer-events: auto;
+    box-shadow: 0 calc(0.03 * var(--h)) calc(0.12 * var(--h)) rgb(0 82 124 / 22%);
+    animation: place-card-in 0.3s var(--wg-ease) backwards;
+  }
+
+  .place-mark:not([aria-pressed='true']):is(:hover, :focus-visible) .place-mark__pin {
+    animation: place-link-in 0.25s var(--wg-ease) backwards;
+  }
+}
+
+@keyframes place-link-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * The airport lies beyond the top of the map, so its card is held still on the
+ * screen and stays in view as the map moves (Nour, 2026-11-23,
+ * src/ui/AirportCard.tsx and AirportCard.css). Its mark keeps its arrow on
+ * the map, without a card of its own.
+ */
+.place-mark[data-member='airport'] .place-mark__pill {
+  display: none;
 }
 
 .place-mark:focus-visible .place-mark__pill {
@@ -180,23 +257,13 @@
 }
 
 /*
- * Hurghada International Airport lies beyond the top of the map (Nour,
- * 2026-11-18): its road runs off the map with an arrow, and its point is an
- * arrow up.
+ * Hurghada International Airport lies beyond the top of the map: its road runs
+ * off the map with arrows along it (scripts/take-region-roads.mjs). Its point
+ * is not drawn (Nour, 2026-11-23); its card, held on the screen, is how it is
+ * chosen (src/ui/AirportCard.tsx), and still presses this mark.
  */
-.place-mark[data-member='airport'] .place-mark__dot {
-  border-radius: 0;
-  box-shadow: none;
-  background: #fff;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.place-mark[data-member='airport'] .place-mark__dot::after {
-  content: '';
-  position: absolute;
-  inset: 22% 18% 10%;
-  background: #037caf;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+.place-mark[data-member='airport'] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -204,7 +271,8 @@
     animation: none;
   }
 
-  .place-mark__pill {
+  :is(.place-mark__pill, .place-mark__pin, .place-card__pill),
+  .place-mark[aria-pressed='true'] :is(.place-mark__pill, .place-mark__pin) {
     animation: none;
     transition: none;
   }
@@ -259,9 +327,8 @@
   block-size: calc(var(--pin-h) * 100%);
   background: var(--pin-head) center / 100% 100% no-repeat;
   transform-origin: 50% calc(var(--pin-tip) * 100%);
-  animation:
-    place-pin-drop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.25s + var(--pin-order) * 0.09s) backwards,
-    place-pin-float 3.4s ease-in-out calc(1.2s + var(--pin-order) * -0.37s) infinite;
+  /* It drops in once, then stands still: no floating up and down (Nour, 2026-11-23); the ring pulsing round its dot stays. */
+  animation: place-pin-drop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.25s + var(--pin-order) * 0.09s) backwards;
   transition: scale var(--wg-medium) var(--wg-ease);
 }
 
@@ -287,55 +354,10 @@
   }
 }
 
-@keyframes place-pin-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-
-  50% {
-    translate: 0 -7%;
-  }
-}
-
 /* Still for those who ask for less motion: the head stands on its dot. */
 @media (prefers-reduced-motion: reduce) {
   #root .place-mark:not([data-member='airport']) .place-mark__dot::after {
     display: block;
     animation: none;
   }
-}
-
-/*
- * The cards show on the pin (2026-11-22): every place is its pin alone until
- * the pointer is on it, it has keyboard focus, or it is the chosen place.
- * Hidden, a card takes no presses, so only the pin wakes it; shown, it stays
- * while the pointer moves onto it. The airport keeps its card at all times:
- * its pin lies beyond the map, and its card is the only way to it.
- */
-/* The mark's own box spans its card, so only the pin (and a shown card) answers the pointer. */
-.place-mark:not([data-member='airport']) {
-  pointer-events: none;
-}
-
-.place-mark:not([data-member='airport']) .place-mark__dot {
-  pointer-events: auto;
-}
-
-.place-mark:not([data-member='airport']) :is(.place-mark__pill, .place-mark__pin) {
-  opacity: 0;
-  pointer-events: none;
-  animation: none;
-  transition:
-    opacity var(--wg-fast) var(--wg-ease),
-    box-shadow var(--wg-fast) var(--wg-ease);
-}
-
-.place-mark:not([data-member='airport']):is(:hover, :focus-visible, [aria-pressed='true']) .place-mark__pill {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.place-mark:not([data-member='airport']):is(:hover, :focus-visible, [aria-pressed='true']) .place-mark__pin {
-  opacity: 1;
 }

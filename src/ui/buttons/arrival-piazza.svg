@@ -1,16 +1,16 @@
-<svg width="226.251" height="226.251" viewBox="6465.3 4140.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="226.251" height="226.251" viewBox="6504.3 4123.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): arrival-piazza's kind; written by scripts/take-region-buttons.mjs -->
 <g filter="url(#filter5_d_2273_1263)">
-<rect x="6474.72" y="4150.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
-<path d="M6565.79 4279.62V4245.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6571.17 4203.63C6572.49 4202.98 6573.94 4202.64 6575.41 4202.64C6576.88 4202.64 6578.33 4202.98 6579.65 4203.63L6617.37 4222.13C6617.86 4222.37 6618.25 4222.77 6618.48 4223.26C6618.72 4223.75 6618.78 4224.31 6618.65 4224.84C6618.53 4225.37 6618.23 4225.84 6617.8 4226.18C6617.38 4226.51 6616.85 4226.7 6616.3 4226.7H6534.51C6533.97 4226.7 6533.44 4226.51 6533.02 4226.17C6532.59 4225.84 6532.29 4225.36 6532.17 4224.83C6532.05 4224.3 6532.11 4223.75 6532.34 4223.26C6532.57 4222.77 6532.97 4222.37 6533.45 4222.13L6571.17 4203.63Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6585.03 4279.62V4245.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6604.28 4279.62V4245.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6532.11 4298.88H6618.71" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M6546.54 4279.62V4245.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<rect x="6513.72" y="4133.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M6604.79 4262.62V4228.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6610.17 4186.63C6611.49 4185.98 6612.94 4185.64 6614.41 4185.64C6615.88 4185.64 6617.33 4185.98 6618.65 4186.63L6656.37 4205.13C6656.86 4205.37 6657.25 4205.77 6657.48 4206.26C6657.72 4206.75 6657.78 4207.31 6657.65 4207.84C6657.53 4208.37 6657.23 4208.84 6656.8 4209.18C6656.38 4209.51 6655.85 4209.7 6655.3 4209.7H6573.51C6572.97 4209.7 6572.44 4209.51 6572.02 4209.17C6571.59 4208.84 6571.29 4208.36 6571.17 4207.83C6571.05 4207.3 6571.11 4206.75 6571.34 4206.26C6571.57 4205.77 6571.97 4205.37 6572.45 4205.13L6610.17 4186.63Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6624.03 4262.62V4228.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6643.28 4262.62V4228.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6571.11 4281.88H6657.71" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M6585.54 4262.62V4228.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </g>
 <defs>
-<filter id="filter5_d_2273_1263" x="6465.3" y="4140.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter5_d_2273_1263" x="6504.3" y="4123.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="3.00968" dy="3.00968"/>

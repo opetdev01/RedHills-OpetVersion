@@ -2,7 +2,7 @@
 /**
  * Take the UI team's Region place cards into the place marks.
  *
- *   node scripts/take-region-buttons.mjs <buttons SVG>
+ *   node scripts/take-region-buttons.mjs <buttons SVG> [<lines SVG>]
  *
  * Nour's "location buttons" (2026-11-22): one card per place on the Region
  * picture's canvas, beside its pin — a white rounded card, the place's kind in
@@ -14,6 +14,11 @@
  * a sample ("20 min . 17 km" on every card). So only the card's look and place
  * are taken: the name is the place's own word in the visitor's language, and the
  * drive is the measured one (src/ui/PlaceTrips.tsx).
+ *
+ * Her connectors (the cyan dashed line from a pin to its card) are taken from
+ * the buttons file, and from her lines file when one is given ("Location
+ * Lines", 2026-11-23: one for every place); a card she drew none for gets one
+ * drawn as hers are.
  *
  * Writes:
  *   - assets/layers/L1.2-destinations-<id>.svg  the mark's name box becomes the
@@ -33,9 +38,9 @@ const SAME = 0.5 // canvas px: every card is drawn alike, give or take rounding
 const root = path.join(import.meta.dirname, '..')
 const layers = path.join(root, 'assets', 'layers')
 const out = path.join(root, 'src', 'ui', 'buttons')
-const [buttonsFile] = process.argv.slice(2)
+const [buttonsFile, linesFile] = process.argv.slice(2)
 if (!buttonsFile) {
-  console.error('Usage: node scripts/take-region-buttons.mjs <buttons SVG>')
+  console.error('Usage: node scripts/take-region-buttons.mjs <buttons SVG> [<lines SVG>]')
   process.exit(1)
 }
 const svg = readFileSync(buttonsFile, 'utf8')
@@ -100,7 +105,10 @@ const filters = Object.fromEntries(
 const body = svg.slice(0, svg.indexOf('<defs>'))
 const starts = [...body.matchAll(/<rect [^>]*fill="white"\/>/g)]
 if (!starts.length) throw new Error(`${buttonsFile}: no cards found`)
-const links = [...body.slice(0, starts[0].index).matchAll(/<path[^>]*>/g)].map(([tag]) => tag)
+const links = [
+  ...body.slice(0, starts[0].index).matchAll(/<path[^>]*>/g),
+  ...(linesFile ? readFileSync(linesFile, 'utf8').matchAll(/<path[^>]*>/g) : []),
+].map(([tag]) => tag)
 
 const cards = starts.map((m, i) => {
   const rect = Object.fromEntries(['x', 'y', 'width', 'height', 'rx'].map((k) => [k, Number(attr(m[0], k))]))
@@ -176,6 +184,84 @@ for (const card of cards) {
 const after = Math.min(...cards.filter((c) => !c.arrow).map((c) => c.rect.x + c.rect.width - Math.max(c.name.x1, c.trip.x1)))
 const narrowest = Math.min(...cards.map((c) => c.rect.width))
 
+/*
+ * The connector between a place and its card (Nour, 2026-11-23: "like the blue
+ * dotted line, for every place"). She drew one, for one card; the rest are
+ * drawn as hers is, learnt from it rather than typed: its colour, width, ends
+ * and dashes; the point on the dot's upright it aims from (the pin's head) and
+ * how far from that point it starts; and that it runs to the card's kind
+ * circle, stopping at that circle's edge, under the card. A card left of its
+ * pin keeps its right edge, so there the circle's place is taken from that edge.
+ */
+// Each of her connectors to the card it serves: the one its far end reaches and whose pin its near end is by.
+const ends = (tag) => {
+  const points = [...attr(tag, 'd').matchAll(/[ML]\s*([-\d.]+)[ ,]+([-\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) }))
+  const pairs = points.flatMap((a, i) => points.slice(i + 1).map((b) => [a, b, Math.hypot(a.x - b.x, a.y - b.y)]))
+  return pairs.reduce((m, e) => (e[2] > m[2] ? e : m))
+}
+const served = new Map()
+for (const tag of links) {
+  const [p, q] = ends(tag)
+  let pick
+  cards.forEach((card, i) => {
+    const m = marks[best.pick[i]]
+    const dot = { x: m.x * k(m), y: m.y * k(m) }
+    const score = Math.min(reach(card, p.x, p.y).d + Math.hypot(q.x - dot.x, q.y - dot.y), reach(card, q.x, q.y).d + Math.hypot(p.x - dot.x, p.y - dot.y))
+    if (score < 2 * card.rect.height && (!pick || score < pick.score)) pick = { card, score }
+  })
+  if (!pick) continue
+  if (served.has(pick.card)) throw new Error(`two connectors for the card at ${pick.card.rect.x}, ${pick.card.rect.y}`)
+  served.set(pick.card, tag)
+}
+function linkOf(card) {
+  return served.get(card)
+}
+function aimAt(card, left) {
+  const fb = card.icon.filter.match(/<filter[^>]*>/)[0]
+  const cx = Number(attr(fb, 'x')) + Number(attr(fb, 'width')) / 2 - card.rect.x
+  const cy = Number(attr(fb, 'y')) + Number(attr(fb, 'height')) / 2
+  return { x: left ? card.rect.x + card.rect.width - cx : card.rect.x + cx, y: cy }
+}
+const dash = (() => {
+  const card = cards.find((c) => linkOf(c))
+  if (!card) return undefined
+  const tag = linkOf(card)
+  const points = [...attr(tag, 'd').matchAll(/[ML]\s*([-\d.]+)[ ,]+([-\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) }))
+  const pairs = points.flatMap((a, i) => points.slice(i + 1).map((b) => [a, b, Math.hypot(a.x - b.x, a.y - b.y)]))
+  const [p, q] = pairs.reduce((m, e) => (e[2] > m[2] ? e : m))
+  const [end, start] = reach(card, p.x, p.y).d <= reach(card, q.x, q.y).d ? [p, q] : [q, p]
+  const segments = []
+  for (let i = 0; i + 1 < points.length; i += 2) segments.push(Math.hypot(points[i].x - points[i + 1].x, points[i].y - points[i + 1].y))
+  const gap = Math.max(...segments)
+  const m = marks[best.pick[cards.indexOf(card)]]
+  const dot = { x: m.x * k(m), y: m.y * k(m) }
+  const aim = aimAt(card, card.rect.x + card.rect.width / 2 < dot.x)
+  // Where her line, run back, crosses the dot's upright: the point it aims from.
+  const t = (dot.x - aim.x) / (start.x - aim.x)
+  const from = aim.y + t * (start.y - aim.y) - dot.y
+  return {
+    from,
+    lead: Math.hypot(start.x - dot.x, start.y - (dot.y + from)),
+    short: Math.hypot(end.x - aim.x, end.y - aim.y),
+    gap,
+    rest: tag.replace(/^<path\s+d="[^"]*"\s*/, '').replace(/\/?>$/, ''),
+  }
+})()
+function dashed(dot, card, left) {
+  const aim = aimAt(card, left)
+  const o = { x: dot.x, y: dot.y + dash.from }
+  const len = Math.hypot(aim.x - o.x, aim.y - o.y)
+  const ux = (aim.x - o.x) / len, uy = (aim.y - o.y) / len
+  const L = len - dash.lead - dash.short
+  if (L <= dash.gap) return undefined
+  const n = Math.max(0, Math.round(L / (2 * dash.gap) - 1))
+  const g = L / (2 * n + 2)
+  const at = (d) => `${f(o.x + ux * (dash.lead + d))} ${f(o.y + uy * (dash.lead + d))}`
+  const parts = [`M${at(0)}L${at(g / 2)}`, `M${at(L)}L${at(L - g / 2)}`]
+  for (let i = 0; i < n; i++) parts.push(`M${at(g / 2 + g + 2 * g * i)}L${at(g / 2 + 2 * g + 2 * g * i)}`)
+  return `<path d="${parts.join('')}" ${dash.rest}/>`
+}
+
 mkdirSync(out, { recursive: true })
 const header = (what) => `<!-- ${path.basename(buttonsFile)} (Nour, 2026-11-22): ${what}; written by scripts/take-region-buttons.mjs -->`
 
@@ -226,19 +312,17 @@ ${card.icon.filter}
 `,
   )
 
-  // Her connector, where one ends at this card; else a line, never shown, to the card's near edge.
-  const link = links.find((tag) => {
-    const b = pathBox(attr(tag, 'd'))
-    return Math.min(reach(card, b.x0, b.y1).d, reach(card, b.x1, b.y0).d, reach(card, b.x0, b.y0).d, reach(card, b.x1, b.y1).d) < card.rect.height
-  })
+  // Her connector, where she drew one; else a line drawn as hers is (Nour, 2026-11-23: one for every place).
+  const link = linkOf(card)
+  const line = link ?? (dash && !card.arrow ? dashed(dot, card, left) : undefined)
   let pin
-  if (link) {
-    const pad = Number(attr(link, 'stroke-width') ?? 0) / 2
-    const b = pathBox(attr(link, 'd'))
+  if (line) {
+    const pad = Number(attr(line, 'stroke-width') ?? 0) / 2
+    const b = pathBox(attr(line, 'd'))
     pin = { x0: b.x0 - pad, y0: b.y0 - pad, x1: b.x1 + pad, y1: b.y1 + pad }
     const w = pin.x1 - pin.x0, h = pin.y1 - pin.y0
-    const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(pin.x0)} ${f(pin.y0)} ${f(w)} ${f(h)}" preserveAspectRatio="none">${link.replace(/\/>$/, ' fill="none"/>')}</svg>`
-    rules.push(`.place-mark[data-member='${mark.id}'] {
+    const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(pin.x0)} ${f(pin.y0)} ${f(w)} ${f(h)}" preserveAspectRatio="none">${line.replace(/\/>$/, ' fill="none"/>')}</svg>`
+    rules.push(`:is(.place-mark, .place-card)[data-member='${mark.id}'] {
   --btn-link: url("data:image/svg+xml,${encodeURIComponent(drawing).replace(/'/g, '%27')}");
 }`)
   } else {
@@ -256,7 +340,7 @@ ${card.icon.filter}
     path.join(layers, mark.file),
     `<svg width="${mark.canvas}" height="${mark.text.match(/<svg[^>]*\sheight="([\d.]+)"/)[1]}" viewBox="${mark.text.match(/<svg[^>]*\sviewBox="([^"]+)"/)[1]}" fill="none" xmlns="http://www.w3.org/2000/svg">
 ${circle}
-<!-- ${link ? 'her connector from the place to its card' : 'from the place to its card (not shown)'} (measured as the mark's pin) -->
+<!-- ${link ? 'her connector from the place to its card' : line ? 'a connector drawn as hers, from the place to its card' : 'from the place to its card (not shown)'} (measured as the mark's pin) -->
 <path d="M${at(pin.x0)} ${at(pin.y0)}H${at(pin.x1)}V${at(pin.y1)}H${at(pin.x0)}Z" fill="${fill}"/>
 <!-- its card, where ${path.basename(buttonsFile)} draws it (it keeps its ${left ? 'right' : 'left'} edge); the map fits its width to the words -->
 <rect x="${at(r.x)}" y="${at(r.y)}" width="${at(r.width)}" height="${at(r.height)}" rx="${at(r.rx)}" fill="${fill}"/>
@@ -264,13 +348,13 @@ ${circle}
 `,
   )
 
-  rules.push(`.place-mark[data-member='${mark.id}'] {
+  rules.push(`:is(.place-mark, .place-card)[data-member='${mark.id}'] {
   --btn-icon: url('./buttons/${mark.id}.svg');
   --btn-w: ${f(r.width / H)};
   --btn-keep-right: ${left ? 1 : 0};
   --btn-order: ${i};${card.arrow ? `\n  --btn-arrow: url('./buttons/arrow.svg');\n  --btn-arrow-w: ${f((card.arrow.box.x1 - card.arrow.box.x0) / H)};\n  --btn-arrow-h: ${f((card.arrow.box.y1 - card.arrow.box.y0) / H)};\n  --btn-arrow-gap: ${f((card.arrow.box.x0 - card.name.x1) / H)};\n  --btn-arrow-end: ${f((r.x + r.width - card.arrow.box.x1) / H)};` : ''}
 }`)
-  console.log(`${mark.id.padEnd(22)} card taken (${left ? 'left' : 'right'} of its pin${link ? ', with her connector' : ''})`)
+  console.log(`${mark.id.padEnd(22)} card taken (${left ? 'left' : 'right'} of its pin${link ? ', with her connector' : line ? ', with a connector drawn as hers' : ''})`)
 })
 
 const L = (v) => f(v / H)
@@ -279,9 +363,10 @@ writeFileSync(
   `/*
  * Generated by scripts/take-region-buttons.mjs from ${path.basename(buttonsFile)} — do not edit.
  * The place card's proportions, in heights of the card, and each place's kind,
- * drawn width and side. Drawn by src/ui/PlaceMarks.css.
+ * drawn width and side. Drawn by src/ui/PlaceMarks.css; the proportions are on
+ * :root, so the rest of the interface can take the card's corners (src/theme).
  */
-.place-mark {
+:root {
   --btn-radius: ${L(look.radius)};
   --btn-icon-x: ${L(look.iconX)};
   --btn-icon-y: ${L(look.iconY)};

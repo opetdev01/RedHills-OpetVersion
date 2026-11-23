@@ -1,9 +1,9 @@
-<svg width="61.3311" height="51.8611" viewBox="8444.5895 5853.7295 61.3311 51.8611" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="61.3311" height="51.8611" viewBox="8471.5895 6188.7295 61.3311 51.8611" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Location Buttons.svg (Nour, 2026-11-22): the car beside each drive; written by scripts/take-region-buttons.mjs -->
-<path d="M8503.73 5865.44L8497.4 5871.77L8492.66 5860.06C8492.21 5858.86 8491.41 5857.83 8490.36 5857.09C8489.32 5856.36 8488.07 5855.96 8486.79 5855.95H8463.87C8462.58 5855.92 8461.31 5856.28 8460.23 5856.99C8459.16 5857.7 8458.32 5858.72 8457.84 5859.92L8453.11 5871.77L8446.78 5865.44" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M8459.44 5884.42H8459.47" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M8491.08 5884.42H8491.11" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M8453.11 5871.76H8497.4C8500.9 5871.76 8503.73 5874.6 8503.73 5878.09V5890.75C8503.73 5894.24 8500.9 5897.08 8497.4 5897.08H8453.11C8449.61 5897.08 8446.78 5894.24 8446.78 5890.75V5878.09C8446.78 5874.6 8449.61 5871.76 8453.11 5871.76Z" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M8453.11 5897.07V5903.4" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
-<path d="M8497.4 5897.07V5903.4" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8530.73 6200.44L8524.4 6206.77L8519.66 6195.06C8519.21 6193.86 8518.41 6192.83 8517.36 6192.09C8516.32 6191.36 8515.07 6190.96 8513.79 6190.95H8490.87C8489.58 6190.92 8488.31 6191.28 8487.23 6191.99C8486.16 6192.7 8485.32 6193.72 8484.84 6194.92L8480.11 6206.77L8473.78 6200.44" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8486.44 6219.42H8486.47" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8518.08 6219.42H8518.11" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8480.11 6206.76H8524.4C8527.9 6206.76 8530.73 6209.6 8530.73 6213.09V6225.75C8530.73 6229.24 8527.9 6232.08 8524.4 6232.08H8480.11C8476.61 6232.08 8473.78 6229.24 8473.78 6225.75V6213.09C8473.78 6209.6 8476.61 6206.76 8480.11 6206.76Z" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8480.11 6232.07V6238.4" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8524.4 6232.07V6238.4" stroke-width="4.38109" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
 </svg>

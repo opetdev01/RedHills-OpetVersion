@@ -48,27 +48,33 @@ function measure() {
   // The engine's capsule height, for parts sized from the names (the site logo, src/ui/SiteLogo.css).
   root.style.setProperty('--mark-engine-height', `${engine.toFixed(2)}px`)
   /*
-   * Location pins and cards (Nour, 2026-11-22) are drawn the size she drew
-   * them on the map, and where she drew them, so a place mark grows and
-   * shrinks with the map from its dot: --mark-fit is how much to enlarge the
-   * engine's mark (drawn at one fixed size) to the map's own scale, read from
-   * a dot's drawn width against its radius on the picture; --mark-dot, on each
-   * mark, is where its dot is, to grow from. --pin-fit turns a length on the
-   * picture into one on the engine's dot, inside that scale (PlaceMarks.css).
+   * Location pins and cards (Nour, 2026-11-22) are the size she drew them on
+   * the map while the map is zoomed out, and stop growing once a card is
+   * --place-card-h tall on the screen (PlaceMarks.css), keeping that size as
+   * the map zooms in further (2026-11-23: "the same size even with the zoom",
+   * then "shrink when zoomed out", so the pins at the map's top edge fit).
+   * --mark-fit enlarges the engine's mark (drawn at one fixed size) to that;
+   * as drawn, it is the map's own scale, read from a dot's drawn width against
+   * its radius on the picture. --mark-dot, on each mark, is where its dot is,
+   * to scale from, so the pin stays on its place. --pin-fit turns a length on
+   * the picture into one on the engine's dot, so the pin keeps the size she
+   * drew it beside its card: as drawn, a dot of radius r is 2r long.
    */
-  let fit = 0
+  const card = px(look, '--place-card-h')
+  if (!(card > 0)) return
+  let fit = card / engine
   for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
     const dot = mark.querySelector<HTMLElement>('.place-mark__dot')
     const r = (layerAssets as Assets)[`${MARKS}${mark.dataset['member']}`]?.mark?.dot.r
     const dotPx = Number.parseFloat(dot?.style.width ?? '')
     if (!dot || !r || !(dotPx > 0)) continue
-    fit = drawn / (dotPx / (2 * r))
+    fit = Math.min(fit, drawn / (dotPx / (2 * r)))
     const x = Number.parseFloat(dot.style.left) + dotPx / 2
     const y = Number.parseFloat(dot.style.top) + Number.parseFloat(dot.style.height) / 2
     mark.style.setProperty('--mark-dot', `${x.toFixed(2)}px ${y.toFixed(2)}px`)
-    root.style.setProperty('--pin-fit', (drawn / (dotPx * fit)).toFixed(5))
+    root.style.setProperty('--pin-fit', (1 / (2 * r)).toFixed(5))
   }
-  if (fit > 0) root.style.setProperty('--mark-fit', fit.toFixed(4))
+  root.style.setProperty('--mark-fit', fit.toFixed(4))
 }
 
 let queued = false

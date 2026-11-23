@@ -21,7 +21,7 @@ export function PlaceTrips() {
   const rules = Object.entries(known)
     .flatMap(([id, trip]) =>
       trip
-        ? [`.place-mark[data-member=${JSON.stringify(id)}]{--place-trip:${JSON.stringify(`${format.duration(trip.minutes)} · ${format.distance(trip.metres)}`)}}`]
+        ? [`:is(.place-mark,.place-card)[data-member=${JSON.stringify(id)}]{--place-trip:${JSON.stringify(`${format.duration(trip.minutes)} · ${format.distance(trip.metres)}`)}}`]
         : [],
     )
     .join('\n')

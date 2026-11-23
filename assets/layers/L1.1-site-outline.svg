@@ -1,19 +1,26 @@
-<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(4820 2116) scale(1.4465)"><g transform="scale(0.9375)">
-<g filter="url(#filter0_d_2177_206)">
-<path d="M2005.38 1235.63C2001.64 1231.02 1997.91 1227.17 1993.17 1224.55C1981.47 1218.07 1969.85 1213.98 1956.34 1209.51C1965.15 1191.47 1996.75 1174.33 2013.74 1174.45L2047.15 1174.66C2057.22 1174.75 2082.34 1159.9 2080.71 1160.09C2082.77 1159.84 2114.2 1186.19 2118.88 1191.3C2105.4 1222.59 2093.35 1236.77 2064.73 1255.49C2059.27 1259.51 2054.67 1263.8 2050.16 1269.03C2032.58 1262.2 2017.52 1250.63 2005.43 1235.63L2005.38 1235.63Z" fill="#F04607" fill-opacity="0.6" stroke-width="3" stroke-linejoin="round" stroke="white" shape-rendering="crispEdges"/>
+<svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Red Hills Site location 3.svg (Nour, 2026-11-23): the site outline; written by scripts/take-site-logo.mjs -->
+<g transform="scale(0.9999 0.9999)">
+<g filter="url(#filter0_d_2217_273)">
+<use xlink:href="#stroke0_2217_273" fill="#F04607" fill-opacity="0.6" shape-rendering="crispEdges"/>
+<mask id="stroke1_2217_273" maskUnits="userSpaceOnUse" x="7464.68" y="3674.69" width="246.815" height="175.013" fill="black">
+<rect fill="white" x="7464.68" y="3674.69" width="246.815" height="175.013"/>
+<use xlink:href="#stroke0_2217_273"/>
+</mask>
+<path d="M7543.42 3790.07C7538.33 3783.81 7533.28 3778.58 7526.83 3775.01C7510.95 3766.22 7495.17 3760.66 7476.82 3754.59C7488.78 3730.09 7531.7 3706.82 7554.78 3706.98L7600.15 3707.27C7613.82 3707.39 7647.94 3687.22 7645.72 3687.48C7648.52 3687.14 7691.21 3722.93 7697.56 3729.87C7679.26 3772.36 7662.89 3791.62 7624.02 3817.04C7616.6 3822.51 7610.37 3828.32 7604.23 3835.43C7580.36 3826.16 7559.9 3810.44 7543.49 3790.07L7543.42 3790.07Z" stroke-width="20" stroke-linejoin="round" stroke="white" shape-rendering="crispEdges" mask="url(#stroke1_2217_273)"/>
+</g>
 </g>
 <defs>
-<filter id="filter0_d_2177_206" x="1951.84" y="1155.59" width="181.537" height="127.942" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_d_2217_273" x="7461.75" y="3666.41" width="282.457" height="209.671" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dx="5" dy="5"/>
-<feGaussianBlur stdDeviation="4"/>
+<feOffset dx="15.79" dy="9.79"/>
+<feGaussianBlur stdDeviation="10.43"/>
 <feComposite in2="hardAlpha" operator="out"/>
 <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.35 0 0 0 0 0 0 0 0 0.35 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2177_206"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2177_206" result="shape"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2217_273"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2217_273" result="shape"/>
 </filter>
+<path id="stroke0_2217_273" d="M7543.42 3790.07C7538.33 3783.81 7533.28 3778.58 7526.83 3775.01C7510.95 3766.22 7495.17 3760.66 7476.82 3754.59C7488.78 3730.09 7531.7 3706.82 7554.78 3706.98L7600.15 3707.27C7613.82 3707.39 7647.94 3687.22 7645.72 3687.48C7648.52 3687.14 7691.21 3722.93 7697.56 3729.87C7679.26 3772.36 7662.89 3791.62 7624.02 3817.04C7616.6 3822.51 7610.37 3828.32 7604.23 3835.43C7580.36 3826.16 7559.9 3810.44 7543.49 3790.07L7543.42 3790.07Z"/>
 </defs>
-</g></g>
 </svg>
