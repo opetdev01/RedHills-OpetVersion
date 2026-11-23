@@ -3047,38 +3047,6 @@
       "selectors": [
         ".corner-column__button:disabled"
       ]
-    },
-    {
-      "name": "UnitTour",
-      "from": "project",
-      "source": "src/ui/tour/UnitTour.tsx",
-      "stylesheets": [
-        "src/ui/tour/UnitTour.css"
-      ],
-      "classes": [
-        "unit-tour",
-        "unit-tour__canvas",
-        "unit-tour__close",
-        "unit-tour__head",
-        "unit-tour__hint",
-        "unit-tour__state",
-        "unit-tour__title",
-        "unit-tour__type"
-      ],
-      "selectors": [
-        ".unit-tour",
-        ".unit-tour__canvas",
-        ".unit-tour__canvas:active",
-        ".unit-tour__head",
-        ".unit-tour__title",
-        ".unit-tour__close",
-        ".unit-tour__close:hover",
-        ".unit-tour__close:focus-visible",
-        ".unit-tour__close svg",
-        ".unit-tour__state",
-        ".unit-tour__hint",
-        ".unit-tour__type"
-      ]
     }
   ]
 }

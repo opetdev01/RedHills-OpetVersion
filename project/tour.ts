@@ -1,0 +1,79 @@
+import extents from './tour-extents.json' with { type: 'json' }
+
+/**
+ * The 3D tour of each unit type (2026-11-23): the type's splat (a 3D model made
+ * of many soft coloured points), opened from the unit card's Virtual tour
+ * button. Every building of a type shows that type's model, so the tour's
+ * buildings are keyed by the unit type's id rather than by a building group —
+ * this project has one group for all eleven buildings.
+ *
+ * Each model came alone, as a `.sog`: no floors, ground, sky or interiors, so
+ * the tour shows the building to turn and zoom. Unpacked with `npx map-tour`;
+ * a solid ground under each (its plane.json, measured too) hides the dark,
+ * fuzzy points the scan left hanging below the street.
+ *
+ * Nothing here is typed by hand: every figure is worked out from the model's
+ * own points in metres (Z up) — its solid part and its ground — which
+ * scripts/measure-tours.mjs reads from the model into tour-extents.json. A re-delivered model frames itself after
+ * running that script again. The shares below are how this project frames a
+ * building, not measurements.
+ *
+ * Plain settings: src/tour.ts checks them with the engine's `defineTour`, since
+ * this folder imports nothing.
+ */
+
+/** Degrees above the horizon the view starts from. */
+const START_ELEVATION = 30
+/** The narrower half-angle of the view, in degrees, on a wide screen and on an upright phone (the engine's 55° and 75° views). */
+const HALF_VIEW = { wide: 27.5, upright: 19 }
+/**
+ * How much of the room round the model is kept at the start: under 1 because
+ * the model is framed by the ball round it, which is roomier than its box.
+ */
+const MARGIN = 0.85
+/** Degrees above the horizon the eye may sink to: lower shows what hangs under the ground. */
+const LOWEST_ELEVATION = 15
+
+/** What scripts/measure-tours.mjs read from the model: its solid part and its ground's height. */
+type Extent = { min: readonly number[]; max: readonly number[]; ground: number }
+
+function framing({ min, max, ground }: Extent) {
+  const [x0 = 0, y0 = 0] = min
+  const z0 = ground
+  const [x1 = 0, y1 = 0, z1 = 0] = max
+  const middle = [(x0 + x1) / 2, (y0 + y1) / 2] as const
+  const height = z1 - z0
+  const span = Math.max(x1 - x0, y1 - y0)
+  const radius = Math.hypot(x1 - x0, y1 - y0, height) / 2
+  const lookAt = z0 + height / 2
+  const away = (halfView: number) => (MARGIN * radius) / Math.sin((halfView * Math.PI) / 180)
+  const from = (distance: number) => {
+    const up = (START_ELEVATION * Math.PI) / 180
+    return [middle[0], middle[1] - distance * Math.cos(up), lookAt + distance * Math.sin(up)] as [number, number, number]
+  }
+  const wide = away(HALF_VIEW.wide)
+  const upright = away(HALF_VIEW.upright)
+  return {
+    target: [middle[0], middle[1], lookAt] as [number, number, number],
+    start: from(wide),
+    startUpright: from(upright),
+    focus: [middle[0], middle[1]] as [number, number],
+    reach: span / 2,
+    targetHeight: [z0, z1] as [number, number],
+    distance: [radius * 0.5, upright * 1.3] as [number, number],
+    lowestAngle: 90 - LOWEST_ELEVATION,
+    lowestEye: z0 + height * 0.1,
+    farthestEye: upright * 1.5,
+    skyTurn: 0,
+    below: '#9a9a9a',
+  }
+}
+
+export const redHillsTour = {
+  buildings: Object.fromEntries(
+    Object.entries(extents as Record<string, Extent>).map(([type, extent]) => [type, { folder: type, ...framing(extent) }]),
+  ),
+  floorKeys: [] as string[],
+  units: {},
+  insides: [],
+}

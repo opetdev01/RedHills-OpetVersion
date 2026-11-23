@@ -1,18 +1,13 @@
-import { useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useCallback, useState } from 'react'
+import { TourDoor, tourOffered } from 'map-engine/tour'
 import type { SelectedBuildingProps } from 'map-engine/core'
 import { PLACEHOLDER_UNITS } from '@project/placeholder-units.ts'
 import { useLabel } from './words.ts'
-import { UnitTour } from './tour/UnitTour.tsx'
+import { tour } from '../tour.ts'
 import './UnitCard.css'
 
-/** Each unit type's splat, by the type's id: its file's name (assets/tours/README.md). */
-const TOURS: Record<string, string> = Object.fromEntries(
-  Object.entries(import.meta.glob<string>('../../assets/tours/*.sog', { eager: true, query: '?url', import: 'default' })).map(([file, url]) => [
-    file.slice(file.lastIndexOf('/') + 1, -'.sog'.length),
-    url,
-  ]),
-)
+/** Where the tour's files are, loaded only when a tour is opened. */
+const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
 
 /**
  * The unit card (2026-11-19), in the engine's `Selection` slot: opened by
@@ -27,8 +22,10 @@ const TOURS: Record<string, string> = Object.fromEntries(
 export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans, onSpin }: SelectedBuildingProps) {
   const label = useLabel()
   const [touring, setTouring] = useState(false)
+  const closeTour = useCallback(() => setTouring(false), [])
   if (!label) return null
-  const tour = type ? TOURS[type.id] : undefined
+  /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
+  const tourKey = type && tourOffered(tour, type.id) ? type.id : undefined
 
   const code = label(`building.${id}.code`)
   const area = building.areas?.buaAchieved
@@ -71,8 +68,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans
       ) : null}
       {/*
        * The three ways into the unit (2026-11-23): its 3D model, its floor
-       * plans, and its type's virtual tour — the type's splat from
-       * assets/tours/, else the engine's spin. Shown before every building has
+       * plans, and its type's virtual tour — the engine's 3D tour of
+       * the type's model (project/tour.ts), else the engine's spin. Shown before every building has
        * its content, so the design can be reviewed (the user's choice); a
        * button with nothing behind it yet does nothing.
        */}
@@ -87,7 +84,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans
           </svg>
           {label('unit.card.floors')}
         </button>
-        <button type="button" className="unit-card__action" onClick={() => (tour ? setTouring(true) : onSpin?.())}>
+        <button type="button" className="unit-card__action" onClick={() => (tourKey ? setTouring(true) : onSpin?.())}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
             <path d="M10 8.8v6.4l5.2-3.2z" />
@@ -95,9 +92,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans
           {label('unit.card.tour')}
         </button>
       </div>
-      {touring && tour && type
-        ? createPortal(<UnitTour url={tour} type={label(type.nameKey)} label={label} onClose={() => setTouring(false)} />, document.body)
-        : null}
+      {touring && tourKey ? <TourDoor tour={tour} building={tourKey} title={name} files={tourFiles} onClose={closeTour} /> : null}
     </section>
   )
 }
