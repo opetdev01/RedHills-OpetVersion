@@ -27,11 +27,13 @@
     "buildings": "map-buildings"
   },
   "dependencies": {
+    "@sparkjsdev/spark": "2.3.1",
     "@vercel/functions": "3.9.11",
     "leaflet": "1.9.4",
     "map-engine": "github:Opet-Studios/map-engine",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "three": "0.186.1",
     "zod": "4.4.3",
     "zustand": "5.0.15"
   },
@@ -40,6 +42,7 @@
     "@types/node": "26.2.0",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
+    "@types/three": "0.186.0",
     "@vitejs/plugin-react": "6.1.0",
     "sharp": "0.35.4",
     "svgo": "4.0.2",
