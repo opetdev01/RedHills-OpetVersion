@@ -305,3 +305,37 @@
     animation: none;
   }
 }
+
+/*
+ * The cards show on the pin (2026-11-22): every place is its pin alone until
+ * the pointer is on it, it has keyboard focus, or it is the chosen place.
+ * Hidden, a card takes no presses, so only the pin wakes it; shown, it stays
+ * while the pointer moves onto it. The airport keeps its card at all times:
+ * its pin lies beyond the map, and its card is the only way to it.
+ */
+/* The mark's own box spans its card, so only the pin (and a shown card) answers the pointer. */
+.place-mark:not([data-member='airport']) {
+  pointer-events: none;
+}
+
+.place-mark:not([data-member='airport']) .place-mark__dot {
+  pointer-events: auto;
+}
+
+.place-mark:not([data-member='airport']) :is(.place-mark__pill, .place-mark__pin) {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+  transition:
+    opacity var(--wg-fast) var(--wg-ease),
+    box-shadow var(--wg-fast) var(--wg-ease);
+}
+
+.place-mark:not([data-member='airport']):is(:hover, :focus-visible, [aria-pressed='true']) .place-mark__pill {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.place-mark:not([data-member='airport']):is(:hover, :focus-visible, [aria-pressed='true']) .place-mark__pin {
+  opacity: 1;
+}
