@@ -1,0 +1,1062 @@
+{
+  "generatedAt": "2026-11-24T13:46:44.831Z",
+  "records": [
+    {
+      "scope": "building",
+      "id": "b01",
+      "available": 6,
+      "reserved": 10,
+      "total": 32
+    },
+    {
+      "scope": "building",
+      "id": "b02",
+      "available": 6,
+      "reserved": 11,
+      "total": 32
+    },
+    {
+      "scope": "building",
+      "id": "b03",
+      "available": 7,
+      "reserved": 3,
+      "total": 32
+    },
+    {
+      "scope": "building",
+      "id": "b04",
+      "available": 4,
+      "reserved": 11,
+      "total": 31
+    },
+    {
+      "scope": "building",
+      "id": "b08",
+      "available": 20,
+      "reserved": 4,
+      "total": 43
+    }
+  ],
+  "units": [
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 2,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "G",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 4,
+      "status": "available"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "1",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 5,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 7,
+      "status": "available"
+    },
+    {
+      "building": "b01",
+      "level": "2",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 2,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 3,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 4,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 5,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 7,
+      "status": "reserved"
+    },
+    {
+      "building": "b01",
+      "level": "3",
+      "flat": 8,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 2,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 3,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 4,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 6,
+      "status": "available"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 7,
+      "status": "available"
+    },
+    {
+      "building": "b02",
+      "level": "G",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 6,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "1",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 5,
+      "status": "available"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 6,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "2",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 2,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 3,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 4,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 5,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 7,
+      "status": "reserved"
+    },
+    {
+      "building": "b02",
+      "level": "3",
+      "flat": 8,
+      "status": "reserved"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 2,
+      "status": "reserved"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 7,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "G",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 1,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 6,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "1",
+      "flat": 8,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 2,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 6,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "2",
+      "flat": 8,
+      "status": "reserved"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 1,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 2,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 4,
+      "status": "reserved"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b03",
+      "level": "3",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 2,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "G",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 2,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 4,
+      "status": "available"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "1",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 1,
+      "status": "available"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 2,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 5,
+      "status": "available"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 7,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "2",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 2,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 3,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 4,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 5,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 6,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 7,
+      "status": "reserved"
+    },
+    {
+      "building": "b04",
+      "level": "3",
+      "flat": 8,
+      "status": "reserved"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 1,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 3,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 4,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 6,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "G",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 1,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 2,
+      "status": "reserved"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 4,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 6,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 8,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 9,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 10,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 11,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "1",
+      "flat": 12,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 1,
+      "status": "reserved"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 4,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 6,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 7,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 8,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 9,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 10,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 11,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "2",
+      "flat": 12,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 1,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 2,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 3,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 4,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 5,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 6,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 7,
+      "status": "reserved"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 8,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 9,
+      "status": "reserved"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 10,
+      "status": "available"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 11,
+      "status": "sold"
+    },
+    {
+      "building": "b08",
+      "level": "3",
+      "flat": 12,
+      "status": "sold"
+    }
+  ]
+}

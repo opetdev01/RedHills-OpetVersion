@@ -156,4 +156,11 @@ export const redHillsMapPresentation = {
     staleAfterMinutes: 360,
     colours: { available: '#1d6b3a', reserved: '#8a5a00', sold: '#8c2b1f' },
   },
+  /**
+   * The masterplan's views stay put at their opening zoom (the user,
+   * 2026-11-24): square renders on a wide screen, so a drag slid them up and
+   * down. Zoomed in, a visitor moves round the picture; the swipe between
+   * views still turns them.
+   */
+  pan: { 'masterplan-1': 'locked', 'masterplan-2': 'locked', 'masterplan-3': 'locked' },
 } as const

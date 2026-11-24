@@ -6,6 +6,7 @@ import { beaconAnalytics, browserBeacon } from 'map-engine/adapters/beacon-analy
 import type { AvailabilitySnapshot } from 'map-engine/core'
 import './index.css'
 import { compose, project } from './composition.ts'
+import inventory from '@project/inventory-snapshot.json' with { type: 'json' }
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
 import './ui/motion.css'
@@ -79,8 +80,18 @@ const visitsUrl = import.meta.env['VITE_VISITS_URL']
  */
 const analytics = visitsUrl ? beaconAnalytics({ url: visitsUrl, broker: visitBroker() }, browserBeacon()) : undefined
 
+/*
+ * Until the sales sheet is live (2026-11-24, the user: "put the data now"):
+ * each flat's status from the client's inventory of 22 November, matched to
+ * the plans by the engine's own refresh job (scripts/write-inventory-snapshot.mjs).
+ * Shown as of now, because it is the newest word there is — and only while the
+ * sheet has published nothing: the sheet's first snapshot replaces it. Delete
+ * this, and the file, once the sheet is live.
+ */
+const fromInventory = (): AvailabilitySnapshot => ({ ...(inventory as AvailabilitySnapshot), generatedAt: new Date().toISOString() })
+
 /* The latest snapshot, kept so a change of language redraws with it. */
-let shown: AvailabilitySnapshot | undefined
+let shown: AvailabilitySnapshot | undefined = project.presentation.availability ? fromInventory() : undefined
 
 const draw = (availability: AvailabilitySnapshot | undefined = shown) => {
   shown = availability
