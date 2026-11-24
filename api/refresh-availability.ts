@@ -1,10 +1,11 @@
 import { refreshAvailability } from 'map-engine/api/refresh-availability'
 import { fromTheScheduler, notTheScheduler } from 'map-engine/api/cron-secret'
 import { googleAccessToken } from 'map-engine/api/google-access-token'
-import { googleSheetSource } from 'map-engine/adapters/google-sheet-availability'
+import { googleSheetHomesSource } from 'map-engine/adapters/google-sheet-availability'
 import { blobSnapshotHistory, blobSnapshotStore } from 'map-engine/adapters/blob-snapshot-store'
 import { webhookAlert } from 'map-engine/adapters/webhook-alert'
 import config from '../map.config.ts'
+import floorPlans from '../project/data/floor-plans.json' with { type: 'json' }
 
 /**
  * Refresh what is still for sale, hourly.
@@ -22,7 +23,7 @@ import config from '../map.config.ts'
  * | Variable | What |
  * | --- | --- |
  * | `SALES_SHEET_ID` | the spreadsheet the sales team keeps |
- * | `SALES_SHEET_RANGE` | the tab and columns, e.g. `Inventory!A1:C` |
+ * | `SALES_SHEET_RANGE` | the tab and columns, e.g. `Inventory!A1:D` |
  * | `GOOGLE_SERVICE_ACCOUNT` | the service account JSON, read-only on sheets |
  * | `BLOB_READ_WRITE_TOKEN` | write access to the snapshot store |
  * | `BLOB_ACCESS` | `private` (left unset) or `public`: as the store was made |
@@ -81,18 +82,21 @@ export async function GET(request: Request): Promise<Response> {
    * system — a project on a different one builds a different source here, and
    * everything below is unchanged.
    */
-  const source = googleSheetSource(
+  const source = googleSheetHomesSource(
     {
       where: { spreadsheetId: spreadsheetId as string, range: range as string },
-      // Your sheet's own column headings. Read by name, so reordering the sheet
-      // is a refusal rather than a quietly wrong publish. Every unit is one of
-      // available, reserved or sold; sold is what the other two leave of Total.
-      columns: {
-        externalId: 'Unit',
-        available: 'Available',
-        reserved: 'Reserved',
-        total: 'Total',
-      },
+      /*
+       * One row per flat (2026-11-24), as scripts/write-sales-sheet.mjs lays it
+       * out from the client's inventory: read by heading, never by position.
+       * A duplex has a row on each floor it is drawn on. The code is both the
+       * flat's name and how it is found on its floor's plan.
+       */
+      columns: { building: 'Building', floor: 'Floor', flat: 'Code', home: 'Code', status: 'Status' },
+      /*
+       * The inventory's own words. "Blocked" (held back from sale) is shown as
+       * reserved: not for sale, and not sold. A word nobody listed stops the run.
+       */
+      statuses: { available: ['Available'], reserved: ['Reserved', 'Blocked'], sold: ['Sold'] },
     },
     {
       fetch,
@@ -101,7 +105,13 @@ export async function GET(request: Request): Promise<Response> {
   )
 
   const result = await refreshAvailability(
-    { source, mapping: config.availability.buildings },
+    {
+      source,
+      mapping: config.availability.buildings,
+      // Each sales row is matched to a flat on the floor plans, by its building, floor and code.
+      floorPlans,
+      prices: config.availability.prices !== 'hidden',
+    },
     {
       store: blobSnapshotStore(
         { url: snapshotUrl as string, key: 'availability.json', writeToken: writeToken as string, access },

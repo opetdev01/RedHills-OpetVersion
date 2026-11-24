@@ -133,4 +133,27 @@ export const redHillsMapPresentation = {
   },
   /** The longest road takes this long to draw; the rest keep its pace (Nour, 2026-11-23: slower, twice the 1.8 s it was). */
   revealPace: { longestMs: 3600, along: 'path' },
+  /**
+   * The floor plans (2026-11-24), opened from the unit card's "Floors &
+   * apartments": each floor's picture with its flats, each named by the
+   * client's code. Only the buildings whose plans were delivered offer them.
+   */
+  floorPlans: {
+    from: ['card'],
+    openKey: 'unit.card.floors',
+    closeKey: 'plans.screen.close',
+    floorsKey: 'plans.screen.floors',
+    apartmentsKey: 'plans.screen.apartments',
+    unitKey: 'plans.screen.unit',
+  },
+  /**
+   * Each flat's sale status on the floor plans (2026-11-24), from the sales
+   * sheet the refresh job reads hourly (api/refresh-availability.ts). A
+   * snapshot older than six hours is not shown: a few failed runs ride it
+   * out, a broken job stops showing old news. The colours are the unit card's.
+   */
+  availability: {
+    staleAfterMinutes: 360,
+    colours: { available: '#1d6b3a', reserved: '#8a5a00', sold: '#8c2b1f' },
+  },
 } as const

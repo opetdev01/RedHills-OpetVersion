@@ -24,3 +24,6 @@ assets/scenes/
 # site serves. A deploy runs `npm run build`, which never runs the asset
 # commands — and cannot, because the masters above are in no repository — so
 # ignoring any of it deploys a map without its pictures.
+
+# The asset commands' pictures for a person to check (floor plans numbered): looked at, not served.
+review/

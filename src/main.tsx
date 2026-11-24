@@ -126,7 +126,12 @@ draw()
  * the presentation shows availability at all.
  */
 if (offered.project.presentation.availability) {
-  const store = blobSnapshotStore({ url: '/api/availability', key: 'availability.json' }, { fetch })
+  /*
+   * The browser's fetch, bound to the page: the store calls it as its own
+   * method, and a browser refuses a fetch called on anything but the window
+   * ("Illegal invocation"), so the snapshot was never read (2026-11-24).
+   */
+  const store = blobSnapshotStore({ url: '/api/availability', key: 'availability.json' }, { fetch: fetch.bind(globalThis) })
   let shown: string | undefined
   // `read` validates what it finds and answers with nothing when there is
   // none or it is malformed, so there is no failure path to handle here.

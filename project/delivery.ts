@@ -1,4 +1,5 @@
 import { PLACEHOLDER_UNITS, UNIT_TYPES } from './placeholder-units.ts'
+import floorPlans from './floor-plans.json' with { type: 'json' }
 
 /**
  * What the artwork teams send: the frames and the overlays.
@@ -168,3 +169,14 @@ export const redHillsMapDelivery = {
     },
   },
 } as const
+
+/**
+ * The floor plans of the five buildings the client has delivered (2026-11-24:
+ * FinalData, B01 B02 B03 B04 B08), with no 3D model. Each floor is a picture
+ * and the client's outline of each flat on it; each flat carries the client's
+ * code. Laid out by scripts/take-floor-plans.mjs into assets/floor-plans/ and
+ * floor-plans.json; served by `npm run scenes`.
+ */
+export const redHillsFloorPlans = Object.fromEntries(
+  Object.entries(floorPlans).map(([building, floors]) => [building, { serves: { buildings: [building] }, floors }]),
+)

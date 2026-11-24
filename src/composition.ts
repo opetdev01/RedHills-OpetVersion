@@ -1,5 +1,5 @@
 import { compose as composeProject, asProjectData } from 'map-engine/core'
-import type { AssetManifest, Building, BuildingGroup, ClipAssets, Composition, Frames, LayerAssets, UiKit } from 'map-engine/core'
+import type { AssetManifest, Building, BuildingGroup, ClipAssets, Composition, Frames, LayerAssets, ProjectData, UiKit } from 'map-engine/core'
 import { redHillsMap } from '@project/index.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { Ladder } from './ui/Ladder.tsx'
@@ -52,10 +52,17 @@ export const project = asProjectData({
   assets: redHillsMap.assets as AssetManifest,
   /* A JSON import widens a backwards film's `backwards: true` to `boolean`; npm run clips validated it. */
   clipAssets: redHillsMap.clipAssets as ClipAssets,
+  /* A JSON import widens each outline's [x, y] to number[]; npm run scenes validated it. */
+  floorPlanAssets: redHillsMap.floorPlanAssets as unknown as NonNullable<ProjectData['floorPlanAssets']>,
   layerAssets,
   buildings: redHillsMap.buildings as readonly Building[],
   buildingGroups: redHillsMap.buildingGroups as readonly BuildingGroup[],
-  presentation: { ...redHillsMap.presentation, revealOrigins },
+  presentation: {
+    ...redHillsMap.presentation,
+    /* `as const` makes the ways in a read-only list; the schema reads a plain one. */
+    floorPlans: { ...redHillsMap.presentation.floorPlans, from: [...redHillsMap.presentation.floorPlans.from] },
+    revealOrigins,
+  },
 })
 
 export type { Composition }
