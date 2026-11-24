@@ -53,9 +53,8 @@ export const project = asProjectData({
   /* A JSON import widens a backwards film's `backwards: true` to `boolean`; npm run clips validated it. */
   clipAssets: redHillsMap.clipAssets as ClipAssets,
   layerAssets,
-  /* No buildings on the masterplan until its new outlines are traced (project/index.ts). */
-  buildings: [] as readonly Building[],
-  buildingGroups: [] as readonly BuildingGroup[],
+  buildings: redHillsMap.buildings as readonly Building[],
+  buildingGroups: redHillsMap.buildingGroups as readonly BuildingGroup[],
   presentation: { ...redHillsMap.presentation, revealOrigins },
 })
 

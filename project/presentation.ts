@@ -35,7 +35,11 @@ export const redHillsMapPresentation = {
    * where it rests is read from placeholder drawings until the design team's.
    */
   buildingLabels: { words: true },
-  /** Each turn between the masterplan's views plays its film (2026-11-23); every pair both ways. */
+  /**
+   * The three films are one flight round the site (render team, 2026-11-23):
+   * 1-2 ends where 2-3 begins, and 3-1 comes back to View 1. So a step on plays
+   * its film, and a step back plays the film it undoes, backwards.
+   */
   frameMoves: [
     { from: 'masterplan-1', to: 'masterplan-2', clip: 'masterplan-1-to-2' },
     { from: 'masterplan-2', to: 'masterplan-3', clip: 'masterplan-2-to-3' },

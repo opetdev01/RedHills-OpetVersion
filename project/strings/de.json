@@ -96,6 +96,8 @@
   "view.frame.masterplan-1": "Ansicht 1",
   "view.frame.masterplan-2": "Ansicht 2",
   "view.frame.masterplan-3": "Ansicht 3",
+  "view.step.previous": "Vorherige Ansicht",
+  "view.step.next": "Nächste Ansicht",
   "region.view-masterplan.label": "Masterplan ansehen",
   "building.group.residential": "Wohngebäude",
   "building.category.residential": "Wohnen",

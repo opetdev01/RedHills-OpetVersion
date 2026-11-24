@@ -2,214 +2,214 @@
   "buildingLabels": [
     {
       "building": "b01",
-      "path": "labels/b01-c899c9f8.svg",
+      "path": "labels/b01-fd1467cd.svg",
       "rect": {
-        "x": 1410.75,
-        "y": 2243.85,
-        "width": 340.6,
-        "height": 176.8
+        "x": 1408.3,
+        "y": 2242.3,
+        "width": 342.99,
+        "height": 178.09
       },
       "pin": {
-        "x": 1581,
-        "y": 2414.1
+        "x": 1579.7,
+        "y": 2413.8
       }
     },
     {
       "building": "b02",
-      "path": "labels/b02-646f026d.svg",
+      "path": "labels/b02-79441e62.svg",
       "rect": {
-        "x": 1917.89,
-        "y": 2020.99,
-        "width": 338.42,
-        "height": 175.72
+        "x": 1918.37,
+        "y": 2019.67,
+        "width": 339.46,
+        "height": 176.26
       },
       "pin": {
-        "x": 2087.1,
-        "y": 2190.2
+        "x": 2088,
+        "y": 2189.4
       }
     },
     {
       "building": "b03",
-      "path": "labels/b03-52c018cf.svg",
+      "path": "labels/b03-014a334c.svg",
       "rect": {
-        "x": 2608.19,
-        "y": 1951.49,
-        "width": 374.71,
-        "height": 194.51
+        "x": 2609.9,
+        "y": 1951.5,
+        "width": 374.19,
+        "height": 194.29
       },
       "pin": {
-        "x": 2795.5,
-        "y": 2138.8
+        "x": 2797,
+        "y": 2138.6
       }
     },
     {
       "building": "b04",
-      "path": "labels/b04-83367e51.svg",
+      "path": "labels/b04-a45ed5af.svg",
       "rect": {
-        "x": 3312.93,
-        "y": 1891.03,
-        "width": 383.03,
-        "height": 198.93
+        "x": 3312.79,
+        "y": 1892.79,
+        "width": 380.33,
+        "height": 197.53
       },
       "pin": {
-        "x": 3504.5,
-        "y": 2082.6
+        "x": 3502.9,
+        "y": 2083
       }
     },
     {
       "building": "b05",
-      "path": "labels/b05-6d1b803d.svg",
+      "path": "labels/b05-4cab81be.svg",
       "rect": {
-        "x": 4203.93,
-        "y": 1877.73,
-        "width": 180.44,
-        "height": 93.74
+        "x": 4196.18,
+        "y": 1880.58,
+        "width": 177.84,
+        "height": 92.44
       },
       "pin": {
-        "x": 4294.2,
-        "y": 1968
+        "x": 4285.1,
+        "y": 1969.6
       }
     },
     {
       "building": "b06",
-      "path": "labels/b06-903d4c2b.svg",
+      "path": "labels/b06-d542231f.svg",
       "rect": {
-        "x": 3962.59,
-        "y": 2245.39,
-        "width": 244.71,
-        "height": 127.11
+        "x": 3953.45,
+        "y": 2246.35,
+        "width": 241.7,
+        "height": 125.5
       },
       "pin": {
-        "x": 4084.9,
-        "y": 2367.8
+        "x": 4074.4,
+        "y": 2367.2
       }
     },
     {
       "building": "b07",
-      "path": "labels/b07-18eec96c.svg",
+      "path": "labels/b07-20431d82.svg",
       "rect": {
-        "x": 3326.42,
-        "y": 2648.82,
-        "width": 285.17,
-        "height": 148.07
+        "x": 3321.47,
+        "y": 2646.97,
+        "width": 282.36,
+        "height": 146.56
       },
       "pin": {
-        "x": 3469,
-        "y": 2791.4
+        "x": 3462.7,
+        "y": 2788.1
       }
     },
     {
       "building": "b08",
-      "path": "labels/b08-a7ac837b.svg",
+      "path": "labels/b08-ee5ff53d.svg",
       "rect": {
-        "x": 2621.82,
-        "y": 3209.22,
-        "width": 310.75,
-        "height": 161.35
+        "x": 2620.18,
+        "y": 3203.78,
+        "width": 307.63,
+        "height": 159.73
       },
       "pin": {
-        "x": 2777.2,
-        "y": 3364.6
+        "x": 2774,
+        "y": 3357.6
       }
     },
     {
       "building": "b09",
-      "path": "labels/b09-1e1d0e16.svg",
+      "path": "labels/b09-5724db75.svg",
       "rect": {
-        "x": 1541.64,
-        "y": 3181.64,
-        "width": 367.22,
-        "height": 190.72
+        "x": 1540.42,
+        "y": 3177.72,
+        "width": 367.95,
+        "height": 191.05
       },
       "pin": {
-        "x": 1725.3,
-        "y": 3365.3
+        "x": 1724.4,
+        "y": 3361.7
       }
     },
     {
       "building": "b10",
-      "path": "labels/b10-c75ae94f.svg",
+      "path": "labels/b10-6a6ed6fe.svg",
       "rect": {
-        "x": 1769.19,
-        "y": 2687.49,
-        "width": 296.82,
-        "height": 154.02
+        "x": 1768.38,
+        "y": 2685.98,
+        "width": 297.34,
+        "height": 154.44
       },
       "pin": {
-        "x": 1917.6,
-        "y": 2835.8
+        "x": 1917.1,
+        "y": 2834.7
       }
     },
     {
       "building": "b11",
-      "path": "labels/b11-052e47e4.svg",
+      "path": "labels/b11-a6639d01.svg",
       "rect": {
-        "x": 2799.64,
-        "y": 2368.74,
-        "width": 310.02,
-        "height": 161.02
+        "x": 2799.46,
+        "y": 2368.26,
+        "width": 308.78,
+        "height": 160.38
       },
       "pin": {
-        "x": 2954.6,
-        "y": 2523.8
+        "x": 2953.9,
+        "y": 2522.7
       }
     },
     {
       "building": "b01",
-      "path": "labels/b01-111502dc.svg",
+      "path": "labels/b01-4e6e3412.svg",
       "rect": {
-        "x": 3597.03,
-        "y": 2033.33,
-        "width": 357.45,
-        "height": 185.55
+        "x": 3596.83,
+        "y": 2033.43,
+        "width": 357.14,
+        "height": 185.44
       },
       "pin": {
-        "x": 3775.7,
+        "x": 3775.5,
         "y": 2212
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b02",
-      "path": "labels/b02-0465a2be.svg",
+      "path": "labels/b02-cc5bcfe5.svg",
       "rect": {
         "x": 3851.36,
-        "y": 2562.36,
+        "y": 2562.16,
         "width": 350.48,
         "height": 181.98
       },
       "pin": {
-        "x": 4026.7,
-        "y": 2737.6
+        "x": 4026.6,
+        "y": 2737.4
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b03",
-      "path": "labels/b03-ee0a836b.svg",
+      "path": "labels/b03-a4c6f696.svg",
       "rect": {
-        "x": 3251.83,
-        "y": 2762.43,
-        "width": 383.14,
-        "height": 198.94
+        "x": 3251.74,
+        "y": 2762.44,
+        "width": 382.93,
+        "height": 198.83
       },
       "pin": {
-        "x": 3443.4,
-        "y": 2954
+        "x": 3443.2,
+        "y": 2953.9
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b04",
-      "path": "labels/b04-5e172546.svg",
+      "path": "labels/b04-be8f9206.svg",
       "rect": {
-        "x": 2500.84,
-        "y": 2968.14,
-        "width": 476.11,
-        "height": 247.21
+        "x": 2500.75,
+        "y": 2968.25,
+        "width": 475.8,
+        "height": 247.1
       },
       "pin": {
-        "x": 2738.8,
+        "x": 2738.6,
         "y": 3206.2
       },
       "frame": "masterplan-2"
@@ -231,57 +231,57 @@
     },
     {
       "building": "b06",
-      "path": "labels/b06-5a9528b9.svg",
+      "path": "labels/b06-21fca01d.svg",
       "rect": {
-        "x": 1726.76,
-        "y": 2838.76,
+        "x": 1726.66,
+        "y": 2838.66,
         "width": 194.58,
-        "height": 101.08
+        "height": 100.98
       },
       "pin": {
         "x": 1824,
-        "y": 2936.1
+        "y": 2935.9
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b07",
-      "path": "labels/b07-a852654b.svg",
+      "path": "labels/b07-50b11cea.svg",
       "rect": {
-        "x": 2026.51,
-        "y": 2307.71,
+        "x": 2026.41,
+        "y": 2307.81,
         "width": 191.98,
-        "height": 99.68
+        "height": 99.78
       },
       "pin": {
-        "x": 2122.5,
-        "y": 2403.7
+        "x": 2122.4,
+        "y": 2403.9
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b08",
-      "path": "labels/b08-b1fd11d1.svg",
+      "path": "labels/b08-a6f7ed8a.svg",
       "rect": {
-        "x": 2211.52,
-        "y": 1945.02,
+        "x": 2211.42,
+        "y": 1945.12,
         "width": 165.36,
         "height": 85.86
       },
       "pin": {
-        "x": 2294.2,
-        "y": 2027.7
+        "x": 2294.1,
+        "y": 2027.8
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b09",
-      "path": "labels/b09-b4c49cb9.svg",
+      "path": "labels/b09-7a553569.svg",
       "rect": {
         "x": 2723.55,
-        "y": 1687.95,
+        "y": 1688.05,
         "width": 356.3,
-        "height": 185.1
+        "height": 185
       },
       "pin": {
         "x": 2901.8,
@@ -291,117 +291,117 @@
     },
     {
       "building": "b10",
-      "path": "labels/b10-cbe34562.svg",
+      "path": "labels/b10-cc53e909.svg",
       "rect": {
-        "x": 3001.92,
-        "y": 1967.62,
-        "width": 264.16,
-        "height": 137.26
+        "x": 3001.82,
+        "y": 1967.72,
+        "width": 264.06,
+        "height": 137.06
       },
       "pin": {
-        "x": 3134,
-        "y": 2099.8
+        "x": 3133.9,
+        "y": 2099.7
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b11",
-      "path": "labels/b11-a3ac63cb.svg",
+      "path": "labels/b11-e6742df0.svg",
       "rect": {
-        "x": 2662.91,
+        "x": 2662.81,
         "y": 2499.91,
-        "width": 181.69,
-        "height": 94.29
+        "width": 181.48,
+        "height": 94.28
       },
       "pin": {
-        "x": 2753.7,
+        "x": 2753.5,
         "y": 2590.7
       },
       "frame": "masterplan-2"
     },
     {
       "building": "b01",
-      "path": "labels/b01-a1bec754.svg",
+      "path": "labels/b01-fb884887.svg",
       "rect": {
         "x": 2841.6,
-        "y": 2800.7,
-        "width": 436.9,
+        "y": 2800.8,
+        "width": 436.8,
         "height": 226.8
       },
       "pin": {
         "x": 3060,
-        "y": 3019.1
+        "y": 3019.2
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b02",
-      "path": "labels/b02-bada433f.svg",
+      "path": "labels/b02-8705fbf7.svg",
       "rect": {
-        "x": 1750.22,
-        "y": 2999.42,
-        "width": 383.76,
-        "height": 199.26
+        "x": 1749.82,
+        "y": 2999.52,
+        "width": 383.97,
+        "height": 199.37
       },
       "pin": {
-        "x": 1942.1,
-        "y": 3191.3
+        "x": 1941.8,
+        "y": 3191.5
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b03",
-      "path": "labels/b03-ad7c229a.svg",
+      "path": "labels/b03-b909bfd1.svg",
       "rect": {
         "x": 1497.45,
-        "y": 2594.95,
-        "width": 330.1,
-        "height": 171.4
+        "y": 2595.45,
+        "width": 330.3,
+        "height": 171.5
       },
       "pin": {
-        "x": 1662.5,
-        "y": 2760
+        "x": 1662.6,
+        "y": 2760.6
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b04",
-      "path": "labels/b04-ab6e0b37.svg",
+      "path": "labels/b04-3137536d.svg",
       "rect": {
         "x": 1303.23,
-        "y": 2299.73,
-        "width": 299.94,
+        "y": 2299.83,
+        "width": 300.04,
         "height": 155.74
       },
       "pin": {
         "x": 1453.2,
-        "y": 2449.7
+        "y": 2449.8
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b05",
-      "path": "labels/b05-0afa15c6.svg",
+      "path": "labels/b05-cf304c21.svg",
       "rect": {
-        "x": 909.78,
-        "y": 1989.98,
+        "x": 909.88,
+        "y": 1990.28,
         "width": 417.04,
         "height": 216.54
       },
       "pin": {
         "x": 1118.4,
-        "y": 2198.5
+        "y": 2198.8
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b06",
-      "path": "labels/b06-24e0c8d3.svg",
+      "path": "labels/b06-5e11b992.svg",
       "rect": {
         "x": 1954.89,
-        "y": 1980.09,
+        "y": 1980.19,
         "width": 416.31,
-        "height": 216.21
+        "height": 216.11
       },
       "pin": {
         "x": 2163.1,
@@ -411,12 +411,12 @@
     },
     {
       "building": "b07",
-      "path": "labels/b07-de84cd04.svg",
+      "path": "labels/b07-36f8bfa9.svg",
       "rect": {
         "x": 2924.76,
-        "y": 2077.06,
+        "y": 2076.96,
         "width": 444.18,
-        "height": 230.58
+        "height": 230.68
       },
       "pin": {
         "x": 3146.9,
@@ -426,61 +426,61 @@
     },
     {
       "building": "b08",
-      "path": "labels/b08-f81c855a.svg",
+      "path": "labels/b08-eed150b2.svg",
       "rect": {
-        "x": 3896.64,
-        "y": 2183.84,
-        "width": 471.02,
-        "height": 244.62
+        "x": 3896.24,
+        "y": 2183.54,
+        "width": 471.33,
+        "height": 244.73
       },
       "pin": {
-        "x": 4132.1,
-        "y": 2419.4
+        "x": 4131.9,
+        "y": 2419.2
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b09",
-      "path": "labels/b09-dbf9c6db.svg",
+      "path": "labels/b09-75dc9712.svg",
       "rect": {
-        "x": 4295.3,
-        "y": 2464.1,
-        "width": 514.8,
-        "height": 267.2
+        "x": 4295.19,
+        "y": 2463.69,
+        "width": 515.22,
+        "height": 267.52
       },
       "pin": {
-        "x": 4552.7,
-        "y": 2721.4
+        "x": 4552.8,
+        "y": 2721.3
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b10",
-      "path": "labels/b10-b66f1056.svg",
+      "path": "labels/b10-0c5bb9d8.svg",
       "rect": {
-        "x": 3546.72,
-        "y": 2589.82,
-        "width": 347.57,
-        "height": 180.47
+        "x": 3546.71,
+        "y": 2589.81,
+        "width": 347.67,
+        "height": 180.57
       },
       "pin": {
         "x": 3720.5,
-        "y": 2763.6
+        "y": 2763.7
       },
       "frame": "masterplan-3"
     },
     {
       "building": "b11",
-      "path": "labels/b11-0d0e1bab.svg",
+      "path": "labels/b11-ad7d82fa.svg",
       "rect": {
-        "x": 2410.51,
-        "y": 2359.91,
-        "width": 441.48,
-        "height": 229.28
+        "x": 2409.7,
+        "y": 2359.9,
+        "width": 441.79,
+        "height": 229.39
       },
       "pin": {
-        "x": 2631.3,
-        "y": 2580.7
+        "x": 2630.6,
+        "y": 2580.8
       },
       "frame": "masterplan-3"
     }

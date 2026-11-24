@@ -35,13 +35,26 @@ function watch(film: HTMLVideoElement) {
   requestAnimationFrame(check)
 }
 
-/** Watch every film the page plays after Start. */
+/**
+ * Only the film after Start is cut (2026-11-24). Every other film — the turns
+ * between the masterplan's views — plays whole, and shows: the films share one
+ * layer, so the cut is taken off it again as soon as any other film plays.
+ * Before, the cut stayed on the layer and every later film played unseen.
+ */
+const afterStart = (film: EventTarget | null): film is HTMLVideoElement =>
+  film instanceof HTMLVideoElement && film.classList.contains('cliplayer__film') && (film.dataset.film ?? '').includes('after-start')
+
+const otherFilm = (film: EventTarget | null): film is HTMLVideoElement =>
+  film instanceof HTMLVideoElement && film.classList.contains('cliplayer__film') && !afterStart(film)
+
+/** Watch the film the page plays after Start. */
 export function startFilmCut() {
   document.addEventListener(
     'playing',
     (event) => {
       const film = event.target
-      if (film instanceof HTMLVideoElement && film.classList.contains('cliplayer__film')) watch(film)
+      if (afterStart(film)) watch(film)
+      else if (otherFilm(film)) film.parentElement?.classList.remove('rh-film-done')
     },
     true,
   )
@@ -50,7 +63,7 @@ export function startFilmCut() {
     'timeupdate',
     (event) => {
       const film = event.target
-      if (!(film instanceof HTMLVideoElement) || !film.classList.contains('cliplayer__film')) return
+      if (!afterStart(film)) return
       if (Number.isFinite(film.duration) && film.currentTime >= film.duration - CUT_BEFORE_END) {
         film.parentElement?.classList.add('rh-film-done')
         document.documentElement.classList.add('rh-chrome-in')

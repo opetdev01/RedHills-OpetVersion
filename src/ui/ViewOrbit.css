@@ -1,0 +1,161 @@
+/*
+ * West Gate's view picker (the user, 2026-11-24), in this project's tokens
+ * (src/theme/marsoum.css): a pill at the bottom middle holding a step back,
+ * a small picture of each view — the one shown wider and ringed — and a step
+ * on. The round steps take the cream circle every round button wears
+ * (src/theme/red-hills.css); the phone placement is in src/index.css.
+ */
+
+.view-orbit {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: auto calc(var(--wg-edge) + var(--map-safe-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--wg-u));
+  box-sizing: border-box;
+  inline-size: fit-content;
+  min-block-size: var(--wg-control);
+  margin-inline: auto;
+  padding: calc(5 * var(--wg-u));
+  background: var(--wg-material);
+  border-radius: var(--wg-radius-pill);
+  box-shadow: var(--wg-shadow);
+  backdrop-filter: var(--wg-blur);
+}
+
+.view-orbit__step {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  inline-size: calc(var(--wg-control) - 10 * var(--wg-u));
+  block-size: calc(var(--wg-control) - 10 * var(--wg-u));
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--wg-blue);
+  cursor: pointer;
+  transition: transform var(--wg-fast) var(--wg-ease);
+}
+
+.view-orbit__glyph {
+  inline-size: 55%;
+  block-size: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir='rtl'] .view-orbit__glyph {
+  transform: scaleX(-1);
+}
+
+.view-orbit__step:active {
+  transform: scale(0.92);
+}
+
+.view-orbit__step:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .view-orbit__step {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+.view-picker {
+  --row: calc(var(--wg-control) - 10 * var(--wg-u));
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--wg-u));
+  block-size: var(--row);
+  padding-inline: calc(8 * var(--wg-u));
+}
+
+.view-picker__option {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  inline-size: calc(var(--row) * 0.8);
+  block-size: calc(var(--row) - 4px);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--wg-radius-group) * 0.5);
+  background: none;
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    inline-size var(--wg-medium) var(--wg-ease),
+    opacity var(--wg-fast) var(--wg-ease),
+    box-shadow var(--wg-fast) var(--wg-ease);
+}
+
+.view-picker__option[aria-pressed='true'] {
+  inline-size: calc(var(--row) * 2.1);
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--wg-blue);
+}
+
+@media (hover: hover) {
+  .view-picker__option:hover {
+    opacity: 1;
+  }
+}
+
+.view-picker__option:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 4px;
+}
+
+/* The picture fills the button's width, cropped to its middle. */
+.view-picker__thumb {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  align-self: center;
+  inline-size: 100%;
+  aspect-ratio: var(--shape, 1);
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--wg-fill-2);
+}
+
+.view-picker__thumb img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: block;
+  inline-size: var(--grow, 100%);
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-picker__option,
+  .view-orbit__step {
+    transition: none;
+  }
+
+  .view-orbit__step:active {
+    transform: none;
+  }
+}
+
+@media (width <= 40rem), (height <= 30rem) {
+  .view-orbit {
+    inset-inline: calc(0.625rem + var(--map-safe-inline, 0px)) auto;
+    inset-block: auto calc(0.625rem + var(--map-safe-bottom, 0px));
+    margin-inline: 0;
+  }
+}

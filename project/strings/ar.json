@@ -104,6 +104,8 @@
   "view.frame.masterplan-1": "المنظر 1",
   "view.frame.masterplan-2": "المنظر 2",
   "view.frame.masterplan-3": "المنظر 3",
+  "view.step.previous": "المنظر السابق",
+  "view.step.next": "المنظر التالي",
   "region.view-masterplan.label": "عرض المخطط العام",
   "building.group.residential": "المباني السكنية",
   "building.category.residential": "سكني",

@@ -96,6 +96,8 @@
   "view.frame.masterplan-1": "Vue 1",
   "view.frame.masterplan-2": "Vue 2",
   "view.frame.masterplan-3": "Vue 3",
+  "view.step.previous": "Vue précédente",
+  "view.step.next": "Vue suivante",
   "region.view-masterplan.label": "Voir le plan directeur",
   "building.group.residential": "Bâtiments résidentiels",
   "building.category.residential": "Résidentiel",

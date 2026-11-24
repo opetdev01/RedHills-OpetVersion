@@ -149,7 +149,7 @@ export const redHillsMapDelivery = {
       /*
        * The masterplan's turns between its three views (render team,
        * 2026-11-23: "1-2_6k_1sec", "2-3_6k_1sec", "3-1_6k_1sec"), one second
-       * each. One film per turn one way; the other way plays it backwards.
+       * each. One flight round the site: each film one way; the other way plays it backwards.
        * Delivered at the renders' own 6K size, which ffmpeg encodes at under 1% of real
        * time; the map never serves a film wider than 1920, so the files in
        * assets/clips/ are the delivered films scaled to 1920×1920 first (x264,

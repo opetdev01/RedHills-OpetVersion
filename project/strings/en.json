@@ -95,6 +95,8 @@
   "view.frame.masterplan-1": "View 1",
   "view.frame.masterplan-2": "View 2",
   "view.frame.masterplan-3": "View 3",
+  "view.step.previous": "Previous view",
+  "view.step.next": "Next view",
   "region.view-masterplan.label": "View masterplan",
   "building.group.residential": "Residential buildings",
   "building.category.residential": "Residential",

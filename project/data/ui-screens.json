@@ -3148,6 +3148,39 @@
       ]
     },
     {
+      "name": "ViewControls",
+      "from": "project",
+      "source": "src/ui/ViewControls.tsx",
+      "stylesheets": [
+        "src/ui/ViewOrbit.css"
+      ],
+      "classes": [
+        "view-orbit",
+        "view-orbit__glyph",
+        "view-orbit__step",
+        "view-orbit__step--back",
+        "view-orbit__step--next",
+        "view-picker",
+        "view-picker__option",
+        "view-picker__thumb"
+      ],
+      "selectors": [
+        ".view-orbit",
+        ".view-orbit__step",
+        ".view-orbit__glyph",
+        "[dir='rtl'] .view-orbit__glyph",
+        ".view-orbit__step:active",
+        ".view-orbit__step:focus-visible",
+        ".view-picker",
+        ".view-picker__option",
+        ".view-picker__option[aria-pressed='true']",
+        ".view-picker__option:hover",
+        ".view-picker__option:focus-visible",
+        ".view-picker__thumb",
+        ".view-picker__thumb img"
+      ]
+    },
+    {
       "name": "ZoomButtons",
       "from": "project",
       "source": "src/ui/ZoomButtons.tsx",
