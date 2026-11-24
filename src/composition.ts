@@ -3,12 +3,14 @@ import type { AssetManifest, Building, BuildingGroup, ClipAssets, Composition, F
 import { redHillsMap } from '@project/index.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { Ladder } from './ui/Ladder.tsx'
+import { StartButton } from './ui/StartButton.tsx'
 import { ViewControls } from './ui/ViewControls.tsx'
 import { UnitCard } from './ui/UnitCard.tsx'
 import { UnitFilters } from './ui/UnitFilters.tsx'
 import { ZoomButtons } from './ui/ZoomButtons.tsx'
 import { PlaceShell } from './ui/PlaceShell.tsx'
 import './ui/PlaceMarks.css'
+import './ui/PanoramaMarks.css'
 import './ui/place-pins.css'
 import './ui/place-buttons.css'
 import './ui/site-logo.css'
@@ -78,6 +80,7 @@ const NoProductName = PlaceShell
 
 const redHillsUi: Partial<UiKit> = {
   Ladder,
+  Intro: StartButton,
   ViewControls,
   Zoom: ZoomButtons,
   Shell: NoProductName,

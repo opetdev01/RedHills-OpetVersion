@@ -3632,5 +3632,147 @@
         "height": 277.5
       }
     }
+  },
+  "panorama-spots-mp01": {
+    "frame": "masterplan-1",
+    "layer": "panorama-spots-mp01",
+    "kind": "vector",
+    "path": "layers/panorama-spots-mp01-8759b97f.svg",
+    "target": {
+      "x": 1943,
+      "y": 2291,
+      "width": 1686,
+      "height": 1168
+    },
+    "spots": [
+      {
+        "id": "01panorama",
+        "x": 2213,
+        "y": 2623
+      },
+      {
+        "id": "02panorama",
+        "x": 2250,
+        "y": 2415
+      },
+      {
+        "id": "03panorama",
+        "x": 2700,
+        "y": 2390
+      },
+      {
+        "id": "04panorama",
+        "x": 3600,
+        "y": 2320
+      },
+      {
+        "id": "06panorama",
+        "x": 1972,
+        "y": 2522
+      },
+      {
+        "id": "07panorama",
+        "x": 2730,
+        "y": 2975
+      },
+      {
+        "id": "08panorama",
+        "x": 2255,
+        "y": 3430
+      }
+    ]
+  },
+  "panorama-spots-mp02": {
+    "frame": "masterplan-2",
+    "layer": "panorama-spots-mp02",
+    "kind": "vector",
+    "path": "layers/panorama-spots-mp02-0f5b9a19.svg",
+    "target": {
+      "x": 2401,
+      "y": 2121,
+      "width": 1048,
+      "height": 858
+    },
+    "spots": [
+      {
+        "id": "01panorama",
+        "x": 3420,
+        "y": 2580
+      },
+      {
+        "id": "03panorama",
+        "x": 2830,
+        "y": 2760
+      },
+      {
+        "id": "04panorama",
+        "x": 2430,
+        "y": 2950
+      },
+      {
+        "id": "06panorama",
+        "x": 3262,
+        "y": 2393
+      },
+      {
+        "id": "07panorama",
+        "x": 2588,
+        "y": 2362
+      },
+      {
+        "id": "08panorama",
+        "x": 2745,
+        "y": 2150
+      }
+    ]
+  },
+  "panorama-spots-mp03": {
+    "frame": "masterplan-3",
+    "layer": "panorama-spots-mp03",
+    "kind": "vector",
+    "path": "layers/panorama-spots-mp03-37ad63c2.svg",
+    "target": {
+      "x": 1855,
+      "y": 2420,
+      "width": 1504,
+      "height": 839
+    },
+    "spots": [
+      {
+        "id": "01panorama",
+        "x": 2420,
+        "y": 3230
+      },
+      {
+        "id": "02panorama",
+        "x": 2283,
+        "y": 2974
+      },
+      {
+        "id": "03panorama",
+        "x": 2080,
+        "y": 2760
+      },
+      {
+        "id": "04panorama",
+        "x": 1884,
+        "y": 2449
+      },
+      {
+        "id": "06panorama",
+        "x": 2780,
+        "y": 2830
+      },
+      {
+        "id": "07panorama",
+        "x": 3013,
+        "y": 2663
+      },
+      {
+        "id": "08panorama",
+        "x": 3330,
+        "y": 2580
+      }
+    ]
   }
 }

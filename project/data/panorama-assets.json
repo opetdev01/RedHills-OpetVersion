@@ -1,0 +1,93 @@
+{
+  "01panorama": {
+    "path": "panoramas/01panorama-4d973ac86d2f/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/01panorama-add0aa5be56a/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/01panorama-4d973ac86d2f/8192.webp"
+      }
+    ]
+  },
+  "02panorama": {
+    "path": "panoramas/02panorama-2123ae361f88/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/02panorama-9a5ae6ac5f31/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/02panorama-2123ae361f88/8192.webp"
+      }
+    ]
+  },
+  "03panorama": {
+    "path": "panoramas/03panorama-935f9a7dfefd/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/03panorama-8e0be45ecf41/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/03panorama-935f9a7dfefd/8192.webp"
+      }
+    ]
+  },
+  "04panorama": {
+    "path": "panoramas/04panorama-2735023251df/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/04panorama-6567aa50f2c8/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/04panorama-2735023251df/8192.webp"
+      }
+    ]
+  },
+  "06panorama": {
+    "path": "panoramas/06panorama-0241ac2b1e7b/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/06panorama-0b92f0de14ce/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/06panorama-0241ac2b1e7b/8192.webp"
+      }
+    ]
+  },
+  "07panorama": {
+    "path": "panoramas/07panorama-965537123532/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/07panorama-d15a51f6d877/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/07panorama-965537123532/8192.webp"
+      }
+    ]
+  },
+  "08panorama": {
+    "path": "panoramas/08panorama-5cea7d841878/8192.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/08panorama-8a31c1359668/4096.webp"
+      },
+      {
+        "width": 8192,
+        "path": "panoramas/08panorama-5cea7d841878/8192.webp"
+      }
+    ]
+  }
+}

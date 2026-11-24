@@ -78,23 +78,20 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of what the map has lit
   }, [highlighted])
 
-  // A press outside the panel, or Escape, closes it; what is chosen stays lit.
+  /*
+   * The panel stays open while the visitor works the map (Nour, 2026-11-24):
+   * only Show N units or the Filter units button closes it — and Escape, for
+   * a keyboard. What is chosen stays lit.
+   */
   const home = useRef<HTMLDivElement>(null)
   const openPanel = () => setOpen(true)
   useEffect(() => {
     if (!open) return
-    const outside = (event: PointerEvent) => {
-      if (!home.current?.contains(event.target as Node)) setOpen(false)
-    }
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
     }
-    document.addEventListener('pointerdown', outside)
     document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', outside)
-      document.removeEventListener('keydown', escape)
-    }
+    return () => document.removeEventListener('keydown', escape)
   }, [open])
   useEffect(() => {
     if (!showing) setOpen(false)
@@ -206,7 +203,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           </fieldset>
 
           <button type="button" className="unit-filters__show" onClick={() => setOpen(false)}>
-            {filtering && matches.length === 0 ? label('unit.filters.none') : showWords(matches.length)}
+            {/* Nothing chosen, nothing shown: Show 0 units (Nour, 2026-11-24). */}
+            {!filtering ? showWords(0) : matches.length === 0 ? label('unit.filters.none') : showWords(matches.length)}
           </button>
         </section>
       ) : null}

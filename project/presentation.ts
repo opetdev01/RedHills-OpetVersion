@@ -145,6 +145,22 @@ export const redHillsMapPresentation = {
     floorsKey: 'plans.screen.floors',
     apartmentsKey: 'plans.screen.apartments',
     unitKey: 'plans.screen.unit',
+    /* Each flat's gross area, from the client's sheets. */
+    areaKey: 'plans.screen.area',
+    /*
+     * Each flat's facts (2026-11-24, assets/floor-plans/facts.json, from the
+     * client's sheets): a room's two lengths, and the client's types in every
+     * language. Views and room names are shown as the client wrote them: the
+     * sheets spell them many ways ("POOL View", "Pool View"), so no viewKey.
+     */
+    sizeKey: 'plans.room.size',
+    wordKeys: {
+      Studio: 'plans.type.studio',
+      '1 BR': 'plans.type.one-bed',
+      '2 BR': 'plans.type.two-bed',
+      '3 BR': 'plans.type.three-bed',
+      'I villa 4 BR': 'plans.type.villa-four-bed',
+    },
   },
   /**
    * Each flat's sale status on the floor plans (2026-11-24), from the sales
@@ -163,4 +179,25 @@ export const redHillsMapPresentation = {
    * views still turns them.
    */
   pan: { 'masterplan-1': 'locked', 'masterplan-2': 'locked', 'masterplan-3': 'locked' },
+  /**
+   * The render team's 360° panoramas on the masterplan views (2026-11-24): a
+   * mark where each was taken (panorama-spots-mp0N, project/delivery.ts); a
+   * tap opens it full screen. Panorama 05 is not delivered: it was the same
+   * picture as 06. The names are placeholders, from what each picture shows.
+   */
+  panoramas: {
+    spots: { 'masterplan-1': 'panorama-spots-mp01', 'masterplan-2': 'panorama-spots-mp02', 'masterplan-3': 'panorama-spots-mp03' },
+    names: {
+      '01panorama': 'panorama.name.01',
+      '02panorama': 'panorama.name.02',
+      '03panorama': 'panorama.name.03',
+      '04panorama': 'panorama.name.04',
+      '06panorama': 'panorama.name.06',
+      '07panorama': 'panorama.name.07',
+      '08panorama': 'panorama.name.08',
+    },
+    openKey: 'panorama.open.label',
+    closeKey: 'panorama.close.label',
+    dragKey: 'panorama.drag.label',
+  },
 } as const

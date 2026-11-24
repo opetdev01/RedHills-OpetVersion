@@ -78,6 +78,9 @@ const subscribeAltitude = (listener: () => void) => {
   }
 }
 
+/** Told the altitude each time it changes, outside React (src/ui/open-closer.ts). */
+export const watchAltitude = (listener: (id: string | undefined) => void) => subscribeAltitude(() => listener(altitude))
+
 /* ------------------------------------------------------------------------ */
 /* Where the map is.                                                         */
 

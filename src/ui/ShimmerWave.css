@@ -1,0 +1,122 @@
+/*
+ * The wave of words (src/ui/ShimmerWave.tsx). Its two colours are the words'
+ * own (--wave-base, the colour they rest in) and the light passing over them
+ * (--wave-light, the sea's cyan unless a place sets another).
+ */
+
+.shimmer-wave {
+  --wave-base: currentcolor;
+  --wave-light: #00d9e4;
+
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Letters laid one by one keep their own order on a right-to-left page (the wave is only used for left-to-right words). */
+.shimmer-wave:not(.shimmer-wave--sweep) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* The words whole, for a screen reader only. */
+.shimmer-wave__read {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shimmer-wave__letter {
+  display: inline-block;
+  color: var(--wave-base);
+  transform-origin: 50% 80%;
+}
+
+/* Loop: a swell along the word every few seconds. */
+.shimmer-wave[data-mode='loop'] .shimmer-wave__letter {
+  animation: shimmer-wave-loop 3.2s ease-in-out calc(1.2s + var(--i) * 0.07s) infinite;
+}
+
+@keyframes shimmer-wave-loop {
+  0%,
+  26%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+    color: var(--wave-base);
+  }
+
+  10% {
+    translate: 0 -0.16em;
+    scale: 1.12;
+    color: var(--wave-light);
+  }
+}
+
+/* Once: one swell as the words appear, then they rest. */
+.shimmer-wave[data-mode='once'] .shimmer-wave__letter {
+  animation: shimmer-wave-once 0.9s ease-in-out calc(0.35s + var(--i) * 0.05s) both;
+}
+
+@keyframes shimmer-wave-once {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+    color: var(--wave-base);
+  }
+
+  40% {
+    translate: 0 -0.18em;
+    scale: 1.1;
+    color: var(--wave-light);
+  }
+}
+
+/* Arabic: the light sweeps over the whole word, its letters kept joined. */
+.shimmer-wave--sweep {
+  color: transparent;
+  background: linear-gradient(
+      100deg,
+      var(--wave-base) 40%,
+      var(--wave-light) 50%,
+      var(--wave-base) 60%
+    )
+    0 0 / 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.shimmer-wave--sweep[data-mode='loop'] {
+  animation: shimmer-sweep 3.2s ease-in-out 1.2s infinite;
+}
+
+.shimmer-wave--sweep[data-mode='once'] {
+  animation: shimmer-sweep 1.2s ease-in-out 0.35s both;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+
+  45%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-wave__letter,
+  .shimmer-wave--sweep {
+    animation: none;
+  }
+
+  .shimmer-wave--sweep {
+    color: var(--wave-base);
+    background: none;
+  }
+}

@@ -480,10 +480,16 @@
         "scene-floor-plan__facts",
         "scene-floor-plan__filter",
         "scene-floor-plan__flat",
+        "scene-floor-plan__hover",
+        "scene-floor-plan__kind",
         "scene-floor-plan__label",
         "scene-floor-plan__label-code",
         "scene-floor-plan__labels",
         "scene-floor-plan__mark",
+        "scene-floor-plan__measure",
+        "scene-floor-plan__measure-size",
+        "scene-floor-plan__measure-word",
+        "scene-floor-plan__measures",
         "scene-floor-plan__name",
         "scene-floor-plan__outlines",
         "scene-floor-plan__picture",
@@ -496,7 +502,8 @@
         "scene-floor-plan__sale",
         "scene-floor-plan__sheet",
         "scene-floor-plan__stage",
-        "scene-floor-plan__status"
+        "scene-floor-plan__status",
+        "scene-floor-plan__view"
       ],
       "selectors": [
         ".scene-view",
@@ -613,6 +620,11 @@
         ".scene-floor-plan__room",
         ".scene-floor-plan__room-mark",
         ".scene-floor-plan__room-area",
+        ".scene-floor-plan__measures",
+        ".scene-floor-plan__measure",
+        ".scene-floor-plan__measure-size",
+        ".scene-floor-plan__hover",
+        ".scene-floor-plan__hover[data-below]",
         ".scene-view[data-studio='flat-plan'] .scene-homes__rooms",
         ".scene-view:has(.scene-homes) .scene-floor-plan__filter",
         ".scene-view:has(.scene-homes) .scene-floor-plan",
@@ -758,6 +770,11 @@
         ".scene-floor-plan__room",
         ".scene-floor-plan__room-mark",
         ".scene-floor-plan__room-area",
+        ".scene-floor-plan__measures",
+        ".scene-floor-plan__measure",
+        ".scene-floor-plan__measure-size",
+        ".scene-floor-plan__hover",
+        ".scene-floor-plan__hover[data-below]",
         ".scene-view[data-studio='flat-plan'] .scene-homes__rooms",
         ".scene-view:has(.scene-homes) .scene-floor-plan__filter",
         ".scene-view:has(.scene-homes) .scene-floor-plan",
@@ -908,6 +925,11 @@
         ".scene-floor-plan__room",
         ".scene-floor-plan__room-mark",
         ".scene-floor-plan__room-area",
+        ".scene-floor-plan__measures",
+        ".scene-floor-plan__measure",
+        ".scene-floor-plan__measure-size",
+        ".scene-floor-plan__hover",
+        ".scene-floor-plan__hover[data-below]",
         ".scene-view[data-studio='flat-plan'] .scene-homes__rooms",
         ".scene-view:has(.scene-homes) .scene-floor-plan__filter",
         ".scene-view:has(.scene-homes) .scene-floor-plan",
@@ -1079,6 +1101,11 @@
         ".scene-floor-plan__room",
         ".scene-floor-plan__room-mark",
         ".scene-floor-plan__room-area",
+        ".scene-floor-plan__measures",
+        ".scene-floor-plan__measure",
+        ".scene-floor-plan__measure-size",
+        ".scene-floor-plan__hover",
+        ".scene-floor-plan__hover[data-below]",
         ".scene-view[data-studio='flat-plan'] .scene-homes__rooms",
         ".scene-view:has(.scene-homes) .scene-floor-plan__filter",
         ".scene-view:has(.scene-homes) .scene-floor-plan",
@@ -1226,6 +1253,11 @@
         ".scene-floor-plan__room",
         ".scene-floor-plan__room-mark",
         ".scene-floor-plan__room-area",
+        ".scene-floor-plan__measures",
+        ".scene-floor-plan__measure",
+        ".scene-floor-plan__measure-size",
+        ".scene-floor-plan__hover",
+        ".scene-floor-plan__hover[data-below]",
         ".scene-view[data-studio='flat-plan'] .scene-homes__rooms",
         ".scene-view:has(.scene-homes) .scene-floor-plan__filter",
         ".scene-view:has(.scene-homes) .scene-floor-plan",
@@ -1927,6 +1959,28 @@
       ]
     },
     {
+      "name": "PanoramaScreen",
+      "from": "engine",
+      "source": "map-engine/ui/PanoramaScreen.tsx",
+      "stylesheets": [
+        "map-engine/ui/PanoramaScreen.css"
+      ],
+      "classes": [
+        "panorama-screen",
+        "panorama-screen__close",
+        "panorama-screen__head",
+        "panorama-screen__title"
+      ],
+      "selectors": [
+        ".panorama-screen",
+        ".panorama-screen :focus-visible",
+        ".panorama-screen__head",
+        ".panorama-screen__title",
+        ".panorama-screen__close",
+        ".panorama-screen__close svg"
+      ]
+    },
+    {
       "name": "ProgressButton",
       "from": "engine",
       "slot": "Progress",
@@ -2388,6 +2442,31 @@
         ".overlay-words[data-align='center']",
         ".overlay-words[data-align='end']",
         ".overlay-words__text"
+      ]
+    },
+    {
+      "name": "PanoramaMarks",
+      "from": "engine",
+      "source": "map-engine/viewer/PanoramaMarks.tsx",
+      "stylesheets": [
+        "map-engine/viewer/PanoramaMarks.css"
+      ],
+      "classes": [
+        "panorama-mark",
+        "panorama-mark__dot",
+        "panorama-mark__name",
+        "panorama-marks",
+        "panorama-marks__spot"
+      ],
+      "selectors": [
+        ".panorama-marks",
+        ".panorama-marks__spot",
+        ".panorama-mark",
+        ".panorama-mark__dot",
+        ".panorama-mark__name",
+        ".panorama-mark:hover .panorama-mark__dot",
+        ".panorama-mark:focus-visible .panorama-mark__dot",
+        ".panorama-mark:focus-visible"
       ]
     },
     {
@@ -2911,14 +2990,16 @@
         ".rh-chrome-in #root .place-card",
         ".rh-chrome-in .map-corner",
         ".rh-chrome-in #root .corner-column",
-        ".rh-chrome-in #root .leaflet-marker-pane",
+        ".rh-chrome-in #root .place-mark:not([data-member='airport']) .place-mark__dot::after",
         ".rh-chrome-in #root :is(.breadcrumb-bar",
         ".place-card",
-        ".corner-column",
-        ".leaflet-marker-pane)",
+        ".corner-column)",
         "#root .layerstack__layer[data-tracing='true'][data-ready='true']:not([data-leaving='true']) .layerstack__trace",
         ":is(.unit-filters__panel",
-        ".unit-card)"
+        ".unit-card)",
+        ".unit-filters__panel",
+        ".unit-card",
+        ".unit-page__box)::after"
       ]
     },
     {
@@ -3015,6 +3096,46 @@
       ]
     },
     {
+      "name": "ShimmerWave",
+      "from": "project",
+      "source": "src/ui/ShimmerWave.tsx",
+      "stylesheets": [
+        "src/ui/ShimmerWave.css"
+      ],
+      "classes": [
+        "shimmer-wave",
+        "shimmer-wave--sweep",
+        "shimmer-wave__letter",
+        "shimmer-wave__read"
+      ],
+      "selectors": [
+        ".shimmer-wave",
+        ".shimmer-wave:not(.shimmer-wave--sweep)",
+        ".shimmer-wave__read",
+        ".shimmer-wave__letter",
+        ".shimmer-wave[data-mode='loop'] .shimmer-wave__letter",
+        ".shimmer-wave[data-mode='once'] .shimmer-wave__letter",
+        ".shimmer-wave--sweep",
+        ".shimmer-wave--sweep[data-mode='loop']",
+        ".shimmer-wave--sweep[data-mode='once']"
+      ]
+    },
+    {
+      "name": "StartButton",
+      "from": "project",
+      "source": "src/ui/StartButton.tsx",
+      "stylesheets": [
+        "src/ui/StartButton.css"
+      ],
+      "classes": [
+        "intro-start",
+        "intro-start__button"
+      ],
+      "selectors": [
+        ".intro-start__button .shimmer-wave"
+      ]
+    },
+    {
       "name": "UnitCard",
       "from": "project",
       "source": "src/ui/UnitCard.tsx",
@@ -3039,6 +3160,7 @@
       ],
       "selectors": [
         ".unit-card",
+        ".unit-card[data-discovering]",
         ".unit-card__head",
         ".unit-card__picture",
         ".unit-card__words",
@@ -3145,6 +3267,73 @@
         "foreignObject:has(.map-badge-room)",
         ".map-badge",
         ".map-badge::before"
+      ]
+    },
+    {
+      "name": "UnitPage",
+      "from": "project",
+      "source": "src/ui/UnitPage.tsx",
+      "stylesheets": [
+        "src/ui/UnitPage.css"
+      ],
+      "classes": [
+        "unit-card__action",
+        "unit-card__action-words",
+        "unit-card__status",
+        "unit-page",
+        "unit-page__actions",
+        "unit-page__box",
+        "unit-page__close",
+        "unit-page__dot",
+        "unit-page__dots",
+        "unit-page__gallery",
+        "unit-page__head",
+        "unit-page__info",
+        "unit-page__name",
+        "unit-page__picture",
+        "unit-page__row",
+        "unit-page__rows",
+        "unit-page__section",
+        "unit-page__section-name",
+        "unit-page__turn",
+        "unit-page__turn--back",
+        "unit-page__turn--on"
+      ],
+      "selectors": [
+        ".unit-page",
+        ".unit-page__box",
+        ".unit-page__close",
+        ".unit-page__close:hover",
+        ".unit-page__close svg",
+        ".unit-page__gallery",
+        ".unit-page__picture",
+        ".unit-page__picture[data-shown='true']",
+        ".unit-page__turn",
+        ".unit-page__turn--back",
+        ".unit-page__turn--on",
+        ".unit-page__turn:dir(rtl) svg",
+        ".unit-page__turn svg",
+        ".unit-page__dots",
+        ".unit-page__dot",
+        ".unit-page__dot[aria-pressed='true']",
+        ".unit-page__info",
+        ".unit-page__head",
+        ".unit-page__name",
+        ".unit-page__section-name",
+        ".unit-page__rows",
+        ".unit-page__row",
+        ".unit-page__row dt",
+        ".unit-page__row dd",
+        ".unit-page__actions",
+        ".unit-page :is(.unit-page__turn",
+        ".unit-page__close):focus-visible",
+        ".unit-page__row:last-child:nth-child(odd)",
+        ".unit-page__info > *",
+        ".unit-page__head .unit-card__status",
+        ".unit-page__section",
+        ".unit-page__row + .unit-page__row dd::before",
+        ".unit-page__actions .unit-card__action",
+        ".unit-page__actions .unit-card__action:hover"
       ]
     },
     {

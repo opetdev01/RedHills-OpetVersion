@@ -8,6 +8,9 @@ assets/source/
 # Delivered video: as heavy as the renders, and re-encoded from, not served.
 assets/clips/
 
+# Delivered 360° panoramas: heavy, and re-encoded from into public/panoramas/, not served.
+assets/panoramas/
+
 # Delivered 3D models: heavy, and simplified and compressed from, not served.
 assets/scenes/
 

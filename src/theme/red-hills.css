@@ -571,8 +571,32 @@
   animation: rh-places-in 0.55s var(--wg-ease) 0.54s both;
 }
 
-.rh-chrome-in #root .leaflet-marker-pane {
-  animation: rh-places-in 0.7s var(--wg-ease) 0.5s both;
+/*
+ * The pins drop in as the film gives way (Nour, 2026-11-24), as they do coming
+ * back from the masterplan: under the film their first drop is never seen, so
+ * it plays again, one after another, once the map shows. A new name restarts it.
+ */
+.rh-chrome-in #root .place-mark:not([data-member='airport']) .place-mark__dot::after {
+  animation-name: place-pin-drop-again;
+  animation-delay: calc(0.45s + var(--pin-order) * 0.09s);
+}
+
+@keyframes place-pin-drop-again {
+  from {
+    opacity: 0;
+    translate: 0 -70%;
+    scale: 0.6;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -580,7 +604,7 @@
     transition: none;
   }
 
-  .rh-chrome-in #root :is(.breadcrumb-bar, .place-card, .corner-column, .leaflet-marker-pane),
+  .rh-chrome-in #root :is(.breadcrumb-bar, .place-card, .corner-column),
   .rh-chrome-in .map-corner {
     animation: none;
   }

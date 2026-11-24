@@ -1,0 +1,9 @@
+/*
+ * The intro's Start (src/ui/StartButton.tsx). Its capsule, words and arrow are
+ * drawn in src/index.css (.intro-start__button) over the engine's own look;
+ * here, the wave passing along its word: white words, the sea's cyan light.
+ */
+.intro-start__button .shimmer-wave {
+  --wave-base: #ffffff;
+  --wave-light: #00d9e4;
+}

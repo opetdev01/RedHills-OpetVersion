@@ -1,0 +1,434 @@
+/*
+ * A unit's own page (Nour, 2026-11-23, layout C, "split"; 2026-11-24 a popup over the
+ * masterplan, the map dimmed round it, a cross in its corner):
+ * its pictures on the leading half, white words on the other — the name and
+ * its status, its figures in a pale panel, the ways further in. On a phone the
+ * picture stands above, the words scroll below it. It rises in like the cards
+ * (the Tide, src/ui/motion.css).
+ */
+
+/* The masterplan, dimmed, around the popup (2026-11-24: a popup, not the whole screen). */
+.unit-page {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--wg-edge) * 2);
+  background: rgb(0 40 60 / 28%);
+  /* The masterplan behind it blurred (Nour, 2026-11-24). */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* The popup: white, the card's generous corners, its picture and its words side by side. */
+.unit-page__box {
+  position: relative;
+  display: grid;
+  /* The picture across the top, the words under it, as tall as they are: no empty white (Nour, 2026-11-24). */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  inline-size: min(100%, calc(560 * var(--wg-u) + 440px));
+  max-block-size: 100%;
+  overflow: hidden;
+  font-family: var(--wg-font);
+  color: var(--wg-ink);
+  background: #ffffff;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+  /* It grows out of the unit card and shrinks back into it (src/ui/UnitPage.tsx), measured from its top-left corner. */
+  transform-origin: 0 0;
+}
+
+/* The cross, a white disc in the popup's corner. */
+.unit-page__close {
+  position: absolute;
+  inset-block-start: calc(var(--wg-gap) * 0.9);
+  inset-inline-end: calc(var(--wg-gap) * 0.9);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--wg-control) * 0.85);
+  block-size: calc(var(--wg-control) * 0.85);
+  padding: 0;
+  cursor: pointer;
+  color: var(--wg-ink);
+  background: #ffffff;
+  border: 1px solid var(--wg-hairline);
+  border-radius: 50%;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.unit-page__close:hover {
+  background: #f3f7f9;
+}
+
+.unit-page__close svg {
+  inline-size: 55%;
+  block-size: 55%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* The pictures, one shown at a time, filling their half. */
+.unit-page__gallery {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #e9eef1;
+}
+
+.unit-page__picture {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s var(--wg-ease);
+}
+
+.unit-page__picture[data-shown='true'] {
+  opacity: 1;
+}
+
+/* The arrows: white discs on the picture's two sides. */
+.unit-page__turn {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--wg-control);
+  block-size: var(--wg-control);
+  padding: 0;
+  cursor: pointer;
+  color: var(--rh-navy, #00537c);
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.unit-page__turn--back {
+  inset-inline-start: var(--wg-edge);
+}
+
+.unit-page__turn--on {
+  inset-inline-end: var(--wg-edge);
+}
+
+.unit-page__turn:dir(rtl) svg {
+  scale: -1 1;
+}
+
+.unit-page__turn svg {
+  inline-size: 50%;
+  block-size: 50%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The dots, under the picture, the shown one long and white. */
+.unit-page__dots {
+  position: absolute;
+  inset-block-end: var(--wg-edge);
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.unit-page__dot {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(255 255 255 / 55%);
+  border: none;
+  border-radius: 999px;
+  transition: inline-size var(--wg-medium) var(--wg-ease), background-color var(--wg-medium) var(--wg-ease);
+}
+
+.unit-page__dot[aria-pressed='true'] {
+  inline-size: 1.4rem;
+  background: #ffffff;
+}
+
+/* The words. */
+.unit-page__info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(22 * var(--wg-u) + 8px);
+  overflow-y: auto;
+  padding: calc(30 * var(--wg-u) + 12px) calc(40 * var(--wg-u) + 14px) calc(36 * var(--wg-u) + 12px);
+}
+
+.unit-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+}
+
+.unit-page__name {
+  margin: 0;
+  font-size: calc(var(--wg-type-title) * 1.6);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.unit-page__section-name {
+  margin: 0 0 0.7em;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: var(--wg-text-2);
+}
+
+/* The figures: a pale panel, as many to a row as fit. */
+.unit-page__rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--wg-hairline);
+  border-radius: var(--wg-radius-group);
+}
+
+.unit-page__row {
+  padding: calc(16 * var(--wg-u) + 8px) calc(20 * var(--wg-u) + 8px);
+  background: #f3f7f9;
+}
+
+.unit-page__row dt {
+  font-size: var(--wg-type-micro);
+  color: var(--wg-text-2);
+}
+
+.unit-page__row dd {
+  margin: 0.25em 0 0;
+  font-size: var(--wg-type-head);
+  font-weight: 600;
+}
+
+.unit-page__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--wg-gap) * 0.6);
+}
+
+.unit-page :is(.unit-page__turn, .unit-page__dot, .unit-page__close):focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+/* A phone: the picture above, the words below it, scrolling. */
+@media (max-width: 40rem) {
+  .unit-page {
+    padding: 0.75rem;
+  }
+
+  .unit-page__box {
+    grid-template-columns: 1fr;
+    /* As tall as what it holds, no taller than the screen. */
+    grid-template-rows: 30vh auto;
+    block-size: auto;
+    max-block-size: 100%;
+  }
+
+  .unit-page__gallery {
+    aspect-ratio: auto;
+  }
+
+  .unit-page__info {
+    padding: 1.25rem 1rem 1.5rem;
+    gap: 1.1rem;
+  }
+
+  .unit-page__name {
+    font-size: calc(var(--wg-type-title) * 1.3);
+  }
+
+  .unit-page__actions {
+    margin-block-start: 0;
+  }
+
+  /* Two figures to a row; an odd last one takes the whole row. */
+  .unit-page__rows {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .unit-page__row:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit-page,
+  .unit-page__box,
+  .unit-page__picture {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/*
+ * Layout A (Nour, 2026-11-24, "the page is for the pictures"): the picture
+ * fills the whole popup; over its foot, on a band of deep blue fading up into
+ * the picture, one line — the name, then its figures, small, and its status —
+ * and under it the two ways in, small, white. On every screen.
+ */
+.unit-page__box {
+  display: block;
+  inline-size: min(100%, calc(900 * var(--wg-u) + 520px));
+}
+
+.unit-page__gallery {
+  aspect-ratio: 16 / 10;
+  max-block-size: calc(100dvh - 4 * var(--wg-edge));
+  inline-size: 100%;
+}
+
+.unit-page__info {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  gap: calc(8 * var(--wg-u) + 5px);
+  overflow: visible;
+  padding: calc(60 * var(--wg-u) + 30px) calc(26 * var(--wg-u) + 12px) calc(20 * var(--wg-u) + 10px);
+  color: #ffffff;
+  background: linear-gradient(to top, rgb(0 40 60 / 82%) 0%, rgb(0 40 60 / 55%) 55%, rgb(0 40 60 / 0%) 100%);
+  pointer-events: none;
+}
+
+.unit-page__info > * {
+  pointer-events: auto;
+}
+
+/* One line: the name, its figures after it, the status at the end. */
+.unit-page__info {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name figures status'
+    'ways ways ways';
+  align-items: center;
+  column-gap: 0.9em;
+}
+
+.unit-page__head {
+  display: contents;
+}
+
+.unit-page__name {
+  grid-area: name;
+  font-size: var(--wg-type-title);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.unit-page__head .unit-card__status {
+  grid-area: status;
+}
+
+.unit-page__section {
+  grid-area: figures;
+  min-inline-size: 0;
+}
+
+.unit-page__section-name,
+.unit-page__row dt {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.unit-page__rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  overflow: visible;
+  background: none;
+  border-radius: 0;
+}
+
+.unit-page__row {
+  padding: 0;
+  background: none;
+}
+
+.unit-page__row dd {
+  margin: 0;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: rgb(255 255 255 / 85%);
+  white-space: nowrap;
+}
+
+.unit-page__row + .unit-page__row dd::before {
+  content: '·';
+  margin-inline: 0.5em;
+  color: rgb(255 255 255 / 55%);
+}
+
+/* The two ways in: small white capsules on the picture. */
+.unit-page__actions {
+  grid-area: ways;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--wg-gap) * 0.5);
+}
+
+.unit-page__actions .unit-card__action {
+  min-block-size: max(30px, calc(46 * var(--wg-u)));
+  padding: 0 1em;
+  font-size: var(--wg-type-micro);
+  color: var(--rh-navy, #00537c);
+  background: #ffffff;
+  border-color: transparent;
+}
+
+.unit-page__actions .unit-card__action:hover {
+  background: #f3f7f9;
+}
+
+/* The dots stand above the words' band; the arrows stay at the picture's middle. */
+.unit-page__dots {
+  inset-block: var(--wg-edge) auto;
+}
+
+/* A phone: the line wraps — the name and status first, the figures under them. */
+@media (max-width: 40rem) {
+  .unit-page__box {
+    grid-template-rows: none;
+  }
+
+  .unit-page__gallery {
+    aspect-ratio: 3 / 4;
+  }
+
+  .unit-page__info {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name status'
+      'figures figures'
+      'ways ways';
+    padding: 4rem 1rem 1rem;
+  }
+
+  .unit-page__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

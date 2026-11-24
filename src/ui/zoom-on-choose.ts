@@ -18,7 +18,7 @@ const CLOSE_ENOUGH = 2.25
 const SITE = 'img.layerstack__layer[src*="L1.1-site-outline"]'
 
 /** How far the Region is zoomed against its opening view (1 at the opening view). */
-function zoomNow(): number | undefined {
+export function zoomNow(): number | undefined {
   const site = document.querySelector<HTMLImageElement>(SITE)
   const map = site?.closest<HTMLElement>('.leaflet-container')
   if (!site?.naturalWidth || !map) return undefined

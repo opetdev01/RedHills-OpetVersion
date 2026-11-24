@@ -1,11 +1,22 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { TourDoor, tourOffered } from 'map-engine/tour'
 import type { SelectedBuildingProps } from 'map-engine/core'
 import { PLACEHOLDER_UNITS } from '@project/placeholder-units.ts'
 import placeholderPicture from '../../assets/units/placeholder.webp'
+import placeholder1 from '../../assets/units/placeholder-1.webp'
+import placeholder2 from '../../assets/units/placeholder-2.webp'
+import placeholder3 from '../../assets/units/placeholder-3.webp'
+import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { tour } from '../tour.ts'
+import { UnitPage } from './UnitPage.tsx'
 import './UnitCard.css'
+
+/**
+ * PLACEHOLDER pictures for the unit's page (Nour, 2026-11-24): pieces of the masterplan
+ * renders, the same for every unit, until the renders of each unit type are delivered.
+ */
+const PLACEHOLDER_PICTURES = [placeholderPicture, placeholder1, placeholder2, placeholder3, placeholder4]
 
 /** Where the tour's files are, loaded only when a tour is opened. */
 const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
@@ -22,10 +33,14 @@ const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
  * show is left out rather than shown empty. The figures are placeholders for
  * now (`project/placeholder-units.ts`).
  */
-export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans, onSpin }: SelectedBuildingProps) {
+export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
   const label = useLabel()
   const [touring, setTouring] = useState(false)
   const closeTour = useCallback(() => setTouring(false), [])
+  // The unit's own page, opened by Discover it (Nour, 2026-11-23).
+  const [discovering, setDiscovering] = useState(false)
+  const closePage = useCallback(() => setDiscovering(false), [])
+  const card = useRef<HTMLElement>(null)
   if (!label) return null
   /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
   const tourKey = type && tourOffered(tour, type.id) ? type.id : undefined
@@ -43,7 +58,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans
   if (type) rows.push([label('unit.card.type'), label(type.nameKey)])
 
   return (
-    <section className="unit-card" aria-label={name} data-map-cover="">
+    <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined}>
       {/*
        * The building's picture (Nour, 2026-11-23). A PLACEHOLDER for every
        * building — a piece of the masterplan render (assets/units/placeholder.webp)
@@ -80,14 +95,14 @@ export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans
         </button>
       </header>
       {/*
-       * The three ways into the unit (2026-11-23): its 3D model, its floor
-       * plans, and its type's virtual tour — the engine's 3D tour of
+       * The three ways into the unit (2026-11-23): its own page (Discover it,
+       * src/ui/UnitPage.tsx), its floor plans, and its type's virtual tour — the engine's 3D tour of
        * the type's model (project/tour.ts), else the engine's spin. Shown before every building has
        * its content, so the design can be reviewed (the user's choice); a
        * button with nothing behind it yet does nothing.
        */}
       <div className="unit-card__actions">
-        <button type="button" className="unit-card__action unit-card__action--primary" onClick={() => onOrbit?.()}>
+        <button type="button" className="unit-card__action unit-card__action--primary" onClick={() => setDiscovering(true)}>
           {label('unit.card.discover')}
         </button>
         <button type="button" className="unit-card__action" onClick={() => onPlans?.()}>
@@ -105,6 +120,27 @@ export function UnitCard({ id, name, building, type, onDismiss, onOrbit, onPlans
           <span className="unit-card__action-words">{label('unit.card.tour')}</span>
         </button>
       </div>
+      {discovering ? (
+        <UnitPage
+          name={name}
+          status={status ? { key: status, words: label(`unit.status.${status}`) } : undefined}
+          rows={rows}
+          pictures={PLACEHOLDER_PICTURES}
+          label={label}
+          onClose={closePage}
+          /* The plans and the tour open over the map, so the popup steps aside first (2026-11-24). */
+          onPlans={() => {
+            setDiscovering(false)
+            onPlans?.()
+          }}
+          onTour={() => {
+            setDiscovering(false)
+            if (tourKey) setTouring(true)
+            else onSpin?.()
+          }}
+          from={card.current}
+        />
+      ) : null}
       {touring && tourKey ? <TourDoor tour={tour} building={tourKey} title={name} files={tourFiles} onClose={closeTour} /> : null}
     </section>
   )

@@ -1,0 +1,120 @@
+/*
+ * The 360° panoramas' marks on the masterplan (2026-11-24): the engine's
+ * `.panorama-mark`, in this project's look. A navy disc ringed in white, a
+ * look-around arrow in it, and a soft ring breathing out of it so the eye
+ * finds it among the badges; the place's name in the badges' white pill,
+ * shown under the pointer or the keyboard's focus so seven names do not crowd
+ * the plan. Colours from src/theme/marsoum.css.
+ */
+
+.panorama-mark {
+  display: grid;
+  place-items: center;
+  /* Only the disc takes room, so it is the disc that is centred on the spot; the name floats above. */
+  transform: translate(-50%, -50%);
+}
+
+.panorama-mark__dot {
+  position: relative;
+  display: block;
+  inline-size: max(30px, calc(52 * var(--wg-u)));
+  block-size: max(30px, calc(52 * var(--wg-u)));
+  border-radius: 50%;
+  background: var(--wg-blue);
+  box-shadow:
+    0 0 0 max(2px, calc(4 * var(--wg-u))) #fff,
+    0 calc(3 * var(--wg-u)) calc(12 * var(--wg-u)) rgb(0 38 60 / 35%);
+  transition:
+    transform var(--wg-fast) var(--wg-ease),
+    background-color var(--wg-fast) var(--wg-ease);
+}
+
+/* The look-around arrow: a circle with an arrowhead, round a small eye. */
+.panorama-mark__dot::before {
+  content: '';
+  position: absolute;
+  inset: 20%;
+  background: #fff;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66'/%3E%3Cpath d='M20 4v4h-4'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='black' stroke='none'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* A ring breathing out of the disc, slowly, so the marks read as something to press. */
+.panorama-mark__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: max(2px, calc(3 * var(--wg-u))) solid #fff;
+  opacity: 0;
+  animation: rh-panorama-breathe 2.8s var(--wg-ease) infinite;
+}
+
+@keyframes rh-panorama-breathe {
+  0% {
+    opacity: 0.85;
+    scale: 1;
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+.panorama-mark__name {
+  position: absolute;
+  inset-block-end: calc(100% + max(6px, calc(10 * var(--wg-u))));
+  inset-inline-start: 50%;
+  translate: -50% 4px;
+  padding: max(4px, calc(7 * var(--wg-u))) max(10px, calc(18 * var(--wg-u)));
+  border-radius: var(--wg-radius-pill);
+  background: #fff;
+  box-shadow: var(--wg-shadow);
+  color: var(--wg-blue);
+  font: 600 var(--wg-type-secondary) / 1.2 var(--wg-font, inherit);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--wg-fast) var(--wg-ease),
+    translate var(--wg-fast) var(--wg-ease);
+}
+
+@media (hover: hover) {
+  .panorama-mark:hover .panorama-mark__dot {
+    transform: scale(1.12);
+    background: #006a9e;
+  }
+
+  .panorama-mark:hover .panorama-mark__name {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+.panorama-mark:focus-visible {
+  outline: none;
+}
+
+.panorama-mark:focus-visible .panorama-mark__dot {
+  outline: var(--wg-focus);
+  outline-offset: max(4px, calc(6 * var(--wg-u)));
+}
+
+.panorama-mark:focus-visible .panorama-mark__name {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panorama-mark__dot::after {
+    animation: none;
+  }
+
+  .panorama-mark__dot,
+  .panorama-mark__name {
+    transition: none;
+  }
+}

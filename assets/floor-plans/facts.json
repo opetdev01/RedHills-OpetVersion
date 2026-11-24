@@ -1,0 +1,8682 @@
+{
+  "B01-G0-1A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.45,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.95
+        ]
+      }
+    ]
+  },
+  "B01-G0-1B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B01-G0-1C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B01-G0-1D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-G0-1E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-G0-1F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B01-G0-1G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B01-G0-1H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.9,
+          4
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B01-01-101A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B01-01-101B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B01-01-101C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B01-01-101D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-01-101E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-01-101F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B01-01-101G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B01-01-101H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.9,
+          4
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B01-01-102A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B01-01-102B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B01-01-102C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B01-01-102D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "PARTIAL SEA",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-01-102E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "PARTIAL SEA",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-01-102F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "PARTIAL SEA",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          4.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      }
+    ]
+  },
+  "B01-01-102G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "PARTIAL SEA",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B01-01-102H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "PARTIAL SEA",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.9,
+          4
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B01-01-103A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B01-01-103B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B01-01-103C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B01-01-103D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-01-103E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B01-01-103F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          4.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      }
+    ]
+  },
+  "B01-01-103G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B01-01-103H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.9,
+          4
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B02-G0-2A": {
+    "type": "1 BR",
+    "area": 82,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.9,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.75,
+          3.45
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.2,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.7,
+          1.1
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.85,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-G0-2B": {
+    "type": "1 BR",
+    "area": 82,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.8,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.1
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-G0-2C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-G0-2D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-G0-2E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-G0-2F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-G0-2G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.2,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B02-G0-2H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.9,
+          4
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B02-02-201A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B02-02-201B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.5,
+          4.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.2,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B02-02-201C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-02-201D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-02-201E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-02-201F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-02-201G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-02-201H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "LANDSCAPE",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.2,
+          4.2
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-02-202A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL & Seaview",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B02-02-202B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL & Seaview",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.5,
+          4.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.2,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B02-02-202C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-02-202D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-02-202E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-02-202F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-02-202G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL & Seaview",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-02-202H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "POOL & Seaview",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.2,
+          4.2
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-02-203A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B02-02-203B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.5,
+          4.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.2,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B02-02-203C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-02-203D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-02-203E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B02-02-203F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B02-02-203G": {
+    "type": "Studio",
+    "area": 56,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B02-02-203H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "Sea View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.2,
+          4.2
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Master Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B03-G0-3A": {
+    "type": "1 BR",
+    "area": 82,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.8,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.9,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          3.75,
+          3.45
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.2,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.7,
+          1.1
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.85,
+          1.9
+        ]
+      }
+    ]
+  },
+  "B03-G0-3B": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.8,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.1
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B03-G0-3C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-G0-3D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-G0-3E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-G0-3F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-G0-3G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-G0-3H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.65,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B03-03-301A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B03-03-301B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.5,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-301C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.1,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-03-301D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-03-301E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.5,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-03-301F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-03-301G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-301H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.45
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.35,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.15,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B03-03-302A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-302B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.5,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-302C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-03-302D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-03-302E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-03-302F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-03-302G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen &Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-302H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.15,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B03-03-303A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.65
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.65
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.4,
+          4
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.45,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4
+        ]
+      }
+    ]
+  },
+  "B03-03-303B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-303C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-03-303D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-03-303E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B03-03-303F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B03-03-303G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B03-03-303H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL&SEA VIEW",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.15,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2.1
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B04-G0-4A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B04-G0-4B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-G0-4C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-G0-4D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-G0-4E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-G0-4F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-G0-4G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-G0-4H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.65,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B04-04-401A": {
+    "type": "2 BR",
+    "area": 134,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          4.8,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          6.4,
+          3.55
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.75
+        ]
+      },
+      {
+        "name": "Bathroom (1)",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Bathroom (2)",
+        "lengths": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor (2)",
+        "lengths": [
+          4.2,
+          1.5
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4
+        ]
+      }
+    ]
+  },
+  "B04-04-401B": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.5,
+          3.3
+        ]
+      },
+      {
+        "name": "Dinnig",
+        "lengths": [
+          3.4,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          5.3,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.2
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          3,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace (1)",
+        "lengths": [
+          1.75,
+          3.6
+        ]
+      },
+      {
+        "name": "Terrace (2)",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-04-401C": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-04-401D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-04-401E": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-04-401F": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-04-401G": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.65,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B04-04-402A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B04-04-402B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-04-402C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-04-402D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-04-402E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-04-402F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-04-402G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.35,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.45,
+          4.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-04-402H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.65,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B04-04-403A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.4,
+          3.8
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.45,
+          3.75
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.8,
+          3.8
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.45,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.45
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  "B04-04-403B": {
+    "type": "Studio",
+    "area": 56,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.9,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-04-403C": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.3,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-04-403D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-04-403E": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B04-04-403F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.1,
+          3.5
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          4.15,
+          2.2
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.25,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.2,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.9,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B04-04-403G": {
+    "type": "1 BR",
+    "area": 85,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.6,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          3.95,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          5.2,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          3.1,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.3,
+          2.65
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.7
+        ]
+      }
+    ]
+  },
+  "B04-04-403H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL&SEA View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5.25,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          7.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.65,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.55,
+          2
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.55
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          3.6
+        ]
+      }
+    ]
+  },
+  "B08-G0-8I": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-G-8H": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL & GARDEN",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          4.4,
+          3.65
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.45,
+          3.3
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.7,
+          3.9
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-G-8G": {
+    "type": "Studio",
+    "area": 60,
+    "view": "LANDSCAPE/street side",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-G-8F": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "LANDSCAPE/street side",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.3
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-G-8E": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "LANDSCAPE/street side",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-L0-8A": {
+    "type": "I villa 4 BR",
+    "area": 240,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          4.5,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.7,
+          3.55
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.5,
+          3
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.5,
+          3.5
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          4.5,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (4)",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Dressing",
+        "lengths": [
+          4.75,
+          3.75
+        ]
+      },
+      {
+        "name": "Bathroom (1)",
+        "lengths": [
+          2.2,
+          2.55
+        ]
+      },
+      {
+        "name": "Bathroom (2)",
+        "lengths": [
+          2.55,
+          2.35
+        ]
+      },
+      {
+        "name": "Bathroom (3)",
+        "lengths": [
+          3.55,
+          1.9
+        ]
+      },
+      {
+        "name": "Corridor (1)",
+        "lengths": [
+          1.4,
+          2.2
+        ]
+      },
+      {
+        "name": "Corridor (2)",
+        "lengths": [
+          1.4,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          7.3,
+          1.7
+        ]
+      },
+      {
+        "name": "Stair (1)",
+        "lengths": [
+          3.95,
+          3.5
+        ]
+      },
+      {
+        "name": "Stair (2)",
+        "lengths": [
+          3.8,
+          3.55
+        ]
+      }
+    ]
+  },
+  "B08-L0-8B": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-L0-8C": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-L0-8D": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-L0-8E": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-L0-8F": {
+    "type": "I villa 4 BR",
+    "area": 240,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          4.5,
+          3.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.7,
+          3.55
+        ]
+      },
+      {
+        "name": "Dining",
+        "lengths": [
+          3.5,
+          3
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          3.5,
+          3.5
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          4.5,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (4)",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Dressing",
+        "lengths": [
+          4.75,
+          3.75
+        ]
+      },
+      {
+        "name": "Bathroom (1)",
+        "lengths": [
+          2.2,
+          2.55
+        ]
+      },
+      {
+        "name": "Bathroom (2)",
+        "lengths": [
+          2.55,
+          2.35
+        ]
+      },
+      {
+        "name": "Bathroom (3)",
+        "lengths": [
+          3.55,
+          1.9
+        ]
+      },
+      {
+        "name": "Corridor (1)",
+        "lengths": [
+          1.4,
+          2.2
+        ]
+      },
+      {
+        "name": "Corridor (2)",
+        "lengths": [
+          1.4,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          7.3,
+          1.7
+        ]
+      },
+      {
+        "name": "Stair (1)",
+        "lengths": [
+          3.95,
+          3.5
+        ]
+      }
+    ]
+  },
+  "B08-08-801H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          6.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.5,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.9,
+          3.75
+        ]
+      },
+      {
+        "name": "Bathroom (1)",
+        "lengths": [
+          2.2,
+          2.5
+        ]
+      },
+      {
+        "name": "Bathroom (2)",
+        "lengths": [
+          2.4,
+          2.45
+        ]
+      },
+      {
+        "name": "Corridor (1)",
+        "lengths": [
+          1.3,
+          2.2
+        ]
+      },
+      {
+        "name": "Corridor (2)",
+        "lengths": [
+          1.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.5,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.65,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801N": {
+    "type": "Studio",
+    "area": 50,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.25,
+          1.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801G": {
+    "type": "Studio",
+    "area": 60,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-801F": {
+    "type": "Studio",
+    "area": 65,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-801E": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801O": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801B": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801B-slash": {
+    "type": "Studio",
+    "area": 60,
+    "view": "Pool View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-801C": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-801D": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "PARTIAL POOL",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-801X": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.5,
+          3.1
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.8,
+          3.5
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.5,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.5,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom (1)",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Bathroom (2)",
+        "lengths": [
+          2.8,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor (1)",
+        "lengths": [
+          1.3,
+          2.2
+        ]
+      },
+      {
+        "name": "Corridor (2)",
+        "lengths": [
+          1.5,
+          2.6
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802H": {
+    "type": "3 BR",
+    "area": 150,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          6.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.7
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4.5,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4.5,
+          3.6
+        ]
+      },
+      {
+        "name": "Bedroom (3)",
+        "lengths": [
+          3.9,
+          3.75
+        ]
+      },
+      {
+        "name": "Bathroom (1)",
+        "lengths": [
+          2.2,
+          2.5
+        ]
+      },
+      {
+        "name": "Bathroom (2)",
+        "lengths": [
+          2.4,
+          2.45
+        ]
+      },
+      {
+        "name": "Corridor (1)",
+        "lengths": [
+          1.3,
+          2.2
+        ]
+      },
+      {
+        "name": "Corridor (2)",
+        "lengths": [
+          1.3,
+          2.3
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.5,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.65,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802G-slash": {
+    "type": "Studio",
+    "area": 50,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.6,
+          4.6
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.25,
+          1.7
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          1.8
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.6,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802G": {
+    "type": "Studio",
+    "area": 60,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-802F": {
+    "type": "Studio",
+    "area": 60,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-802E": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802O": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "Street view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802A": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802B": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "Pool View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802B-slash": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-802C": {
+    "type": "Studio",
+    "area": 60,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-802D": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-802X": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "POOL View",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-803H": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-803G": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-803G-slash": {
+    "type": "Studio",
+    "area": 60,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.7,
+          4.25
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          2.3,
+          3.4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.35,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.4,
+          2.35
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          1.7,
+          4.8
+        ]
+      }
+    ]
+  },
+  "B08-08-803F": {
+    "type": "Studio",
+    "area": 65,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Bedroom",
+        "lengths": [
+          4.9,
+          4.1
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "lengths": [
+          3.45,
+          3.5
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.6,
+          2.2
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          4.9,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-803E": {
+    "type": "1 BR",
+    "area": 80,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          3.7,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          4.4,
+          3.4
+        ]
+      },
+      {
+        "name": "Bedroom",
+        "lengths": [
+          3.8,
+          4
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.9,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  },
+  "B08-08-803O": {
+    "type": "2 BR",
+    "area": 120,
+    "view": "sea view",
+    "rooms": [
+      {
+        "name": "Reception",
+        "lengths": [
+          5,
+          3.7
+        ]
+      },
+      {
+        "name": "Kitchen & Dining",
+        "lengths": [
+          5.7,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (1)",
+        "lengths": [
+          4,
+          3.8
+        ]
+      },
+      {
+        "name": "Bedroom (2)",
+        "lengths": [
+          4,
+          3.6
+        ]
+      },
+      {
+        "name": "Bathroom",
+        "lengths": [
+          2.4,
+          2.5
+        ]
+      },
+      {
+        "name": "Corridor",
+        "lengths": [
+          1.5,
+          2.4
+        ]
+      },
+      {
+        "name": "Terrace 1",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      },
+      {
+        "name": "Terrace 2",
+        "lengths": [
+          3.7,
+          1.7
+        ]
+      }
+    ]
+  }
+}

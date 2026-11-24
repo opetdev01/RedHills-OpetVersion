@@ -16,6 +16,7 @@ import { startZoomOnChoose } from './ui/zoom-on-choose.ts'
 import { startBadgeScale } from './ui/badge-scale.ts'
 import { startLabelLift } from './ui/label-lift.ts'
 import { startFilmCut } from './ui/film-cut.ts'
+import { startOpenCloser } from './ui/open-closer.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -27,6 +28,8 @@ startZoomOnChoose()
 startBadgeScale()
 startLabelLift()
 startFilmCut()
+/* The Location page opens one step closer, on the site. */
+startOpenCloser()
 
 const container = document.getElementById('root')
 

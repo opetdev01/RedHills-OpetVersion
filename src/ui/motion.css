@@ -40,8 +40,57 @@
   border-width: 2px;
 }
 
+/*
+ * A border trail on the cards (Nour, 2026-11-24, after the "BorderTrail"
+ * effect she sent): a glint of the sea's cyan travelling round the card's
+ * edge, glowing as it goes. Drawn in CSS alone — a turning light, cut down to
+ * the card's thin edge — so nothing new is installed.
+ */
+@property --rh-trail {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rh-trail {
+  to {
+    --rh-trail: 360deg;
+  }
+}
+
+.unit-filters__panel {
+  position: relative;
+}
+
+:is(.unit-filters__panel, .unit-card, .unit-page__box)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 2.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--rh-trail),
+    transparent 0 70%,
+    rgb(0 217 228 / 50%) 84%,
+    #00d9e4 94%,
+    #ffffff 98%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 4px rgb(0 217 228 / 85%)) drop-shadow(0 0 10px rgb(0 217 228 / 45%));
+  pointer-events: none;
+  animation: rh-trail 5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :is(.unit-filters__panel, .unit-card) {
+    animation: none;
+  }
+
+  :is(.unit-filters__panel, .unit-card, .unit-page__box)::after {
     animation: none;
   }
 }

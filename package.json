@@ -20,6 +20,7 @@
     "assets": "map-assets",
     "layers": "map-layers",
     "clips": "map-clips",
+    "panoramas": "map-panoramas",
     "scenes": "map-scenes",
     "cards": "map-cards",
     "chat-check": "map-chat-check",

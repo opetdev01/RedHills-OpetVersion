@@ -27,9 +27,15 @@ import floorPlans from './floor-plans.json' with { type: 'json' }
  * the long pool, the two large white blocks. To be confirmed by the design team.
  */
 const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11'] as const
+/*
+ * The new outlines (2026-11-24). Views 2 and 3 number their buildings their own
+ * way, matched to View 1 by eye: the large white building with balconies, the one
+ * in the middle, and the ring round them in the same order from it (in View 3
+ * the ring runs the other way: the cul-de-sac by 2 and 3, the gate by 7).
+ */
 const VIEW_2_FILES = {
-  '7-01': 'b01', '8-01': 'b02', '9-01': 'b03', '10-01': 'b04', '1-01': 'b05', '2-01': 'b06',
-  '3-01': 'b07', '4-01': 'b08', '5-01': 'b09', '6-01': 'b10', '11-01': 'b11',
+  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10', '5-01': 'b11', '6-01': 'b02',
+  '7-01': 'b03', '8-01': 'b04', '9-01': 'b05', '10-01': 'b06', '11-01': 'b07',
 } as const
 const VIEW_3_FILES = {
   '1-01': 'b01', '10-01': 'b02', '9-01': 'b03', '8-01': 'b04', '7-01': 'b05', '6-01': 'b06',
@@ -128,6 +134,15 @@ export const redHillsMapDelivery = {
     'L1.1-site-outline': { frame: 'region' },
     'L1.3-connections': { frame: 'region', parts: PLACES },
     'L1.2-destinations': { frame: 'region', parts: PLACES },
+    /*
+     * Where each 360° panorama stands on each masterplan view (2026-11-24):
+     * one circle a panorama, named by its id. Placed by eye from the render
+     * team's PanoKey.jpg at the user's word, until the render team draws them;
+     * a panorama hidden on a view has no circle there (02 on View 2). Never drawn.
+     */
+    'panorama-spots-mp01': { frame: 'masterplan-1' },
+    'panorama-spots-mp02': { frame: 'masterplan-2' },
+    'panorama-spots-mp03': { frame: 'masterplan-3' },
   },
   /*
    * The intro (Nour, 2026-11-15): aerial waves on a beach, a 6-second loop

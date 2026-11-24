@@ -28,6 +28,11 @@
   animation: wg-fade var(--wg-medium) var(--wg-ease);
 }
 
+/* While its page is open the card is the page (it grew into it, src/ui/UnitPage.tsx): hidden here. */
+.unit-card[data-discovering] {
+  visibility: hidden;
+}
+
 .unit-card__head {
   display: flex;
   flex-wrap: wrap;
