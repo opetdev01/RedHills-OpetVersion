@@ -115,6 +115,7 @@
   "unit.type.type-a": "Typ A",
   "unit.type.type-b": "Typ B",
   "unit.type.type-c": "Typ C",
+  "unit.type.hotel": "Hotel",
   "unit.status.available": "Verfügbar",
   "unit.status.reserved": "Reserviert",
   "unit.status.sold": "Verkauft",

@@ -427,9 +427,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b02.name",
       "number": 2,
-      "typeId": "type-b",
+      "typeId": "type-c",
       "areas": {
-        "buaAchieved": 165
+        "buaAchieved": 210
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -1120,9 +1120,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b03.name",
       "number": 3,
-      "typeId": "type-c",
+      "typeId": "type-b",
       "areas": {
-        "buaAchieved": 210
+        "buaAchieved": 165
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -2418,9 +2418,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b05.name",
       "number": 5,
-      "typeId": "type-b",
+      "typeId": "type-a",
       "areas": {
-        "buaAchieved": 165
+        "buaAchieved": 120
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -3031,9 +3031,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b06.name",
       "number": 6,
-      "typeId": "type-c",
+      "typeId": "type-a",
       "areas": {
-        "buaAchieved": 210
+        "buaAchieved": 120
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -3816,9 +3816,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b07.name",
       "number": 7,
-      "typeId": "type-a",
+      "typeId": "type-b",
       "areas": {
-        "buaAchieved": 120
+        "buaAchieved": 165
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -5078,9 +5078,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b09.name",
       "number": 9,
-      "typeId": "type-c",
+      "typeId": "type-b",
       "areas": {
-        "buaAchieved": 210
+        "buaAchieved": 165
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -5795,9 +5795,9 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b10.name",
       "number": 10,
-      "typeId": "type-a",
+      "typeId": "type-b",
       "areas": {
-        "buaAchieved": 120
+        "buaAchieved": 165
       },
       "hotspot": {
         "frame": "masterplan-1",
@@ -6444,10 +6444,7 @@
       "categoryKey": "building.category.residential",
       "nameKey": "building.b11.name",
       "number": 11,
-      "typeId": "type-b",
-      "areas": {
-        "buaAchieved": 165
-      },
+      "typeId": "hotel",
       "hotspot": {
         "frame": "masterplan-1",
         "polygon": [

@@ -17,19 +17,22 @@ import { startBadgeScale } from './ui/badge-scale.ts'
 import { startLabelLift } from './ui/label-lift.ts'
 import { startFilmCut } from './ui/film-cut.ts'
 import { startOpenCloser } from './ui/open-closer.ts'
+import { startPlanFocus } from './ui/plan-focus.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
 /* Place marks that grow and shrink with the map, as their roads do. */
 startMarkScale()
-/* Choosing a place zooms in on it. */
-startZoomOnChoose()
+/* Choosing a place no longer zooms in on it, and the Location page opens on its whole picture (the user, 2026-11-25). */
+void startZoomOnChoose
 /* Every building's status badge one size on the screen. */
 startBadgeScale()
 startLabelLift()
 startFilmCut()
-/* The Location page opens one step closer, on the site. */
-startOpenCloser()
+void startOpenCloser
+/* A pressed flat brought close on the floor plans. */
+startPlanFocus()
+
 
 const container = document.getElementById('root')
 

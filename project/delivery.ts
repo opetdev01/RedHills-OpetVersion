@@ -1,4 +1,4 @@
-import { PLACEHOLDER_UNITS, UNIT_TYPES } from './placeholder-units.ts'
+import { BUILDING_KINDS, PLACEHOLDER_UNITS } from './placeholder-units.ts'
 import floorPlans from './floor-plans.json' with { type: 'json' }
 
 /**
@@ -54,8 +54,8 @@ const placeholderArt = (view: string, kind: 'labels' | 'badges') => ({
 
 export const redHillsBuildings = {
   frame: 'masterplan-1',
-  /** The unit types, each named in `strings/` (placeholders, `placeholder-units.ts`). */
-  types: UNIT_TYPES.map((id) => ({ id, nameKey: `unit.type.${id}` })),
+  /** The unit types and the hotel, each named in `strings/` (`placeholder-units.ts`). */
+  types: BUILDING_KINDS.map((id) => ({ id, nameKey: `unit.type.${id}` })),
   groups: {
     residential: {
       nameKey: 'building.group.residential',
@@ -68,7 +68,7 @@ export const redHillsBuildings = {
         id,
         number: i + 1,
         typeId: PLACEHOLDER_UNITS[id]!.type,
-        areas: { buaAchieved: PLACEHOLDER_UNITS[id]!.area },
+        ...(PLACEHOLDER_UNITS[id]!.area !== undefined ? { areas: { buaAchieved: PLACEHOLDER_UNITS[id]!.area } } : {}),
       })),
       /* Placeholders until the design team draws them (scripts/make-placeholder-building-art.mjs). */
       labels: placeholderArt('masterplan-1', 'labels'),

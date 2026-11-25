@@ -11,6 +11,10 @@
     {
       "id": "type-c",
       "nameKey": "unit.type.type-c"
+    },
+    {
+      "id": "hotel",
+      "nameKey": "unit.type.hotel"
     }
   ]
 }

@@ -20,6 +20,19 @@ import './UnitCard.css'
  */
 const PLACEHOLDER_PICTURES = [placeholderPicture, placeholder1, placeholder2, placeholder3, placeholder4]
 
+/*
+ * Each unit type's own pictures (Nour, 2026-11-25), taken by scripts/take-unit-gallery.mjs
+ * into assets/units/<type>/, in the delivery's order: every building of a type shows them.
+ * A building with none of its own (the hotel) keeps the placeholders.
+ */
+const TYPE_PICTURES: Record<string, string[]> = {}
+for (const [file, url] of Object.entries(
+  import.meta.glob<string>('../../assets/units/type-*/*.webp', { eager: true, query: '?url', import: 'default' }),
+).sort(([a], [b]) => a.localeCompare(b))) {
+  const type = file.split('/').at(-2)!
+  ;(TYPE_PICTURES[type] ??= []).push(url)
+}
+
 /** Where the tour's files are, loaded only when a tour is opened. */
 const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
 
@@ -47,6 +60,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
   const tourKey = type && tourOffered(tour, type.id) ? type.id : undefined
 
+  const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
   const code = label(`building.${id}.code`)
   const area = building.areas?.buaAchieved
   const status = PLACEHOLDER_UNITS[id]?.status
@@ -75,7 +89,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
        * building — a piece of the masterplan render (assets/units/placeholder.webp)
        * — until the buildings' own pictures are delivered.
        */}
-      <img className="unit-card__picture" src={placeholderPicture} alt="" />
+      <img className="unit-card__picture" src={pictures[0]} alt="" />
       <header className="unit-card__head">
         <div className="unit-card__words">
           <div className="unit-card__title">
@@ -136,7 +150,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           name={name}
           status={status ? { key: status, words: label(`unit.status.${status}`) } : undefined}
           rows={rows}
-          pictures={PLACEHOLDER_PICTURES}
+          pictures={pictures}
           label={label}
           onClose={closePage}
           /* The plans and the tour open over the map, so the popup steps aside first (2026-11-24). */

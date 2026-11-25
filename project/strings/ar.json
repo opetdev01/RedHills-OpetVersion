@@ -123,6 +123,7 @@
   "unit.type.type-a": "النوع A",
   "unit.type.type-b": "النوع B",
   "unit.type.type-c": "النوع C",
+  "unit.type.hotel": "فندق",
   "unit.status.available": "متاح",
   "unit.status.reserved": "محجوز",
   "unit.status.sold": "مباع",

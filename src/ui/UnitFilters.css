@@ -17,6 +17,8 @@
   --unit-type-a: #e96100;
   --unit-type-b: #00537c;
   --unit-type-c: #00d9e4;
+  /* The hotel: the palette's sea blue (#037CAF), apart from the three types. */
+  --unit-hotel: #037caf;
 }
 
 .unit-filters {
@@ -189,6 +191,7 @@
 .unit-filters__chip[data-type='type-a'] { --unit-type: var(--unit-type-a); }
 .unit-filters__chip[data-type='type-b'] { --unit-type: var(--unit-type-b); }
 .unit-filters__chip[data-type='type-c'] { --unit-type: var(--unit-type-c); }
+.unit-filters__chip[data-type='hotel'] { --unit-type: var(--unit-hotel); }
 
 /* The availabilities two by two. */
 .unit-filters__checks {
@@ -383,9 +386,11 @@
   --badge-h: calc(0.55 * var(--place-card-h));
 }
 
+/* Centred on its box even when wider than it, as it is when zoomed out (a grid let it overflow to one side). */
 .map-badge-room {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* The badge's own picture and box do not cut it. */

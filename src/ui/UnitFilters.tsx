@@ -266,7 +266,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           .map(([id, status]) => `.map-badge[data-badge='${id}']{--badge-status:var(--unit-${status})}`)
           .join('')}
         {/*
-         * A lit, chosen or pointed-at building in its type's colour (Nour, 2026-11-23). The engine's
+         * Every building wears its type's colour at all times (Nour, 2026-11-23; 2026-11-25: set
+         * only while lit or chosen, a building let go faded out in the engine's blue). The engine's
          * outline knows the building by its name only, so the name, in the
          * visitor's language, finds it.
          */}
@@ -274,7 +275,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           .filter((entry) => entry.type)
           .map(
             (entry) =>
-              `#root .mapview__hotspot:is([data-highlighted='true'], .is-selected, :hover, :focus-visible)[aria-label=${JSON.stringify(label(entry.nameKey))}]{--land:var(--unit-${entry.type!.id})}`,
+              `#root .mapview__hotspot[aria-label=${JSON.stringify(label(entry.nameKey))}]{--land:var(--unit-${entry.type!.id})}`,
           )
           .join('')}
       </style>

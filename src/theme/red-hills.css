@@ -620,3 +620,379 @@
 #root .layerstack__layer[data-tracing='true'][data-ready='true']:not([data-leaving='true']) .layerstack__trace {
   animation-duration: calc(1200ms + var(--trace-ms, 900ms) * 0.45);
 }
+
+/*
+ * ---- The floor plans and the 3D tour, in the project's look (Nour, 2026-11-24) ----
+ *
+ * The engine's two full screens wear the rest of the UI's look: the pale sea
+ * page, deep blue (#00537C) words, white capsules with soft shadows, the
+ * chosen one filled deep blue with white words, the close a white disc with
+ * its cross. Only their look: their words and behaviour are the engine's.
+ * (They are drawn outside #root, so these rules name them alone; the engine's
+ * own rules sit in a lower layer.)
+ */
+
+/* The floor plans. */
+.floor-plans {
+  font-family: var(--wg-font);
+  color: var(--rh-navy);
+  background: #f3f7f9;
+}
+
+.floor-plans__name {
+  font-size: var(--wg-type-title);
+  font-weight: 600;
+  color: var(--rh-navy);
+}
+
+/* Close: a white disc with a cross; its word stays its name for a screen reader. */
+.floor-plans__close {
+  position: relative;
+  inline-size: var(--wg-control);
+  block-size: var(--wg-control);
+  padding: 0;
+  font-size: 0;
+  color: var(--rh-navy);
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.floor-plans__close::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 45%;
+  block-size: 45%;
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.floor-plans__close:hover {
+  background: #e8eff3;
+}
+
+/* The plan on a white card, smaller and centred (Nour, 2026-11-25): it no longer runs edge to edge. */
+.floor-plans__plan .scene-floor-plan__stage {
+  background: #ffffff;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow-soft);
+}
+
+/* Available only: a white capsule with a round tick. */
+.scene-floor-plan__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.55em 1.1em;
+  font-family: var(--wg-font);
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: var(--rh-navy);
+  background: #ffffff;
+  border: 1px solid var(--wg-hairline);
+  border-radius: 999px;
+  box-shadow: var(--wg-shadow-soft);
+  cursor: pointer;
+}
+
+.scene-floor-plan__filter input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  margin: 0;
+  border: 1.5px solid var(--wg-hairline-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.scene-floor-plan__filter input:checked {
+  background: var(--rh-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-8.5'/%3E%3C/svg%3E") center / 75% no-repeat;
+  border-color: var(--rh-navy);
+}
+
+/* The floors: one white capsule, the floor shown filled deep blue. */
+.floor-plans__floors {
+  display: inline-flex;
+  /* As wide as its floors, in the middle (the engine stretches it across). */
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2rem);
+  margin-inline: auto;
+  inset-inline: 0;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.floor-plans__floor {
+  font-family: var(--wg-font);
+  font-weight: 500;
+  color: var(--rh-navy);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+}
+
+.floor-plans__floor:hover {
+  background: #f3f7f9;
+}
+
+.floor-plans__floor[aria-pressed='true'] {
+  color: #ffffff;
+  background: var(--rh-navy);
+}
+
+/* The 3D tour. */
+.building-tour {
+  background: #f3f7f9;
+}
+
+.building-tour__back {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--rh-navy);
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.building-tour__round {
+  color: var(--rh-navy);
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.building-tour__hint {
+  font-weight: 400;
+  color: #ffffff;
+  background: rgb(0 83 124 / 88%);
+}
+
+.building-tour__tools {
+  padding: 0.25rem;
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+.building-tour__tool {
+  font-weight: 500;
+  color: var(--rh-navy);
+}
+
+.building-tour__tool[aria-pressed='true'] {
+  color: #ffffff;
+  background: var(--rh-navy);
+}
+
+/* A phone: each floor's name on one line, the row scrolling sideways if it must. */
+@media (max-width: 40rem) {
+  .floor-plans__floors {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .floor-plans__floor {
+    flex: none;
+    padding-inline: 0.65em;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+}
+
+/*
+ * A building's name and its badge stand above the 360° marks (Nour, 2026-11-25):
+ * zoomed out, a mark sat over the chosen building's name. The marks' layer is
+ * Leaflet's marker pane (600); these two go just above it, names over badges.
+ */
+#root .mapview .mapview__badges {
+  z-index: 610;
+}
+
+#root .mapview .mapview__labels {
+  z-index: 620;
+}
+
+/*
+ * A building at rest keeps its own colour, unseen (Nour, 2026-11-25): its fill
+ * fades in and out, and at rest it was the engine's blue, so a building let go
+ * faded out in blue — a pale shape drifting off the building as the map moved.
+ */
+#root .mapview .mapview__hotspot,
+#root .stillview .stillview__hotspot {
+  fill: var(--land, #6ea8fe);
+}
+
+
+/* The plan smaller on a wide screen (Nour, 2026-11-25): a centred card, not edge to edge; a phone keeps the engine's own. */
+@media (min-width: 40.0625rem) {
+  .floor-plans__plan .scene-floor-plan__stage {
+    inset: 5rem max(1.5rem, 14vw) 13rem;
+  }
+}
+
+/*
+ * ---- A flat on the floor plans (Nour, 2026-11-25) ----
+ * No box under the pointer: a flat's facts show only when it is pressed, on a
+ * card beside the plan in the project's look, and the plan zooms in on it
+ * (src/ui/plan-focus.ts).
+ */
+.scene-floor-plan__hover {
+  display: none;
+}
+
+.floor-plans .scene-floor-plan__card {
+  box-sizing: border-box;
+  /* Logical, so the card stands on the left in Arabic, as the plan steps aside to the other end. */
+  inset-block: 5rem auto;
+  inset-inline: auto max(1.5rem, 4vw);
+  margin: 0;
+  inline-size: min(20rem, calc(100% - 2rem));
+  padding: 1.25rem 1.35rem 1.1rem;
+  font-family: var(--wg-font);
+  font-size: var(--wg-type-secondary);
+  color: var(--rh-navy);
+  background: #ffffff;
+  border: none;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+  animation: rh-tide-in 0.6s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+}
+
+/* The code large, the kind under it. */
+.floor-plans .scene-floor-plan__name {
+  display: grid;
+  gap: 0.15em;
+  margin: 0 0 0.9em;
+}
+
+.floor-plans .scene-floor-plan__code {
+  font-size: var(--wg-type-title);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.floor-plans .scene-floor-plan__kind {
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: var(--wg-text-2);
+}
+
+/* Area, view and sale: small capsules in a row. */
+.floor-plans .scene-floor-plan__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0 0 1em;
+}
+
+.floor-plans .scene-floor-plan__facts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.75em;
+  font-size: var(--wg-type-micro);
+  font-weight: 600;
+  text-transform: none;
+  background: #f3f7f9;
+  border-radius: 999px;
+}
+
+.floor-plans .scene-floor-plan__mark {
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+}
+
+/* The rooms: a pale panel, a line each, the size at the end. */
+.floor-plans .scene-floor-plan__measures {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0.35em 0.9em;
+  list-style: none;
+  background: #f3f7f9;
+  border-radius: calc(var(--wg-radius-group) * 0.6);
+}
+
+.floor-plans .scene-floor-plan__measure {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.5em 0;
+}
+
+.floor-plans .scene-floor-plan__measure + .scene-floor-plan__measure {
+  border-block-start: 1px solid var(--wg-hairline);
+}
+
+.floor-plans .scene-floor-plan__measure-word {
+  color: var(--wg-text-2);
+}
+
+.floor-plans .scene-floor-plan__measure-size {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A wide screen: the plan steps aside for the card. */
+@media (min-width: 40.0625rem) {
+  .floor-plans .scene-floor-plan:has(.scene-floor-plan__card) .scene-floor-plan__stage {
+    inset-inline: max(1.5rem, 4vw) calc(max(1.5rem, 4vw) + min(20rem, 40vw) + 1.25rem);
+  }
+}
+
+/* A phone: the card along the bottom, over the floors. */
+@media (max-width: 40rem) {
+  .floor-plans .scene-floor-plan__card {
+    inset: auto 0.75rem 5.5rem;
+    inline-size: auto;
+    max-block-size: 45vh;
+    overflow-y: auto;
+  }
+}
+
+/*
+ * A pressed flat shows its own outline only (Nour, 2026-11-25): no square
+ * round it — the browser's focus ring, drawn round the shape's box. The
+ * outline and the chosen label in deep blue, not black.
+ */
+.floor-plans .scene-floor-plan__flat:focus {
+  outline: none;
+}
+
+.floor-plans .scene-floor-plan__flat[data-chosen='true'],
+.floor-plans .scene-floor-plan__flat:focus-visible {
+  stroke: var(--rh-navy);
+}
+
+.floor-plans .scene-floor-plan__label[data-chosen='true'] {
+  background: var(--rh-navy);
+}
+
+.floor-plans .scene-floor-plan__label[data-fit='dot'][data-chosen='true'] .scene-floor-plan__dot {
+  box-shadow: 0 0 0 3px var(--rh-navy);
+}
+
+/* The numbers white on their status colour, so they read on the dark ones. */
+.floor-plans .scene-floor-plan__dot {
+  color: #ffffff;
+}
+
+/* A flat's 360° tour button (engine c6af7f6, 2026-11-25): deep blue, as Discover it on the unit card. */
+.floor-plans .scene-floor-plan__action {
+  font-family: var(--wg-font);
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--rh-navy);
+  border-radius: 999px;
+}
+
+.floor-plans .scene-floor-plan__action:hover {
+  filter: brightness(1.15);
+}
