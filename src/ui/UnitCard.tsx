@@ -8,8 +8,10 @@ import placeholder2 from '../../assets/units/placeholder-2.webp'
 import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
+import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
+import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
 import './UnitCard.css'
 
 /**
@@ -50,9 +52,18 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const status = PLACEHOLDER_UNITS[id]?.status
   const locale = document.documentElement.lang || undefined
 
+  /*
+   * A building whose floor plans were delivered shows its flats (the user,
+   * 2026-11-25): how many, and the smallest to the largest, counted from the
+   * plans (src/ui/flat-figures.ts) in place of the placeholder area.
+   */
+  const flats = FLAT_FIGURES[id]
   const rows: [string, string][] = []
   if (code !== `building.${id}.code`) rows.push([label('unit.card.code'), code])
-  if (area !== undefined) {
+  if (flats) {
+    rows.push([label('unit.card.flats'), flats.flats.toLocaleString(locale)])
+    rows.push([label('unit.card.area'), `${areaRange(flats, locale)} ${label('unit.card.area-unit')}`])
+  } else if (area !== undefined) {
     rows.push([label('unit.card.area'), `${area.toLocaleString(locale)} ${label('unit.card.area-unit')}`])
   }
   if (type) rows.push([label('unit.card.type'), label(type.nameKey)])
@@ -142,6 +153,18 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         />
       ) : null}
       {touring && tourKey ? <TourDoor tour={tour} building={tourKey} title={name} files={tourFiles} onClose={closeTour} /> : null}
+      {/* A picked floor of the tour opens this building's plan at that floor, for a building with plans (src/ui/TourFloorPlan.tsx). */}
+      {touring && tourKey && onPlans ? (
+        <TourFloorPlan
+          words={label('unit.tour.plan')}
+          floorName={(floor) => label((tour.buildings[tourKey]?.floorKeys ?? tour.floorKeys)[floor] ?? '')}
+          onOpen={(floorName) => {
+            closeTour()
+            onPlans()
+            pickPlanFloor(floorName)
+          }}
+        />
+      ) : null}
     </section>
   )
 }

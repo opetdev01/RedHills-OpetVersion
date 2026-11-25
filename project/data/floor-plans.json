@@ -1,7 +1,7 @@
 {
-  "b01": {
+  "b07": {
     "buildings": [
-      "b01"
+      "b07"
     ],
     "floors": [
       {
@@ -9,13 +9,13 @@
         "unitLevel": "G",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b01-outlines-44d98543.webp",
+            "path": "scenes/plans-b07-outlines-44d98543.webp",
             "bytes": 23360,
             "width": 1024,
             "height": 342
           },
           "desktop": {
-            "path": "scenes/plans-b01-outlines-889954e4.webp",
+            "path": "scenes/plans-b07-outlines-889954e4.webp",
             "bytes": 52262,
             "width": 2048,
             "height": 685
@@ -789,13 +789,13 @@
         "unitLevel": "1",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b01-outlines-90d318e8.webp",
+            "path": "scenes/plans-b07-outlines-90d318e8.webp",
             "bytes": 15788,
             "width": 1024,
             "height": 384
           },
           "desktop": {
-            "path": "scenes/plans-b01-outlines-820f2907.webp",
+            "path": "scenes/plans-b07-outlines-820f2907.webp",
             "bytes": 35986,
             "width": 2048,
             "height": 768
@@ -1561,13 +1561,13 @@
         "unitLevel": "2",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b01-outlines-90d318e8.webp",
+            "path": "scenes/plans-b07-outlines-90d318e8.webp",
             "bytes": 15788,
             "width": 1024,
             "height": 384
           },
           "desktop": {
-            "path": "scenes/plans-b01-outlines-820f2907.webp",
+            "path": "scenes/plans-b07-outlines-820f2907.webp",
             "bytes": 35986,
             "width": 2048,
             "height": 768
@@ -2326,13 +2326,13 @@
         "unitLevel": "3",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b01-outlines-90d318e8.webp",
+            "path": "scenes/plans-b07-outlines-90d318e8.webp",
             "bytes": 15788,
             "width": 1024,
             "height": 384
           },
           "desktop": {
-            "path": "scenes/plans-b01-outlines-820f2907.webp",
+            "path": "scenes/plans-b07-outlines-820f2907.webp",
             "bytes": 35986,
             "width": 2048,
             "height": 768
@@ -3088,9 +3088,9 @@
       }
     ]
   },
-  "b02": {
+  "b06": {
     "buildings": [
-      "b02"
+      "b06"
     ],
     "floors": [
       {
@@ -3098,13 +3098,13 @@
         "unitLevel": "G",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b02-outlines-8805cd6d.webp",
+            "path": "scenes/plans-b06-outlines-8805cd6d.webp",
             "bytes": 23476,
             "width": 1024,
             "height": 342
           },
           "desktop": {
-            "path": "scenes/plans-b02-outlines-8449f1f3.webp",
+            "path": "scenes/plans-b06-outlines-8449f1f3.webp",
             "bytes": 51316,
             "width": 2048,
             "height": 685
@@ -3902,13 +3902,13 @@
         "unitLevel": "1",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b02-outlines-b94d6a1e.webp",
+            "path": "scenes/plans-b06-outlines-b94d6a1e.webp",
             "bytes": 13716,
             "width": 1024,
             "height": 327
           },
           "desktop": {
-            "path": "scenes/plans-b02-outlines-440320f0.webp",
+            "path": "scenes/plans-b06-outlines-440320f0.webp",
             "bytes": 31250,
             "width": 2048,
             "height": 653
@@ -4674,13 +4674,13 @@
         "unitLevel": "2",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b02-outlines-b94d6a1e.webp",
+            "path": "scenes/plans-b06-outlines-b94d6a1e.webp",
             "bytes": 13716,
             "width": 1024,
             "height": 327
           },
           "desktop": {
-            "path": "scenes/plans-b02-outlines-440320f0.webp",
+            "path": "scenes/plans-b06-outlines-440320f0.webp",
             "bytes": 31250,
             "width": 2048,
             "height": 653
@@ -5446,13 +5446,13 @@
         "unitLevel": "3",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b02-outlines-b94d6a1e.webp",
+            "path": "scenes/plans-b06-outlines-b94d6a1e.webp",
             "bytes": 13716,
             "width": 1024,
             "height": 327
           },
           "desktop": {
-            "path": "scenes/plans-b02-outlines-440320f0.webp",
+            "path": "scenes/plans-b06-outlines-440320f0.webp",
             "bytes": 31250,
             "width": 2048,
             "height": 653
@@ -6215,9 +6215,9 @@
       }
     ]
   },
-  "b03": {
+  "b05": {
     "buildings": [
-      "b03"
+      "b05"
     ],
     "floors": [
       {
@@ -6225,13 +6225,13 @@
         "unitLevel": "G",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b03-outlines-97925b15.webp",
+            "path": "scenes/plans-b05-outlines-97925b15.webp",
             "bytes": 23774,
             "width": 1024,
             "height": 342
           },
           "desktop": {
-            "path": "scenes/plans-b03-outlines-0ed2057a.webp",
+            "path": "scenes/plans-b05-outlines-0ed2057a.webp",
             "bytes": 52112,
             "width": 2048,
             "height": 685
@@ -7030,13 +7030,13 @@
         "unitLevel": "1",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b03-outlines-907dfa38.webp",
+            "path": "scenes/plans-b05-outlines-907dfa38.webp",
             "bytes": 14056,
             "width": 1024,
             "height": 325
           },
           "desktop": {
-            "path": "scenes/plans-b03-outlines-efbde0a9.webp",
+            "path": "scenes/plans-b05-outlines-efbde0a9.webp",
             "bytes": 31788,
             "width": 2048,
             "height": 650
@@ -7803,13 +7803,13 @@
         "unitLevel": "2",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b03-outlines-907dfa38.webp",
+            "path": "scenes/plans-b05-outlines-907dfa38.webp",
             "bytes": 14056,
             "width": 1024,
             "height": 325
           },
           "desktop": {
-            "path": "scenes/plans-b03-outlines-efbde0a9.webp",
+            "path": "scenes/plans-b05-outlines-efbde0a9.webp",
             "bytes": 31788,
             "width": 2048,
             "height": 650
@@ -8576,13 +8576,13 @@
         "unitLevel": "3",
         "plan": {
           "phone": {
-            "path": "scenes/plans-b03-outlines-907dfa38.webp",
+            "path": "scenes/plans-b05-outlines-907dfa38.webp",
             "bytes": 14056,
             "width": 1024,
             "height": 325
           },
           "desktop": {
-            "path": "scenes/plans-b03-outlines-efbde0a9.webp",
+            "path": "scenes/plans-b05-outlines-efbde0a9.webp",
             "bytes": 31788,
             "width": 2048,
             "height": 650
@@ -15389,7 +15389,7 @@
           },
           {
             "number": 3,
-            "code": "B08-08-801B-slash",
+            "code": "B08-08-801B/",
             "area": 60,
             "type": "Studio",
             "view": "Pool View",
@@ -15693,7 +15693,7 @@
           },
           {
             "number": 8,
-            "code": "B08-08-802G-slash",
+            "code": "B08-08-802G/",
             "area": 50,
             "type": "Studio",
             "view": "sea view",
@@ -16647,7 +16647,7 @@
           },
           {
             "number": 3,
-            "code": "B08-08-802B-slash",
+            "code": "B08-08-802B/",
             "area": 60,
             "type": "Studio",
             "view": "POOL View",
@@ -16851,7 +16851,7 @@
           },
           {
             "number": 7,
-            "code": "B08-08-803G-slash",
+            "code": "B08-08-803G/",
             "area": 60,
             "type": "Studio",
             "view": "sea view",

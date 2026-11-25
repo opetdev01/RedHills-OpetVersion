@@ -159,3 +159,30 @@
     margin-inline: 0;
   }
 }
+
+/* Away while the view turns (2026-11-25, src/ui/ViewControls.tsx), back once it has settled. */
+.view-orbit {
+  transition:
+    opacity var(--wg-medium) var(--wg-ease),
+    translate var(--wg-medium) var(--wg-ease),
+    visibility 0s linear 0s;
+}
+
+.view-orbit[data-away] {
+  opacity: 0;
+  translate: 0 calc(12 * var(--wg-u));
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--wg-fast) var(--wg-ease),
+    translate var(--wg-fast) var(--wg-ease),
+    visibility 0s linear var(--wg-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-orbit,
+  .view-orbit[data-away] {
+    transition: none;
+    translate: none;
+  }
+}

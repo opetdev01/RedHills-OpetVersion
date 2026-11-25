@@ -16,6 +16,14 @@
 
   box-sizing: border-box;
   inline-size: min(calc(330 * var(--wg-u) + 130px), calc(100vw - 2 * var(--wg-edge)));
+  /*
+   * Never taller than the screen leaves it (2026-11-25): on a phone held sideways
+   * the card rose past the top, its close button off the screen and the language
+   * menu over it. It keeps clear of the top row of controls and scrolls within.
+   */
+  max-block-size: calc(100% - 2 * var(--wg-edge) - var(--wg-control) - var(--wg-gap) - var(--map-safe-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   --unit-card-pad: calc(14 * var(--wg-u) + 6px);
 
   padding: var(--unit-card-pad);
@@ -265,6 +273,8 @@
     inset-inline: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
     inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
     inline-size: auto;
+    /* Above the view switch and below the top row: a control's room at each end. */
+    max-block-size: calc(100% - 2 * var(--wg-edge) - 2 * (var(--wg-control) + var(--wg-gap)) - var(--map-safe-bottom, 0px));
   }
 
   /* A shorter picture, so the card leaves more of the map in view (Nour, 2026-11-23). */
@@ -284,4 +294,18 @@
   .unit-card__action--primary {
     grid-column: 1 / -1;
   }
+}
+
+/*
+ * Four figures (2026-11-25: the code, the flats, the area range, the type) are
+ * too many for one row, on a wide screen too: two rows of two.
+ */
+.unit-card__rows:has(> .unit-card__row:nth-child(4)) {
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+  row-gap: calc(10 * var(--wg-u) + 3px);
+}
+
+.unit-card__rows:has(> .unit-card__row:nth-child(4)) > .unit-card__row:nth-child(3) {
+  border-inline-start: none;
 }

@@ -116,6 +116,25 @@ body {
 }
 
 /*
+ * Out of sight while the map flies (2026-11-25, the user: "I press it and it
+ * is not on the building at first, then it settles"). During a flight to a
+ * chosen building the engine's map moves its outlines as one scaled picture
+ * (the SVG's `scale(…)`), which runs behind the render, and redraws them true
+ * only when it lands — measured at 34 px off just before. So the outlines wait
+ * the flight out and come back where they belong. A zoom step is left alone:
+ * its outlines move with the render (`leaflet-zoom-anim` on the map's pane). The
+ * flight itself is the engine's; this goes when it redraws them as it flies.
+ */
+#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg .mapview__hotspot {
+  transition: opacity var(--wg-fast, 0.16s) ease-out;
+}
+
+#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg[style*='scale('] .mapview__hotspot {
+  opacity: 0;
+  transition: none;
+}
+
+/*
  * Under the pointer: its own colour, lighter than a building that was chosen,
  * so pointing at one and picking it do not look the same.
  */

@@ -1,0 +1,108 @@
+/*
+ * The area filter's slider (2026-11-25, src/ui/AreaRange.tsx): a thin track,
+ * the chosen span filled deep blue between two white handles ringed in blue,
+ * and the span in words above it. Colours from src/theme/marsoum.css.
+ */
+
+.area-range {
+  --handle: 20px;
+  display: grid;
+  gap: 0.6em;
+}
+
+.area-range__value {
+  font-size: var(--wg-type-body);
+  font-weight: 600;
+  color: var(--wg-blue);
+}
+
+.area-range__track {
+  position: relative;
+  block-size: var(--handle);
+  margin-inline: calc(var(--handle) / 2);
+}
+
+/* The track, and the chosen span on it. */
+.area-range__track::before,
+.area-range__track::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  block-size: 4px;
+  translate: 0 -50%;
+  border-radius: 2px;
+}
+
+.area-range__track::before {
+  inset-inline: 0;
+  background: var(--wg-hairline-strong);
+}
+
+.area-range__track::after {
+  inset-inline-start: var(--from);
+  inline-size: calc(var(--to) - var(--from));
+  background: var(--wg-blue);
+}
+
+/* Two inputs on one track: only their handles take a press, so each can be reached past the other. */
+.area-range__handle {
+  position: absolute;
+  inset: 0;
+  inset-inline: calc(var(--handle) / -2);
+  z-index: 1;
+  inline-size: calc(100% + var(--handle));
+  block-size: var(--handle);
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+.area-range__handle::-webkit-slider-thumb {
+  inline-size: var(--handle);
+  block-size: var(--handle);
+  border: 3px solid var(--wg-blue);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 38 60 / 30%);
+  cursor: grab;
+  pointer-events: auto;
+  appearance: none;
+}
+
+.area-range__handle::-moz-range-thumb {
+  inline-size: var(--handle);
+  block-size: var(--handle);
+  box-sizing: border-box;
+  border: 3px solid var(--wg-blue);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 38 60 / 30%);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.area-range__handle::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.area-range__handle::-moz-range-track {
+  background: none;
+}
+
+.area-range__handle:focus-visible::-webkit-slider-thumb {
+  outline: var(--wg-focus);
+  outline-offset: 3px;
+}
+
+.area-range__handle:focus-visible::-moz-range-thumb {
+  outline: var(--wg-focus);
+  outline-offset: 3px;
+}
+
+/* A phone: a bigger handle for a finger. */
+@media (pointer: coarse) {
+  .area-range {
+    --handle: 26px;
+  }
+}

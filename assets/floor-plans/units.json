@@ -7579,7 +7579,7 @@
     "Additional floor JPEG": null
    },
    {
-    "Code": "B08-08-801B-slash",
+    "Code": "B08-08-801B/",
     "Source code": "08-801B/",
     "Floor": "First",
     "Type": "Studio",
@@ -7659,7 +7659,7 @@
     "Additional floor JPEG": null
    },
    {
-    "Code": "B08-08-802G-slash",
+    "Code": "B08-08-802G/",
     "Source code": "08-802G/",
     "Floor": "Second",
     "Type": "Studio",
@@ -7771,7 +7771,7 @@
     "Additional floor JPEG": null
    },
    {
-    "Code": "B08-08-802B-slash",
+    "Code": "B08-08-802B/",
     "Source code": "08-802B/",
     "Floor": "Second",
     "Type": "Studio",
@@ -7867,7 +7867,7 @@
     "Additional floor JPEG": null
    },
    {
-    "Code": "B08-08-803G-slash",
+    "Code": "B08-08-803G/",
     "Source code": "08-803G/",
     "Floor": "Third",
     "Type": "Studio",
@@ -8920,35 +8920,35 @@
     "PPT slide": 24
    },
    {
-    "Code": "B08-08-801B-slash",
+    "Code": "B08-08-801B/",
     "Room": "Bedroom",
     "Dimension 1 (m)": 4.7,
     "Dimension 2 (m)": 4.25,
     "PPT slide": 25
    },
    {
-    "Code": "B08-08-801B-slash",
+    "Code": "B08-08-801B/",
     "Room": "Kitchen",
     "Dimension 1 (m)": 2.3,
     "Dimension 2 (m)": 3.4,
     "PPT slide": 25
    },
    {
-    "Code": "B08-08-801B-slash",
+    "Code": "B08-08-801B/",
     "Room": "Bathroom",
     "Dimension 1 (m)": 2.35,
     "Dimension 2 (m)": 2.4,
     "PPT slide": 25
    },
    {
-    "Code": "B08-08-801B-slash",
+    "Code": "B08-08-801B/",
     "Room": "Corridor",
     "Dimension 1 (m)": 1.4,
     "Dimension 2 (m)": 2.35,
     "PPT slide": 25
    },
    {
-    "Code": "B08-08-801B-slash",
+    "Code": "B08-08-801B/",
     "Room": "Terrace",
     "Dimension 1 (m)": 1.7,
     "Dimension 2 (m)": 4.8,
@@ -9179,35 +9179,35 @@
     "PPT slide": 29
    },
    {
-    "Code": "B08-08-802G-slash",
+    "Code": "B08-08-802G/",
     "Room": "Bedroom",
     "Dimension 1 (m)": 3.6,
     "Dimension 2 (m)": 4.6,
     "PPT slide": 30
    },
    {
-    "Code": "B08-08-802G-slash",
+    "Code": "B08-08-802G/",
     "Room": "Kitchen",
     "Dimension 1 (m)": 3.25,
     "Dimension 2 (m)": 1.7,
     "PPT slide": 30
    },
    {
-    "Code": "B08-08-802G-slash",
+    "Code": "B08-08-802G/",
     "Room": "Bathroom",
     "Dimension 1 (m)": 2.4,
     "Dimension 2 (m)": 1.8,
     "PPT slide": 30
    },
    {
-    "Code": "B08-08-802G-slash",
+    "Code": "B08-08-802G/",
     "Room": "Corridor",
     "Dimension 1 (m)": 1.4,
     "Dimension 2 (m)": 2.4,
     "PPT slide": 30
    },
    {
-    "Code": "B08-08-802G-slash",
+    "Code": "B08-08-802G/",
     "Room": "Terrace",
     "Dimension 1 (m)": 3.6,
     "Dimension 2 (m)": 1.7,
@@ -9480,35 +9480,35 @@
     "PPT slide": 37
    },
    {
-    "Code": "B08-08-802B-slash",
+    "Code": "B08-08-802B/",
     "Room": "Bedroom",
     "Dimension 1 (m)": 4.7,
     "Dimension 2 (m)": 4.25,
     "PPT slide": 38
    },
    {
-    "Code": "B08-08-802B-slash",
+    "Code": "B08-08-802B/",
     "Room": "Kitchen",
     "Dimension 1 (m)": 2.3,
     "Dimension 2 (m)": 3.4,
     "PPT slide": 38
    },
    {
-    "Code": "B08-08-802B-slash",
+    "Code": "B08-08-802B/",
     "Room": "Bathroom",
     "Dimension 1 (m)": 2.35,
     "Dimension 2 (m)": 2.4,
     "PPT slide": 38
    },
    {
-    "Code": "B08-08-802B-slash",
+    "Code": "B08-08-802B/",
     "Room": "Corridor",
     "Dimension 1 (m)": 1.4,
     "Dimension 2 (m)": 2.35,
     "PPT slide": 38
    },
    {
-    "Code": "B08-08-802B-slash",
+    "Code": "B08-08-802B/",
     "Room": "Terrace",
     "Dimension 1 (m)": 1.7,
     "Dimension 2 (m)": 4.8,
@@ -9746,35 +9746,35 @@
     "PPT slide": 43
    },
    {
-    "Code": "B08-08-803G-slash",
+    "Code": "B08-08-803G/",
     "Room": "Bedroom",
     "Dimension 1 (m)": 4.7,
     "Dimension 2 (m)": 4.25,
     "PPT slide": 44
    },
    {
-    "Code": "B08-08-803G-slash",
+    "Code": "B08-08-803G/",
     "Room": "Kitchen",
     "Dimension 1 (m)": 2.3,
     "Dimension 2 (m)": 3.4,
     "PPT slide": 44
    },
    {
-    "Code": "B08-08-803G-slash",
+    "Code": "B08-08-803G/",
     "Room": "Bathroom",
     "Dimension 1 (m)": 2.35,
     "Dimension 2 (m)": 2.4,
     "PPT slide": 44
    },
    {
-    "Code": "B08-08-803G-slash",
+    "Code": "B08-08-803G/",
     "Room": "Corridor",
     "Dimension 1 (m)": 1.4,
     "Dimension 2 (m)": 2.35,
     "PPT slide": 44
    },
    {
-    "Code": "B08-08-803G-slash",
+    "Code": "B08-08-803G/",
     "Room": "Terrace",
     "Dimension 1 (m)": 1.7,
     "Dimension 2 (m)": 4.8,

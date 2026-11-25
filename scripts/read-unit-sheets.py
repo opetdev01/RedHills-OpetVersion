@@ -27,10 +27,23 @@ APPROVED = {
 }
 
 
+def client_code(row):
+    """
+    The client's own spelling of a flat's code (2026-11-25, the user: write
+    "801B/" as the client does). The handoff's sheets spell the client's
+    trailing slash out as "-slash" (B08-08-801B-slash, for 08-801B/), which
+    the visitor would read on the plans; the slash goes back.
+    """
+    code = row.get('Code')
+    if isinstance(code, str) and code.endswith('-slash'):
+        row['Code'] = code[: -len('-slash')] + '/'
+    return row
+
+
 def rows(sheet):
     found = list(sheet.iter_rows(values_only=True))
     head = [str(name).strip() for name in found[0]]
-    return [dict(zip(head, row)) for row in found[1:] if row and row[0] is not None]
+    return [client_code(dict(zip(head, row))) for row in found[1:] if row and row[0] is not None]
 
 
 def main():

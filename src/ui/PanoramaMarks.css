@@ -7,6 +7,17 @@
  * the plan. Colours from src/theme/marsoum.css.
  */
 
+/*
+ * The building's name over the marks (2026-11-25): the engine draws the marks'
+ * pane (470) over the names' (460), so on a phone a mark sat on the chosen
+ * building's name and hid it. Only the pointed or chosen building's name is
+ * shown, and the names take no presses (the engine's pointer-events: none), so
+ * a mark under one is still pressed as before.
+ */
+.mapview__labels {
+  z-index: 475;
+}
+
 .panorama-mark {
   display: grid;
   place-items: center;

@@ -186,6 +186,29 @@ export const redHillsMapDelivery = {
 } as const
 
 /**
+ * The client's building numbers against the map's buildings (2026-11-25, the
+ * client's numbered site plan): the map's ids came from our own outlines and
+ * run the other way round the top of the site, so the client's 1 is our b07.
+ * Matched by laying the site plan's numbered blocks over masterplan view 1
+ * (.capture/match-numbers.py, every block within 15 px). The unnumbered block
+ * on the site plan is b11. The names the visitor reads follow the client
+ * (strings/: building.<id>.name); the plans and the sales sheet arrive by the
+ * client's numbers and are put on the building they belong to here.
+ */
+export const CLIENT_BUILDINGS = {
+  b01: 'b07',
+  b02: 'b06',
+  b03: 'b05',
+  b04: 'b04',
+  b05: 'b03',
+  b06: 'b02',
+  b07: 'b01',
+  b08: 'b08',
+  b09: 'b09',
+  b10: 'b10',
+} as const
+
+/**
  * The floor plans of the five buildings the client has delivered (2026-11-24:
  * FinalData, B01 B02 B03 B04 B08), with no 3D model. Each floor is a picture
  * and the client's outline of each flat on it; each flat carries the client's
@@ -193,5 +216,8 @@ export const redHillsMapDelivery = {
  * floor-plans.json; served by `npm run scenes`.
  */
 export const redHillsFloorPlans = Object.fromEntries(
-  Object.entries(floorPlans).map(([building, floors]) => [building, { serves: { buildings: [building] }, floors }]),
+  Object.entries(floorPlans).map(([client, floors]) => {
+    const building = CLIENT_BUILDINGS[client as keyof typeof CLIENT_BUILDINGS]
+    return [building, { serves: { buildings: [building] }, floors }]
+  }),
 )

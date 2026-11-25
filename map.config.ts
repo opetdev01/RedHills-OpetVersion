@@ -1,5 +1,5 @@
 import type { MapConfig } from 'map-engine/config'
-import { redHillsBuildings, redHillsFloorPlans, redHillsMapDelivery } from './project/delivery.ts'
+import { CLIENT_BUILDINGS, redHillsBuildings, redHillsFloorPlans, redHillsMapDelivery } from './project/delivery.ts'
 import { redHillsMapPresentation } from './project/presentation.ts'
 
 /**
@@ -30,7 +30,7 @@ const config: MapConfig = {
    * the sheet has a row for every flat on their plans. Prices are not shown.
    */
   availability: {
-    buildings: { B01: 'b01', B02: 'b02', B03: 'b03', B04: 'b04', B08: 'b08' },
+    buildings: { B01: CLIENT_BUILDINGS.b01, B02: CLIENT_BUILDINGS.b02, B03: CLIENT_BUILDINGS.b03, B04: CLIENT_BUILDINGS.b04, B08: CLIENT_BUILDINGS.b08 },
     prices: 'hidden',
   },
 }

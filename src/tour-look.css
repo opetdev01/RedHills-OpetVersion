@@ -1,0 +1,68 @@
+/*
+ * The 3D tour in this project's look (2026-11-25): the engine's tour,
+ * `.building-tour`, wearing Red Hills' navy and type (src/theme/marsoum.css),
+ * and its floors painted on the building as the masterplan paints its
+ * buildings (src/index.css: Phase 01's colour, the same strength under the
+ * pointer and once chosen, no line round it, its edge softened so it reads as
+ * painted on the render). Each floor's shape is the building's own, traced from
+ * the model (assets/tour/<type>/floors.json, scripts/measure-tours.mjs), so
+ * what lights is that floor of the facade, its bays and balconies, and no box.
+ */
+.building-tour {
+  --tour-accent: var(--wg-blue, #00527c);
+  --tour-dark-blue: var(--wg-blue, #00527c);
+  --tour-font: var(--wg-font, inherit);
+  /* Phase 01's buildings on the masterplan (src/index.css). */
+  --tour-floor-paint: #e96100;
+}
+
+.building-tour__floor path {
+  fill: var(--tour-floor-paint);
+  fill-opacity: 0;
+  stroke: var(--tour-floor-paint);
+  stroke-opacity: 0;
+  stroke-linejoin: round;
+  filter: blur(0.6px);
+  transition: fill-opacity 160ms ease;
+}
+
+/* Under the pointer: lighter than a chosen floor, as on the masterplan. */
+.building-tour__floor.is-hover path {
+  fill-opacity: 0.3;
+  stroke-opacity: 0;
+}
+
+/* Chosen: the masterplan's chosen strength. */
+.building-tour__floor.is-active path {
+  fill-opacity: 0.5;
+  stroke-opacity: 0;
+}
+
+/* Another floor while one is chosen: not drawn. */
+.building-tour__floor.is-dim path {
+  fill-opacity: 0;
+  stroke-opacity: 0;
+}
+
+/* The chosen floor cut open: its edge alone, round the plan on the slab. */
+.building-tour__floor.is-cut path {
+  fill-opacity: 0;
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+.building-tour__floor-tag {
+  fill: #fff;
+  font: 600 15px var(--wg-font, inherit);
+  letter-spacing: 0.02em;
+  paint-order: stroke;
+  stroke: var(--wg-blue, #00527c);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .building-tour__floor path {
+    transition: none;
+  }
+}

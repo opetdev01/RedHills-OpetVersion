@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { BuildingIndexProps } from 'map-engine/core'
-import { PLACEHOLDER_UNITS, UNIT_STATUSES, UNIT_TYPES, type UnitStatus, type UnitType } from '@project/placeholder-units.ts'
+import { PLACEHOLDER_UNITS, UNIT_STATUSES, type UnitStatus } from '@project/placeholder-units.ts'
+import { redHillsMapPresentation } from '@project/presentation.ts'
 import { useAltitude } from './zoom-steps.ts'
+import { AREA_SPAN, AreaRange, type Span } from './AreaRange.tsx'
+import { FLAT_FIGURES } from './flat-figures.ts'
 import './UnitFilters.css'
 
 /**
@@ -23,6 +26,16 @@ import './UnitFilters.css'
  */
 const ALTITUDE = 'masterplan'
 
+/*
+ * The kinds of flat, as the floor plans name them (the user, 2026-11-25: "like
+ * inside, in the floor plans"): Studio, 1 bedroom… in the plans' own order and
+ * words (presentation.floorPlans.wordKeys), only those the delivered plans
+ * have. A building passes a kind when one of its flats is of it.
+ */
+const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
+const PLANNED = new Set(Object.values(FLAT_FIGURES).flatMap((flats) => [...flats.types]))
+const FLAT_KINDS = [...Object.keys(KIND_KEYS).filter((kind) => PLANNED.has(kind)), ...[...PLANNED].filter((kind) => !(kind in KIND_KEYS))]
+
 function toggle<T>(set: ReadonlySet<T>, item: T): Set<T> {
   const next = new Set(set)
   if (next.has(item)) next.delete(item)
@@ -33,34 +46,60 @@ function toggle<T>(set: ReadonlySet<T>, item: T): Set<T> {
 export function UnitFilters({ entries, highlighted, onHighlight, onClearHighlight, onBadges, label }: BuildingIndexProps) {
   const showing = useAltitude() === ALTITUDE
   // What is lit on the map.
-  const [types, setTypes] = useState<ReadonlySet<UnitType>>(new Set())
+  const [types, setTypes] = useState<ReadonlySet<string>>(new Set())
   const [statuses, setStatuses] = useState<ReadonlySet<UnitStatus>>(new Set())
   const [open, setOpen] = useState(false)
+  /* The area wanted (the user, 2026-11-25): undefined while the whole span is let through. */
+  const [area, setArea] = useState<Span | undefined>(undefined)
 
   // Each building's status as its badge, in the visitor's language.
   const statusWords = useMemo(() => Object.fromEntries(UNIT_STATUSES.map((s) => [s, label(`unit.status.${s}`)])), [label])
-  useEffect(() => {
-    const badges: Record<string, string> = {}
-    for (const entry of entries) {
-      const status = PLACEHOLDER_UNITS[entry.id]?.status
-      if (status) badges[entry.id] = statusWords[status]!
-    }
-    onBadges(badges)
-    return () => onBadges({})
-  }, [entries, onBadges, statusWords])
 
-  const matching = (byType: ReadonlySet<UnitType>, byStatus: ReadonlySet<UnitStatus>) =>
+  /*
+   * A building passes the area when one of its flats does: its smallest to
+   * largest flat (src/ui/flat-figures.ts) reaches into the span. A building
+   * whose plans were not delivered has no flats to measure, so a narrowed area
+   * leaves it out.
+   */
+  const inArea = (id: string, span: Span | undefined) => {
+    if (!span) return true
+    const flats = FLAT_FIGURES[id]
+    return flats !== undefined && flats.smallest <= span[1] && flats.largest >= span[0]
+  }
+  const hasKind = (id: string, kinds: ReadonlySet<string>) => {
+    if (kinds.size === 0) return true
+    const flats = FLAT_FIGURES[id]
+    return flats !== undefined && [...kinds].some((kind) => flats.types.has(kind))
+  }
+  const matching = (byKind: ReadonlySet<string>, byStatus: ReadonlySet<UnitStatus>, byArea: Span | undefined) =>
     entries
       .filter((entry) => {
-        const type = entry.type?.id as UnitType | undefined
         const status = PLACEHOLDER_UNITS[entry.id]?.status
-        return (byType.size === 0 || (type && byType.has(type))) && (byStatus.size === 0 || (status && byStatus.has(status)))
+        return hasKind(entry.id, byKind) && (byStatus.size === 0 || (status && byStatus.has(status))) && inArea(entry.id, byArea)
       })
       .map((entry) => entry.id)
 
-  const filtering = types.size > 0 || statuses.size > 0
-  const matches = useMemo(() => matching(types, statuses), [entries, types, statuses]) // eslint-disable-line react-hooks/exhaustive-deps
+  const filtering = types.size > 0 || statuses.size > 0 || area !== undefined
+  const matches = useMemo(() => matching(types, statuses, area), [entries, types, statuses, area]) // eslint-disable-line react-hooks/exhaustive-deps
   const matchKey = matches.join(' ')
+
+  /*
+   * Each building's status as its badge, in the visitor's language — only
+   * once a status is chosen in the filter, and only on the buildings it lights
+   * (the user, 2026-11-25): with none chosen the masterplan wears no badges.
+   */
+  useEffect(() => {
+    const badges: Record<string, string> = {}
+    if (showing && statuses.size > 0) {
+      const lit = new Set(matchKey.split(' '))
+      for (const entry of entries) {
+        const status = PLACEHOLDER_UNITS[entry.id]?.status
+        if (status && lit.has(entry.id)) badges[entry.id] = statusWords[status]!
+      }
+    }
+    onBadges(badges)
+    return () => onBadges({})
+  }, [entries, onBadges, statusWords, showing, statuses, matchKey])
 
   // Light what matches; put the light away when nothing is chosen, nothing matches, or the masterplan is left.
   useEffect(() => {
@@ -74,6 +113,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     if (filtering && matchKey !== '' && highlighted.length === 0) {
       setTypes(new Set())
       setStatuses(new Set())
+      setArea(undefined)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of what the map has lit
   }, [highlighted])
@@ -133,6 +173,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
             onClick={() => {
               setTypes(new Set())
               setStatuses(new Set())
+              setArea(undefined)
             }}
           >
             {label('unit.filters.clear')}
@@ -154,6 +195,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
                 onClick={() => {
                   setTypes(new Set())
                   setStatuses(new Set())
+                  setArea(undefined)
                 }}
               >
                 {label('unit.filters.clear-all')}
@@ -164,16 +206,16 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           <fieldset className="unit-filters__group">
             <legend>{label('unit.filters.type')}</legend>
             <div className="unit-filters__chips">
-              {UNIT_TYPES.map((type) => (
+              {FLAT_KINDS.map((kind) => (
                 <button
-                  key={type}
+                  key={kind}
                   type="button"
                   className="unit-filters__chip"
-                  data-type={type}
-                  aria-pressed={types.has(type)}
-                  onClick={() => setTypes((was) => toggle(was, type))}
+                  data-kind=""
+                  aria-pressed={types.has(kind)}
+                  onClick={() => setTypes((was) => toggle(was, kind))}
                 >
-                  {label(`unit.type.${type}`)}
+                  {KIND_KEYS[kind] ? label(KIND_KEYS[kind]) : kind}
                 </button>
               ))}
             </div>
@@ -201,6 +243,13 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
               ))}
             </div>
           </fieldset>
+
+          {AREA_SPAN ? (
+            <fieldset className="unit-filters__group">
+              <legend>{label('unit.filters.area')}</legend>
+              <AreaRange span={AREA_SPAN} value={area ?? AREA_SPAN} unit={label('unit.card.area-unit')} label={label} onChange={(next) => setArea(next[0] === AREA_SPAN![0] && next[1] === AREA_SPAN![1] ? undefined : next)} />
+            </fieldset>
+          ) : null}
 
           <button type="button" className="unit-filters__show" onClick={() => setOpen(false)}>
             {/* Nothing chosen, nothing shown: Show 0 units (Nour, 2026-11-24). */}

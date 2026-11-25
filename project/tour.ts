@@ -69,11 +69,22 @@ function framing({ min, max, ground }: Extent) {
   }
 }
 
+/**
+ * The floors' names, from the ground up (2026-11-25): the floor plans' own
+ * words. Each model's floors are measured from it (scripts/measure-tours.mjs,
+ * its floors.json), and it is named as many floors as were found: Types A and
+ * B four, as their floor plans, Type C five.
+ */
+const FLOOR_KEYS = ['plans.floor.ground', 'plans.floor.first', 'plans.floor.second', 'plans.floor.third', 'plans.floor.fourth']
+
 export const redHillsTour = {
   buildings: Object.fromEntries(
-    Object.entries(extents as Record<string, Extent>).map(([type, extent]) => [type, { folder: type, ...framing(extent) }]),
+    Object.entries(extents as Record<string, Extent & { floors: number }>).map(([type, extent]) => [
+      type,
+      { folder: type, floorKeys: FLOOR_KEYS.slice(0, extent.floors), ...framing(extent) },
+    ]),
   ),
-  floorKeys: [] as string[],
+  floorKeys: FLOOR_KEYS.slice(0, 4),
   units: {},
   insides: [],
 }

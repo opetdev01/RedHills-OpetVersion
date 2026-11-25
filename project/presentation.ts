@@ -161,6 +161,24 @@ export const redHillsMapPresentation = {
       '3 BR': 'plans.type.three-bed',
       'I villa 4 BR': 'plans.type.villa-four-bed',
     },
+    /*
+     * SAMPLE ONLY, not for commit (the user, 2026-11-25): one masterplan panorama on one
+     * flat, so the 360° tour button can be seen before CDS delivers the interiors.
+     */
+    flatActions: [
+      {
+        labelKey: 'plans.tour.label',
+        closeKey: 'plans.tour.close',
+        dragKey: 'plans.tour.drag',
+        panoramas: {
+          'B01-G0-1B': '01panorama',
+          'B02-G0-2B': '02panorama',
+          'B03-G0-3B': '03panorama',
+          'B04-G0-4B': '04panorama',
+          'B08-L0-8A': '08panorama',
+        },
+      },
+    ],
   },
   /**
    * Each flat's sale status on the floor plans (2026-11-24), from the sales

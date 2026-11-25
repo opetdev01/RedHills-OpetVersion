@@ -62,7 +62,11 @@ export const project = asProjectData({
   presentation: {
     ...redHillsMap.presentation,
     /* `as const` makes the ways in a read-only list; the schema reads a plain one. */
-    floorPlans: { ...redHillsMap.presentation.floorPlans, from: [...redHillsMap.presentation.floorPlans.from] },
+    floorPlans: {
+      ...redHillsMap.presentation.floorPlans,
+      from: [...redHillsMap.presentation.floorPlans.from],
+      flatActions: redHillsMap.presentation.floorPlans.flatActions?.map((action) => ({ ...action })),
+    },
     revealOrigins,
   },
 })

@@ -2625,6 +2625,8 @@
         "#root .stillview__hotspot[data-category='category.commercial.name']",
         ".mapview .mapview__hotspot",
         ".stillview .stillview__hotspot",
+        "#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg .mapview__hotspot",
+        "#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg[style*='scale('] .mapview__hotspot",
         "#root .mapview .mapview__hotspot:hover",
         "#root .mapview .mapview__hotspot:focus-visible",
         "#root .stillview .stillview__hotspot:hover",
@@ -2734,6 +2736,8 @@
         "#root .stillview__hotspot[data-category='category.commercial.name']",
         ".mapview .mapview__hotspot",
         ".stillview .stillview__hotspot",
+        "#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg .mapview__hotspot",
+        "#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg[style*='scale('] .mapview__hotspot",
         "#root .mapview .mapview__hotspot:hover",
         "#root .mapview .mapview__hotspot:focus-visible",
         "#root .stillview .stillview__hotspot:hover",
@@ -2845,6 +2849,8 @@
         "#root .stillview__hotspot[data-category='category.commercial.name']",
         ".mapview .mapview__hotspot",
         ".stillview .stillview__hotspot",
+        "#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg .mapview__hotspot",
+        "#root .mapview .leaflet-map-pane:not(.leaflet-zoom-anim) .mapview__hotspots svg[style*='scale('] .mapview__hotspot",
         "#root .mapview .mapview__hotspot:hover",
         "#root .mapview .mapview__hotspot:focus-visible",
         "#root .stillview .stillview__hotspot:hover",
@@ -3025,6 +3031,34 @@
       ]
     },
     {
+      "name": "AreaRange",
+      "from": "project",
+      "source": "src/ui/AreaRange.tsx",
+      "stylesheets": [
+        "src/ui/AreaRange.css"
+      ],
+      "classes": [
+        "area-range",
+        "area-range__handle",
+        "area-range__track",
+        "area-range__value"
+      ],
+      "selectors": [
+        ".area-range",
+        ".area-range__value",
+        ".area-range__track",
+        ".area-range__track::before",
+        ".area-range__track::after",
+        ".area-range__handle",
+        ".area-range__handle::-webkit-slider-thumb",
+        ".area-range__handle::-moz-range-thumb",
+        ".area-range__handle::-webkit-slider-runnable-track",
+        ".area-range__handle::-moz-range-track",
+        ".area-range__handle:focus-visible::-webkit-slider-thumb",
+        ".area-range__handle:focus-visible::-moz-range-thumb"
+      ]
+    },
+    {
       "name": "Ladder",
       "from": "project",
       "source": "src/ui/Ladder.tsx",
@@ -3136,6 +3170,23 @@
       ]
     },
     {
+      "name": "TourFloorPlan",
+      "from": "project",
+      "source": "src/ui/TourFloorPlan.tsx",
+      "stylesheets": [
+        "src/ui/TourFloorPlan.css"
+      ],
+      "classes": [
+        "tour-floor-plan"
+      ],
+      "selectors": [
+        ".tour-floor-plan",
+        ".tour-floor-plan svg",
+        ".tour-floor-plan:hover",
+        ".tour-floor-plan:focus-visible"
+      ]
+    },
+    {
       "name": "UnitCard",
       "from": "project",
       "source": "src/ui/UnitCard.tsx",
@@ -3188,7 +3239,9 @@
         ".unit-card__action--primary",
         ".unit-card__action--primary:hover",
         ".unit-card__action--primary::after",
-        ".unit-card__action--primary:dir(rtl)::after"
+        ".unit-card__action--primary:dir(rtl)::after",
+        ".unit-card__rows:has(> .unit-card__row:nth-child(4))",
+        ".unit-card__rows:has(> .unit-card__row:nth-child(4)) > .unit-card__row:nth-child(3)"
       ]
     },
     {
@@ -3366,7 +3419,8 @@
         ".view-picker__option:hover",
         ".view-picker__option:focus-visible",
         ".view-picker__thumb",
-        ".view-picker__thumb img"
+        ".view-picker__thumb img",
+        ".view-orbit[data-away]"
       ]
     },
     {

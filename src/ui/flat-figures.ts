@@ -1,0 +1,45 @@
+import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
+
+/**
+ * Each building's flats, counted from its floor plans (the user, 2026-11-25):
+ * how many there are and the smallest and largest area, for the unit card and
+ * the area filter. Read from what `npm run scenes` wrote from the client's
+ * plans and sheets, so nothing here is typed. A flat drawn on two floors (a
+ * duplex villa in B08) is one flat: it is counted once, by its code. A
+ * building whose plans were not delivered has no figures, and its card and the
+ * filter leave them out rather than show a zero.
+ */
+export interface FlatFigures {
+  readonly flats: number
+  readonly smallest: number
+  readonly largest: number
+  /** The kinds of flat it has, as the client's sheets name them (Studio, 1 BR…). */
+  readonly types: ReadonlySet<string>
+}
+
+type Plans = Readonly<Record<string, { floors: readonly { apartments: Readonly<Record<string, { code?: string; area?: number; type?: string }>> }[] }>>
+
+function figuresOf(plans: Plans): Readonly<Record<string, FlatFigures>> {
+  const out: Record<string, FlatFigures> = {}
+  for (const [building, { floors }] of Object.entries(plans)) {
+    const areas = new Map<string, number | undefined>()
+    const types = new Set<string>()
+    for (const floor of floors)
+      for (const flat of Object.values(floor.apartments)) {
+        if (flat.code) areas.set(flat.code, flat.area)
+        if (flat.type) types.add(flat.type)
+      }
+    const known = [...areas.values()].filter((area): area is number => area !== undefined)
+    if (areas.size === 0 || known.length === 0) continue
+    out[building] = { flats: areas.size, smallest: Math.min(...known), largest: Math.max(...known), types }
+  }
+  return out
+}
+
+export const FLAT_FIGURES = figuresOf(floorPlans as unknown as Plans)
+
+/** The area range, written as the card and the filter show it: "50–240", or one figure when they are the same. */
+export function areaRange({ smallest, largest }: FlatFigures, locale: string | undefined): string {
+  const say = (area: number) => area.toLocaleString(locale)
+  return smallest === largest ? say(smallest) : `${say(smallest)}–${say(largest)}`
+}

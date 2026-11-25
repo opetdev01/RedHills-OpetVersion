@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type { ViewRow, ViewToggleProps } from 'map-engine/core'
 import { ViewToggle } from 'map-engine/core'
 import { redHillsMap } from '@project/index.ts'
@@ -26,6 +27,9 @@ export function ViewControls(props: ViewToggleProps) {
     </>
   )
 }
+
+/** How long a press that turned nothing keeps the picker away: a timing choice, not a measurement. */
+const TURN_WAIT_MS = 1200
 
 type Frames = typeof redHillsMap.frames
 type FrameId = keyof Frames
@@ -60,13 +64,35 @@ function ViewOrbit({ row, label, phase }: { row: ViewRow; label: ViewToggleProps
   /* The one shown sits in the middle: the others are laid round it, the one before on its left. */
   const middle = Math.floor(options.length / 2)
   const laid = options.map((_, place) => step(place - middle)).filter((option) => option !== undefined)
+  /*
+   * Out of the way while the view turns (the user, 2026-11-25): pressed, the
+   * picker goes, and comes back once the turn's film has played and the new
+   * view has settled — the map's phase back at idle. The film starts a moment
+   * before the phase moves, so the press itself sends it away; a press that
+   * turns nothing (the view already shown) brings it back after a moment.
+   */
+  const [pressed, setPressed] = useState(false)
+  useEffect(() => {
+    if (phase !== 'idle') setPressed(false)
+  }, [phase])
+  useEffect(() => {
+    if (!pressed) return
+    const back = setTimeout(() => setPressed(false), TURN_WAIT_MS)
+    return () => clearTimeout(back)
+  }, [pressed])
+  const show = (id: string) => {
+    if (id === current) return
+    setPressed(true)
+    onShow(id)
+  }
   const go = (by: number) => {
     const next = step(by)
-    if (next) onShow(next.id)
+    if (next) show(next.id)
   }
+  const away = pressed || phase !== 'idle'
 
   return (
-    <div className="view-orbit" data-phase={phase}>
+    <div className="view-orbit" data-phase={phase} data-away={away ? '' : undefined} aria-hidden={away || undefined} inert={away || undefined}>
       <button
         type="button"
         className="view-orbit__step view-orbit__step--back"
@@ -90,7 +116,7 @@ function ViewOrbit({ row, label, phase }: { row: ViewRow; label: ViewToggleProps
               aria-label={name}
               title={name}
               aria-pressed={option.id === current}
-              onClick={() => onShow(option.id)}
+              onClick={() => show(option.id)}
             >
               {thumb ? (
                 <span className="view-picker__thumb" aria-hidden="true" style={{ '--shape': thumb.shape, '--grow': thumb.grow } as React.CSSProperties}>

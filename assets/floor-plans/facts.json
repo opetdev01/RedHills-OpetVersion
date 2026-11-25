@@ -7531,7 +7531,7 @@
       }
     ]
   },
-  "B08-08-801B-slash": {
+  "B08-08-801B/": {
     "type": "Studio",
     "area": 60,
     "view": "Pool View",
@@ -7825,7 +7825,7 @@
       }
     ]
   },
-  "B08-08-802G-slash": {
+  "B08-08-802G/": {
     "type": "Studio",
     "area": 50,
     "view": "sea view",
@@ -8175,7 +8175,7 @@
       }
     ]
   },
-  "B08-08-802B-slash": {
+  "B08-08-802B/": {
     "type": "Studio",
     "area": 60,
     "view": "POOL View",
@@ -8483,7 +8483,7 @@
       }
     ]
   },
-  "B08-08-803G-slash": {
+  "B08-08-803G/": {
     "type": "Studio",
     "area": 60,
     "view": "sea view",
