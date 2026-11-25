@@ -15,6 +15,8 @@ export interface FlatFigures {
   readonly largest: number
   /** The kinds of flat it has, as the client's sheets name them (Studio, 1 BR…). */
   readonly types: ReadonlySet<string>
+  /** Each flat once, its kind and area as the sheets give them: for counting the flats a filter lets through. */
+  readonly homes: readonly { readonly type?: string | undefined; readonly area?: number | undefined }[]
 }
 
 type Plans = Readonly<Record<string, { floors: readonly { apartments: Readonly<Record<string, { code?: string; area?: number; type?: string }>> }[] }>>
@@ -23,15 +25,17 @@ function figuresOf(plans: Plans): Readonly<Record<string, FlatFigures>> {
   const out: Record<string, FlatFigures> = {}
   for (const [building, { floors }] of Object.entries(plans)) {
     const areas = new Map<string, number | undefined>()
+    const homes = new Map<string, { type?: string | undefined; area?: number | undefined }>()
     const types = new Set<string>()
     for (const floor of floors)
       for (const flat of Object.values(floor.apartments)) {
         if (flat.code) areas.set(flat.code, flat.area)
+        if (flat.code) homes.set(flat.code, { type: flat.type, area: flat.area })
         if (flat.type) types.add(flat.type)
       }
     const known = [...areas.values()].filter((area): area is number => area !== undefined)
     if (areas.size === 0 || known.length === 0) continue
-    out[building] = { flats: areas.size, smallest: Math.min(...known), largest: Math.max(...known), types }
+    out[building] = { flats: areas.size, smallest: Math.min(...known), largest: Math.max(...known), types, homes: [...homes.values()] }
   }
   return out
 }

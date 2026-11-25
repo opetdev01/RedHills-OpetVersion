@@ -88,18 +88,40 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
    * once a status is chosen in the filter, and only on the buildings it lights
    * (the user, 2026-11-25): with none chosen the masterplan wears no badges.
    */
+  /*
+   * With a kind of flat or an area chosen, each lit building's badge also says
+   * how many of its flats pass (the user, 2026-11-25): "Studio · 4", or
+   * "Apartments · 10" for more than one kind, counted from its floor plans
+   * (src/ui/flat-figures.ts). The words are the kinds' and the card's own.
+   */
+  const counted = (id: string): string | undefined => {
+    if (types.size === 0 && area === undefined) return undefined
+    const flats = FLAT_FIGURES[id]
+    if (!flats) return undefined
+    const count = flats.homes.filter(
+      (home) =>
+        (types.size === 0 || (home.type !== undefined && types.has(home.type))) &&
+        (area === undefined || (home.area !== undefined && home.area >= area[0] && home.area <= area[1])),
+    ).length
+    const only = types.size === 1 ? [...types][0]! : undefined
+    const what = only ? (KIND_KEYS[only] ? label(KIND_KEYS[only]) : only) : label('unit.card.flats')
+    return `${what} · ${count.toLocaleString(document.documentElement.lang || undefined)}`
+  }
   useEffect(() => {
     const badges: Record<string, string> = {}
-    if (showing && statuses.size > 0) {
+    if (showing && (statuses.size > 0 || types.size > 0 || area !== undefined)) {
       const lit = new Set(matchKey.split(' '))
       for (const entry of entries) {
+        if (!lit.has(entry.id)) continue
         const status = PLACEHOLDER_UNITS[entry.id]?.status
-        if (status && lit.has(entry.id)) badges[entry.id] = statusWords[status]!
+        const words = [status && statuses.size > 0 ? statusWords[status] : undefined, counted(entry.id)].filter(Boolean)
+        if (words.length > 0) badges[entry.id] = words.join(' · ')
       }
     }
     onBadges(badges)
     return () => onBadges({})
-  }, [entries, onBadges, statusWords, showing, statuses, matchKey])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `counted` reads types, area and the words
+  }, [entries, onBadges, statusWords, showing, statuses, types, area, matchKey, label])
 
   // Light what matches; put the light away when nothing is chosen, nothing matches, or the masterplan is left.
   useEffect(() => {
@@ -265,6 +287,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           .filter(([, status]) => status)
           .map(([id, status]) => `.map-badge[data-badge='${id}']{--badge-status:var(--unit-${status})}`)
           .join('')}
+        {/* A badge that only counts flats, with no status chosen, wears no status dot (the user, 2026-11-25). */}
+        {statuses.size === 0 ? '.map-badge::before{display:none}' : ''}
         {/*
          * Every building wears its type's colour at all times (Nour, 2026-11-23; 2026-11-25: set
          * only while lit or chosen, a building let go faded out in the engine's blue). The engine's
