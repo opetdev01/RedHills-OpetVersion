@@ -996,3 +996,93 @@
 .floor-plans .scene-floor-plan__action:hover {
   filter: brightness(1.15);
 }
+
+/*
+ * ---- The floor plans' toolbar (engine 0433bbb, 2026-11-26) ----
+ * Type, size, favourites and compare at the plans' foot, in the project's look:
+ * white capsules with navy words, the chosen one filled navy. On a wide screen
+ * it wraps onto a second row rather than scroll sideways, and the plan stands
+ * clear of it and of Available only.
+ */
+@media (min-width: 40.0625rem) {
+  .floor-plans .plan-tools {
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: center;
+    row-gap: 0.45rem;
+    white-space: normal;
+  }
+}
+
+/* A phone keeps the engine's one row, scrolling sideways, its scrollbar out of sight. */
+@media (max-width: 40rem) {
+  .floor-plans .plan-tools {
+    scrollbar-width: none;
+  }
+}
+
+.floor-plans .plan-tools__chip,
+.floor-plans .plan-tools__button,
+.floor-plans .plan-tools__size {
+  font-family: var(--wg-font);
+  font-weight: 500;
+  color: var(--rh-navy);
+  background: #ffffff;
+  border: 1px solid var(--wg-hairline);
+  box-shadow: var(--wg-shadow-soft);
+  white-space: nowrap;
+}
+
+.floor-plans .plan-tools__chip:hover,
+.floor-plans .plan-tools__button:not(:disabled):hover {
+  background: #f3f7f9;
+}
+
+.floor-plans .plan-tools__chip[aria-pressed='true'],
+.floor-plans .plan-tools__heart[aria-pressed='true'] {
+  color: #ffffff;
+  background: var(--rh-navy);
+  border-color: var(--rh-navy);
+}
+
+.floor-plans .plan-tools__size legend,
+.floor-plans .plan-tools__range {
+  color: var(--wg-text-2);
+}
+
+.floor-plans .plan-tools__size input {
+  accent-color: var(--rh-navy);
+}
+
+/* The favourites and compare sheets in the cards' look. */
+.floor-plans .plan-tools__panel {
+  font-family: var(--wg-font);
+  color: var(--rh-navy);
+  border: none;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+}
+
+/* A wide screen: the plan ends above Available only and the toolbar's two rows. */
+@media (min-width: 40.0625rem) {
+  .floor-plans__plan .scene-floor-plan__stage {
+    inset-block-end: 17rem;
+  }
+
+  .floor-plans .scene-floor-plan__filter {
+    inset-block-end: 12.5rem;
+  }
+
+  /* The favourites and compare sheets end above the toolbar's two rows too. */
+  .floor-plans .plan-tools__panel {
+    inset-block-end: 12.5rem;
+  }
+}
+
+/* A phone: the flat's card stands above the toolbar's row as well as the floors. */
+@media (max-width: 40rem) {
+  .floor-plans .scene-floor-plan__card {
+    inset-block-end: 9rem;
+    max-block-size: 40vh;
+  }
+}

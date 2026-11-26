@@ -162,6 +162,30 @@ export const redHillsMapPresentation = {
       'I villa 4 BR': 'plans.type.villa-four-bed',
     },
     /*
+     * The toolbar at the plans' foot (engine 0433bbb, the user, 2026-11-26): type
+     * and size filters, favourites, and compare up to four flats from any building.
+     */
+    tools: {
+      typeKey: 'plans.tools.type',
+      sizeKey: 'plans.tools.size',
+      favouriteKey: 'plans.tools.favourite',
+      favouritesKey: 'plans.tools.favourites',
+      noFavouritesKey: 'plans.tools.no-favourites',
+      compareAddKey: 'plans.tools.compare-add',
+      compareKey: 'plans.tools.compare',
+      removeKey: 'plans.tools.remove',
+      showKey: 'plans.tools.show',
+      rows: {
+        codeKey: 'plans.row.code',
+        buildingKey: 'plans.row.building',
+        floorKey: 'plans.row.floor',
+        typeKey: 'plans.row.type',
+        areaKey: 'plans.row.area',
+        viewKey: 'plans.row.view',
+        statusKey: 'plans.row.status',
+      },
+    },
+    /*
      * SAMPLE ONLY, not for commit (the user, 2026-11-25): one masterplan panorama on one
      * flat, so the 360° tour button can be seen before CDS delivers the interiors.
      */
