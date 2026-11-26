@@ -74,7 +74,6 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const tourKey = type && tourOffered(tour, type.id) ? type.id : undefined
 
   const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
-  const code = label(`building.${id}.code`)
   const area = building.areas?.buaAchieved
   const status = PLACEHOLDER_UNITS[id]?.status
   const locale = document.documentElement.lang || undefined
@@ -86,7 +85,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
    */
   const flats = FLAT_FIGURES[id]
   const rows: [string, string][] = []
-  if (code !== `building.${id}.code`) rows.push([label('unit.card.code'), code])
+  /* No unit code on the card (the user, 2026-11-26). */
   if (flats) {
     rows.push([label('unit.card.flats'), flats.flats.toLocaleString(locale)])
     rows.push([label('unit.card.area'), `${areaRange(flats, locale)} ${label('unit.card.area-unit')}`])

@@ -311,18 +311,14 @@
 }
 
 /*
- * A building with floor plans (the user, 2026-11-26): its three figures — the
- * code, the flats, the area range — in one row, and its kinds of flat across
+ * A building with floor plans (the user, 2026-11-26): its two figures — the
+ * flats and the area range (no code since 2026-11-26) — in one row, and its kinds of flat across
  * the panel's whole width below them, each a small capsule with its count.
  */
 .unit-card .unit-card__rows:has(> .unit-card__row--kinds) {
   grid-auto-flow: row;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   row-gap: calc(10 * var(--wg-u) + 3px);
-}
-
-.unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:nth-child(3) {
-  border-inline-start: 1px solid var(--wg-hairline-strong);
 }
 
 .unit-card .unit-card__rows > .unit-card__row--kinds {

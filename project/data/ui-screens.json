@@ -3393,7 +3393,6 @@
         ".unit-card__rows:has(> .unit-card__row:nth-child(4))",
         ".unit-card__rows:has(> .unit-card__row:nth-child(4)) > .unit-card__row:nth-child(3)",
         ".unit-card .unit-card__rows:has(> .unit-card__row--kinds)",
-        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:nth-child(3)",
         ".unit-card .unit-card__rows > .unit-card__row--kinds",
         ".unit-card__row--kinds dd",
         ".unit-card__kind",
