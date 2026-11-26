@@ -204,10 +204,9 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         />
       ) : null}
       {touring && tourKey ? <TourDoor tour={tour} building={tourKey} title={name} files={tourFiles} onClose={closeTour} /> : null}
-      {/* A picked floor of the tour opens this building's plan at that floor, for a building with plans (src/ui/TourFloorPlan.tsx). */}
+      {/* A floor clicked in the tour opens this building's plan at that floor at once, for a building with plans (src/ui/TourFloorPlan.tsx). */}
       {touring && tourKey && onPlans ? (
         <TourFloorPlan
-          words={label('unit.tour.plan')}
           floorName={(floor) => label((tour.buildings[tourKey]?.floorKeys ?? tour.floorKeys)[floor] ?? '')}
           onOpen={(floorName) => {
             closeTour()

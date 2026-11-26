@@ -3318,23 +3318,6 @@
       ]
     },
     {
-      "name": "TourFloorPlan",
-      "from": "project",
-      "source": "src/ui/TourFloorPlan.tsx",
-      "stylesheets": [
-        "src/ui/TourFloorPlan.css"
-      ],
-      "classes": [
-        "tour-floor-plan"
-      ],
-      "selectors": [
-        ".tour-floor-plan",
-        ".tour-floor-plan svg",
-        ".tour-floor-plan:hover",
-        ".tour-floor-plan:focus-visible"
-      ]
-    },
-    {
       "name": "UnitCard",
       "from": "project",
       "source": "src/ui/UnitCard.tsx",
