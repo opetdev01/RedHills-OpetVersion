@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ViewRow, ViewToggleProps } from 'map-engine/core'
 import { ViewToggle } from 'map-engine/core'
 import { redHillsMap } from '@project/index.ts'
@@ -30,6 +30,8 @@ export function ViewControls(props: ViewToggleProps) {
 
 /** How long a press that turned nothing keeps the picker away: a timing choice, not a measurement. */
 const TURN_WAIT_MS = 1200
+/** After a press, the picker and its arrows take no other for this long (the user, 2026-11-26): two quick presses turned the view twice. */
+const PRESS_LOCK_MS = 1000
 
 type Frames = typeof redHillsMap.frames
 type FrameId = keyof Frames
@@ -80,8 +82,13 @@ function ViewOrbit({ row, label, phase }: { row: ViewRow; label: ViewToggleProps
     const back = setTimeout(() => setPressed(false), TURN_WAIT_MS)
     return () => clearTimeout(back)
   }, [pressed])
+  /* Read at the press itself, not from state, so a second press before the picker has gone is caught too. */
+  const lastPress = useRef(0)
   const show = (id: string) => {
     if (id === current) return
+    const now = performance.now()
+    if (now - lastPress.current < PRESS_LOCK_MS) return
+    lastPress.current = now
     setPressed(true)
     onShow(id)
   }
