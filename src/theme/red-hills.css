@@ -940,9 +940,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A wide screen: the plan steps aside for the card. */
+/*
+ * A wide screen: the plan keeps the card's room beside it at all times (the user,
+ * 2026-11-26): it stepped aside only when a flat was pressed, so the plan jumped and
+ * shrank as the card opened.
+ */
 @media (min-width: 40.0625rem) {
-  .floor-plans .scene-floor-plan:has(.scene-floor-plan__card) .scene-floor-plan__stage {
+  .floor-plans .scene-floor-plan .scene-floor-plan__stage {
     inset-inline: max(1.5rem, 4vw) calc(max(1.5rem, 4vw) + min(20rem, 40vw) + 1.25rem);
   }
 }

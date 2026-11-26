@@ -253,7 +253,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
                   className="unit-filters__item"
                   data-status={status}
                   aria-pressed={statuses.has(status)}
-                  onClick={() => setStatuses((was) => toggle(was, status))}
+                  /* One status at a time (the user, 2026-11-26): pressing one lets the others go; pressing it again lets it go. */
+                  onClick={() => setStatuses((was) => (was.has(status) ? new Set() : new Set([status])))}
                 >
                   <span className="unit-filters__tick" aria-hidden="true">
                     <svg viewBox="0 0 24 24">

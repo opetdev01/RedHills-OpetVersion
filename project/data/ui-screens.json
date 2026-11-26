@@ -3108,7 +3108,7 @@
         ".floor-plans .scene-floor-plan__measure + .scene-floor-plan__measure",
         ".floor-plans .scene-floor-plan__measure-word",
         ".floor-plans .scene-floor-plan__measure-size",
-        ".floor-plans .scene-floor-plan:has(.scene-floor-plan__card) .scene-floor-plan__stage",
+        ".floor-plans .scene-floor-plan .scene-floor-plan__stage",
         ".floor-plans .scene-floor-plan__flat:focus",
         ".floor-plans .scene-floor-plan__flat[data-chosen='true']",
         ".floor-plans .scene-floor-plan__flat:focus-visible",
