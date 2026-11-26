@@ -1,56 +1,60 @@
-import { watchAltitude } from './zoom-steps.ts'
-import { zoomNow } from './zoom-on-choose.ts'
+import { atFloor, toFloor, watchAltitude } from './zoom-steps.ts'
 
 /**
- * The Location page opens one step closer, on the site (Nour, 2026-11-24:
- * "make this zoom the default when I come to the Location page").
+ * The Location page opens one step closer, on the site, and stays at least that
+ * close (Nour, 2026-11-24; the user, 2026-11-26: "default zooming for the
+ * basemap, lock it after intro").
  *
  * The engine always opens a page on its whole picture (its `homeView`; no
- * setting chooses another), so on every arrival at the Region — after the
- * intro's film, or back from the masterplan — the map takes one of its own
- * zoom steps (src/ui/zoom-steps.ts) towards the middle of the site, read from
- * the site's own button on the map. Nothing here is a coordinate. A visitor
- * who has already zoomed is left where they are.
+ * setting chooses another), so on every arrival at the Region the map is taken
+ * to its floor in src/ui/zoom-steps.ts — one step in — about the middle of the
+ * site, read from the site's own outline on the map. It is done as soon as the
+ * map can be read, while the intro or the film still covers it, so the visitor
+ * finds it already there rather than watching it zoom. Zooming out past that
+ * step is refused there too. Nothing here is a coordinate.
  */
 
 const REGION = 'region'
 const SITE = ".layer-way[data-layer='L1.1-site-outline']"
-/** How long the map is given to settle on arriving (its flight, or the film giving way) before it steps in. */
-const SETTLE_MS = 900
+/** How often to look again while the map is not there to read yet. */
+const RETRY_MS = 120
+/** How long to keep looking before giving up on this arrival. */
+const GIVE_UP_MS = 15000
+/** The longest the map stays out of sight waiting for the step to land. */
+const LAND_MS = 2000
+
+/*
+ * Back from the masterplan no film covers the map, so it is kept out of sight
+ * (src/index.css, html[data-rh-settling]) while it steps in, and fades in there.
+ */
+const settling = (on: boolean) => {
+  if (on) document.documentElement.dataset["rhSettling"] = ""
+  else delete document.documentElement.dataset["rhSettling"]
+}
 
 let pending: number | undefined
 
-function stepIn() {
+function stepIn(since: number) {
   pending = undefined
   const site = document.querySelector<HTMLElement>(SITE)?.getBoundingClientRect()
-  const map = document.querySelector<HTMLElement>('.leaflet-container')
-  const zoom = zoomNow()
-  if (!site || !(site.width > 0) || !map || zoom === undefined || zoom > 1.05) return
-  map.dispatchEvent(
-    new WheelEvent('wheel', {
-      deltaY: -100,
-      clientX: site.x + site.width / 2,
-      clientY: site.y + site.height / 2,
-      bubbles: true,
-      cancelable: true,
-    }),
-  )
+  const ready = site && site.width > 0 && toFloor({ x: site.x + site.width / 2, y: site.y + site.height / 2 })
+  if (ready) landed(performance.now())
+  else if (performance.now() - since < GIVE_UP_MS) pending = window.setTimeout(() => stepIn(since), RETRY_MS)
+  else settling(false)
 }
 
-/** Wait until the Region is in view: no intro over it, and the film after Start gone. */
-function whenShown() {
-  const covered = document.querySelector('[data-intro]') || !document.documentElement.classList.contains('rh-chrome-in')
-  if (covered) {
-    pending = window.setTimeout(whenShown, 250)
-    return
-  }
-  pending = window.setTimeout(stepIn, SETTLE_MS)
+/** Shows the map again once the step has landed (it can start a moment late), or after LAND_MS. */
+function landed(since: number) {
+  pending = undefined
+  if (atFloor() || performance.now() - since > LAND_MS) settling(false)
+  else pending = window.setTimeout(() => landed(since), RETRY_MS / 2)
 }
 
 export function startOpenCloser() {
   watchAltitude((id) => {
     if (pending !== undefined) window.clearTimeout(pending)
     pending = undefined
-    if (id === REGION) whenShown()
+    settling(id === REGION)
+    if (id === REGION) stepIn(performance.now())
   })
 }

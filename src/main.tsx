@@ -23,13 +23,14 @@ import { startPlanFocus } from './ui/plan-focus.ts'
 startSea()
 /* Place marks that grow and shrink with the map, as their roads do. */
 startMarkScale()
-/* Choosing a place no longer zooms in on it, and the Location page opens on its whole picture (the user, 2026-11-25). */
+/* Choosing a place no longer zooms in on it (the user, 2026-11-25). */
 void startZoomOnChoose
 /* Every building's status badge one size on the screen. */
 startBadgeScale()
 startLabelLift()
 startFilmCut()
-void startOpenCloser
+/* The Location page opens one step in, on the site, and goes no further out (the user, 2026-11-26). */
+startOpenCloser()
 /* A pressed flat brought close on the floor plans. */
 startPlanFocus()
 

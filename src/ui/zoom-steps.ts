@@ -29,6 +29,13 @@ const STEPPED: readonly string[] = ['region', 'masterplan']
 /** How many steps past the opening view, and how much closer each one is. */
 const STEPS = 3
 const FACTOR = 1.5
+/*
+ * The stop an altitude opens on and never zooms out past (the user, 2026-11-26:
+ * "default zooming for the basemap, lock it after intro"): the region one step in,
+ * on the site. The masterplan keeps its opening view. src/ui/open-closer.ts takes
+ * that step as the region arrives.
+ */
+const FLOOR: Readonly<Record<string, number>> = { region: 1 }
 
 const STEP = Math.log2(FACTOR)
 /** Near enough to a stop to count as on it, in levels. */
@@ -135,21 +142,48 @@ function zoomBy(delta: number, at?: { x: number; y: number }): void {
   busyUntil = performance.now() + SETTLE_MS
 }
 
-/** One step in or out, to the next stop from wherever the map is. */
+/** The lowest stop the altitude showing may zoom out to: its floor, or the opening view. */
+function floorStop(stops: readonly number[]): number {
+  return stops[Math.min(FLOOR[altitude ?? ""] ?? 0, stops.length - 1)]!
+}
+
+/** One step in or out, to the next stop from wherever the map is; never out past the floor. */
 function step(direction: 1 | -1, at?: { x: number; y: number }): void {
   if (performance.now() < busyUntil) return
   const here = where()
   if (!here) return
   const { now, stops } = here
+  const floor = floorStop(stops)
   const target =
-    direction > 0 ? stops.find((stop) => stop > now + ON_STOP) : [...stops].reverse().find((stop) => stop < now - ON_STOP)
+    direction > 0
+      ? stops.find((stop) => stop > now + ON_STOP)
+      : [...stops].reverse().find((stop) => stop < now - ON_STOP && stop >= floor - ON_STOP)
   if (target !== undefined) zoomBy(target - now, at)
 }
 
 function limits(): { canZoomIn: boolean; canZoomOut: boolean } {
   const here = where()
   if (!here) return { canZoomIn: true, canZoomOut: true }
-  return { canZoomIn: here.now < here.stops[here.stops.length - 1]! - ON_STOP, canZoomOut: here.now > ON_STOP }
+  return { canZoomIn: here.now < here.stops[here.stops.length - 1]! - ON_STOP, canZoomOut: here.now > floorStop(here.stops) + ON_STOP }
+}
+
+/**
+ * Brings the altitude showing to its floor, about `at`, when it is further out
+ * (src/ui/open-closer.ts). Says whether the map could be read: false while it is
+ * not there yet, so the caller tries again.
+ */
+export function toFloor(at?: { x: number; y: number }): boolean {
+  const here = where()
+  if (!here) return false
+  const floor = floorStop(here.stops)
+  if (here.now < floor - ON_STOP) zoomBy(floor - here.now, at)
+  return true
+}
+
+/** Whether the altitude showing is at its floor or closer: false while it cannot be read. */
+export function atFloor(): boolean {
+  const here = where()
+  return !!here && here.now >= floorStop(here.stops) - ON_STOP
 }
 
 /* ------------------------------------------------------------------------ */

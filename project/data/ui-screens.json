@@ -2777,7 +2777,9 @@
         "#root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .view-orbit",
         "#root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .chat-panel__open",
         "#root:has(.type-card[data-sheet]) .view-orbit",
-        "#root:has(.type-card[data-sheet]) .chat-panel__open"
+        "#root:has(.type-card[data-sheet]) .chat-panel__open",
+        "#root .mapview .leaflet-map-pane",
+        "html[data-rh-settling] #root .mapview .leaflet-map-pane"
       ]
     },
     {
@@ -2888,7 +2890,9 @@
         "#root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .view-orbit",
         "#root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .chat-panel__open",
         "#root:has(.type-card[data-sheet]) .view-orbit",
-        "#root:has(.type-card[data-sheet]) .chat-panel__open"
+        "#root:has(.type-card[data-sheet]) .chat-panel__open",
+        "#root .mapview .leaflet-map-pane",
+        "html[data-rh-settling] #root .mapview .leaflet-map-pane"
       ]
     },
     {
@@ -3002,6 +3006,8 @@
         "#root:has(.buildings-menu:not([data-card='true']) .buildings-menu__toggle[aria-expanded='true']) .chat-panel__open",
         "#root:has(.type-card[data-sheet]) .view-orbit",
         "#root:has(.type-card[data-sheet]) .chat-panel__open",
+        "#root .mapview .leaflet-map-pane",
+        "html[data-rh-settling] #root .mapview .leaflet-map-pane",
         "#root .corner-column__button",
         "#root .more__open",
         "#root .building-search__open",

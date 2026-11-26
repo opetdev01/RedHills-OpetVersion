@@ -851,3 +851,17 @@ body {
     visibility: hidden;
   }
 }
+
+/*
+ * The Location map out of sight while it steps in to its opening zoom
+ * (src/ui/open-closer.ts, the user, 2026-11-26), then faded in, so it is not
+ * seen zooming by itself on the way back from the masterplan.
+ */
+#root .mapview .leaflet-map-pane {
+  transition: opacity var(--wg-medium, 0.3s) ease-out;
+}
+
+html[data-rh-settling] #root .mapview .leaflet-map-pane {
+  opacity: 0;
+  transition: none;
+}
