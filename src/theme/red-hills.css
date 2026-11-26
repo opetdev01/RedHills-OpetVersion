@@ -1003,38 +1003,79 @@
 
 /*
  * ---- The floor plans' toolbar (engine 0433bbb, 2026-11-26) ----
- * Type, size, favourites and compare at the plans' foot, in the project's look:
- * white capsules with navy words, the chosen one filled navy. On a wide screen
- * it wraps onto a second row rather than scroll sideways, and the plan stands
- * clear of it and of Available only.
+ * Type, size, favourites and compare at the plans' foot, in the floors bar's
+ * look (the user, 2026-11-26: "shklha m3fn"): one white capsule with a soft
+ * shadow, its buttons plain inside it, the chosen one filled navy, thin lines
+ * between the groups, and the size one track with two handles. It stands a
+ * little above the floors bar. On a wide screen it wraps onto a second row
+ * rather than scroll sideways; on a phone it is one row that scrolls.
  */
+.floor-plans .plan-tools {
+  inset-block-end: calc(12 * var(--map-unit, 1px) + var(--map-touch-target) + 20 * var(--map-unit, 1px) + var(--map-safe-bottom, 0px));
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2rem);
+  margin-inline: auto;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  font-family: var(--wg-font);
+  background: #ffffff;
+  border-radius: 1.6rem;
+  box-shadow: var(--wg-shadow-soft);
+}
+
 @media (min-width: 40.0625rem) {
   .floor-plans .plan-tools {
     flex-wrap: wrap;
     overflow: visible;
     justify-content: center;
-    row-gap: 0.45rem;
+    row-gap: 0.2rem;
     white-space: normal;
   }
 }
 
-/* A phone keeps the engine's one row, scrolling sideways, its scrollbar out of sight. */
+/* A phone: one row the width of the screen, scrolling sideways, its scrollbar out of sight. */
 @media (max-width: 40rem) {
   .floor-plans .plan-tools {
+    justify-content: flex-start;
+    border-radius: 999px;
     scrollbar-width: none;
   }
 }
 
+.floor-plans .plan-tools__group {
+  gap: 0.2rem;
+}
+
+/*
+ * Not wide enough for one row (Building 8 has five kinds): the types take the first
+ * row and the rest the second, rather than one button left alone on a row.
+ */
+@media (min-width: 40.0625rem) and (max-width: 82rem) {
+  .floor-plans .plan-tools__group {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+
+  .floor-plans .plan-tools .plan-tools__size {
+    border-inline-start: none;
+  }
+}
+
+/* The buttons: plain inside the bar, as the floors are. */
 .floor-plans .plan-tools__chip,
-.floor-plans .plan-tools__button,
-.floor-plans .plan-tools__size {
+.floor-plans .plan-tools__button {
+  min-block-size: 2.4rem;
+  padding-inline: 0.75rem;
   font-family: var(--wg-font);
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--rh-navy);
-  background: #ffffff;
-  border: 1px solid var(--wg-hairline);
-  box-shadow: var(--wg-shadow-soft);
   white-space: nowrap;
+  color: var(--rh-navy);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  transition: background-color var(--wg-fast) var(--wg-ease);
 }
 
 .floor-plans .plan-tools__chip:hover,
@@ -1046,16 +1087,123 @@
 .floor-plans .plan-tools__heart[aria-pressed='true'] {
   color: #ffffff;
   background: var(--rh-navy);
-  border-color: var(--rh-navy);
 }
 
-.floor-plans .plan-tools__size legend,
-.floor-plans .plan-tools__range {
+.floor-plans .plan-tools__heart[aria-pressed='true'] span {
+  color: #ff8fb1;
+}
+
+.floor-plans .plan-tools__button:disabled {
+  opacity: 0.4;
+}
+
+/* Thin lines between the groups: the types, the size, then the favourites and compare. */
+.floor-plans .plan-tools__size,
+.floor-plans .plan-tools__heart {
+  border-inline-start: 1px solid var(--wg-hairline);
+}
+
+.floor-plans .plan-tools__heart {
+  border-radius: 0 999px 999px 0;
+}
+
+.floor-plans .plan-tools__heart:dir(rtl) {
+  border-radius: 999px 0 0 999px;
+}
+
+/* The size: its name, one track with two handles, and the span in words. */
+.floor-plans .plan-tools__size {
+  display: grid;
+  grid-template-columns: auto 6rem auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  min-block-size: 2.4rem;
+  padding: 0 0.75rem;
+  background: transparent;
+  border-block: none;
+  border-inline-end: none;
+  border-radius: 0;
+}
+
+.floor-plans .plan-tools__size legend {
+  grid-column: 1;
+  grid-row: 1;
+  /* Floated, a legend is an ordinary part of its box, so it stands in the row (the engine floats it too). */
+  float: inline-start;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--wg-text-2);
 }
 
 .floor-plans .plan-tools__size input {
-  accent-color: var(--rh-navy);
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: 100%;
+  block-size: 1.1rem;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+.floor-plans .plan-tools__size input::-webkit-slider-runnable-track {
+  block-size: 3px;
+  background: none;
+}
+
+.floor-plans .plan-tools__size input:first-of-type::-webkit-slider-runnable-track {
+  background: var(--wg-hairline-strong);
+  border-radius: 2px;
+}
+
+.floor-plans .plan-tools__size input::-moz-range-track {
+  block-size: 3px;
+  background: none;
+}
+
+.floor-plans .plan-tools__size input:first-of-type::-moz-range-track {
+  background: var(--wg-hairline-strong);
+  border-radius: 2px;
+}
+
+.floor-plans .plan-tools__size input::-webkit-slider-thumb {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: calc(-0.5rem + 1.5px);
+  background: #ffffff;
+  border: 2.5px solid var(--rh-navy);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 38 60 / 25%);
+  cursor: grab;
+  pointer-events: auto;
+  appearance: none;
+}
+
+.floor-plans .plan-tools__size input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: #ffffff;
+  border: 2.5px solid var(--rh-navy);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 38 60 / 25%);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.floor-plans .plan-tools__size input:focus-visible::-webkit-slider-thumb {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+.floor-plans .plan-tools__range {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--rh-navy);
 }
 
 /* The favourites and compare sheets in the cards' look. */
