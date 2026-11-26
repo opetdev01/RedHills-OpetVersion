@@ -20,9 +20,8 @@
  *   the scan could not see, dark and fuzzy;
  *
  * It writes project/tour-extents.json, from which project/tour.ts frames each
- * model, and assets/tour/<type>/plane.json: the engine's solid ground, just
- * under the street and in the page's colour, so it is never seen but hides the
- * dark, fuzzy points hanging below. Not in
+ * model. (The ground under the model is the 3D team's own black base, written
+ * by scripts/take-tours.mjs as plane.json.) Not in
  * project/data/: the engine checks every file there against its own schemas,
  * and has none for this. Run it again whenever a model is re-delivered.
  */
@@ -42,13 +41,6 @@ const STRAY = 0.02
 const LAYERS = 60
 /** A layer is dense when it holds this share of the densest layer's points. */
 const DENSE = 0.25
-/** How far round the solid part the ground reaches, as a share of its size. */
-const GROUND_MARGIN = 0.3
-/**
- * The ground is drawn in the tour's page colour, the engine's `--tour-page`,
- * so it is never seen: it only hides what hangs below the street.
- */
-const TOUR_PAGE = [0xee, 0xee, 0xee]
 
 /*
  * The floors (2026-11-25, the user: each floor of the tour's building to
@@ -514,13 +506,7 @@ for (const id of readdirSync(tours).sort()) {
   if (existsSync(delivered)) found.floors = JSON.parse(readFileSync(delivered, 'utf8')).buildings[0].floors.length
   else delete found.floors
   extents[id] = found
-  const [x0, y0] = found.min
-  const [x1, y1] = found.max
-  const dx = (x1 - x0) * GROUND_MARGIN
-  const dy = (y1 - y0) * GROUND_MARGIN
-  const g = found.under
-  const plane = { rgb: TOUR_PAGE, quads: [[[x0 - dx, y0 - dy, g], [x1 + dx, y0 - dy, g], [x1 + dx, y1 + dy, g], [x0 - dx, y1 + dy, g]].map((p) => p.map(round))] }
-  writeFileSync(path.join(tours, id, 'plane.json'), `${JSON.stringify(plane)}\n`)
+  // The ground under the model is the 3D team's black base, delivered with it: scripts/take-tours.mjs writes plane.json.
   console.log(`${id}: solid ${found.min.join(', ')} to ${found.max.join(', ')} m; ground at ${found.ground} m, hidden ground at ${found.under} m`)
 }
 writeFileSync(path.join(root, 'project', 'tour-extents.json'), `${JSON.stringify(extents, null, 2)}\n`)

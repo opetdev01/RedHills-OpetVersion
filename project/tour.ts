@@ -1,4 +1,5 @@
 import extents from './tour-extents.json' with { type: 'json' }
+import sky from './tour-sky.json' with { type: 'json' }
 
 /**
  * The 3D tour of each unit type (2026-11-23): the type's splat (a 3D model made
@@ -7,10 +8,9 @@ import extents from './tour-extents.json' with { type: 'json' }
  * buildings are keyed by the unit type's id rather than by a building group —
  * this project has one group for all eleven buildings.
  *
- * Each model came alone, as a `.sog`: no floors, ground, sky or interiors, so
- * the tour shows the building to turn and zoom. Unpacked with `npx map-tour`;
- * a solid ground under each (its plane.json, measured too) hides the dark,
- * fuzzy points the scan left hanging below the street.
+ * Each model comes in the 3D team's package (2026-11-25), a full one for a PC
+ * and a lighter one for a phone, with its floors, the black base under the
+ * site and the sky: all taken in by scripts/take-tours.mjs. No interiors.
  *
  * Nothing here is typed by hand: every figure is worked out from the model's
  * own points in metres (Z up) — its solid part and its ground — which
@@ -64,8 +64,6 @@ function framing({ min, max, ground }: Extent) {
     lowestAngle: 90 - LOWEST_ELEVATION,
     lowestEye: z0 + height * 0.1,
     farthestEye: upright * 1.5,
-    skyTurn: 0,
-    below: '#9a9a9a',
   }
 }
 
@@ -81,7 +79,14 @@ export const redHillsTour = {
   buildings: Object.fromEntries(
     Object.entries(extents as Record<string, Extent & { floors: number }>).map(([type, extent]) => [
       type,
-      { folder: type, floorKeys: FLOOR_KEYS.slice(0, extent.floors), ...framing(extent) },
+      {
+        folder: type,
+        floorKeys: FLOOR_KEYS.slice(0, extent.floors),
+        ...framing(extent),
+        // The 3D team's sky round the model, turned as their page turns it, their grey under the horizon (scripts/take-tours.mjs).
+        sky: `${type}/sky.jpg`,
+        ...(sky as Record<string, { skyTurn: number; below: string }>)[type],
+      },
     ]),
   ),
   floorKeys: FLOOR_KEYS.slice(0, 4),

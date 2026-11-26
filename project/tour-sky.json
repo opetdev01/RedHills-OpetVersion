@@ -1,0 +1,14 @@
+{
+  "type-a": {
+    "skyTurn": 0,
+    "below": "#a9aaab"
+  },
+  "type-b": {
+    "skyTurn": 0,
+    "below": "#a9aaab"
+  },
+  "type-c": {
+    "skyTurn": 0,
+    "below": "#a9aaab"
+  }
+}

@@ -8,17 +8,18 @@ import './tour-look.css'
  *
  * The 3D team delivers each model twice (2026-11-25): a full one for a PC
  * (about 22 MB) and a lighter one for a phone (about 5 MB), in
- * assets/tour/<type>/phone/. A phone or tablet — a touch screen, or a narrow
- * one — is served the lighter; everything else about the tour is the same.
+ * assets/tour/<type>/phone/, with the black base under it fitted to it. A
+ * phone or tablet — a touch screen, or a narrow one — is served the lighter
+ * model and its base; the floors and the sky are the same.
  */
 const all = import.meta.glob<string>('../assets/tour/**/*', { eager: true, query: '?url', import: 'default' })
 const PHONE = '(pointer: coarse), (max-width: 40rem)'
-const MODEL = /^([^/]+)\/scene\.sog$/
+const OWN = /^([^/]+)\/(scene\.sog|plane\.json)$/
 
 export const tourFile: TourFile = (name) => {
-  const model = MODEL.exec(name)
-  if (model && window.matchMedia(PHONE).matches) {
-    const light = all[`../assets/tour/${model[1]}/phone/scene.sog`]
+  const own = OWN.exec(name)
+  if (own && window.matchMedia(PHONE).matches) {
+    const light = all[`../assets/tour/${own[1]}/phone/${own[2]}`]
     if (light) return light
   }
   return all[`../assets/tour/${name}`]
