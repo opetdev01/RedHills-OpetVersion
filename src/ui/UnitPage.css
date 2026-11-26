@@ -373,7 +373,8 @@
   font-size: var(--wg-type-secondary);
   font-weight: 500;
   color: rgb(255 255 255 / 85%);
-  white-space: nowrap;
+  /* Wraps only between figures and kinds, which the card keeps whole (2026-11-26: the kinds ran off a phone). */
+  white-space: normal;
 }
 
 .unit-page__row + .unit-page__row dd::before {

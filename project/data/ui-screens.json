@@ -3349,9 +3349,11 @@
         "unit-card__actions",
         "unit-card__close",
         "unit-card__head",
+        "unit-card__kind",
         "unit-card__name",
         "unit-card__picture",
         "unit-card__row",
+        "unit-card__row--kinds",
         "unit-card__rows",
         "unit-card__status",
         "unit-card__title",
@@ -3389,7 +3391,15 @@
         ".unit-card__action--primary::after",
         ".unit-card__action--primary:dir(rtl)::after",
         ".unit-card__rows:has(> .unit-card__row:nth-child(4))",
-        ".unit-card__rows:has(> .unit-card__row:nth-child(4)) > .unit-card__row:nth-child(3)"
+        ".unit-card__rows:has(> .unit-card__row:nth-child(4)) > .unit-card__row:nth-child(3)",
+        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds)",
+        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:nth-child(3)",
+        ".unit-card .unit-card__rows > .unit-card__row--kinds",
+        ".unit-card__row--kinds dd",
+        ".unit-card__kind",
+        ".unit-card__kind b",
+        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row",
+        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:not(.unit-card__row--kinds) dd"
       ]
     },
     {

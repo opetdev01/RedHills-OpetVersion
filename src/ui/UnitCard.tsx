@@ -9,6 +9,7 @@ import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
+import { redHillsMapPresentation } from '@project/presentation.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
@@ -33,6 +34,9 @@ for (const [file, url] of Object.entries(
   ;(TYPE_PICTURES[type] ??= []).push(url)
 }
 
+/** The client's kinds of flat ("Studio", "1 BR"…), in the order the floor plans name them, each with its word. */
+const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
+
 /** Where the tour's files are, loaded only when a tour is opened. */
 const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
 
@@ -48,6 +52,15 @@ const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
  * show is left out rather than shown empty. The figures are placeholders for
  * now (`project/placeholder-units.ts`).
  */
+/** How many flats of each kind, in the floor plans' order of kinds, the rest after; a flat with no kind is left out. */
+function kindCounts(homes: readonly { readonly type?: string | undefined }[]): [string, number][] {
+  const counts = new Map<string, number>()
+  for (const { type } of homes) if (type !== undefined) counts.set(type, (counts.get(type) ?? 0) + 1)
+  const order = Object.keys(KIND_KEYS)
+  const rank = (kind: string) => (order.includes(kind) ? order.indexOf(kind) : order.length)
+  return [...counts].sort(([a], [b]) => rank(a) - rank(b))
+}
+
 export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
   const label = useLabel()
   const [touring, setTouring] = useState(false)
@@ -80,7 +93,20 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   } else if (area !== undefined) {
     rows.push([label('unit.card.area'), `${area.toLocaleString(locale)} ${label('unit.card.area-unit')}`])
   }
-  if (type) rows.push([label('unit.card.type'), label(type.nameKey)])
+  /*
+   * Its kinds of flat and how many of each (the user, 2026-11-26), from its floor
+   * plans, in place of its type: "Studio 16, 1 bedroom 8…". A building with no
+   * plans keeps its type.
+   */
+  const kinds = flats ? kindCounts(flats.homes).map(([kind, count]) => ({ word: KIND_KEYS[kind] ? label(KIND_KEYS[kind]) : kind, count: count.toLocaleString(locale) })) : []
+  if (kinds.length === 0 && type) rows.push([label('unit.card.type'), label(type.nameKey)])
+  /* The popup lists them in one line; the card shows them as small capsules below the figures. */
+  /* Each figure and each kind kept whole (no-break spaces): the popup's line breaks only between them. */
+  const whole = (words: string) => words.replace(/ /g, ' ')
+  const pageRows: [string, string][] = [
+    ...rows.map(([term, value]): [string, string] => [term, whole(value)]),
+    ...(kinds.length > 0 ? [[label('unit.card.types'), kinds.map((k) => whole(`${k.word} ${k.count}`)).join(' · ')] as [string, string]] : []),
+  ]
 
   return (
     <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined}>
@@ -110,6 +136,18 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
                   <dd>{value}</dd>
                 </div>
               ))}
+              {kinds.length > 0 ? (
+                <div className="unit-card__row unit-card__row--kinds">
+                  <dt>{label('unit.card.types')}</dt>
+                  <dd>
+                    {kinds.map((kind) => (
+                      <span className="unit-card__kind" key={kind.word}>
+                        {kind.word} <b>{kind.count}</b>
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ) : null}
             </dl>
           ) : null}
         </div>
@@ -149,7 +187,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         <UnitPage
           name={name}
           status={status ? { key: status, words: label(`unit.status.${status}`) } : undefined}
-          rows={rows}
+          rows={pageRows}
           pictures={pictures}
           label={label}
           onClose={closePage}
