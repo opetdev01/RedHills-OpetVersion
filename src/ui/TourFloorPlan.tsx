@@ -14,8 +14,10 @@ import { useEffect, useRef } from 'react'
  * list — closes the tour and opens the building's floor plans at that floor.
  * The tour and the plans name their floors with the same words
  * (project/tour.ts takes the plans' keys), so the plan's tab is found by its
- * name. The first thing to remove once the engine links a tour's floor to the
- * floor plans.
+ * name. The tour stays up until the plans are open at that floor, and only
+ * then closes, so the masterplan under it never shows between the two (the
+ * user, 2026-11-29: a glitch of the masterplan for under a second). The first
+ * thing to remove once the engine links a tour's floor to the floor plans.
  */
 const FLOOR = '.building-tour__floor'
 /** How often the tour is looked at for its picked floor, and how long the plans are waited for. */
@@ -29,17 +31,24 @@ function pickedFloor(): number | undefined {
   return at < 0 ? undefined : at
 }
 
-/** Once the floor plans are open, press the tab named as the floor is. */
-export function pickPlanFloor(name: string) {
+/**
+ * Once the floor plans are open, press the tab named as the floor is, then
+ * call `then` (also if the plans never come, after PLANS_WAIT_MS).
+ */
+export function pickPlanFloor(name: string, then?: () => void) {
   const started = performance.now()
   const look = () => {
     const tab = [...document.querySelectorAll<HTMLButtonElement>('button')].find(
       (button) => button.closest('[class*="floor-plan"]') && button.textContent?.trim() === name,
     )
-    if (tab) tab.click()
-    else if (performance.now() - started < PLANS_WAIT_MS) setTimeout(look, LOOK_MS / 2)
+    if (tab) {
+      tab.click()
+      // One frame for the plan to draw its floor before what covers it goes.
+      requestAnimationFrame(() => requestAnimationFrame(() => then?.()))
+    } else if (performance.now() - started < PLANS_WAIT_MS) setTimeout(look, LOOK_MS / 4)
+    else then?.()
   }
-  setTimeout(look, LOOK_MS / 2)
+  look()
 }
 
 export function TourFloorPlan({ floorName, onOpen }: { floorName: (floor: number) => string; onOpen: (name: string) => void }) {

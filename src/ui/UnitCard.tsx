@@ -215,9 +215,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         <TourFloorPlan
           floorName={(floor) => label((tour.buildings[tourKey]?.floorKeys ?? tour.floorKeys)[floor] ?? '')}
           onOpen={(floorName) => {
-            closeTour()
             onPlans()
-            pickPlanFloor(floorName)
+            pickPlanFloor(floorName, closeTour)
           }}
         />
       ) : null}
