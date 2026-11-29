@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import { TourDoor, tourOffered } from 'map-engine/tour'
 import type { SelectedBuildingProps } from 'map-engine/core'
-import { PLACEHOLDER_UNITS } from '@project/placeholder-units.ts'
 import placeholderPicture from '../../assets/units/placeholder.webp'
 import placeholder1 from '../../assets/units/placeholder-1.webp'
 import placeholder2 from '../../assets/units/placeholder-2.webp'
@@ -43,8 +42,10 @@ const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
 /**
  * The unit card (2026-11-19), in the engine's `Selection` slot: opened by
  * choosing a building on the masterplan. As Nour's picture (2026-11-23): the
- * building's picture across the top, the close cross on it; the name and its
- * status; the code, area and type in three columns; then the three ways in.
+ * building's picture across the top, the close cross on it; the name; the
+ * code, area and type in three columns; then the three ways in. No status on
+ * a building, on the card or its page (the user, 2026-11-29: "gowa 2ay cart
+ * bta3 2ay bulding msh 3ayz yeban eza kan avaialble aw haga tanya shelha").
  * Bottom right on a wide screen, along the bottom on a phone.
  *
  * Every figure comes from the building's record or the catalogue — the area
@@ -75,7 +76,6 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
 
   const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
-  const status = PLACEHOLDER_UNITS[id]?.status
   const locale = document.documentElement.lang || undefined
 
   /*
@@ -121,11 +121,6 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
             <h2 className="unit-card__name" role="status" aria-live="polite">
               {name}
             </h2>
-            {status ? (
-              <span className="unit-card__status" data-status={status}>
-                {label(`unit.status.${status}`)}
-              </span>
-            ) : null}
           </div>
           {rows.length > 0 ? (
             <dl className="unit-card__rows">
@@ -191,7 +186,6 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
       {discovering ? (
         <UnitPage
           name={name}
-          status={status ? { key: status, words: label(`unit.status.${status}`) } : undefined}
           rows={pageRows}
           pictures={pictures}
           label={label}
