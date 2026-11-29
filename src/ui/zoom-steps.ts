@@ -35,10 +35,9 @@ const FACTOR = 1.5
  * masterplan keeps its opening view. src/ui/open-closer.ts takes that step as the
  * region arrives. Zooming out from it to the whole picture is allowed again (the
  * user, 2026-11-29: "you locked a 1 step zoom out, can you get it back"). It
- * opens two steps in, on level 2 (the user, 2026-11-29: "el map mafrod tefta7
- * 3ala zooming level 2").
+ * opens one step in (the user, 2026-11-29: level 2, then "a2al ba wa7ed").
  */
-const OPENING: Readonly<Record<string, number>> = { region: 2 }
+const OPENING: Readonly<Record<string, number>> = { region: 1 }
 
 const STEP = Math.log2(FACTOR)
 /** Near enough to a stop to count as on it, in levels. */
