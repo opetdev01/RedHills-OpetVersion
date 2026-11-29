@@ -237,18 +237,11 @@ body {
  */
 
 /*
- * The sound button belongs to the intro alone (Karim, 2026-09-27).
- *
- * On the intro it is how a visitor hears the intro's music — a browser plays
- * nothing until it is tapped. Pressing Start turns sound on by itself, so on
- * the map the button was only a mute for the films between altitudes, and it
- * sat over the day/night switch. The engine draws it on both and tells the
- * project nothing about which is showing, so it is hidden here once the intro
- * screen (`[data-intro]`) has left the page.
+ * The sound button stays on every page (the user, 2026-11-29: "3ayz da yeb2a
+ * mawgod fa kol el pages 3shan 2a2fel sot fa 2ay wa2t"), so the films between
+ * altitudes can be muted at any time. It used to belong to the intro alone
+ * (Karim, 2026-09-27).
  */
-#root:not(:has([data-intro])) .sound-toggle {
-  display: none;
-}
 
 /*
  * The chat's button (Karim, 2026-10-06), bottom-right: the one corner no menu
