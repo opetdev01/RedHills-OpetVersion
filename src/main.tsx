@@ -16,6 +16,7 @@ import { startZoomOnChoose } from './ui/zoom-on-choose.ts'
 import { startBadgeScale } from './ui/badge-scale.ts'
 import { startLabelLift } from './ui/label-lift.ts'
 import { startFilmCut } from './ui/film-cut.ts'
+import { startFilmLock } from './ui/film-lock.ts'
 import { startOpenCloser } from './ui/open-closer.ts'
 import { startPlanFocus } from './ui/plan-focus.ts'
 import { startPlanLayout } from './ui/plan-layout.ts'
@@ -30,6 +31,8 @@ startZoomOnChoose()
 startBadgeScale()
 startLabelLift()
 startFilmCut()
+/* No press reaches the map while a film plays, until the picture settles (the user, 2026-11-29). */
+startFilmLock()
 /* The Location page opens one step in, on the site (the user, 2026-11-26). */
 startOpenCloser()
 /* A pressed flat brought close on the floor plans. */
