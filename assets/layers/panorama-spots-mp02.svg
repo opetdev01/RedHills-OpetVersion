@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5760 5760">
-  <!-- Where each 360° panorama stands (2026-11-24): placed by eye from the render team's PanoKey.jpg, the user's call, until the render team draws them. -->
-  <circle id="01panorama" cx="3420" cy="2580" r="29" fill="#7a2fd0"/>
-  <circle id="03panorama" cx="2830" cy="2760" r="29" fill="#7a2fd0"/>
-  <circle id="04panorama" cx="2430" cy="2950" r="29" fill="#7a2fd0"/>
-  <circle id="06panorama" cx="3262" cy="2393" r="29" fill="#7a2fd0"/>
-  <circle id="07panorama" cx="2588" cy="2362" r="29" fill="#7a2fd0"/>
-  <circle id="08panorama" cx="2745" cy="2150" r="29" fill="#7a2fd0"/>
+  <!-- Where each 360° panorama stands (2026-11-29): matched by eye to View 1's spots, the user's, against the buildings and pools round each. -->
+  <circle id="01panorama" cx="3394" cy="2576" r="29" fill="#7a2fd0"/>
+  <circle id="03panorama" cx="3089" cy="2780" r="29" fill="#7a2fd0"/>
+  <circle id="04panorama" cx="2497" cy="2937" r="29" fill="#7a2fd0"/>
+  <circle id="06panorama" cx="3590" cy="2601" r="29" fill="#7a2fd0"/>
+  <circle id="07panorama" cx="2654" cy="2345" r="29" fill="#7a2fd0"/>
+  <circle id="08panorama" cx="2534" cy="2114" r="29" fill="#7a2fd0"/>
 </svg>
