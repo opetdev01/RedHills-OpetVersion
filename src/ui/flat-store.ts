@@ -126,3 +126,9 @@ export function factsOf(ref: FlatRef): FlatFacts | undefined {
   if (!floor || !flat?.code) return undefined
   return { code: flat.code, type: flat.type, area: flat.area, view: flat.view, status: STATUS_OF_CODE.get(flat.code), floorKey: floor.nameKey }
 }
+
+/** The kept flats as they stand now, for code outside React (src/ui/plan-layout.ts). */
+export function keptNow(): { favourites: readonly FlatRef[]; compared: readonly FlatRef[] } {
+  look()
+  return lists
+}

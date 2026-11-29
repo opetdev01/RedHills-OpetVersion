@@ -166,6 +166,7 @@
   "plans.tools.compare-add": "Zum Vergleich hinzufügen",
   "plans.tools.compare": "Vergleichen ({count})",
   "plans.tools.compare-title": "Vergleichen",
+  "plans.tools.compare-full": "Sie können bis zu 4 Einheiten vergleichen",
   "plans.tools.remove": "Entfernen",
   "plans.tools.show": "Im Plan zeigen",
   "plans.row.code": "Einheit",

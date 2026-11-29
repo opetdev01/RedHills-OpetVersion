@@ -15,6 +15,8 @@
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
 import { currentLabel } from './words.ts'
+import { factsOf, keptNow } from './flat-store.ts'
+import { UNIT_STATUSES } from '@project/placeholder-units.ts'
 
 const PLANS = '.floor-plans'
 
@@ -174,15 +176,38 @@ function compareToggle(plans: HTMLElement) {
     toggle = document.createElement('button')
     toggle.type = 'button'
     toggle.className = TOGGLE
-    toggle.addEventListener('click', () => uncompare(plans))
+    toggle.addEventListener('click', () => {
+      if (toggle!.dataset['rhFull'] === 'true') {
+        // Full: the message shown a moment, for a touch that has no hover.
+        toggle!.dataset['rhTipShown'] = ''
+        window.setTimeout(() => delete toggle!.dataset['rhTipShown'], 2200)
+      } else void uncompare(plans)
+    })
     plans.append(toggle)
   }
-  const words = currentLabel()?.('plans.tools.remove')
-  if (words && words !== 'plans.tools.remove') toggle.setAttribute('aria-label', words)
   const add = plans.querySelector<HTMLButtonElement>('.plan-tools > button:nth-of-type(3)')
   const card = plans.querySelector('.scene-floor-plan__card')
   const r = add?.getBoundingClientRect()
-  const shown = Boolean(add?.disabled && card && r && r.width > 0)
+  /*
+   * The engine holds Add to compare both when the flat is compared and when four
+   * flats already are (Nour, 2026-11-29): told apart by this flat's code among those
+   * kept. In, the button lets it go; full, it stays unpressable and says why.
+   */
+  const code = card?.querySelector('.scene-floor-plan__code')?.textContent?.trim()
+  const inCompare = Boolean(code && keptNow().compared.some((ref) => factsOf(ref)?.code === code))
+  const state = add?.disabled && card ? (inCompare ? 'in' : 'full') : ''
+  if ((plans.dataset['rhCompare'] ?? '') !== state) {
+    if (state) plans.dataset['rhCompare'] = state
+    else delete plans.dataset['rhCompare']
+  }
+  const key = state === 'full' ? 'plans.tools.compare-full' : 'plans.tools.remove'
+  const words = currentLabel()?.(key)
+  if (words && words !== key) {
+    toggle.setAttribute('aria-label', words)
+    toggle.dataset['rhTip'] = state === 'full' ? words : ''
+  }
+  toggle.dataset['rhFull'] = state === 'full' ? 'true' : 'false'
+  const shown = Boolean(state && r && r.width > 0)
   toggle.hidden = !shown
   if (shown && r) Object.assign(toggle.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` })
 }
@@ -254,6 +279,47 @@ function flatKinds(plans: HTMLElement) {
   }
 }
 
+/*
+ * Availability as the masterplan filter's (Nour, 2026-11-29): Available, Reserved, Sold,
+ * Blocked, one at a time, in place of the engine's Available only. The engine filters
+ * by available alone, but marks every flat with its status (data-status): the choice
+ * is set on the plans as data-rh-status, and the stylesheet sets the other flats back.
+ */
+const STATUS = 'rh-status'
+
+function statusFilter(plans: HTMLElement) {
+  const label = currentLabel()
+  let group = plans.querySelector<HTMLElement>(`.${STATUS}`)
+  if (!group) {
+    group = document.createElement('div')
+    group.className = STATUS
+    group.setAttribute('role', 'group')
+    for (const status of UNIT_STATUSES) {
+      const choice = document.createElement('button')
+      choice.type = 'button'
+      choice.className = `${STATUS}__item`
+      choice.dataset['status'] = status
+      choice.setAttribute('aria-pressed', 'false')
+      choice.addEventListener('click', () => {
+        const on = plans.dataset['rhStatus'] === status
+        if (on) delete plans.dataset['rhStatus']
+        else plans.dataset['rhStatus'] = status
+        for (const each of group!.querySelectorAll<HTMLElement>(`.${STATUS}__item`))
+          each.setAttribute('aria-pressed', String(!on && each.dataset['status'] === status))
+      })
+      group.append(choice)
+    }
+    plans.append(group)
+  }
+  const heading = label?.('unit.filters.availability')
+  if (heading && heading !== 'unit.filters.availability') group.setAttribute('aria-label', heading)
+  for (const choice of group.querySelectorAll<HTMLElement>(`.${STATUS}__item`)) {
+    const key = `unit.status.${choice.dataset['status']}`
+    const words = label?.(key)
+    if (words && words !== key && choice.textContent !== words) choice.textContent = words
+  }
+}
+
 /** Favourites (n), Compare (n): the count, for the phone's round icons to wear. */
 function counts(plans: HTMLElement) {
   for (const n of [2, 4]) {
@@ -270,6 +336,7 @@ function watch(plans: HTMLElement) {
   sizes = new ResizeObserver(() => measure(plans))
   for (const part of plans.querySelectorAll('.plan-tools, .scene-floor-plan__card, .floor-plans__close, .plan-tools > button')) sizes.observe(part)
   filterButton(plans)
+  statusFilter(plans)
   counts(plans)
   words?.disconnect()
   const tools = plans.querySelector('.plan-tools')

@@ -166,6 +166,7 @@
   "plans.tools.compare-add": "Ajouter à la comparaison",
   "plans.tools.compare": "Comparer ({count})",
   "plans.tools.compare-title": "Comparer",
+  "plans.tools.compare-full": "Vous pouvez comparer jusqu’à 4 unités",
   "plans.tools.remove": "Retirer",
   "plans.tools.show": "Voir sur le plan",
   "plans.row.code": "Logement",

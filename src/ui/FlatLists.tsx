@@ -131,11 +131,23 @@ export function FlatLists({ label, masterplan }: { label: Label; masterplan: boo
     return () => removeEventListener('keydown', onKey)
   }, [open])
   useEffect(() => setOpen(undefined), [plansOpen, masterplan])
+  // A press outside the card and its capsules closes it (Nour, 2026-11-29).
+  useEffect(() => {
+    if (!open) return
+    const onPress = (event: PointerEvent) => {
+      if (!(event.target as Element | null)?.closest?.('.flat-lists')) setOpen(undefined)
+    }
+    document.addEventListener('pointerdown', onPress, true)
+    return () => document.removeEventListener('pointerdown', onPress, true)
+  }, [open])
   useEffect(() => {
     if (open === 'compared' && compared.length === 0) setOpen(undefined)
   }, [open, compared.length])
 
   if (!showing || !place) return null
+
+  const areas = compared.map((ref) => factsOf(ref)?.area).filter((area): area is number => area !== undefined)
+  const mostArea = areas.length > 1 && Math.max(...areas) !== Math.min(...areas) ? Math.max(...areas) : undefined
 
   const word = (key: string) => {
     const words = label(key)
@@ -216,13 +228,16 @@ export function FlatLists({ label, masterplan }: { label: Label; masterplan: boo
               {compared.map((ref) => {
                 const facts = factsOf(ref)
                 if (!facts) return null
-                const rows: [string, string][] = [
+                // The largest of the flats compared, its size in green (Nour, 2026-11-29); none when they are all one size.
+                const largest = facts.area !== undefined && facts.area === mostArea
+                const rows: [string, string, boolean?][] = [
                   [word('plans.row.building'), word(`building.${ref.building}.name`)],
                   [word('plans.row.floor'), word(facts.floorKey)],
                   [word('plans.row.type'), kindWords(facts.type)],
-                  [word('plans.row.area'), areaWords(facts.area)],
+                  [word('plans.row.area'), areaWords(facts.area), largest],
                   [word('plans.row.view'), facts.view ?? ''],
-                  [word('plans.row.status'), facts.status ? word(`unit.status.${facts.status}`) : ''],
+                  // Available in green too (Nour, 2026-11-29): the flat that can still be had.
+                  [word('plans.row.status'), facts.status ? word(`unit.status.${facts.status}`) : '', facts.status === 'available'],
                 ]
                 return (
                   <article key={`${ref.building}/${ref.floor}/${ref.flat}`} className="flat-lists__flat">
@@ -233,10 +248,10 @@ export function FlatLists({ label, masterplan }: { label: Label; masterplan: boo
                     <dl className="flat-lists__facts">
                       {rows
                         .filter(([, value]) => value !== '')
-                        .map(([term, value]) => (
+                        .map(([term, value, best]) => (
                           <div key={term} className="flat-lists__fact">
                             <dt>{term}</dt>
-                            <dd>{value}</dd>
+                            <dd data-best={best ? '' : undefined}>{value}</dd>
                           </div>
                         ))}
                     </dl>

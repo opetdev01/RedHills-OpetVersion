@@ -2795,3 +2795,156 @@ html .floor-plans .scene-floor-plan__label[data-rh-loved][data-chosen='true']::a
 #root .mapview .place-mark {
   transition: opacity 0.3s ease;
 }
+
+/*
+ * Compare full (Nour, 2026-11-29): four flats already compared, this one not among them.
+ * The icon stands unavailable, not filled as if this flat were in; a hover, a focus or a
+ * press shows why (src/ui/plan-layout.ts gives the unseen button the catalogue's words).
+ */
+html body .floor-plans[data-rh-compare='full'] .plan-tools > button:nth-of-type(3):disabled {
+  color: var(--rh-navy);
+  background: #ffffff;
+  border-color: var(--wg-hairline-strong);
+  opacity: 0.4;
+}
+
+.floor-plans .rh-compare-remove[data-rh-full='true'] {
+  cursor: not-allowed;
+}
+
+.floor-plans .rh-compare-remove[data-rh-full='true']::after {
+  content: attr(data-rh-tip);
+  position: absolute;
+  inset-block-start: calc(100% + 0.45rem);
+  inset-inline-end: -0.4rem;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--wg-font);
+  font-size: var(--wg-type-micro, 0.72rem);
+  font-weight: 500;
+  white-space: nowrap;
+  color: #ffffff;
+  background: var(--rh-navy);
+  border-radius: 0.6rem;
+  box-shadow: var(--wg-shadow-soft);
+  opacity: 0;
+  translate: 0 -2px;
+  pointer-events: none;
+  transition: opacity var(--wg-fast) var(--wg-ease), translate var(--wg-fast) var(--wg-ease);
+}
+
+.floor-plans .rh-compare-remove[data-rh-full='true']:is(:hover, :focus-visible, [data-rh-tip-shown])::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/*
+ * ---- Availability in the plans' filter: all four statuses (Nour, 2026-11-29) ----
+ * The engine's Available only gives way to the project's four rings (src/ui/plan-layout.ts,
+ * .rh-status), two by two under the card's Availability heading, as the masterplan's: an
+ * empty ring, filled with its status's colour when chosen, one at a time. The flats of the
+ * other statuses step back on the plan.
+ */
+html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter {
+  display: none;
+}
+
+.floor-plans .rh-status {
+  position: fixed;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.75rem;
+  font-family: var(--wg-font);
+}
+
+.floor-plans .rh-status::before {
+  content: var(--rh-w-availability, none);
+  grid-column: 1 / -1;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  color: var(--wg-text-2);
+}
+
+.floor-plans .rh-status__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-inline-size: 0;
+  padding: 0.15rem 0;
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--wg-ink);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: start;
+}
+
+.floor-plans .rh-status__item::before {
+  content: '';
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  box-sizing: border-box;
+  border: 1.5px solid var(--wg-hairline-strong);
+  border-radius: 50%;
+}
+
+.floor-plans .rh-status__item[data-status='available'] { --rh-st: var(--unit-available); }
+.floor-plans .rh-status__item[data-status='reserved'] { --rh-st: var(--unit-reserved); }
+.floor-plans .rh-status__item[data-status='sold'] { --rh-st: var(--unit-sold); }
+.floor-plans .rh-status__item[data-status='blocked'] { --rh-st: var(--unit-blocked); }
+
+.floor-plans .rh-status__item[aria-pressed='true']::before {
+  background: radial-gradient(circle, var(--rh-st) 0 44%, transparent 48%);
+  border-color: var(--rh-st);
+}
+
+/* A wide screen: at the filter card's foot, the card's room for it two rows tall. */
+@media (min-width: 40.0625rem) {
+  .floor-plans {
+    --rh-avail: 5.4rem;
+  }
+
+  .floor-plans .rh-status {
+    inset-block-start: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 1.1rem);
+    inset-inline-start: calc(var(--rh-edge) + 22 * var(--wg-u) + 10px);
+    inline-size: calc(var(--rh-col) - 2 * (22 * var(--wg-u) + 10px));
+  }
+}
+
+/* A phone: inside the filter card when it is open, at its foot; out of sight while it is folded. */
+@media (max-width: 40rem) {
+  .floor-plans {
+    --rh-avail: 5.2rem;
+  }
+
+  .floor-plans .rh-status {
+    display: none;
+  }
+
+  .floor-plans[data-rh-filter='open'] .rh-status {
+    display: grid;
+    z-index: 6;
+    inset-block-start: calc(var(--rh-top) + 2.9rem + var(--rh-tools-h, 0px) - var(--rh-avail) - 1rem);
+    inset-inline: calc(var(--rh-edge) + 1.1rem) calc(var(--rh-close-end, 3.5rem) + 0.5rem + 1.1rem);
+  }
+}
+
+/* The flats of the other statuses step back; the chosen flat stays whole. */
+.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-status='available'], [data-chosen='true']),
+.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-status='reserved'], [data-chosen='true']),
+.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-status='sold'], [data-chosen='true']),
+.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-status='blocked'], [data-chosen='true']) {
+  fill-opacity: 0.04;
+  stroke-opacity: 0.15;
+}
+
+.floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-status='available'], [data-chosen='true']),
+.floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-status='reserved'], [data-chosen='true']),
+.floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-status='sold'], [data-chosen='true']),
+.floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-status='blocked'], [data-chosen='true']) {
+  opacity: 0.3;
+}

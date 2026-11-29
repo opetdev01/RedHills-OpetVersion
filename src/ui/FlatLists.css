@@ -347,3 +347,30 @@ html body .floor-plans .plan-tools__panel {
   visibility: hidden;
   pointer-events: none;
 }
+
+/* The count a true circle, its number centred in it (Nour, 2026-11-29). */
+.flat-lists__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding: 0 0.3rem;
+  font-size: 0.68rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compare: the largest flat's size in green (Nour, 2026-11-29). */
+.flat-lists__fact dd[data-best] {
+  color: var(--unit-available, #2f8a50);
+}
+
+/*
+ * The digit itself in the circle's middle (Nour, 2026-11-29): Poppins leaves more room
+ * above its figures than below, so the line was centred and the figure was not. The line
+ * is trimmed to the figure's own height, top to baseline.
+ */
+.flat-lists__count {
+  text-box: trim-both cap alphabetic;
+}
