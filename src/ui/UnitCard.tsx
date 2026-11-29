@@ -130,7 +130,12 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           {rows.length > 0 ? (
             <dl className="unit-card__rows">
               {rows.map(([term, value]) => (
-                <div className="unit-card__row" key={term}>
+                /* The type's row wears a dot in the type's colour (Nour, 2026-11-25). */
+                <div
+                  className="unit-card__row"
+                  key={term}
+                  data-type={type && term === label('unit.card.type') ? type.id : undefined}
+                >
                   <dt>{term}</dt>
                   <dd>{value}</dd>
                 </div>
@@ -174,7 +179,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           </svg>
           <span className="unit-card__action-words">{label('unit.card.floors')}</span>
         </button>
-        <button type="button" className="unit-card__action" onClick={() => (tourKey ? setTouring(true) : onSpin?.())}>
+        {/* data-way: the top bar's trail opens the tour through it, from the floor plans (src/ui/plans-floor.ts). */}
+        <button type="button" className="unit-card__action" data-way="tour" onClick={() => (tourKey ? setTouring(true) : onSpin?.())}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
             <path d="M10 8.8v6.4l5.2-3.2z" />

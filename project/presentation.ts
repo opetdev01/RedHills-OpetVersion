@@ -24,11 +24,11 @@ export const redHillsMapPresentation = {
     'masterplan-3': 'view.frame.masterplan-3',
   },
   /**
-   * Choosing a building on the masterplan flies to it (2026-11-19): zoomed so it
-   * takes half the window's shorter side, a little above the middle. The
-   * engine's own suggested values, until the design team says otherwise.
+   * Choosing a building on the masterplan no longer flies to it (the user,
+   * 2026-11-29: "ashel el zooming da"); the map stays where the visitor left it.
+   * The engine's `selection.zoomTo` is simply not set.
    */
-  selection: { zoomTo: { fill: 0.5, at: { x: 0.5, y: 0.42 } } },
+  selection: {},
   /**
    * Each building's name over it, on hover, and kept while it is chosen
    * (2026-11-19). Set in words in every language, in the engine's own look;

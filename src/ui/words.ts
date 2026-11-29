@@ -31,3 +31,8 @@ const subscribe = (listener: () => void) => {
 export function useLabel(): Label | undefined {
   return useSyncExternalStore(subscribe, () => current, () => undefined)
 }
+
+/** The catalogue as it stands, for code outside React (src/ui/plan-layout.ts); absent until the ladder has drawn. */
+export function currentLabel(): Label | undefined {
+  return current
+}

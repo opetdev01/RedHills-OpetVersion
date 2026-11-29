@@ -165,6 +165,7 @@
   "plans.tools.no-favourites": "Aucun favori pour l’instant",
   "plans.tools.compare-add": "Ajouter à la comparaison",
   "plans.tools.compare": "Comparer ({count})",
+  "plans.tools.compare-title": "Comparer",
   "plans.tools.remove": "Retirer",
   "plans.tools.show": "Voir sur le plan",
   "plans.row.code": "Logement",

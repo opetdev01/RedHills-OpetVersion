@@ -183,6 +183,27 @@
   font-weight: 600;
 }
 
+/* The type's name after a dot in the type's colour (Nour, 2026-11-25; colours from UnitFilters.css). */
+.unit-card__row[data-type] dd {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.unit-card__row[data-type] dd::before {
+  content: '';
+  flex: none;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--unit-row-type);
+}
+
+.unit-card__row[data-type='type-a'] { --unit-row-type: var(--unit-type-a); }
+.unit-card__row[data-type='type-b'] { --unit-row-type: var(--unit-type-b); }
+.unit-card__row[data-type='type-c'] { --unit-row-type: var(--unit-type-c); }
+.unit-card__row[data-type='hotel'] { --unit-row-type: var(--unit-hotel); }
+
 /*
  * The three ways into the unit (2026-11-23): Discover it first, filled deep
  * blue with white words and an arrow; then the floors and the tour, each a

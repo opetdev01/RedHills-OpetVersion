@@ -173,6 +173,7 @@
   "plans.tools.no-favourites": "لا توجد مفضلة بعد",
   "plans.tools.compare-add": "أضف للمقارنة",
   "plans.tools.compare": "مقارنة ({count})",
+  "plans.tools.compare-title": "المقارنة",
   "plans.tools.remove": "إزالة",
   "plans.tools.show": "عرض على المخطط",
   "plans.row.code": "الوحدة",

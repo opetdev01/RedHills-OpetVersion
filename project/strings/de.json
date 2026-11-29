@@ -165,6 +165,7 @@
   "plans.tools.no-favourites": "Noch keine Favoriten",
   "plans.tools.compare-add": "Zum Vergleich hinzufügen",
   "plans.tools.compare": "Vergleichen ({count})",
+  "plans.tools.compare-title": "Vergleichen",
   "plans.tools.remove": "Entfernen",
   "plans.tools.show": "Im Plan zeigen",
   "plans.row.code": "Einheit",

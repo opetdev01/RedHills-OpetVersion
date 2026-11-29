@@ -164,6 +164,7 @@
   "plans.tools.no-favourites": "No favourites yet",
   "plans.tools.compare-add": "Add to compare",
   "plans.tools.compare": "Compare ({count})",
+  "plans.tools.compare-title": "Compare",
   "plans.tools.remove": "Remove",
   "plans.tools.show": "Show on plan",
   "plans.row.code": "Unit",

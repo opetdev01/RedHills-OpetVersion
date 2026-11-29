@@ -18,21 +18,25 @@ import { startLabelLift } from './ui/label-lift.ts'
 import { startFilmCut } from './ui/film-cut.ts'
 import { startOpenCloser } from './ui/open-closer.ts'
 import { startPlanFocus } from './ui/plan-focus.ts'
+import { startPlanLayout } from './ui/plan-layout.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
 /* Place marks that grow and shrink with the map, as their roads do. */
 startMarkScale()
-/* Choosing a place no longer zooms in on it (the user, 2026-11-25). */
-void startZoomOnChoose
+/* Choosing a place zooms in one step on it (the user, 2026-11-29). */
+startZoomOnChoose()
 /* Every building's status badge one size on the screen. */
 startBadgeScale()
 startLabelLift()
 startFilmCut()
-/* The Location page opens one step in, on the site, and goes no further out (the user, 2026-11-26). */
+/* The Location page opens one step in, on the site (the user, 2026-11-26). */
 startOpenCloser()
 /* A pressed flat brought close on the floor plans. */
 startPlanFocus()
+/* The floor plans in two columns on a wide screen: the stylesheet is told how tall the filter and the card come out. */
+startPlanLayout()
+
 
 
 const container = document.getElementById('root')

@@ -3,6 +3,7 @@ import type { BuildingIndexProps } from 'map-engine/core'
 import { PLACEHOLDER_UNITS, UNIT_STATUSES, type UnitStatus } from '@project/placeholder-units.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { useAltitude } from './zoom-steps.ts'
+import { useKeptFlats } from './flat-store.ts'
 import { AREA_SPAN, AreaRange, type Span } from './AreaRange.tsx'
 import { FLAT_FIGURES } from './flat-figures.ts'
 import './UnitFilters.css'
@@ -94,6 +95,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
    * "Apartments · 10" for more than one kind, counted from its floor plans
    * (src/ui/flat-figures.ts). The words are the kinds' and the card's own.
    */
+  const { favourites } = useKeptFlats()
+  const lovedBuildings = [...new Set(favourites.map((ref) => ref.building))].sort().join(' ')
   const counted = (id: string): string | undefined => {
     if (types.size === 0 && area === undefined) return undefined
     const flats = FLAT_FIGURES[id]
@@ -118,10 +121,16 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
         if (words.length > 0) badges[entry.id] = words.join(' · ')
       }
     }
+    /*
+     * A building holding a favourite flat wears a heart on the masterplan (Nour, 2026-11-26),
+     * before its other words or alone; the favourites are the floor plans' (src/ui/flat-store.ts).
+     */
+    if (showing)
+      for (const id of lovedBuildings.split(' ').filter(Boolean)) badges[id] = badges[id] ? '♥ ' + badges[id] : '♥'
     onBadges(badges)
     return () => onBadges({})
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `counted` reads types, area and the words
-  }, [entries, onBadges, statusWords, showing, statuses, types, area, matchKey, label])
+  }, [entries, onBadges, statusWords, showing, statuses, types, area, matchKey, label, lovedBuildings])
 
   // Light what matches; put the light away when nothing is chosen, nothing matches, or the masterplan is left.
   useEffect(() => {
@@ -130,13 +139,13 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the set is `matchKey`; the callbacks are the engine's
   }, [showing, filtering, matchKey])
 
-  // A highlight put away by the map itself (Escape, a click on empty picture) clears the choices with it.
+  /*
+   * A highlight put away by the map itself (Escape, a click on empty picture) is lit
+   * again: the choices stay until the visitor clears them with Clear filters or Clear
+   * (Nour, 2026-11-26; it cleared them with it before).
+   */
   useEffect(() => {
-    if (filtering && matchKey !== '' && highlighted.length === 0) {
-      setTypes(new Set())
-      setStatuses(new Set())
-      setArea(undefined)
-    }
+    if (showing && filtering && matchKey !== '' && highlighted.length === 0) onHighlight(matchKey.split(' '))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of what the map has lit
   }, [highlighted])
 

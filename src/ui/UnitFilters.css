@@ -427,3 +427,21 @@ foreignObject:has(.map-badge-room) {
   border-radius: 50%;
   background: var(--badge-status, var(--wg-gray));
 }
+
+/*
+ * Availability as one empty ring (Nour, 2026-11-26): no tick and no separate dot;
+ * chosen, a dot in the status's own colour fills its middle (green available,
+ * red sold and so on) and the ring takes that colour too.
+ */
+.unit-filters__item[data-status]::before {
+  content: none;
+}
+
+.unit-filters__item[data-status] .unit-filters__tick svg {
+  display: none;
+}
+
+.unit-filters__item[data-status][aria-pressed='true'] .unit-filters__tick {
+  background: radial-gradient(circle, var(--unit-status) 0 44%, transparent 48%);
+  border-color: var(--unit-status);
+}

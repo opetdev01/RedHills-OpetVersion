@@ -1238,3 +1238,1547 @@
     max-block-size: 40vh;
   }
 }
+
+/*
+ * The 360° marks as the design team's pin (Nour, 2026-11-25: assets/icons/panorama-pin.svg,
+ * in place of the navy disc of src/ui/PanoramaMarks.css). The pin stands on its cyan dot:
+ * the dot's centre, read from the drawing's own numbers (cx 125.314, cy 240.4 of its
+ * 245.514 × 296.662), is the spot on the plan.
+ */
+/*
+ * Since 2026-11-26 (Nour): the "360°" and its turning orbit on their own, no pin
+ * (assets/icons/panorama-360.svg), larger, centred on the spot, a soft white glow
+ * so the navy reads over the render.
+ */
+.panorama-mark {
+  transform: translate(-50%, -50%);
+}
+
+.panorama-mark .panorama-mark__dot {
+  /* Small, no glow, in white: her animated 360 (Downloads/360-view.gif), whitened onto clear as assets/icons/panorama-360-turning.webp (Nour, 2026-11-26). */
+  inline-size: max(34px, calc(60 * var(--wg-u)));
+  block-size: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  background: url('../../assets/icons/panorama-360-turning.webp') center / contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 30%));
+  transform-origin: center;
+}
+
+.panorama-mark .panorama-mark__dot::before,
+.panorama-mark .panorama-mark__dot::after {
+  content: none;
+}
+
+@media (hover: hover) {
+  .panorama-mark:hover .panorama-mark__dot {
+    transform: scale(1.1);
+    background: url('../../assets/icons/panorama-360-turning.webp') center / contain no-repeat;
+  }
+}
+
+/*
+ * The logo inside the pages' capsule (Nour, 2026-11-25: "not two separate things"):
+ * the whole bar is the one white capsule — the logo, its thin line, then the pages —
+ * and the pages' own capsule gives up its white and its shadow to it. On white the
+ * logo and its line are deep blue on every page, the masterplan too.
+ */
+#root .breadcrumb-bar {
+  gap: calc(var(--wg-gap) * 0.6);
+  padding-block: calc(var(--wg-gap) * 0.35);
+  /* The logo's side as round as the capsule: half its height clears the curve. */
+  padding-inline: calc(var(--wg-control) * 0.45) calc(var(--wg-gap) * 0.35);
+  border-radius: var(--wg-radius-pill);
+  background: #ffffff;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+#root .breadcrumb {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#root .breadcrumb-bar[data-altitude='masterplan'] .breadcrumb-bar__logo-ink {
+  background: var(--rh-navy);
+}
+
+#root .breadcrumb-bar .breadcrumb-bar__divider,
+#root .breadcrumb-bar[data-altitude='masterplan'] .breadcrumb-bar__divider {
+  background: rgb(0 83 124 / 35%);
+}
+
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar {
+    gap: 0.4rem;
+    padding-inline: 0.7rem 0.25rem;
+  }
+}
+
+/* The logo smaller in the capsule (Nour, 2026-11-25, twice), with no line after it. */
+#root .breadcrumb-bar .breadcrumb-bar__divider {
+  display: none;
+}
+
+#root .breadcrumb-bar .breadcrumb-bar__logo {
+  block-size: calc(var(--wg-control) * 0.38);
+}
+
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar .breadcrumb-bar__logo {
+    block-size: calc(var(--wg-control) * 0.3);
+  }
+}
+
+/*
+ * The trail over the floor plans (Nour, 2026-11-26): the plans cover the map, so
+ * while they are open the bar stands above them and carries the building and its
+ * floor; the plans' own title, which said the building again, steps aside (the
+ * screen keeps its name for a screen reader).
+ */
+html:has(.floor-plans:not([data-level])) #root .breadcrumb-bar {
+  z-index: 41;
+}
+
+.floor-plans .floor-plans__name {
+  visibility: hidden;
+}
+
+/* A phone: a long trail slides sideways inside its capsule, the step you are on in view. */
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar {
+    max-inline-size: calc(100vw - 2 * var(--wg-edge) - 7.5rem);
+  }
+
+  #root .breadcrumb {
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #root .breadcrumb::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each step keeps its whole name; the trail slides rather than cutting one short. */
+  #root .breadcrumb :is(li, .breadcrumb__rung) {
+    flex: none;
+  }
+
+  /* Over the plans only their close button sits at the right, so the trail may reach nearer it. */
+  html:has(.floor-plans:not([data-level])) #root .breadcrumb-bar {
+    max-inline-size: calc(100vw - 2 * var(--wg-edge) - 3.75rem);
+  }
+}
+
+/*
+ * The trail over the 3D tour (Nour, 2026-11-26): the tour covers everything (the
+ * engine's 1000), so while it is open the bar stands above it, in the place of the
+ * tour's own "‹ Building" button, which keeps its room (the floors list stays
+ * where it was) but steps aside: the trail's building takes the visitor back.
+ */
+html:has(.building-tour) #root {
+  z-index: 1001;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* The engine draws the map in one layer, so it rises whole, everything in it unseen but the bar; unseen, it takes no presses, and the tour beneath keeps them. */
+html:has(.building-tour) #root * {
+  visibility: hidden;
+}
+
+html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.building-tour :is(.building-tour__back, .building-tour__title) {
+  visibility: hidden;
+}
+
+/*
+ * The bar as tall as its buttons (Nour, 2026-11-26): no height of its own, only a
+ * thin white edge round the step capsules, and the logo smaller again.
+ */
+#root .breadcrumb-bar,
+#root .breadcrumb {
+  min-block-size: 0;
+}
+
+#root .breadcrumb-bar {
+  padding-block: 3px;
+  padding-inline-end: 3px;
+}
+
+#root .breadcrumb-bar .breadcrumb-bar__logo {
+  block-size: calc(var(--wg-control) * 0.3);
+}
+
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar .breadcrumb-bar__logo {
+    block-size: calc(var(--wg-control) * 0.24);
+  }
+}
+
+/*
+ * Every building lit in one colour, the palette's deep blue (Nour, 2026-11-26): lit by the
+ * filter, chosen or pointed at, whatever its type. It wins over the type colours that
+ * src/ui/UnitFilters.tsx sets per building (one more class than its rule); the types keep
+ * their colours on the filter's chips and the card's dot.
+ */
+#root .mapview .mapview__hotspot[aria-label],
+#root .stillview .stillview__hotspot[aria-label] {
+  --land: var(--rh-navy);
+}
+
+/*
+ * The area slider smaller, in step with the rest of the filter card (Nour, 2026-11-26):
+ * smaller handles with thinner rings, a thinner track, the span in the card's text size.
+ * Over src/ui/AreaRange.css, which stays as it is.
+ */
+#root .area-range {
+  --handle: 14px;
+  gap: 0.4em;
+}
+
+@media (pointer: coarse) {
+  #root .area-range {
+    --handle: 20px;
+  }
+}
+
+#root .area-range__value {
+  font-size: var(--wg-type-secondary);
+}
+
+#root .area-range__track::before,
+#root .area-range__track::after {
+  block-size: 3px;
+}
+
+#root .area-range__handle::-webkit-slider-thumb {
+  border-width: 2px;
+}
+
+#root .area-range__handle::-moz-range-thumb {
+  border-width: 2px;
+}
+
+/* A little room after the logo, before the first step (Nour, 2026-11-26). */
+#root .breadcrumb-bar .breadcrumb-bar__logo {
+  margin-inline-end: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar .breadcrumb-bar__logo {
+    margin-inline-end: 0.3rem;
+  }
+}
+
+/*
+ * ---- The floor plans in two columns, on a wide screen (Nour, 2026-11-26, layout A) ----
+ * Left: the filter card (the kinds, the size, Available only), and under it the chosen
+ * flat's card with its ♡ and Add to compare at its foot. Top right, beside the close:
+ * Favourites and Compare, which open their lists under them. The plan takes the rest.
+ * The engine's toolbar is moved apart here; src/ui/plan-layout.ts measures what CSS
+ * cannot know (--rh-tools-h, --rh-card-h, --rh-close-*, --rh-compare-w). A phone keeps
+ * the toolbar along the bottom as before.
+ */
+@media (min-width: 40.0625rem) {
+  .floor-plans {
+    --rh-col: 19rem;
+    --rh-edge: max(1.5rem, 2vw);
+    --rh-top: 4.5rem;
+    --rh-gap: 0.75rem;
+    /* The row Available only takes at the filter card's foot, and the ♡ / compare row at the flat card's. */
+    --rh-avail: 2.5rem;
+    --rh-actions: 3.4rem;
+  }
+
+  /* The filter card. */
+  html .floor-plans .plan-tools {
+    position: fixed;
+    inset-block: var(--rh-top) auto;
+    inset-inline: var(--rh-edge) auto;
+    box-sizing: border-box;
+    inline-size: var(--rh-col);
+    max-inline-size: none;
+    margin: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1rem calc(var(--rh-avail) + 0.75rem);
+    overflow: visible;
+    white-space: normal;
+    border-radius: 1.25rem;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__group {
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.35rem;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__chip {
+    min-block-size: 2rem;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: 999px;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 0.6rem;
+    min-block-size: 0;
+    padding: 0.75rem 0 0;
+    border: none;
+    border-block-start: 1px solid var(--wg-hairline);
+    border-radius: 0;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size input {
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  /* Available only, at the filter card's foot. */
+  html .floor-plans .scene-floor-plan__filter {
+    position: fixed;
+    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 0.5rem) auto;
+    inset-inline: calc(var(--rh-edge) + 0.75rem) auto;
+    margin: 0;
+    z-index: 3;
+    padding-inline: 0.25rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* The chosen flat's card, under the filter. */
+  html .floor-plans .scene-floor-plan__card {
+    position: fixed;
+    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) + var(--rh-gap)) auto;
+    inset-inline: var(--rh-edge) auto;
+    inline-size: var(--rh-col);
+    max-block-size: calc(100vh - var(--rh-top) - var(--rh-tools-h, 0px) - var(--rh-gap) - 1.5rem);
+    padding-block-end: var(--rh-actions);
+    overflow-y: auto;
+  }
+
+  /* Its ♡ and Add to compare (the engine's toolbar buttons, first and third), at its foot. */
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    position: fixed;
+    z-index: 3;
+    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) + var(--rh-gap) + var(--rh-card-h, 0px) - var(--rh-actions) + 0.6rem) auto;
+    min-block-size: 2.2rem;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: 999px;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(1) {
+    inset-inline: calc(var(--rh-edge) + 1rem) auto;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(3) {
+    inset-inline: calc(var(--rh-edge) + 1rem + var(--rh-heart-w, 6rem) + 0.5rem) auto;
+  }
+
+  /* A white foot under the two buttons, so a long card's rooms scroll beneath it, not behind the buttons. */
+  html .floor-plans .plan-tools::after {
+    content: '';
+    position: fixed;
+    z-index: 2;
+    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) + var(--rh-gap) + var(--rh-card-h, 0px) - var(--rh-actions)) auto;
+    inset-inline: calc(var(--rh-edge) + 1px) auto;
+    inline-size: calc(var(--rh-col) - 2px);
+    block-size: calc(var(--rh-actions) - 1px);
+    background: #ffffff;
+    border-block-start: 1px solid var(--wg-hairline);
+    border-end-start-radius: var(--wg-radius-group);
+    border-end-end-radius: var(--wg-radius-group);
+    pointer-events: none;
+  }
+
+  html .floor-plans:not(:has(.scene-floor-plan__card)) .plan-tools::after {
+    content: none;
+  }
+
+  /* No flat chosen, no card: its two buttons wait with it. */
+  html .floor-plans:not(:has(.scene-floor-plan__card)) .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    display: none;
+  }
+
+  /* Favourites and Compare (second and fourth), top right beside the close. */
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4)) {
+    position: fixed;
+    z-index: 3;
+    inset-block: var(--rh-close-top, 1rem) auto;
+    block-size: var(--rh-close-h, 2.75rem);
+    padding-inline: 1rem;
+    background: #ffffff;
+    border: none;
+    border-radius: 999px;
+    box-shadow: var(--wg-shadow-soft);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(4) {
+    inset-inline: auto calc(var(--rh-close-end, 4rem) + 0.5rem);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(2) {
+    inset-inline: auto calc(var(--rh-close-end, 4rem) + 0.5rem + var(--rh-compare-w, 8rem) + 0.5rem);
+  }
+
+  /* Their lists open under them. */
+  html .floor-plans .plan-tools__panel {
+    position: fixed;
+    inset-block: calc(var(--rh-close-top, 1rem) + var(--rh-close-h, 2.75rem) + 0.6rem) auto;
+    inset-inline: auto var(--rh-edge);
+    inline-size: min(24rem, calc(100vw - 2 * var(--rh-edge)));
+    max-block-size: 70vh;
+  }
+
+  /* The plan: the rest of the screen, right of the column, above the floors. */
+  html .floor-plans .scene-floor-plan .scene-floor-plan__stage {
+    inset-block: var(--rh-top) 6.5rem;
+    inset-inline: calc(var(--rh-edge) + var(--rh-col) + 1.5rem) var(--rh-edge);
+  }
+
+  html .floor-plans .floor-plans__floors {
+    inset-inline-start: calc(var(--rh-edge) + var(--rh-col) + 1.5rem);
+  }
+}
+
+/*
+ * ---- The floor plans' left column in the project's look (Nour, 2026-11-26) ----
+ * The filter card as the masterplan's "Find your unit" card: its title, its headings
+ * (Unit type, Area, Availability, in the visitor's language from src/ui/plan-layout.ts),
+ * outlined chips filled deep blue when chosen, the slider and ring of that card.
+ * The heart and compare as two round icons beside the flat's name; Favourites and
+ * Compare at the top in the language button's look.
+ */
+@media (min-width: 40.0625rem) {
+  .floor-plans {
+    --rh-avail: 3.6rem;
+    --rh-icon: 2.1rem;
+    --rh-card-pad: 1.25rem;
+    --rh-heart-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
+    --rh-heart-full-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
+    --rh-compare-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E");
+  }
+
+  /* The card. */
+  html .floor-plans .plan-tools {
+    gap: 1rem;
+    padding: calc(22 * var(--wg-u) + 10px) calc(22 * var(--wg-u) + 10px) calc(var(--rh-avail) + 1.1rem);
+    color: var(--wg-ink);
+    background: #ffffff;
+    border-radius: var(--wg-radius-group);
+    box-shadow: var(--wg-shadow);
+  }
+
+  /* Its title. */
+  html .floor-plans .plan-tools::before {
+    content: var(--rh-w-heading, none);
+    margin-block-end: -0.2rem;
+    font-size: var(--wg-type-title);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--wg-ink);
+  }
+
+  /* The white foot of the first layout is gone: the heart and compare moved up beside the name. */
+  html .floor-plans .plan-tools::after {
+    content: none;
+  }
+
+  /* A heading over the kinds. */
+  html .floor-plans .plan-tools .plan-tools__group {
+    gap: 0.4rem;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__group::before {
+    content: var(--rh-w-type, none);
+    flex: 1 1 100%;
+    margin-block-end: 0.15rem;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-text-2);
+  }
+
+  /* The kinds: outlined, deep blue when chosen, as the masterplan filter's chips. */
+  html .floor-plans .plan-tools .plan-tools__chip {
+    flex: 1 1 auto;
+    min-block-size: max(32px, calc(56 * var(--wg-u)));
+    padding-inline: 0.9em;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    background: #ffffff;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: var(--wg-radius-pill);
+    transition: background-color var(--wg-fast) var(--wg-ease), border-color var(--wg-fast) var(--wg-ease);
+  }
+
+  html .floor-plans .plan-tools .plan-tools__chip:hover {
+    background: var(--wg-material-hover);
+  }
+
+  html .floor-plans .plan-tools .plan-tools__chip[aria-pressed='true'] {
+    color: var(--wg-on-accent);
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+  }
+
+  /* The area: its heading, the span in words, then the slider, as the masterplan's. */
+  html .floor-plans .plan-tools .plan-tools__size {
+    gap: 0.4rem;
+    padding-block-start: 0;
+    border-block-start: none;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size::before {
+    content: var(--rh-w-area, none);
+    flex: 1 1 100%;
+    order: 0;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-text-2);
+  }
+
+  html .floor-plans .plan-tools .plan-tools__range {
+    flex: 1 1 100%;
+    order: 1;
+    font-size: var(--wg-type-secondary);
+    font-weight: 600;
+    color: var(--wg-blue);
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size input {
+    order: 2;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size input::-webkit-slider-thumb {
+    inline-size: 14px;
+    block-size: 14px;
+    border-width: 2px;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size input::-moz-range-thumb {
+    inline-size: 14px;
+    block-size: 14px;
+    border-width: 2px;
+  }
+
+  /* Availability: its heading, then Available only as the masterplan's ring. */
+  html .floor-plans .scene-floor-plan__filter {
+    inset-block-start: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 0.9rem);
+    inset-inline-start: calc(var(--rh-edge) + 22 * var(--wg-u) + 10px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.5em;
+    row-gap: 0.55rem;
+    padding: 0;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    cursor: pointer;
+  }
+
+  html .floor-plans .scene-floor-plan__filter::before {
+    content: var(--rh-w-availability, none);
+    grid-column: 1 / -1;
+    font-weight: 500;
+    color: var(--wg-text-2);
+  }
+
+  html .floor-plans .scene-floor-plan__filter input {
+    appearance: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin: 0;
+    border: 1.5px solid var(--wg-hairline-strong);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  html .floor-plans .scene-floor-plan__filter input:checked {
+    background: radial-gradient(circle, var(--unit-available) 0 44%, transparent 48%);
+    border-color: var(--unit-available);
+  }
+
+  /* The flat's card: no room kept at its foot now; its name leaves room for the two icons. */
+  html .floor-plans .scene-floor-plan__card {
+    padding-block-end: var(--rh-card-pad);
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__name {
+    padding-inline-end: calc(2 * var(--rh-icon) + 0.9rem);
+  }
+
+  /* The heart and compare: two round icons at the card's top, beside the name. */
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) + var(--rh-gap) + var(--rh-card-pad) - 0.15rem) auto;
+    inline-size: var(--rh-icon);
+    block-size: var(--rh-icon);
+    min-block-size: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+    color: var(--rh-navy);
+    background: #ffffff;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: 50%;
+    box-shadow: none;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(1) {
+    inset-inline: calc(var(--rh-edge) + var(--rh-col) - var(--rh-card-pad) - var(--rh-icon)) auto;
+    --rh-art: var(--rh-heart-art);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(3) {
+    inset-inline: calc(var(--rh-edge) + var(--rh-col) - var(--rh-card-pad) - 2 * var(--rh-icon) - 0.4rem) auto;
+    --rh-art: var(--rh-compare-art);
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) > span {
+    display: none;
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3))::before {
+    content: '';
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    background: currentcolor;
+    mask: var(--rh-art) center / contain no-repeat;
+  }
+
+  /* The heart filled once the flat is a favourite. */
+  html .floor-plans .plan-tools > button:nth-of-type(1)[aria-pressed='true'] {
+    --rh-art: var(--rh-heart-full-art);
+    color: #ffffff;
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+  }
+
+  /* Compare filled deep blue once the flat is in the comparison (the engine then holds the button). */
+  html .floor-plans .plan-tools > button:nth-of-type(3):disabled {
+    color: #ffffff;
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+    opacity: 1;
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)):not(:disabled):hover {
+    border-color: var(--rh-navy);
+  }
+
+  /* Favourites and Compare at the top: the language button's look, each with its icon. */
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4)) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding-inline: 1rem 1.1rem;
+    font-size: var(--wg-type-secondary);
+    font-weight: 600;
+    color: var(--rh-navy);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(2) {
+    --rh-art: var(--rh-heart-art);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(4) {
+    --rh-art: var(--rh-compare-art);
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4))::before {
+    content: '';
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: currentcolor;
+    mask: var(--rh-art) center / contain no-repeat;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(4):disabled {
+    opacity: 0.55;
+  }
+
+  /* Their lists, as the filter card. */
+  html .floor-plans .plan-tools__panel {
+    padding: calc(16 * var(--wg-u) + 8px) calc(20 * var(--wg-u) + 8px);
+    font-size: var(--wg-type-secondary);
+    background: #ffffff;
+    border-radius: var(--wg-radius-group);
+    box-shadow: var(--wg-shadow);
+  }
+
+  html .floor-plans .plan-tools__panel h3 {
+    font-size: var(--wg-type-title);
+    font-weight: 600;
+  }
+}
+
+/* The area in three rows on a wide screen: its heading, the span in words, the slider (Adel's grid restacked). */
+@media (min-width: 40.0625rem) {
+  html .floor-plans .plan-tools .plan-tools__size {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.45rem;
+    min-block-size: 0;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size::before {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__range {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size input {
+    grid-column: 1;
+    grid-row: 3;
+    inline-size: 100%;
+  }
+}
+
+/* Availability given room below the slider, as the masterplan card's groups. */
+@media (min-width: 40.0625rem) {
+  html .floor-plans .plan-tools {
+    padding-block-end: calc(var(--rh-avail) + 1.9rem);
+  }
+
+  html .floor-plans .scene-floor-plan__filter {
+    inset-block-start: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 1.1rem);
+  }
+}
+
+/*
+ * ---- The floor plans on a phone, in the project's look (Nour, 2026-11-26) ----
+ * As the masterplan on a phone: a "Filter units" button under the trail opens the
+ * filter card (src/ui/plan-layout.ts adds the button and folds the card with
+ * data-rh-filter); the flat's card along the bottom with the heart and compare as
+ * round icons beside its name; Favourites and Compare as round icons under the
+ * close, wearing their count. Phone only: the wide screen keeps its two columns.
+ */
+.rh-plan-filter-open {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .floor-plans {
+    --rh-edge: 0.75rem;
+    --rh-top: calc(var(--rh-close-top, 10px) + var(--rh-close-h, 44px) + 0.6rem);
+    --rh-avail: 3.4rem;
+    --rh-icon: 2.1rem;
+    --rh-card-pad: 1.1rem;
+    --rh-round: var(--rh-close-h, 2.75rem);
+    --rh-card-foot: 9rem;
+    --rh-heart-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
+    --rh-heart-full-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
+    --rh-compare-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E");
+    --rh-sliders-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='10' cy='17' r='2'/%3E%3C/svg%3E");
+  }
+
+  /* Filter units: the masterplan's button, under the trail. */
+  .floor-plans .rh-plan-filter-open {
+    position: fixed;
+    z-index: 4;
+    inset-block-start: var(--rh-top);
+    inset-inline-start: var(--rh-edge);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-block-size: 2.4rem;
+    padding: 0 1.1em;
+    font-family: var(--wg-font);
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    background: #ffffff;
+    border: 1px solid var(--wg-hairline);
+    border-radius: var(--wg-radius-pill);
+    box-shadow: var(--wg-shadow-soft);
+    cursor: pointer;
+  }
+
+  .floor-plans .rh-plan-filter-open::before {
+    content: '';
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    background: currentcolor;
+    mask: var(--rh-sliders-art) center / contain no-repeat;
+  }
+
+  .floor-plans[data-rh-filter='open'] .rh-plan-filter-open {
+    color: var(--wg-on-accent);
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+  }
+
+  /* The toolbar folded: only its four buttons stay, placed on their own below. */
+  html .floor-plans .plan-tools {
+    position: fixed;
+    inset: auto;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  html .floor-plans .plan-tools > :is(.plan-tools__group, .plan-tools__size),
+  html .floor-plans .scene-floor-plan__filter {
+    display: none;
+  }
+
+  html .floor-plans .plan-tools > button {
+    pointer-events: auto;
+  }
+
+  /* The filter card, open: the masterplan's card, under its button. */
+  html .floor-plans[data-rh-filter='open'] .plan-tools {
+    z-index: 5;
+    inset-block: calc(var(--rh-top) + 2.4rem + 0.5rem) auto;
+    inset-inline: var(--rh-edge);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    max-block-size: calc(100vh - var(--rh-top) - 3rem - var(--rh-card-foot));
+    padding: 1.1rem 1.1rem calc(var(--rh-avail) + 1.6rem);
+    overflow: hidden auto;
+    white-space: normal;
+    color: var(--wg-ink);
+    background: #ffffff;
+    border-radius: var(--wg-radius-group);
+    box-shadow: var(--wg-shadow);
+    pointer-events: auto;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools::before {
+    content: var(--rh-w-heading, none);
+    font-size: var(--wg-type-head, var(--wg-type-title));
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools > .plan-tools__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__group::before {
+    content: var(--rh-w-type, none);
+    flex: 1 1 100%;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-text-2);
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__chip {
+    flex: 1 1 auto;
+    min-block-size: 2.2rem;
+    padding-inline: 0.8em;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    background: #ffffff;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: var(--wg-radius-pill);
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__chip[aria-pressed='true'] {
+    color: var(--wg-on-accent);
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools > .plan-tools__size {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.45rem;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__size legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__size::before {
+    content: var(--rh-w-area, none);
+    grid-row: 1;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-text-2);
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__range {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: var(--wg-type-secondary);
+    font-weight: 600;
+    color: var(--wg-blue);
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__size input {
+    grid-column: 1;
+    grid-row: 3;
+    inline-size: 100%;
+  }
+
+  /* Availability at the card's foot, as the masterplan's ring. */
+  html .floor-plans[data-rh-filter='open'] .scene-floor-plan__filter {
+    position: fixed;
+    z-index: 6;
+    inset-block: calc(var(--rh-top) + 2.9rem + var(--rh-tools-h, 0px) - var(--rh-avail) - 1rem) auto;
+    inset-inline: calc(var(--rh-edge) + 1.1rem) auto;
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.5em;
+    row-gap: 0.5rem;
+    padding: 0;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .scene-floor-plan__filter::before {
+    content: var(--rh-w-availability, none);
+    grid-column: 1 / -1;
+    color: var(--wg-text-2);
+  }
+
+  html .floor-plans .scene-floor-plan__filter input {
+    appearance: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin: 0;
+    border: 1.5px solid var(--wg-hairline-strong);
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  html .floor-plans .scene-floor-plan__filter input:checked {
+    background: radial-gradient(circle, var(--unit-available) 0 44%, transparent 48%);
+    border-color: var(--unit-available);
+  }
+
+  /* The flat's card along the bottom: its name leaves room for the two icons. */
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__name {
+    padding-inline-end: calc(2 * var(--rh-icon) + 0.8rem);
+  }
+
+  /* The heart and compare: round icons at the card's top, beside the name. */
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    position: fixed;
+    z-index: 3;
+    inset-block: auto calc(var(--rh-card-foot) + var(--rh-card-h, 0px) - var(--rh-card-pad) - var(--rh-icon) + 0.15rem);
+    inline-size: var(--rh-icon);
+    block-size: var(--rh-icon);
+    min-block-size: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+    color: var(--rh-navy);
+    background: #ffffff;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: 50%;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(1) {
+    inset-inline: auto calc(var(--rh-edge) + var(--rh-card-pad));
+    --rh-art: var(--rh-heart-art);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(3) {
+    inset-inline: auto calc(var(--rh-edge) + var(--rh-card-pad) + var(--rh-icon) + 0.4rem);
+    --rh-art: var(--rh-compare-art);
+  }
+
+  html .floor-plans:not(:has(.scene-floor-plan__card)) .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    display: none;
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) > span {
+    display: none;
+  }
+
+  html .floor-plans .plan-tools > button::before {
+    content: '';
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    background: currentcolor;
+    mask: var(--rh-art) center / contain no-repeat;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(1)[aria-pressed='true'] {
+    --rh-art: var(--rh-heart-full-art);
+    color: #ffffff;
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(3):disabled {
+    color: #ffffff;
+    background: var(--wg-accent-gradient);
+    border-color: transparent;
+    opacity: 1;
+  }
+
+  /* Favourites and Compare: round icons under the close, each wearing its count. */
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4)) {
+    position: fixed;
+    z-index: 3;
+    inset-inline: auto calc(var(--rh-close-end, 3.5rem) - var(--rh-round));
+    inline-size: var(--rh-round);
+    block-size: var(--rh-round);
+    min-block-size: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+    color: var(--rh-navy);
+    background: #ffffff;
+    border: none;
+    border-radius: 50%;
+    box-shadow: var(--wg-shadow-soft);
+    opacity: 1;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(2) {
+    inset-block: calc(var(--rh-close-top, 10px) + var(--rh-round) + 0.5rem) auto;
+    --rh-art: var(--rh-heart-art);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(4) {
+    inset-block: calc(var(--rh-close-top, 10px) + 2 * var(--rh-round) + 1rem) auto;
+    --rh-art: var(--rh-compare-art);
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4))::after {
+    content: attr(data-rh-count);
+    position: absolute;
+    inset-block-start: -0.2rem;
+    inset-inline-end: -0.2rem;
+    min-inline-size: 1.1rem;
+    block-size: 1.1rem;
+    padding-inline: 0.25rem;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    background: var(--wg-accent-gradient);
+    border-radius: 999px;
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4))[data-rh-count='0']::after {
+    content: none;
+  }
+
+  /* Their lists, under them. */
+  html .floor-plans .plan-tools__panel {
+    position: fixed;
+    z-index: 6;
+    inset-block: var(--rh-top) auto;
+    inset-inline: var(--rh-edge);
+    max-block-size: 60vh;
+    padding: 1rem 1.1rem;
+    font-size: var(--wg-type-secondary);
+    background: #ffffff;
+    border-radius: var(--wg-radius-group);
+    box-shadow: var(--wg-shadow);
+    pointer-events: auto;
+  }
+}
+
+/* A phone: the toolbar row is gone from the foot, so the flat's card sits just above the floors. */
+@media (max-width: 40rem) {
+  .floor-plans {
+    --rh-card-foot: 5.4rem;
+  }
+
+  html .floor-plans .scene-floor-plan__card {
+    inset-block-end: var(--rh-card-foot);
+    max-block-size: 48vh;
+  }
+}
+
+/* A phone, the filter open: it stops short of the round buttons on the right, and the card's two icons wait under it. */
+@media (max-width: 40rem) {
+  html .floor-plans[data-rh-filter='open'] .plan-tools {
+    inset-inline-end: calc(var(--rh-close-end, 3.5rem) + 0.5rem);
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    display: none;
+  }
+}
+
+/*
+ * The floor plans lined up with the trail (Nour, 2026-11-26): the left column, the
+ * plan's far side and the close all stand on the bar's own edge (the map's --wg-edge),
+ * and the close is the bar's height, level with it. Favourites and Compare follow
+ * the close (src/ui/plan-layout.ts measures it).
+ */
+.floor-plans {
+  --rh-edge: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+}
+
+html .floor-plans .floor-plans__close {
+  position: fixed;
+  inset-block-start: calc(var(--wg-edge) + var(--map-safe-top, 0px));
+  inset-inline-end: var(--rh-edge);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+@media (min-width: 40.0625rem) {
+  .floor-plans {
+    --rh-top: calc(var(--wg-edge) + var(--map-safe-top, 0px) + 2.25rem + 0.75rem);
+  }
+
+  html .floor-plans .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-start: var(--rh-top);
+  }
+}
+
+/* The close and Favourites / Compare exactly the trail's height (measured: --rh-bar-h). */
+html .floor-plans .floor-plans__close {
+  inline-size: var(--rh-bar-h, 2.25rem);
+  block-size: var(--rh-bar-h, 2.25rem);
+}
+
+@media (min-width: 40.0625rem) {
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4)) {
+    box-sizing: border-box;
+    block-size: var(--rh-bar-h, 2.25rem);
+  }
+}
+
+/*
+ * The plans' area slider as the masterplan's (Nour, 2026-11-26): one thin line, the
+ * chosen span deep blue between the two handles (--rh-from, --rh-to, from
+ * src/ui/plan-layout.ts), and the handles centred on the line.
+ */
+html .floor-plans .plan-tools .plan-tools__size::after {
+  content: '';
+  grid-column: 1;
+  grid-row: 3;
+  align-self: center;
+  block-size: 3px;
+  margin-inline: 7px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--wg-hairline-strong) 0 var(--rh-from, 0%), var(--wg-blue) var(--rh-from, 0%) var(--rh-to, 100%), var(--wg-hairline-strong) var(--rh-to, 100%));
+}
+
+[dir='rtl'] .floor-plans .plan-tools .plan-tools__size::after {
+  background: linear-gradient(to left, var(--wg-hairline-strong) 0 var(--rh-from, 0%), var(--wg-blue) var(--rh-from, 0%) var(--rh-to, 100%), var(--wg-hairline-strong) var(--rh-to, 100%));
+}
+
+html .floor-plans .plan-tools .plan-tools__size input {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  block-size: 14px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+}
+
+html .floor-plans .plan-tools .plan-tools__size input::-webkit-slider-runnable-track,
+html .floor-plans .plan-tools .plan-tools__size input:first-of-type::-webkit-slider-runnable-track {
+  block-size: 3px;
+  background: transparent;
+}
+
+html .floor-plans .plan-tools .plan-tools__size input::-moz-range-track,
+html .floor-plans .plan-tools .plan-tools__size input:first-of-type::-moz-range-track {
+  block-size: 3px;
+  background: transparent;
+}
+
+html .floor-plans .plan-tools .plan-tools__size input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  inline-size: 14px;
+  block-size: 14px;
+  /* Centred on a 3px track. */
+  margin-block-start: -5.5px;
+  border: 2px solid var(--wg-blue);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+html .floor-plans .plan-tools .plan-tools__size input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: 14px;
+  block-size: 14px;
+  border: 2px solid var(--wg-blue);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/*
+ * The plans line up with the trail where it actually stands (measured: --rh-bar-x,
+ * --rh-bar-y): the plans sit outside the map's layer, where the edge the trail uses
+ * reads otherwise, most on a phone.
+ */
+html .floor-plans {
+  --rh-edge: var(--rh-bar-x, calc(var(--wg-edge) + var(--map-safe-inline, 0px)));
+}
+
+html .floor-plans .floor-plans__close {
+  inset-block-start: var(--rh-bar-y, calc(var(--wg-edge) + var(--map-safe-top, 0px)));
+}
+
+@media (min-width: 40.0625rem) {
+  html .floor-plans {
+    --rh-top: calc(var(--rh-bar-y, 1rem) + var(--rh-bar-h, 2.25rem) + 0.75rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  html .floor-plans {
+    --rh-top: calc(var(--rh-bar-y, 10px) + var(--rh-bar-h, 2.25rem) + 0.6rem);
+  }
+}
+
+/* A phone: the plan's white box on the same edge as the trail. */
+@media (max-width: 40rem) {
+  html .floor-plans .scene-floor-plan .scene-floor-plan__stage {
+    inset-inline: var(--rh-edge);
+  }
+}
+
+/* A kind the building has none of: in its place in the row, greyed, not to be pressed (src/ui/plan-layout.ts). */
+html .floor-plans .plan-tools .plan-tools__chip.rh-kind-missing,
+html .floor-plans .plan-tools .plan-tools__chip.rh-kind-missing:hover {
+  color: var(--wg-text-3, rgb(0 83 124 / 40%));
+  background: #ffffff;
+  border-color: var(--wg-hairline);
+  cursor: default;
+  opacity: 0.6;
+}
+
+/*
+ * The icons in the round buttons exactly centred (Nour, 2026-11-26): each button keeps
+ * the engine's words for a screen reader, hidden at no size, and those words took a
+ * row of their own beside the icon, nudging it up. The icon now stands over the
+ * whole button, centred both ways.
+ */
+html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+  position: fixed;
+}
+
+html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3))::before {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+@media (max-width: 40rem) {
+  html .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4))::before {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+}
+
+/* Compare's unseen Remove, over the held button while the flat is compared (src/ui/plan-layout.ts places it). */
+.floor-plans .rh-compare-remove {
+  position: fixed;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.floor-plans .rh-compare-remove[hidden] {
+  display: none;
+}
+
+.floor-plans .rh-compare-remove:focus-visible {
+  outline: var(--wg-focus);
+  outline-offset: 2px;
+}
+
+/* While compare's Remove passes through the list, the list stays out of sight. */
+.floor-plans[data-rh-quiet] .plan-tools__panel {
+  visibility: hidden;
+}
+
+/*
+ * ---- The floor plans in one sand, the numbers by kind (Nour, 2026-11-26, A) ----
+ * Every flat the palette's sand, outlined in its taupe; only the dot on its number is
+ * coloured, by the flat's kind (data-rh-kind, src/ui/plan-layout.ts), not its status.
+ * The chosen flat keeps its navy outline; a favourite its heart's outline.
+ */
+html .floor-plans .scene-floor-plan__flat {
+  fill: var(--rh-sand);
+  fill-opacity: 0.6;
+  stroke: var(--rh-taupe);
+  stroke-opacity: 0.9;
+}
+
+html .floor-plans .scene-floor-plan__flat:hover,
+html .floor-plans .scene-floor-plan__flat[data-lit='true'] {
+  fill-opacity: 0.85;
+}
+
+html .floor-plans .scene-floor-plan__flat[data-chosen='true'],
+html .floor-plans .scene-floor-plan__flat:focus-visible {
+  fill-opacity: 0.85;
+  stroke: var(--rh-navy);
+  stroke-opacity: 1;
+}
+
+html .floor-plans .scene-floor-plan__flat[data-marked] {
+  stroke: #d6336c;
+}
+
+html .floor-plans .scene-floor-plan__flat[data-away] {
+  fill-opacity: 0.15;
+  stroke-opacity: 0.3;
+}
+
+html .floor-plans .scene-floor-plan__label .scene-floor-plan__dot {
+  color: #ffffff;
+  background: var(--rh-kind-colour, var(--rh-taupe));
+}
+
+html .floor-plans .scene-floor-plan__label[data-rh-kind='0'] { --rh-kind-colour: var(--rh-taupe); }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='1'] { --rh-kind-colour: #037caf; }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='2'] { --rh-kind-colour: var(--rh-navy); }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='3'] { --rh-kind-colour: #e96100; }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='4'] { --rh-kind-colour: var(--rh-brown); }
+
+/*
+ * The kinds' colours in one place (Nour, 2026-11-26): 3 bedrooms the palette's cyan
+ * (#00D9E4) in place of orange, its number navy to read on it; and each kind in the
+ * plans' filter wears a small dot of its colour, as the masterplan filter's types do.
+ */
+html .floor-plans {
+  --rh-kind-0: var(--rh-taupe);
+  --rh-kind-1: #037caf;
+  --rh-kind-2: var(--rh-navy);
+  --rh-kind-3: #00d9e4;
+  --rh-kind-4: var(--rh-brown);
+}
+
+html .floor-plans .scene-floor-plan__label[data-rh-kind='0'] { --rh-kind-colour: var(--rh-kind-0); }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='1'] { --rh-kind-colour: var(--rh-kind-1); }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='2'] { --rh-kind-colour: var(--rh-kind-2); }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='3'] { --rh-kind-colour: var(--rh-kind-3); }
+html .floor-plans .scene-floor-plan__label[data-rh-kind='4'] { --rh-kind-colour: var(--rh-kind-4); }
+
+html .floor-plans .scene-floor-plan__label[data-rh-kind='3'] .scene-floor-plan__dot {
+  color: var(--rh-navy);
+}
+
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+}
+
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind]::before {
+  content: '';
+  flex: none;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--rh-chip-kind);
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='0'] { --rh-chip-kind: var(--rh-kind-0); }
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='1'] { --rh-chip-kind: var(--rh-kind-1); }
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='2'] { --rh-chip-kind: var(--rh-kind-2); }
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='3'] { --rh-chip-kind: var(--rh-kind-3); }
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='4'] { --rh-chip-kind: var(--rh-kind-4); }
+
+/* The kinds two by two, Villa across the row (Nour, 2026-11-26), a size smaller to fit with their dots. */
+html .floor-plans .plan-tools .plan-tools__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+html .floor-plans .plan-tools .plan-tools__group::before {
+  grid-column: 1 / -1;
+}
+
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind] {
+  min-inline-size: 0;
+  padding-inline: 0.5em;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='4'] {
+  grid-column: 1 / -1;
+}
+
+
+/* A phone, the filter folded: its kinds stay hidden (the two-by-two grid above must not show them). */
+@media (max-width: 40rem) {
+  html .floor-plans:not([data-rh-filter='open']) .plan-tools .plan-tools__group,
+  html .floor-plans:not([data-rh-filter='open']) .plan-tools .plan-tools__size {
+    display: none;
+  }
+}
+
+/* A phone: the flat's card over the plan's labels, and its two icons over the card. */
+@media (max-width: 40rem) {
+  html .floor-plans .scene-floor-plan__card {
+    z-index: 3;
+  }
+
+  html .floor-plans .plan-tools {
+    z-index: 4;
+  }
+}
+
+/*
+ * A phone with a flat's card open: the plan ends at the card's top (measured: --rh-card-h),
+ * so its own edge is the edge in sight, and a flat brought close is never left under the card.
+ */
+@media (max-width: 40rem) {
+  html .floor-plans:has(.scene-floor-plan__card) .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-card-foot, 5.4rem) + var(--rh-card-h, 0px) + 0.5rem);
+  }
+}
+
+/* The floors bar centred on the screen, not under the plan (Nour, 2026-11-26). */
+@media (min-width: 40.0625rem) {
+  html .floor-plans .floor-plans__floors {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+}
+
+/*
+ * ---- Each flat tinted by its kind; favourites marked with a heart (Nour, 2026-11-26) ----
+ * The flats in their kind's colour, light (data-rh-kind on the flat, src/ui/plan-layout.ts),
+ * in place of one sand; a favourite keeps the plain outline and wears a small heart by its
+ * number (data-rh-loved) in place of the engine's pink outline.
+ */
+html .floor-plans .scene-floor-plan__flat[data-rh-kind='0'] { --rh-flat-kind: var(--rh-kind-0); }
+html .floor-plans .scene-floor-plan__flat[data-rh-kind='1'] { --rh-flat-kind: var(--rh-kind-1); }
+html .floor-plans .scene-floor-plan__flat[data-rh-kind='2'] { --rh-flat-kind: var(--rh-kind-2); }
+html .floor-plans .scene-floor-plan__flat[data-rh-kind='3'] { --rh-flat-kind: var(--rh-kind-3); }
+html .floor-plans .scene-floor-plan__flat[data-rh-kind='4'] { --rh-flat-kind: var(--rh-kind-4); }
+
+html .floor-plans .scene-floor-plan__flat[data-rh-kind] {
+  fill: var(--rh-flat-kind);
+  fill-opacity: 0.16;
+  stroke: var(--rh-flat-kind);
+  stroke-opacity: 0.55;
+}
+
+html .floor-plans .scene-floor-plan__flat[data-rh-kind]:hover,
+html .floor-plans .scene-floor-plan__flat[data-rh-kind][data-lit='true'] {
+  fill-opacity: 0.3;
+}
+
+html .floor-plans .scene-floor-plan__flat[data-rh-kind][data-chosen='true'],
+html .floor-plans .scene-floor-plan__flat[data-rh-kind]:focus-visible {
+  fill-opacity: 0.3;
+  stroke: var(--rh-navy);
+  stroke-opacity: 1;
+}
+
+/* No pink outline for a favourite: the heart by its number says it. */
+html .floor-plans .scene-floor-plan__flat[data-marked] {
+  stroke: var(--rh-flat-kind, var(--rh-taupe));
+  stroke-width: 1.5px;
+}
+
+html .floor-plans .scene-floor-plan__flat[data-marked][data-chosen='true'] {
+  stroke: var(--rh-navy);
+}
+
+html .floor-plans .scene-floor-plan__label[data-rh-loved] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+html .floor-plans .scene-floor-plan__label[data-rh-loved]::after {
+  content: '';
+  flex: none;
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  background: var(--rh-navy);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/*
+ * The floors bar the trail's size (Nour, 2026-11-26): its buttons the trail's height and
+ * words, a thin white edge round them, as the bar at the top.
+ */
+html .floor-plans .floor-plans__floors {
+  gap: 0.15rem;
+  padding: 3px;
+}
+
+html .floor-plans .floor-plans__floor {
+  min-block-size: 30px;
+  block-size: 30px;
+  padding-inline: 1.1em;
+  font-size: var(--wg-type-secondary);
+  font-weight: 500;
+}
+
+/* On the chosen flat's navy label, the heart in white. */
+html .floor-plans .scene-floor-plan__label[data-rh-loved][data-chosen='true']::after {
+  background: #ffffff;
+}

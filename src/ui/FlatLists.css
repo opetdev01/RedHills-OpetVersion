@@ -1,0 +1,349 @@
+/*
+ * Favourites and Compare (src/ui/FlatLists.tsx), in the project's look: white capsules
+ * as the language button, a white card as the filter card, rows and measures as the
+ * flat's card. Placed by the page: --fl-top, --fl-end (from the screen's end), --fl-h,
+ * --fl-below, from the button they stand beside.
+ */
+.flat-lists {
+  --fl-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
+  --fl-heart-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
+  --fl-compare: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E");
+  --fl-locate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='black'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E");
+  --fl-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+  --fl-kind-0: var(--rh-taupe, #b8967e);
+  --fl-kind-1: #037caf;
+  --fl-kind-2: var(--rh-navy, #00537c);
+  --fl-kind-3: #00d9e4;
+  --fl-kind-4: var(--rh-brown, #634129);
+
+  position: fixed;
+  z-index: 45;
+  inset-block-start: var(--fl-top);
+  inset-inline-end: calc(var(--fl-end) + 0.5rem);
+  font-family: var(--wg-font);
+  color: var(--rh-navy, #00537c);
+}
+
+.flat-lists__bar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* A capsule: the language button's look, its icon, its words, its count. */
+.flat-lists__open {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  block-size: var(--fl-h);
+  padding-inline: 0.95rem 1rem;
+  font: inherit;
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  color: inherit;
+  background: #ffffff;
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--wg-shadow-soft);
+  cursor: pointer;
+  transition: background-color var(--wg-fast) var(--wg-ease);
+}
+
+.flat-lists__open::before {
+  content: '';
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentcolor;
+  mask: var(--fl-art) center / contain no-repeat;
+}
+
+.flat-lists__open[data-list='favourites'] { --fl-art: var(--fl-heart); }
+.flat-lists__open[data-list='compared'] { --fl-art: var(--fl-compare); }
+
+.flat-lists__open:hover:not(:disabled) {
+  background: var(--wg-material-hover);
+}
+
+.flat-lists__open[aria-expanded='true'] {
+  color: #ffffff;
+  background: var(--rh-navy, #00537c);
+}
+
+.flat-lists__open:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.flat-lists__count {
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.3em;
+  block-size: 1.3em;
+  padding-inline: 0.3em;
+  box-sizing: border-box;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--rh-navy, #00537c);
+  border-radius: 999px;
+}
+
+.flat-lists__open[aria-expanded='true'] .flat-lists__count {
+  color: var(--rh-navy, #00537c);
+  background: #ffffff;
+}
+
+/* The card: the filter card's white, corners and shadow, under the capsules. */
+.flat-lists__card {
+  position: absolute;
+  inset-block-start: calc(100% + 0.6rem);
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  inline-size: min(25rem, calc(100vw - 2rem));
+  max-block-size: min(70vh, 34rem);
+  overflow: auto;
+  padding: calc(18 * var(--wg-u) + 8px) calc(20 * var(--wg-u) + 8px);
+  background: #ffffff;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+  animation: wg-fade var(--wg-fast) var(--wg-ease);
+}
+
+.flat-lists__card[data-list='compared'] {
+  inline-size: min(44rem, calc(100vw - 2rem));
+}
+
+.flat-lists__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 0.8rem;
+}
+
+.flat-lists__title {
+  margin: 0;
+  font-size: var(--wg-type-title);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* A round button with an icon: close, show on plan, let go. */
+.flat-lists__close,
+.flat-lists__round {
+  flex: none;
+  position: relative;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  color: var(--rh-navy, #00537c);
+  background: #ffffff;
+  border: 1px solid var(--wg-hairline-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.flat-lists__close::before,
+.flat-lists__round::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background: currentcolor;
+  mask: var(--fl-art) center / contain no-repeat;
+}
+
+.flat-lists__close { --fl-art: var(--fl-cross); border-color: transparent; }
+.flat-lists__round[data-do='show'] { --fl-art: var(--fl-locate); }
+.flat-lists__round[data-do='unlove'] { --fl-art: var(--fl-heart-full); color: #ffffff; background: var(--rh-navy, #00537c); border-color: transparent; }
+.flat-lists__round[data-do='uncompare'] { --fl-art: var(--fl-cross); }
+
+.flat-lists__close:hover,
+.flat-lists__round:hover {
+  border-color: var(--rh-navy, #00537c);
+}
+
+.flat-lists__empty {
+  margin: 0;
+  font-size: var(--wg-type-secondary);
+  color: var(--wg-text-2);
+}
+
+/* Favourites: a row per flat, on the flat card's pale panel, hairlines between. */
+.flat-lists__rows {
+  margin: 0;
+  padding: 0.2rem 0.85rem;
+  list-style: none;
+  background: #f3f7f9;
+  border-radius: calc(var(--wg-radius-group) * 0.6);
+}
+
+.flat-lists__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.6rem;
+}
+
+.flat-lists__row + .flat-lists__row {
+  border-block-start: 1px solid var(--wg-hairline);
+}
+
+.flat-lists__dot {
+  flex: none;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: var(--fl-kind, var(--fl-kind-0));
+}
+
+.flat-lists__dot[data-rh-kind='0'] { --fl-kind: var(--fl-kind-0); }
+.flat-lists__dot[data-rh-kind='1'] { --fl-kind: var(--fl-kind-1); }
+.flat-lists__dot[data-rh-kind='2'] { --fl-kind: var(--fl-kind-2); }
+.flat-lists__dot[data-rh-kind='3'] { --fl-kind: var(--fl-kind-3); }
+.flat-lists__dot[data-rh-kind='4'] { --fl-kind: var(--fl-kind-4); }
+
+.flat-lists__what {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.flat-lists__code {
+  font-size: var(--wg-type-body);
+  font-weight: 600;
+}
+
+.flat-lists__where {
+  font-size: var(--wg-type-micro, 0.75rem);
+  color: var(--wg-text-2);
+}
+
+/* Compare: a small card per flat, side by side, its rows as the flat card's measures. */
+.flat-lists__columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12rem, 1fr);
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-block-end: 0.2rem;
+}
+
+.flat-lists__flat {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border: 1px solid var(--wg-hairline);
+  border-radius: calc(var(--wg-radius-group) * 0.6);
+}
+
+.flat-lists__flat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flat-lists__facts {
+  margin: 0;
+  padding: 0.1rem 0.7rem;
+  background: #f3f7f9;
+  border-radius: calc(var(--wg-radius-group) * 0.5);
+}
+
+.flat-lists__fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+  font-size: var(--wg-type-micro, 0.75rem);
+}
+
+.flat-lists__fact + .flat-lists__fact {
+  border-block-start: 1px solid var(--wg-hairline);
+}
+
+.flat-lists__fact dt {
+  color: var(--wg-text-2);
+}
+
+.flat-lists__fact dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+}
+
+.flat-lists__flat-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flat-lists__show {
+  flex: 1 1 auto;
+  min-block-size: 2rem;
+  padding-inline: 0.9rem;
+  font: inherit;
+  font-size: var(--wg-type-micro, 0.75rem);
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--rh-navy, #00537c);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* A phone: round icons under the button beside them, each wearing its count; the card the screen's width. */
+@media (max-width: 40rem) {
+  .flat-lists {
+    inset-block-start: calc(var(--fl-below) + 0.5rem);
+    inset-inline-end: calc(var(--fl-end) - var(--fl-h));
+  }
+
+  .flat-lists__bar {
+    flex-direction: column;
+  }
+
+  .flat-lists__open {
+    position: relative;
+    inline-size: var(--fl-h);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .flat-lists__words {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .flat-lists__count {
+    position: absolute;
+    inset-block-start: -0.2rem;
+    inset-inline-end: -0.2rem;
+  }
+
+  .flat-lists__card,
+  .flat-lists__card[data-list='compared'] {
+    position: fixed;
+    inset-block-start: calc(var(--fl-below) + 0.5rem);
+    inset-inline: 0.75rem calc(var(--fl-end) - var(--fl-h) + var(--fl-h) + 0.6rem);
+    inline-size: auto;
+    max-block-size: 65vh;
+  }
+}
+
+/* Over the plans the engine's own Favourites and Compare give way to these (it is still worked out of sight). */
+html body .floor-plans .plan-tools > button:is(:nth-of-type(2), :nth-of-type(4)) {
+  display: none;
+}
+
+html body .floor-plans .plan-tools__panel {
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -1,17 +1,17 @@
-import { atFloor, toFloor, watchAltitude } from './zoom-steps.ts'
+import { atOpening, toOpening, watchAltitude } from './zoom-steps.ts'
 
 /**
- * The Location page opens one step closer, on the site, and stays at least that
- * close (Nour, 2026-11-24; the user, 2026-11-26: "default zooming for the
- * basemap, lock it after intro").
+ * The Location page opens one step closer, on the site (Nour, 2026-11-24; the
+ * user, 2026-11-26: "default zooming for the basemap, lock it after intro"). The
+ * visitor may zoom out from there to the whole picture (the user, 2026-11-29).
  *
  * The engine always opens a page on its whole picture (its `homeView`; no
  * setting chooses another), so on every arrival at the Region the map is taken
- * to its floor in src/ui/zoom-steps.ts — one step in — about the middle of the
+ * to its opening stop in src/ui/zoom-steps.ts — one step in — about the middle of the
  * site, read from the site's own outline on the map. It is done as soon as the
  * map can be read, while the intro or the film still covers it, so the visitor
- * finds it already there rather than watching it zoom. Zooming out past that
- * step is refused there too. Nothing here is a coordinate.
+ * finds it already there rather than watching it zoom. Nothing here is a
+ * coordinate.
  */
 
 const REGION = 'region'
@@ -37,7 +37,7 @@ let pending: number | undefined
 function stepIn(since: number) {
   pending = undefined
   const site = document.querySelector<HTMLElement>(SITE)?.getBoundingClientRect()
-  const ready = site && site.width > 0 && toFloor({ x: site.x + site.width / 2, y: site.y + site.height / 2 })
+  const ready = site && site.width > 0 && toOpening({ x: site.x + site.width / 2, y: site.y + site.height / 2 })
   if (ready) landed(performance.now())
   else if (performance.now() - since < GIVE_UP_MS) pending = window.setTimeout(() => stepIn(since), RETRY_MS)
   else settling(false)
@@ -46,7 +46,7 @@ function stepIn(since: number) {
 /** Shows the map again once the step has landed (it can start a moment late), or after LAND_MS. */
 function landed(since: number) {
   pending = undefined
-  if (atFloor() || performance.now() - since > LAND_MS) settling(false)
+  if (atOpening() || performance.now() - since > LAND_MS) settling(false)
   else pending = window.setTimeout(() => landed(since), RETRY_MS / 2)
 }
 
