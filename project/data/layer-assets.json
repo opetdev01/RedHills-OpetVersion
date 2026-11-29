@@ -3686,7 +3686,7 @@
     "frame": "masterplan-2",
     "layer": "panorama-spots-mp02",
     "kind": "vector",
-    "path": "layers/panorama-spots-mp02-0b25863f.svg",
+    "path": "layers/panorama-spots-mp02-37963b2d.svg",
     "target": {
       "x": 2468,
       "y": 2085,
@@ -3698,6 +3698,11 @@
         "id": "01panorama",
         "x": 3394,
         "y": 2576
+      },
+      {
+        "id": "02panorama",
+        "x": 3398,
+        "y": 2695
       },
       {
         "id": "03panorama",
