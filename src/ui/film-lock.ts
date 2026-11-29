@@ -47,7 +47,8 @@ function locked() {
 }
 
 function swallow(event: Event) {
-  if (!locked()) return
+  // Only the visitor's own: the map's own steps (src/ui/zoom-steps.ts, open-closer.ts) are wheel events this page sends, and must land under the film.
+  if (!event.isTrusted || !locked()) return
   event.stopPropagation()
   if (event.cancelable) event.preventDefault()
 }
