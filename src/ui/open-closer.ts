@@ -1,13 +1,13 @@
 import { atOpening, toOpening, watchAltitude } from './zoom-steps.ts'
 
 /**
- * The Location page opens one step closer, on the site (Nour, 2026-11-24; the
+ * The Location page opens two steps closer (level 2), on the site (Nour, 2026-11-24; the
  * user, 2026-11-26: "default zooming for the basemap, lock it after intro"). The
  * visitor may zoom out from there to the whole picture (the user, 2026-11-29).
  *
  * The engine always opens a page on its whole picture (its `homeView`; no
  * setting chooses another), so on every arrival at the Region the map is taken
- * to its opening stop in src/ui/zoom-steps.ts — one step in — about the middle of the
+ * to its opening stop in src/ui/zoom-steps.ts — level 2 — about the middle of the
  * site, read from the site's own outline on the map. It is done as soon as the
  * map can be read, while the intro or the film still covers it, so the visitor
  * finds it already there rather than watching it zoom. Nothing here is a

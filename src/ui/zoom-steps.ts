@@ -31,12 +31,14 @@ const STEPS = 3
 const FACTOR = 1.5
 /*
  * The stop an altitude opens on (the user, 2026-11-26: "default zooming for the
- * basemap, lock it after intro"): the region one step in, on the site. The
+ * basemap, lock it after intro"): the region some steps in, on the site. The
  * masterplan keeps its opening view. src/ui/open-closer.ts takes that step as the
  * region arrives. Zooming out from it to the whole picture is allowed again (the
- * user, 2026-11-29: "you locked a 1 step zoom out, can you get it back").
+ * user, 2026-11-29: "you locked a 1 step zoom out, can you get it back"). It
+ * opens two steps in, on level 2 (the user, 2026-11-29: "el map mafrod tefta7
+ * 3ala zooming level 2").
  */
-const OPENING: Readonly<Record<string, number>> = { region: 1 }
+const OPENING: Readonly<Record<string, number>> = { region: 2 }
 
 const STEP = Math.log2(FACTOR)
 /** Near enough to a stop to count as on it, in levels. */
@@ -178,6 +180,14 @@ export function toOpening(at?: { x: number; y: number }): boolean {
   const opening = openingStop(here.stops)
   if (here.now < opening - ON_STOP) zoomBy(opening - here.now, at)
   return true
+}
+
+/** Takes the altitude showing to its deepest stop about `at`, when it is further out (src/ui/zoom-on-choose.ts). */
+export function toDeepest(at?: { x: number; y: number }): void {
+  const here = where()
+  if (!here) return
+  const deepest = here.stops[here.stops.length - 1]!
+  if (here.now < deepest - ON_STOP) zoomBy(deepest - here.now, at)
 }
 
 /** Whether the altitude showing is at its opening stop or closer: false while it cannot be read. */
