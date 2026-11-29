@@ -2678,6 +2678,7 @@
       ],
       "classes": [],
       "selectors": [
+        "html",
         "body",
         "#root",
         ":root",
@@ -2790,6 +2791,7 @@
       ],
       "classes": [],
       "selectors": [
+        "html",
         "body",
         "#root",
         ":root",
@@ -2904,6 +2906,7 @@
       ],
       "classes": [],
       "selectors": [
+        "html",
         "body",
         "#root",
         ":root",

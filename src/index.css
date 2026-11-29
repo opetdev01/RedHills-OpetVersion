@@ -22,6 +22,19 @@ body,
   padding: 0;
 }
 
+/*
+ * The page itself never scrolls (the user, 2026-11-29: choosing a building
+ * shook the masterplan). Everything on it is laid over the map, which fills the
+ * screen; a panel that is long scrolls inside itself. As a building's card slid
+ * in it stood a few pixels below the screen's foot, a scrollbar came and went
+ * with it, the map narrowed by the bar's width and the engine re-centred it —
+ * a jolt on every choice.
+ */
+html,
+body {
+  overflow: clip;
+}
+
 body {
   /* Behind the render while its tiles arrive. Dark rather than white: a light
      page flashes against imagery that is mostly not, and the flash reads as a
