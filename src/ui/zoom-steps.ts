@@ -3,8 +3,8 @@ import frames from '../../project/data/frames.json' with { type: 'json' }
 import { redHillsMapPresentation } from '../../project/presentation.ts'
 
 /**
- * The region's and the masterplan's zoom in three whole steps (region
- * 2026-11-18, masterplan 2026-11-19): from the opening view, each step half as
+ * The region's zoom in three whole steps (2026-11-18; the masterplan had them
+ * too from 2026-11-19, and since 2026-11-29 does not zoom): from the opening view, each step half as
  * close again (×1.5, ×2.25, ×3.4), and no further — taken from the three views
  * the client marked on the region. Every way of zooming moves one whole step
  * and settles on it: + and −, the mouse wheel, a pinch, a double tap, and the
@@ -26,8 +26,14 @@ import { redHillsMapPresentation } from '../../project/presentation.ts'
 
 /** The altitudes whose zoom is stepped. */
 const STEPPED: readonly string[] = ['region', 'masterplan']
-/** How many steps past the opening view, and how much closer each one is. */
-const STEPS = 3
+/**
+ * How many steps past the opening view each altitude has. The masterplan has
+ * none: it does not zoom at all (the user, 2026-11-29: "msh 3ayz zooming fel
+ * masterplan"); its wheel, pinch, double tap and keys are still caught here, so
+ * nothing moves it, and its + and − are not shown (src/ui/ZoomButtons.tsx).
+ */
+const STEPS: Readonly<Record<string, number>> = { region: 3, masterplan: 0 }
+/** How much closer each step is. */
 const FACTOR = 1.5
 /*
  * The stop an altitude opens on (the user, 2026-11-26: "default zooming for the
@@ -109,7 +115,7 @@ function where(): { now: number; stops: number[] } | undefined {
   // The deepest the map goes is one screen pixel to one pixel of the picture.
   const deepest = Math.log2(1 / cover)
   const stops: number[] = []
-  for (let k = 0; k <= STEPS; k++) {
+  for (let k = 0; k <= (STEPS[altitude ?? ''] ?? 0); k++) {
     const stop = Math.min(k * STEP, deepest)
     if (stops.length === 0 || stop - stops[stops.length - 1]! > ON_STOP) stops.push(stop)
   }
@@ -332,7 +338,7 @@ function catchZooming(): () => void {
  * off. Absent on every other altitude, which keeps the engine's own zoom.
  */
 export function useZoomSteps():
-  | { zoomIn: () => void; zoomOut: () => void; canZoomIn: boolean; canZoomOut: boolean }
+  | { zoomIn: () => void; zoomOut: () => void; canZoomIn: boolean; canZoomOut: boolean; fixed: boolean }
   | undefined {
   const showing = frameOf(useSyncExternalStore(subscribeAltitude, () => altitude, () => undefined)) !== undefined
   const [state, setState] = useState(limits)
@@ -357,7 +363,7 @@ export function useZoomSteps():
   }, [showing])
 
   if (!showing) return undefined
-  return { zoomIn: () => step(1), zoomOut: () => step(-1), ...state }
+  return { zoomIn: () => step(1), zoomOut: () => step(-1), ...state, fixed: (STEPS[altitude ?? ''] ?? 0) === 0 }
 }
 
 /** The altitude showing now, as the ladder told it; for controls that belong to one altitude. */

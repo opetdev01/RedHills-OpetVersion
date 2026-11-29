@@ -30,7 +30,8 @@ export function ZoomButtons(props: ZoomProps) {
   const canZoomIn = steps?.canZoomIn ?? props.canZoomIn
   const canZoomOut = steps?.canZoomOut ?? props.canZoomOut
 
-  if (!place) return null
+  // An altitude that does not zoom (the masterplan) shows no + and −.
+  if (!place || steps?.fixed) return null
 
   return createPortal(
     <>
