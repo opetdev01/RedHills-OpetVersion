@@ -17,6 +17,7 @@ import { startBadgeScale } from './ui/badge-scale.ts'
 import { startLabelLift } from './ui/label-lift.ts'
 import { startFilmCut } from './ui/film-cut.ts'
 import { startFilmLock } from './ui/film-lock.ts'
+import { startFilmClock } from './ui/film-clock.ts'
 import { startOpenCloser } from './ui/open-closer.ts'
 import { startPlanFocus } from './ui/plan-focus.ts'
 import { startPlanLayout } from './ui/plan-layout.ts'
@@ -33,6 +34,8 @@ startLabelLift()
 startFilmCut()
 /* No press reaches the map while a film plays, until the picture settles (the user, 2026-11-29). */
 startFilmLock()
+/* A film played backwards drawn on the page's clock, not the hidden film's (stopgap, the user, 2026-11-29). */
+startFilmClock()
 /* The Location page opens one step in, on the site (the user, 2026-11-26). */
 startOpenCloser()
 /* A pressed flat brought close on the floor plans. */
