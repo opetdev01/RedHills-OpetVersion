@@ -1,14 +1,19 @@
 /**
  * The step from the intro to the Location page (Nour, 2026-11-23: "fit it to
- * the new design").
+ * the new design"; the user, 2026-11-29: no fade from an empty map to ours).
  *
- * The film played after Start (`after-start`) ends on the region's opening
- * view and then fades in the place names as they used to look — grey capsules
- * of the old design — in its last moments. Its source is not in this folder,
- * so it cannot be re-cut here: instead the film fades away just before those
- * names appear, onto the map itself, already at that same view. The moment
- * is the film's own (`CUT_BEFORE_END` before its end, read from the playing
- * film) and is a timing choice, not a measurement.
+ * The film played after Start (`after-start`) is the waves from the intro
+ * turning, from about 0.6 s to 1.4 s, into the region's whole picture with
+ * nothing on it, which it then holds to its end (read from the film's own
+ * pictures: none changes after 1.4 s). That bare picture faded into the real
+ * map — closer in (level 2) and with its places on — and the visitor saw an
+ * empty map and then ours. So the film fades away while it is still the waves,
+ * at `CUT_AT`, straight onto the map; and never before the map has taken its
+ * opening step (src/ui/open-closer.ts, `data-rh-settling`), so what shows
+ * through is the map as it will stay. A slow map lets the film run on and
+ * fade later, at worst over its bare picture as before. Its source is not in
+ * this folder, so it cannot be re-cut here. The moment is a timing choice,
+ * not a measurement.
  *
  * As it fades, the page's own controls come in (`rh-chrome-in` on the
  * document, src/theme/red-hills.css): the logo and the pages, the airport's
@@ -18,19 +23,34 @@
  * and its start in src/main.tsx.
  */
 
-/** How long before the film's end it fades: its old names come in during these last seconds. */
-const CUT_BEFORE_END = 1.5
+/** How far into the film it fades: the waves, before they turn into the bare map. */
+const CUT_AT = 0.6
+
+/**
+ * The film has reached its moment, and the map under it has taken its opening
+ * step and faded fully back in (src/index.css): fading the film over a map
+ * still fading in let the page's dark backdrop show through both.
+ */
+function timeToCut(film: HTMLVideoElement) {
+  if (film.currentTime < CUT_AT || document.documentElement.hasAttribute('data-rh-settling')) return false
+  const pane = document.querySelector<HTMLElement>('#root .mapview .leaflet-map-pane')
+  return !pane || getComputedStyle(pane).opacity === '1'
+}
+
+function cut(film: HTMLVideoElement) {
+  film.parentElement?.classList.add('rh-film-done')
+  document.documentElement.classList.add('rh-chrome-in')
+}
 
 function watch(film: HTMLVideoElement) {
   const player = film.parentElement
   if (!player) return
   const check = () => {
-    if (!Number.isFinite(film.duration) || film.currentTime < film.duration - CUT_BEFORE_END) {
+    if (!timeToCut(film)) {
       if (!film.paused && !film.ended) requestAnimationFrame(check)
       return
     }
-    player.classList.add('rh-film-done')
-    document.documentElement.classList.add('rh-chrome-in')
+    cut(film)
   }
   requestAnimationFrame(check)
 }
@@ -64,10 +84,7 @@ export function startFilmCut() {
     (event) => {
       const film = event.target
       if (!afterStart(film)) return
-      if (Number.isFinite(film.duration) && film.currentTime >= film.duration - CUT_BEFORE_END) {
-        film.parentElement?.classList.add('rh-film-done')
-        document.documentElement.classList.add('rh-chrome-in')
-      }
+      if (timeToCut(film)) cut(film)
     },
     true,
   )
