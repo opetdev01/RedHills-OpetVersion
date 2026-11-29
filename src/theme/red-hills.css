@@ -2782,3 +2782,16 @@ html .floor-plans .floor-plans__floor {
 html .floor-plans .scene-floor-plan__label[data-rh-loved][data-chosen='true']::after {
   background: #ffffff;
 }
+
+/*
+ * A place chosen on the Location map: every other place mark fades to a faint
+ * 40%, so the chosen one stands out and the rest still read (the user, 2026-11-29). The airport
+ * keeps its look: it is the bar at the top, not a mark among the others.
+ */
+#root .mapview:has(.place-mark[aria-pressed='true']) .place-mark:not([aria-pressed='true'], [data-member='airport']) {
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+#root .mapview .place-mark {
+  transition: opacity 0.3s ease;
+}
