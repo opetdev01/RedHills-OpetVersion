@@ -54,11 +54,12 @@ export const redHillsMapPresentation = {
   opensAt: 'region',
   /**
    * The map opens on the intro film, with Start over it (Nour, 2026-11-15).
-   * Start plays `after-start` into the region, which has been loading behind
-   * the film the whole time. The film ends on the region's opening view with
-   * its marks, so the fade onto the map does not jump.
+   * Start takes the intro down at once onto the region, which has been loading
+   * — and taking its opening step — behind it the whole time. No film after
+   * Start (the user, 2026-11-29: "b3d el intro fy fade abl ma el map tezhar ana
+   * msh 3ayzo"); `after-start` stays delivered, unplayed.
    */
-  intro: { labelKey: 'intro.start.label', then: 'after-start' },
+  intro: { labelKey: 'intro.start.label' },
   /** The sound control: how a visitor hears the intro's surf before pressing Start. */
   sound: { labelKey: 'sound.toggle.label' },
   layerKeys: {
