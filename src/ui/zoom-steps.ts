@@ -222,6 +222,19 @@ const middle = (a: { clientX: number; clientY: number }, b: { clientX: number; c
   y: (a.clientY + b.clientY) / 2,
 })
 
+/**
+ * The altitudes zoomed by their + and − only (the user, 2026-11-30, of the
+ * masterplan: "ana 3ayz fel masterplan a zoom mn hena bas"): the wheel, a pinch,
+ * a double click and the keys are still caught, so nothing else moves them, but
+ * take no step.
+ */
+const BUTTONS_ONLY: readonly string[] = ['masterplan']
+
+/** A step asked by the wheel, a pinch, a double click or a key: none where only the buttons zoom. */
+function byHand(direction: 1 | -1, at?: { x: number; y: number }) {
+  if (!BUTTONS_ONLY.includes(altitude ?? '')) step(direction, at)
+}
+
 function catchZooming(): () => void {
   let lastWheel = 0
   let pinch: { from: number; to: number; at: { x: number; y: number } } | undefined
@@ -232,13 +245,13 @@ function catchZooming(): () => void {
     stop(event)
     const quiet = event.timeStamp - lastWheel > WHEEL_GAP_MS
     lastWheel = event.timeStamp
-    if (quiet && event.deltaY !== 0) step(event.deltaY < 0 ? 1 : -1, { x: event.clientX, y: event.clientY })
+    if (quiet && event.deltaY !== 0) byHand(event.deltaY < 0 ? 1 : -1, { x: event.clientX, y: event.clientY })
   }
 
   const doubleClick = (event: MouseEvent) => {
     if (!onTheMap(event.target)) return
     stop(event)
-    step(event.shiftKey ? -1 : 1, { x: event.clientX, y: event.clientY })
+    byHand(event.shiftKey ? -1 : 1, { x: event.clientX, y: event.clientY })
   }
 
   const key = (event: KeyboardEvent) => {
@@ -246,7 +259,7 @@ function catchZooming(): () => void {
     const direction = event.key === '+' || event.key === '=' ? 1 : event.key === '-' || event.key === '_' ? -1 : 0
     if (!direction) return
     stop(event)
-    step(direction)
+    byHand(direction)
   }
 
   // Shift and drag draws a box to zoom into, which would land between stops.
@@ -270,7 +283,7 @@ function catchZooming(): () => void {
   const touchEnd = (event: TouchEvent) => {
     if (!pinch || event.touches.length >= 2) return
     const ratio = pinch.to / pinch.from
-    if (ratio > PINCH || ratio < 1 / PINCH) step(ratio > 1 ? 1 : -1, pinch.at)
+    if (ratio > PINCH || ratio < 1 / PINCH) byHand(ratio > 1 ? 1 : -1, pinch.at)
     pinch = undefined
   }
 
@@ -297,7 +310,7 @@ function catchZooming(): () => void {
     if (!pointers.delete(event.pointerId)) return
     if (pinch && pointers.size < 2) {
       const ratio = pinch.to / pinch.from
-      if (ratio > PINCH || ratio < 1 / PINCH) step(ratio > 1 ? 1 : -1, pinch.at)
+      if (ratio > PINCH || ratio < 1 / PINCH) byHand(ratio > 1 ? 1 : -1, pinch.at)
       pinch = undefined
     }
   }
