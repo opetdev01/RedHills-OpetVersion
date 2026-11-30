@@ -223,14 +223,14 @@ const middle = (a: { clientX: number; clientY: number }, b: { clientX: number; c
 })
 
 /**
- * The altitudes zoomed by their + and − only (the user, 2026-11-30, of the
- * masterplan: "ana 3ayz fel masterplan a zoom mn hena bas"): the wheel, a pinch,
- * a double click and the keys are still caught, so nothing else moves them, but
- * take no step.
+ * The altitudes zoomed by their + and − and the mouse wheel only (the user,
+ * 2026-11-30, of the masterplan: "ana 3ayz fel masterplan a zoom mn hena bas",
+ * then "make the zoom also with the scroller"): a pinch, a double click and the
+ * keys are still caught, so nothing else moves them, but take no step.
  */
 const BUTTONS_ONLY: readonly string[] = ['masterplan']
 
-/** A step asked by the wheel, a pinch, a double click or a key: none where only the buttons zoom. */
+/** A step asked by a pinch, a double click or a key: none where only the buttons and the wheel zoom. */
 function byHand(direction: 1 | -1, at?: { x: number; y: number }) {
   if (!BUTTONS_ONLY.includes(altitude ?? '')) step(direction, at)
 }
@@ -245,7 +245,7 @@ function catchZooming(): () => void {
     stop(event)
     const quiet = event.timeStamp - lastWheel > WHEEL_GAP_MS
     lastWheel = event.timeStamp
-    if (quiet && event.deltaY !== 0) byHand(event.deltaY < 0 ? 1 : -1, { x: event.clientX, y: event.clientY })
+    if (quiet && event.deltaY !== 0) step(event.deltaY < 0 ? 1 : -1, { x: event.clientX, y: event.clientY })
   }
 
   const doubleClick = (event: MouseEvent) => {
