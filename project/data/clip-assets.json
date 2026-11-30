@@ -34,12 +34,12 @@
     "masterplan-1-to-2": {
       "sources": [
         {
-          "path": "clips/masterplan-1-to-2-960w-2ff492d2.mp4",
+          "path": "clips/masterplan-1-to-2-960w-3969f09a.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-1-to-2-1920w-704b0316.mp4",
+          "path": "clips/masterplan-1-to-2-1920w-bddd6abd.mp4",
           "width": 1920,
           "height": 1920
         }
@@ -53,12 +53,12 @@
     "masterplan-2-to-3": {
       "sources": [
         {
-          "path": "clips/masterplan-2-to-3-960w-62840309.mp4",
+          "path": "clips/masterplan-2-to-3-960w-500cf500.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-2-to-3-1920w-b1180f22.mp4",
+          "path": "clips/masterplan-2-to-3-1920w-7539bd75.mp4",
           "width": 1920,
           "height": 1920
         }
@@ -72,12 +72,12 @@
     "masterplan-3-to-1": {
       "sources": [
         {
-          "path": "clips/masterplan-3-to-1-960w-204f1634.mp4",
+          "path": "clips/masterplan-3-to-1-960w-5714684f.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-3-to-1-1920w-cdd7bf2d.mp4",
+          "path": "clips/masterplan-3-to-1-1920w-72fc950b.mp4",
           "width": 1920,
           "height": 1920
         }
@@ -91,12 +91,12 @@
     "masterplan-2-to-1": {
       "sources": [
         {
-          "path": "clips/masterplan-1-to-2-960w-2ff492d2.mp4",
+          "path": "clips/masterplan-1-to-2-960w-3969f09a.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-1-to-2-1920w-704b0316.mp4",
+          "path": "clips/masterplan-1-to-2-1920w-bddd6abd.mp4",
           "width": 1920,
           "height": 1920
         }
@@ -111,12 +111,12 @@
     "masterplan-3-to-2": {
       "sources": [
         {
-          "path": "clips/masterplan-2-to-3-960w-62840309.mp4",
+          "path": "clips/masterplan-2-to-3-960w-500cf500.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-2-to-3-1920w-b1180f22.mp4",
+          "path": "clips/masterplan-2-to-3-1920w-7539bd75.mp4",
           "width": 1920,
           "height": 1920
         }
@@ -131,12 +131,12 @@
     "masterplan-1-to-3": {
       "sources": [
         {
-          "path": "clips/masterplan-3-to-1-960w-204f1634.mp4",
+          "path": "clips/masterplan-3-to-1-960w-5714684f.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-3-to-1-1920w-cdd7bf2d.mp4",
+          "path": "clips/masterplan-3-to-1-1920w-72fc950b.mp4",
           "width": 1920,
           "height": 1920
         }

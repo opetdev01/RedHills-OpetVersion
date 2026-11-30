@@ -10,7 +10,7 @@
   "masterplan-1": {
     "day": {
       "kind": "tiles",
-      "path": "tiles/masterplan-1-day-4f60589d",
+      "path": "tiles/masterplan-1-day-5c0aade0",
       "tileSize": 512,
       "maxZoom": 4
     }
@@ -18,7 +18,7 @@
   "masterplan-2": {
     "day": {
       "kind": "tiles",
-      "path": "tiles/masterplan-2-day-0414634c",
+      "path": "tiles/masterplan-2-day-ef8f279d",
       "tileSize": 512,
       "maxZoom": 4
     }
@@ -26,7 +26,7 @@
   "masterplan-3": {
     "day": {
       "kind": "tiles",
-      "path": "tiles/masterplan-3-day-acf99d8c",
+      "path": "tiles/masterplan-3-day-5ee1e787",
       "tileSize": 512,
       "maxZoom": 4
     }
