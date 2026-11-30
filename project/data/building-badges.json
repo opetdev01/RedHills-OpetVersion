@@ -91,15 +91,6 @@
       }
     },
     {
-      "building": "b11",
-      "rect": {
-        "x": 1471.8,
-        "y": 2441.4,
-        "width": 218.3,
-        "height": 54.6
-      }
-    },
-    {
       "building": "b01",
       "rect": {
         "x": 2695.5,
@@ -200,16 +191,6 @@
       "frame": "masterplan-2"
     },
     {
-      "building": "b11",
-      "rect": {
-        "x": 3661.1,
-        "y": 2240.7,
-        "width": 229.1,
-        "height": 57.3
-      },
-      "frame": "masterplan-2"
-    },
-    {
       "building": "b01",
       "rect": {
         "x": 2489.8,
@@ -306,16 +287,6 @@
         "y": 3222.1,
         "width": 246,
         "height": 61.5
-      },
-      "frame": "masterplan-3"
-    },
-    {
-      "building": "b11",
-      "rect": {
-        "x": 2906,
-        "y": 3058.3,
-        "width": 287,
-        "height": 71.8
       },
       "frame": "masterplan-3"
     }

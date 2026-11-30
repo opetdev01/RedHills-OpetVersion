@@ -25,8 +25,11 @@ import floorPlans from './floor-plans.json' with { type: 'json' }
  * then clockwise round the middle building (11 in every view), and checked by
  * eye: the three arched blocks with stepped pools, the four slim blocks along
  * the long pool, the two large white blocks. To be confirmed by the design team.
+ * The middle building (b11, "Building 11") is no longer drawn (the user,
+ * 2026-11-30: "remove svg for building 11"): its three outlines, labels and
+ * badges were taken out, and it is no longer one of the buildings.
  */
-const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11'] as const
+const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10'] as const
 /*
  * The new outlines (2026-11-24). Views 2 and 3 number their buildings their own
  * way, matched to View 1 by eye: the large white building with balconies, the one
@@ -34,12 +37,12 @@ const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b
  * the ring runs the other way: the cul-de-sac by 2 and 3, the gate by 7).
  */
 const VIEW_2_FILES = {
-  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10', '5-01': 'b11', '6-01': 'b02',
+  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10', '6-01': 'b02',
   '7-01': 'b03', '8-01': 'b04', '9-01': 'b05', '10-01': 'b06', '11-01': 'b07',
 } as const
 const VIEW_3_FILES = {
   '1-01': 'b01', '10-01': 'b02', '9-01': 'b03', '8-01': 'b04', '7-01': 'b05', '6-01': 'b06',
-  '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10', '11-01': 'b11',
+  '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10',
 } as const
 
 /**
