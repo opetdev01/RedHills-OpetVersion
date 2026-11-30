@@ -3323,6 +3323,8 @@
         ".floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-status='reserved']",
         ".floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-status='sold']",
         ".floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-status='blocked']",
+        ".building-tour__tools > .building-tour__tool:has(+ .building-tour__tools-line)",
+        ".building-tour__tools > .building-tour__tools-line",
         ":is(.unit-filters__panel",
         ".unit-card)",
         ".unit-filters__panel",

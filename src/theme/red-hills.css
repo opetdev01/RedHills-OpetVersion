@@ -2948,3 +2948,14 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
 .floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-status='blocked'], [data-chosen='true']) {
   opacity: 0.3;
 }
+
+/*
+ * ---- The tour's Section button, hidden for now (the user, 2026-11-30) ----
+ * Hidden until the sales sheet is connected to the map (review/sales-sheet.csv,
+ * api/refresh-availability.ts); delete this rule to bring it back. The engine
+ * draws it first in the tour's tools, with a thin line after it.
+ */
+.building-tour__tools > .building-tour__tool:has(+ .building-tour__tools-line),
+.building-tour__tools > .building-tour__tools-line {
+  display: none;
+}
