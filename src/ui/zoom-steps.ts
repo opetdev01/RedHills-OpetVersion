@@ -230,9 +230,19 @@ const middle = (a: { clientX: number; clientY: number }, b: { clientX: number; c
  */
 const BUTTONS_ONLY: readonly string[] = ['masterplan']
 
-/** A step asked by a pinch, a double click or a key: none where only the buttons and the wheel zoom. */
+/*
+ * On a phone a pinch zooms every altitude, following the fingers as they move (Nour,
+ * 2026-11-30: "on the masterplan and the plans it does not zoom, I want it to zoom as
+ * usual (phone)", then "the zoom comes after the fingers have moved"): a pinch there
+ * is not caught at all (catchZooming), and the map's own pinch, which the engine leaves
+ * on, follows the fingers freely. A double tap still takes a step. A wide screen keeps
+ * its steps, and the masterplan its buttons and wheel only.
+ */
+const PHONE = window.matchMedia('(max-width: 40rem)')
+
+/** A step asked by a pinch, a double click or a key: none where only the buttons and the wheel zoom, but a phone's. */
 function byHand(direction: 1 | -1, at?: { x: number; y: number }) {
-  if (!BUTTONS_ONLY.includes(altitude ?? '')) step(direction, at)
+  if (!BUTTONS_ONLY.includes(altitude ?? '') || PHONE.matches) step(direction, at)
 }
 
 function catchZooming(): () => void {
@@ -269,7 +279,7 @@ function catchZooming(): () => void {
 
   // A pinch on a touch screen: the map never sees the second finger, so it pans with one and never pinches.
   const touchStart = (event: TouchEvent) => {
-    if (!onTheMap(event.target) || event.touches.length < 2) return
+    if (PHONE.matches || !onTheMap(event.target) || event.touches.length < 2) return
     const [a, b] = [event.touches[0]!, event.touches[1]!]
     pinch = { from: distance(a, b), to: distance(a, b), at: middle(a, b) }
     stop(event)
@@ -289,7 +299,7 @@ function catchZooming(): () => void {
 
   // The same, where the browser reports fingers as pointers rather than touches.
   const pointerDown = (event: PointerEvent) => {
-    if (event.pointerType !== 'touch' || !onTheMap(event.target)) return
+    if (PHONE.matches || event.pointerType !== 'touch' || !onTheMap(event.target)) return
     pointers.set(event.pointerId, event)
     if (pointers.size >= 2) {
       const [a, b] = [...pointers.values()]

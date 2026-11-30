@@ -70,6 +70,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const [discovering, setDiscovering] = useState(false)
   const closePage = useCallback(() => setDiscovering(false), [])
   const card = useRef<HTMLElement>(null)
+  // On a phone the card is a sheet from the bottom, short until its handle is pressed (Nour, 2026-11-29, direction A).
+  const [full, setFull] = useState(false)
   if (!label) return null
   /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
   const tourKey = type && tourOffered(tour, type.id) ? type.id : undefined
@@ -108,7 +110,14 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   ]
 
   return (
-    <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined}>
+    <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined} data-rh-full={full ? 'true' : 'false'}>
+      <button
+        type="button"
+        className="unit-card__handle"
+        aria-expanded={full}
+        aria-label={label(full ? 'unit.card.less' : 'unit.card.more')}
+        onClick={() => setFull((was) => !was)}
+      />
       {/*
        * The building's picture (Nour, 2026-11-23). A PLACEHOLDER for every
        * building — a piece of the masterplan render (assets/units/placeholder.webp)

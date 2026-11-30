@@ -1,6 +1,8 @@
 {
   "app.shell.name": "Red Hills",
   "ladder.rung.location": "Location",
+  "ladder.menu.open": "Open menu",
+  "ladder.menu.close": "Close menu",
   "app.shell.loading": "Loading…",
   "app.shell.noscript": "This map needs JavaScript to run.",
   "app.shell.failed.title": "The map is unavailable",
@@ -126,6 +128,8 @@
   "unit.card.types": "Unit types",
   "unit.card.area-unit": "m²",
   "unit.card.close": "Close",
+  "unit.card.more": "Show more",
+  "unit.card.less": "Show less",
   "unit.card.discover": "Discover it",
   "unit.card.floors": "Floors & apartments",
   "unit.card.tour": "Virtual tour",

@@ -23,6 +23,28 @@ const FLOOR = '.building-tour__floor'
 /** How often the tour is looked at for its picked floor, and how long the plans are waited for. */
 const LOOK_MS = 150
 const PLANS_WAIT_MS = 4000
+const PHONE = window.matchMedia('(max-width: 40rem)')
+/** The tour's list of floors, and the stage the building stands on. */
+const LIST_BUTTON = '.building-tour__floor-button'
+const STAGE = '.building-tour__stage'
+/** A tap, not a turn: a finger that moved less than this, for less than this long. */
+const TAP_MOVE = 10
+const TAP_MS = 500
+
+/** Whether a point on the screen is on the building: inside one of its floors' shapes as the tour draws them. */
+function onBuilding(x: number, y: number) {
+  for (const shape of document.querySelectorAll<SVGGeometryElement>(`${FLOOR} path`)) {
+    const matrix = shape.getScreenCTM()
+    const svg = shape.ownerSVGElement
+    if (!matrix || !svg) continue
+    const point = new DOMPoint(x, y).matrixTransform(matrix.inverse())
+    const at = svg.createSVGPoint()
+    at.x = point.x
+    at.y = point.y
+    if (shape.isPointInFill(at)) return true
+  }
+  return false
+}
 
 /** The picked floor's place from the ground up, or none. */
 function pickedFloor(): number | undefined {
@@ -61,16 +83,77 @@ export function TourFloorPlan({ floorName, onOpen }: { floorName: (floor: number
     // A floor already lit when the tour opens is not a click: only a change opens the plan.
     let last = pickedFloor()
     let done = false
+    /*
+     * On a phone there is no pointer to light a floor before pressing it (Nour,
+     * 2026-11-30): a floor pressed in the tour's list only lights on the building,
+     * so the visitor sees which it is, and a tap on the building then opens its plan.
+     * A floor pressed on the building itself opens at once, as on the web.
+     */
+    let fromList = false
+    const go = (floor: number) => {
+      if (done) return
+      done = true
+      clearInterval(timer)
+      open.current(name.current(floor))
+    }
+    // While a tap on the building with a floor lit is being read, its own pick waits for it.
+    let tapping = false
     const timer = setInterval(() => {
       const floor = pickedFloor()
-      if (floor !== undefined && floor !== last && !done) {
-        done = true
-        clearInterval(timer)
-        open.current(name.current(floor))
+      if (floor !== undefined && floor !== last && !tapping) {
+        if (fromList && PHONE.matches) fromList = false
+        else go(floor)
       }
+      if (floor !== last) fromList = false
       last = floor
     }, LOOK_MS)
-    return () => clearInterval(timer)
+
+    const listPress = (event: PointerEvent) => {
+      if ((event.target as Element | null)?.closest?.(LIST_BUTTON)) fromList = true
+    }
+    // A tap on the building (not a turn of it) while a floor is lit from the list.
+    let down: { x: number; y: number; t: number; floor: number | undefined } | undefined
+    const stageDown = (event: PointerEvent) => {
+      const onStage = (event.target as Element | null)?.closest?.(STAGE) && !(event.target as Element).closest('button')
+      down = PHONE.matches && onStage ? { x: event.clientX, y: event.clientY, t: event.timeStamp, floor: pickedFloor() } : undefined
+      tapping = down?.floor !== undefined
+    }
+    const stageUp = (event: PointerEvent) => {
+      const start = down
+      down = undefined
+      if (!start || start.floor === undefined) return
+      const still = Math.hypot(event.clientX - start.x, event.clientY - start.y) < TAP_MOVE && event.timeStamp - start.t < TAP_MS
+      if (!still) {
+        tapping = false
+        return
+      }
+      /*
+       * On the building (on any of its floors, whichever the finger landed on) the
+       * lit floor opens, the one the visitor chose and sees named; off it, on the
+       * empty stage, nothing opens.
+       */
+      const onIt = onBuilding(start.x, start.y)
+      setTimeout(() => {
+        if (onIt) go(start.floor!)
+        else last = pickedFloor()
+        tapping = false
+      }, LOOK_MS * 2)
+    }
+    document.addEventListener('pointerdown', listPress, true)
+    document.addEventListener('pointerdown', stageDown, true)
+    document.addEventListener('pointerup', stageUp, true)
+    const cancel = () => {
+      down = undefined
+      tapping = false
+    }
+    document.addEventListener('pointercancel', cancel, true)
+    return () => {
+      document.removeEventListener('pointercancel', cancel, true)
+      clearInterval(timer)
+      document.removeEventListener('pointerdown', listPress, true)
+      document.removeEventListener('pointerdown', stageDown, true)
+      document.removeEventListener('pointerup', stageUp, true)
+    }
   }, [])
 
   return null

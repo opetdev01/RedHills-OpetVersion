@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { AltitudeLadderProps } from 'map-engine/core'
 import logo from '../../assets/intro/intro-logo.webp'
 import { publishLabel } from './words.ts'
@@ -22,6 +22,9 @@ const APP_NAME_KEY = 'app.shell.name'
 const FIRST_RUNG_KEY = 'ladder.rung.location'
 /** The masterplan's rung, where Favourites and Compare stand beside the language button. */
 const MASTERPLAN = 'masterplan'
+/** The phone's edge tab, which opens and closes the trail (Nour, 2026-11-29, choice C). */
+const MENU_OPEN_KEY = 'ladder.menu.open'
+const MENU_CLOSE_KEY = 'ladder.menu.close'
 
 /** One step of the trail: its words, and where pressing it goes back to. */
 type Step = { key: string; words: string; go: () => void }
@@ -32,6 +35,10 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
   // The unit card is handed no catalogue (`words.ts`); this slot is, so it passes it on.
   useEffect(() => publishLabel(label), [label])
   const plans = usePlansFloor()
+  // On a phone the trail folds to a tab at the screen's edge (Breadcrumb.css); a wide screen never sees the tab.
+  const [open, setOpen] = useState(false)
+  // A new page folds it again.
+  useEffect(() => setOpen(false), [current, plans.open])
   // On a phone a long trail slides inside its capsule: keep the step the visitor is on in view.
   useEffect(() => {
     document.querySelector('.breadcrumb [aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -76,7 +83,7 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
 
   return (
     <>
-    <div className="breadcrumb-bar" data-map-cover="" data-altitude={current}>
+    <div className="breadcrumb-bar" data-map-cover="" data-altitude={current} data-rh-open={open ? 'true' : 'false'}>
       {/* Home: the page as it opens, with the intro, in the language chosen. */}
       <a className="breadcrumb-bar__logo" href={`${location.pathname}${location.search}`} aria-label={label(APP_NAME_KEY)}>
         <img src={logo} alt="" />
@@ -95,7 +102,10 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
                   className="breadcrumb__rung"
                   data-step={step.key}
                   aria-current={isCurrent ? 'true' : undefined}
-                  onClick={isCurrent ? undefined : step.go}
+                  onClick={isCurrent ? undefined : () => {
+                    setOpen(false)
+                    step.go()
+                  }}
                 >
                   {step.words}
                 </button>
@@ -104,6 +114,15 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
           })}
         </ol>
       </nav>
+      <button
+        type="button"
+        className="breadcrumb-bar__toggle"
+        aria-expanded={open}
+        aria-label={label(open ? MENU_CLOSE_KEY : MENU_OPEN_KEY)}
+        onClick={() => setOpen((was) => !was)}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+      </button>
     </div>
       {/* Favourites and Compare, the project's, on the masterplan and over the plans (Nour, 2026-11-26). */}
       <FlatLists label={label} masterplan={current === MASTERPLAN} />

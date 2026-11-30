@@ -21,6 +21,13 @@ import { startFilmClock } from './ui/film-clock.ts'
 import { startOpenCloser } from './ui/open-closer.ts'
 import { startPlanStill } from './ui/plan-still.ts'
 import { startPlanLayout } from './ui/plan-layout.ts'
+import { startLanguageMenu } from './ui/language-menu.ts'
+import { startPlaceSheet } from './ui/place-sheet.ts'
+import { startSheetDrag } from './ui/sheet-drag.ts'
+import { startBadgeOverlay } from './ui/badge-overlay.ts'
+import { startOneCard } from './ui/one-card.ts'
+import { startScrollHint } from './ui/scroll-hint.ts'
+import { startIntroPlay } from './ui/intro-play.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -42,8 +49,20 @@ startOpenCloser()
 startPlanStill()
 /* The floor plans in two columns on a wide screen: the stylesheet is told how tall the filter and the card come out. */
 startPlanLayout()
-
-
+// The language as a globe and a small list on a phone (Nour, 2026-11-29).
+startLanguageMenu()
+// The chosen place as a sheet from the bottom on a phone (Nour, 2026-11-29, direction A).
+startPlaceSheet()
+// The big sheets move up and down under the finger on a phone (Nour, 2026-11-30).
+startSheetDrag()
+// The buildings' badges drawn beside the map's picture on a phone, where Safari draws them wrong (Nour, 2026-11-30).
+startBadgeOverlay()
+// One card at a time on a phone: opening one closes the others (Nour, 2026-11-30).
+startOneCard()
+// A scroll line under the rows of floors on a phone, so a visitor sees they slide (Nour, 2026-11-30).
+startScrollHint()
+// The intro's film starts on the first touch where the phone would not start it alone (Nour, 2026-11-30).
+startIntroPlay()
 
 const container = document.getElementById('root')
 

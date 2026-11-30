@@ -44,3 +44,25 @@
 #root:has([data-intro]) .layer-way[data-layer='L1.1-site-outline']::after {
   display: none;
 }
+
+/*
+ * On a phone the site outline is drawn here too, with its line, from its own small
+ * picture (src/ui/site-logo-base.svg, scripts/take-site-crop.mjs; Nour, 2026-11-30:
+ * "the logo and the site are very pixelated" on her iPhone). The engine draws the
+ * outline as one picture the size of the whole Region, which Safari stretches once
+ * zoomed in. The engine's picture stays where it is, unseen, so what reads its place
+ * on the screen (src/ui/mark-scale.ts, src/ui/open-closer.ts) still can.
+ */
+@media (max-width: 40rem) {
+  #root img.layerstack__layer[src*='L1.1-site-outline'] {
+    visibility: hidden;
+  }
+
+  .layer-way[data-layer='L1.1-site-outline']::before {
+    left: var(--base-left);
+    top: var(--base-top);
+    inline-size: var(--base-width);
+    block-size: var(--base-height);
+    background-image: url('./site-logo-base.svg');
+  }
+}

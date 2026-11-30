@@ -10,6 +10,8 @@
 
 let audio: AudioContext | undefined
 
+const PHONE = window.matchMedia('(max-width: 40rem)')
+
 /** Sound is on when the map's own sound control says so. */
 const soundIsOn = () => document.querySelector('.sound-toggle')?.getAttribute('aria-pressed') === 'true'
 
@@ -53,7 +55,8 @@ export function startSea() {
       if (!pressed || pressed.matches(':disabled')) return
       rings(event.clientX, event.clientY)
       // The sound control itself stays quiet: pressing it is turning sound on or off.
-      if (soundIsOn() && !pressed.matches('.sound-toggle')) drop()
+      // No drop on a phone (Nour, 2026-11-30: it felt like a game); the web keeps it (the user: phone changes on phones only).
+      if (soundIsOn() && !PHONE.matches && !pressed.matches('.sound-toggle')) drop()
     },
     { capture: true, passive: true },
   )

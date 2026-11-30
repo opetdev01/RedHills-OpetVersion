@@ -14,7 +14,7 @@
 
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
-import { currentLabel } from './words.ts'
+import { currentLabel, onLabel } from './words.ts'
 import { factsOf, keptNow } from './flat-store.ts'
 import { UNIT_STATUSES } from '@project/placeholder-units.ts'
 
@@ -140,6 +140,9 @@ function kinds(plans: HTMLElement) {
     tools.prepend(group)
   }
   const engine = [...group.querySelectorAll<HTMLElement>(`.plan-tools__chip:not(.${MISSING})`)]
+  // The language changed: a stand-in in the last language's words goes, and one in the new words takes its place.
+  const now = new Set(KIND_KEYS.map((key) => label(key)))
+  for (const stale of group.querySelectorAll<HTMLElement>(`.${MISSING}`)) if (!now.has(stale.textContent ?? '')) stale.remove()
   KIND_KEYS.forEach((key, i) => {
     const words = label(key)
     const own = engine.find((chip) => chip.textContent?.trim() === words)
@@ -342,6 +345,9 @@ function watch(plans: HTMLElement) {
   const tools = plans.querySelector('.plan-tools')
   kinds(plans)
   words = new MutationObserver(() => {
+    // The engine's words changed with the language: the project's own follow.
+    filterButton(plans)
+    statusFilter(plans)
     counts(plans)
     kinds(plans)
     compareToggle(plans)
@@ -356,6 +362,16 @@ function watch(plans: HTMLElement) {
 let parts: Element[] = []
 
 export function startPlanLayout() {
+  // Another language chosen with the plans open: the project's words on them follow, once the catalogue has changed.
+  onLabel(() =>
+    requestAnimationFrame(() => {
+      const plans = watched as HTMLElement | undefined
+      if (!plans?.isConnected) return
+      filterButton(plans)
+      statusFilter(plans)
+      kinds(plans)
+    }),
+  )
   const look = () => {
     const plans = document.querySelector<HTMLElement>(PLANS) ?? undefined
     if (!plans) {

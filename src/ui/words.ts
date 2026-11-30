@@ -36,3 +36,8 @@ export function useLabel(): Label | undefined {
 export function currentLabel(): Label | undefined {
   return current
 }
+
+/** Hear when the catalogue changes (the visitor chose another language), for code outside React. */
+export function onLabel(listener: () => void): () => void {
+  return subscribe(listener)
+}

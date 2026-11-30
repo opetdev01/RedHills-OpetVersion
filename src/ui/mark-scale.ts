@@ -72,6 +72,8 @@ function measure() {
     const x = Number.parseFloat(dot.style.left) + dotPx / 2
     const y = Number.parseFloat(dot.style.top) + Number.parseFloat(dot.style.height) / 2
     mark.style.setProperty('--mark-dot', `${x.toFixed(2)}px ${y.toFixed(2)}px`)
+    // The engine's dot as drawn, so a phone can draw the pin at its full size rather than enlarge a small one (PlaceMarks.css).
+    mark.style.setProperty('--rh-dot-w', `${dotPx.toFixed(3)}px`)
     root.style.setProperty('--pin-fit', (1 / (2 * r)).toFixed(5))
   }
   root.style.setProperty('--mark-fit', fit.toFixed(4))

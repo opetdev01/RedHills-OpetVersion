@@ -232,6 +232,12 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
                 {label('unit.filters.clear-all')}
               </button>
             ) : null}
+            {/* A phone's close: there the panel is a sheet over the whole map (Nour, 2026-11-29, direction A). */}
+            <button type="button" className="unit-filters__close" aria-label={label('unit.card.close')} onClick={() => setOpen(false)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
           </div>
 
           <fieldset className="unit-filters__group">

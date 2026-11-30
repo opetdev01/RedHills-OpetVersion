@@ -1,0 +1,27 @@
+<svg width="2259.43" height="3072.9071" viewBox="7461.0038 3491.58 282.4288 384.1134" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- The site outline (assets/layers/L1.1-site-outline.svg) and the line to the wordmark (src/ui/site-logo-line.svg), cut to their own box; written by scripts/take-site-crop.mjs -->
+<g transform="scale(0.9999 0.9999)">
+<g filter="url(#filter0_d_2217_273)">
+<use xlink:href="#stroke0_2217_273" fill="#F04607" fill-opacity="0.6" shape-rendering="crispEdges"/>
+<mask id="stroke1_2217_273" maskUnits="userSpaceOnUse" x="7464.68" y="3674.69" width="246.815" height="175.013" fill="black">
+<rect fill="white" x="7464.68" y="3674.69" width="246.815" height="175.013"/>
+<use xlink:href="#stroke0_2217_273"/>
+</mask>
+<path d="M7543.42 3790.07C7538.33 3783.81 7533.28 3778.58 7526.83 3775.01C7510.95 3766.22 7495.17 3760.66 7476.82 3754.59C7488.78 3730.09 7531.7 3706.82 7554.78 3706.98L7600.15 3707.27C7613.82 3707.39 7647.94 3687.22 7645.72 3687.48C7648.52 3687.14 7691.21 3722.93 7697.56 3729.87C7679.26 3772.36 7662.89 3791.62 7624.02 3817.04C7616.6 3822.51 7610.37 3828.32 7604.23 3835.43C7580.36 3826.16 7559.9 3810.44 7543.49 3790.07L7543.42 3790.07Z" stroke-width="20" stroke-linejoin="round" stroke="white" shape-rendering="crispEdges" mask="url(#stroke1_2217_273)"/>
+</g>
+</g>
+<path d="M7673.49 3499.08L7670.97 3509.3M7613.08 3744.51L7615.59 3734.28M7665.94 3529.75L7660.9 3550.21M7655.87 3570.66L7650.83 3591.11M7645.8 3611.57L7640.77 3632.02M7635.73 3652.47L7630.7 3672.92M7625.66 3693.38L7620.63 3713.83" stroke-width="15" stroke-linecap="round" stroke="#E86100"/>
+<defs>
+<filter id="filter0_d_2217_273" x="7461.75" y="3666.41" width="282.457" height="209.671" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="15.79" dy="9.79"/>
+<feGaussianBlur stdDeviation="10.43"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.35 0 0 0 0 0 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2217_273"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2217_273" result="shape"/>
+</filter>
+<path id="stroke0_2217_273" d="M7543.42 3790.07C7538.33 3783.81 7533.28 3778.58 7526.83 3775.01C7510.95 3766.22 7495.17 3760.66 7476.82 3754.59C7488.78 3730.09 7531.7 3706.82 7554.78 3706.98L7600.15 3707.27C7613.82 3707.39 7647.94 3687.22 7645.72 3687.48C7648.52 3687.14 7691.21 3722.93 7697.56 3729.87C7679.26 3772.36 7662.89 3791.62 7624.02 3817.04C7616.6 3822.51 7610.37 3828.32 7604.23 3835.43C7580.36 3826.16 7559.9 3810.44 7543.49 3790.07L7543.42 3790.07Z"/>
+</defs>
+</svg>

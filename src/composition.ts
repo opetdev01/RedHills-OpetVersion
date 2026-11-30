@@ -14,6 +14,7 @@ import './ui/PanoramaMarks.css'
 import './ui/place-pins.css'
 import './ui/place-buttons.css'
 import './ui/site-logo.css'
+import './ui/site-logo-base.css'
 import './ui/SiteLogo.css'
 
 /**

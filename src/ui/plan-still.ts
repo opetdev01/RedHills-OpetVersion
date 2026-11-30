@@ -8,7 +8,14 @@
 const STAGE = '.scene-floor-plan__stage'
 const ZOOM_KEYS = new Set(['+', '=', '-', '0'])
 
-const onStage = (event: Event) => (event.target as Element | null)?.closest?.(STAGE) != null
+/*
+ * A phone's plan does zoom, with a pinch (Nour, 2026-11-30: "on the masterplan and the
+ * plans it does not zoom, I want it to zoom as usual (phone)"): a plan is small on a
+ * phone and its rooms hard to read. A wide screen keeps its plan still.
+ */
+const PHONE = window.matchMedia('(max-width: 40rem)')
+
+const onStage = (event: Event) => !PHONE.matches && (event.target as Element | null)?.closest?.(STAGE) != null
 
 function stop(event: Event) {
   event.stopPropagation()

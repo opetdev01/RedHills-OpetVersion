@@ -1,6 +1,8 @@
 {
   "app.shell.name": "Red Hills",
   "ladder.rung.location": "Emplacement",
+  "ladder.menu.open": "Ouvrir le menu",
+  "ladder.menu.close": "Fermer le menu",
   "app.shell.loading": "Chargement…",
   "app.shell.noscript": "Cette carte a besoin de JavaScript pour fonctionner.",
   "app.shell.failed.title": "La carte est indisponible",
@@ -127,6 +129,8 @@
   "unit.card.types": "Types de logement",
   "unit.card.area-unit": "m²",
   "unit.card.close": "Fermer",
+  "unit.card.more": "Afficher plus",
+  "unit.card.less": "Afficher moins",
   "unit.card.discover": "Découvrir",
   "unit.card.floors": "Étages & appartements",
   "unit.card.tour": "Visite virtuelle",

@@ -361,3 +361,46 @@
     animation: none;
   }
 }
+
+/*
+ * Sharp pins on a phone (Nour, 2026-11-29: "the icons are pixelated"). Above, the
+ * engine's small dot is enlarged with `scale`, and a phone's browser draws the pin's
+ * picture at the small size first and then stretches it. Here the dot is given its
+ * full size instead, from its drawn width (--rh-dot-w, src/ui/mark-scale.ts), kept
+ * centred where it was, so the pin and its rings are drawn at the size they show.
+ * Phone only: a wide screen keeps the rules above.
+ */
+@media (max-width: 40rem) {
+  /*
+   * The whole mark too: `zoom` in place of `scale` lays it out at its size rather than
+   * stretching a picture of it. Its dot sits on the map point it hangs from, so it
+   * grows about the same point as before.
+   */
+  #root .place-mark {
+    scale: none;
+    zoom: var(--mark-fit, 1);
+  }
+
+  #root .place-mark:not([data-member='airport']) .place-mark__dot {
+    --rh-pin-s: calc(var(--pin-canvas) * var(--pin-fit, 0) * var(--pin-scale));
+    width: calc(var(--rh-dot-w, 0px) * var(--rh-pin-s)) !important;
+    height: calc(var(--rh-dot-w, 0px) * var(--rh-pin-s)) !important;
+    translate: calc(var(--rh-dot-w, 0px) * (1 - var(--rh-pin-s)) / 2) calc(var(--rh-dot-w, 0px) * (1 - var(--rh-pin-s)) / 2);
+    scale: none;
+    background: radial-gradient(
+      circle closest-side,
+      #e96100 calc(var(--pin-core) * 100%),
+      #fff calc(var(--pin-core) * 100% + 0.3px * var(--rh-pin-s))
+    );
+    box-shadow: 0 calc(0.3px * var(--rh-pin-s)) calc(1.6px * var(--rh-pin-s)) rgb(0 0 0 / 25%);
+  }
+
+  #root .place-mark:not([data-member='airport']):is(:hover, [aria-pressed='true']) .place-mark__dot {
+    scale: 1.15;
+  }
+
+  #root .place-mark:not([data-member='airport']) .place-mark__dot::before {
+    inset: calc(-5px * var(--rh-pin-s));
+    border-width: calc(1.5px * var(--rh-pin-s));
+  }
+}

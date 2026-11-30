@@ -2950,12 +2950,1349 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
 }
 
 /*
- * ---- The tour's Section button, hidden for now (the user, 2026-11-30) ----
- * Hidden until the sales sheet is connected to the map (review/sales-sheet.csv,
- * api/refresh-availability.ts); delete this rule to bring it back. The engine
- * draws it first in the tour's tools, with a thin line after it.
+ * ---- The tour's Section button, hidden (the user, 2026-11-30) ----
+ * Hidden first until the sales sheet was connected; once it was, the user chose
+ * to keep it hidden ("zorar el section la msh 3ayzo"). Delete this rule to bring
+ * it back. The engine draws it first in the tour's tools, with a thin line after it.
  */
 .building-tour__tools > .building-tour__tool:has(+ .building-tour__tools-line),
 .building-tour__tools > .building-tour__tools-line {
   display: none;
+}
+
+/*
+ * ---- A phone's top bar (Nour, 2026-11-29, choice C) ----
+ * The trail folds to a small white tab at the screen's edge (src/ui/Ladder.tsx,
+ * .breadcrumb-bar__toggle) and opens along the top into its capsule: the logo and
+ * the steps, never wider than the room up to the button at the other side (the
+ * globe, or the plans' close), so it covers nothing. The language is a round globe
+ * as tall as the bar; pressing it opens the phone's own list of languages.
+ * Phone only: a wide screen keeps its bar and its language button as they were.
+ */
+#root .breadcrumb-bar__toggle {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --rh-phone-h: 40px;
+  }
+
+  html #root .breadcrumb-bar,
+  html:has(.floor-plans:not([data-level])) #root .breadcrumb-bar {
+    inset-inline: 0 auto;
+    min-block-size: var(--rh-phone-h);
+    max-inline-size: calc(100vw - var(--wg-edge, 0.625rem) - var(--rh-phone-h) - 0.5rem);
+    padding-block: 3px;
+    padding-inline: 0.7rem 0;
+    gap: 0.3rem;
+    justify-content: flex-start;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  /* Folded, it still says where you are: the logo and the page you are on; the arrow opens the way back. */
+  #root .breadcrumb-bar[data-rh-open='false'] .breadcrumb li:not(:last-child) {
+    display: none;
+  }
+
+  #root .breadcrumb-bar__toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    inline-size: 1.9rem;
+    margin-block: -3px;
+    padding: 0;
+    color: var(--rh-navy);
+    background: transparent;
+    border: 0;
+    border-radius: 0 var(--wg-radius-pill) var(--wg-radius-pill) 0;
+    cursor: pointer;
+  }
+
+  #root .breadcrumb-bar__toggle svg {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate var(--wg-medium, 0.25s) var(--wg-ease, ease);
+  }
+
+  #root .breadcrumb-bar[data-rh-open='true'] .breadcrumb-bar__toggle svg {
+    rotate: 180deg;
+  }
+
+  :root[dir='rtl'] #root .breadcrumb-bar__toggle {
+    border-radius: var(--wg-radius-pill) 0 0 var(--wg-radius-pill);
+  }
+
+  :root[dir='rtl'] #root .breadcrumb-bar__toggle svg {
+    scale: -1 1;
+  }
+
+  /* The language: the engine's list stays, unseen, under the project's globe (src/ui/language-menu.ts). */
+  #root .language-switch {
+    inline-size: var(--rh-phone-h);
+    block-size: var(--rh-phone-h);
+    min-block-size: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* The globe and its small list: a phone only. */
+.rh-language-globe,
+.rh-language-menu {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  #root .rh-language-globe {
+    position: absolute;
+    display: block;
+    inline-size: var(--rh-phone-h);
+    block-size: var(--rh-phone-h);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300537c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18'/%3E%3C/svg%3E") center / 19px no-repeat;
+    box-shadow: var(--wg-shadow-soft);
+    cursor: pointer;
+  }
+
+  #root .rh-language-globe[aria-expanded='true'] {
+    background-color: #eef4f7;
+  }
+
+  /* Under the globe, at the screen's side; only as wide as its longest name. */
+  #root .rh-language-menu:not([hidden]) {
+    position: absolute;
+    inset-block-start: calc(100% + 0.4rem);
+    inset-inline-end: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: var(--wg-shadow-soft);
+  }
+
+  #root .rh-language-menu__item {
+    padding: 0.45rem 0.9rem;
+    font: inherit;
+    font-family: var(--wg-font);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--rh-navy);
+    text-align: start;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+
+  #root .rh-language-menu__item[aria-pressed='true'] {
+    color: #ffffff;
+    background: var(--rh-navy);
+  }
+}
+
+/*
+ * ---- Phone direction A (Nour, 2026-11-29): the map, with a sheet from the bottom ----
+ * Each screen remade for a phone in the web's look and words, not the web made
+ * smaller: what is chosen rises from the bottom edge as a sheet, the top keeps
+ * two small buttons. Phone only; a wide screen is untouched.
+ */
+.rh-place-sheet {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  /* The chosen place: its card and link give way to the sheet (src/ui/place-sheet.ts). */
+  #root .place-mark[aria-pressed='true'] :is(.place-mark__pill, .place-mark__pin) {
+    visibility: hidden;
+  }
+
+  .rh-place-sheet:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.35rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    font-family: var(--wg-font);
+    color: var(--rh-navy);
+    background: #ffffff;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 24px rgb(0 40 60 / 14%);
+    animation: rh-sheet-in 0.35s var(--wg-ease, ease) backwards;
+  }
+
+  .rh-place-sheet__handle {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 50%;
+    inline-size: 2.25rem;
+    block-size: 4px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: rgb(0 83 124 / 18%);
+  }
+
+  .rh-place-sheet__icon {
+    flex: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+    background: center / contain no-repeat;
+  }
+
+  .rh-place-sheet__words {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-inline-size: 0;
+  }
+
+  .rh-place-sheet__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .rh-place-sheet__trip {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--wg-text-2, #5c7a8a);
+  }
+
+  .rh-place-sheet__close {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    color: var(--rh-navy);
+    background: #eef4f7;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .rh-place-sheet__close svg {
+    inline-size: 14px;
+    block-size: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  @keyframes rh-sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+}
+
+/* The building card's handle: a phone only. */
+.unit-card__handle {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  /*
+   * The chosen building: a sheet along the bottom edge, its corners round at the top,
+   * a handle above it. Short at first (the name, its figures and its buttons), the map
+   * above it in view; the handle opens it to its picture too.
+   */
+  #root .unit-card {
+    inset: auto 0 0;
+    inline-size: auto;
+    max-block-size: calc(100% - 4.5rem);
+    padding: 1.6rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 24px rgb(0 40 60 / 14%);
+    /* It fades in where it stands (no slide): the map measures it as it opens, to keep the chosen building clear of it. */
+  }
+
+  #root .unit-card__handle {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    display: block;
+    block-size: 1.4rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  #root .unit-card__handle::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 50%;
+    inline-size: 2.25rem;
+    block-size: 4px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: rgb(0 83 124 / 18%);
+  }
+
+  #root .unit-card[data-rh-full='false'] .unit-card__picture {
+    display: none;
+  }
+
+  /* The close at the sheet's top corner, with room kept for it beside the name and status. */
+  #root .unit-card[data-rh-full='false'] .unit-card__close {
+    inset-block-start: 1.35rem;
+    inset-inline-end: 1rem;
+  }
+
+  #root .unit-card[data-rh-full='false'] .unit-card__title {
+    padding-inline-end: 2.6rem;
+  }
+
+  /* The bigger finger targets a phone asks for. */
+  #root .unit-card__action {
+    min-block-size: 44px;
+  }
+
+  /* While a sheet is up, the masterplan's views wait under it. */
+  #root:has(.unit-card:not([data-discovering])) :is(.view-orbit, .view-picker) {
+    visibility: hidden;
+  }
+}
+
+/* The filter's close: a phone only. */
+.unit-filters__close {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  /*
+   * The filter: a sheet from the bottom edge, as tall as its choices and never past the
+   * top buttons, the map dimmed behind it; its choices scroll inside, and Show … units stays
+   * at its foot, under the thumb.
+   */
+  #root .unit-filters__panel {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    max-block-size: calc(100% - 4.25rem);
+    display: flex;
+    flex-direction: column;
+    inline-size: auto;
+    margin: 0;
+    padding: 1.6rem 1rem 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 0 0 100vmax rgb(0 20 30 / 28%);
+    animation: rh-sheet-in 0.35s var(--wg-ease, ease) backwards;
+  }
+
+  /* Favourites and Compare (drawn over the map, outside it) wait while the filter is up. */
+  html:has(#root .unit-filters__panel) .flat-lists {
+    visibility: hidden;
+  }
+
+  #root .unit-filters__panel::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 50%;
+    inline-size: 2.25rem;
+    block-size: 4px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: rgb(0 83 124 / 18%);
+  }
+
+  #root .unit-filters__head {
+    align-items: center;
+  }
+
+  #root .unit-filters__heading {
+    flex: 1;
+  }
+
+  #root .unit-filters__close {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    color: var(--rh-navy);
+    background: #eef4f7;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  #root .unit-filters__close svg {
+    inline-size: 14px;
+    block-size: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  /* Bigger targets for a finger. */
+  #root .unit-filters__chip,
+  #root .unit-filters__item {
+    min-block-size: 40px;
+  }
+
+  #root .unit-filters__group {
+    margin-block-end: 1.1rem;
+  }
+
+  #root .unit-filters__show {
+    position: sticky;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+    flex: none;
+    min-block-size: 48px;
+    margin-block: auto calc(1rem + env(safe-area-inset-bottom, 0px));
+    /* A white band round it, so the choices scroll away under it. */
+    box-shadow: 0 0 0 1rem #ffffff;
+  }
+}
+
+@media (max-width: 40rem) {
+  /*
+   * The floor plans on a phone (direction A). The plans used to line up with the
+   * trail's edge, which now sits at the screen's edge as a tab: a phone keeps its own
+   * margin instead. Top: the filter as a round button, then the floors as a row of
+   * chips that slides sideways, up to the round buttons on the right. The plan fills
+   * the width below them; the chosen flat and the filter rise from the bottom as sheets.
+   */
+  html .floor-plans {
+    --rh-edge: 0.75rem;
+    --rh-card-foot: 0px;
+    --rh-row-top: calc(var(--rh-bar-y, 10px) + var(--rh-bar-h, 2.25rem) + 0.6rem);
+    --rh-row-h: 2.75rem;
+    --rh-right: calc(var(--rh-close-end, 3.5rem) + 0.5rem);
+  }
+
+  html .floor-plans .floor-plans__close {
+    inset-inline-end: var(--rh-edge);
+  }
+
+  /* Filter units: a round button at the row's start (its words stay its name). */
+  html .floor-plans .rh-plan-filter-open {
+    inset-block-start: var(--rh-row-top);
+    inset-inline-start: var(--rh-edge);
+    inline-size: var(--rh-row-h);
+    block-size: var(--rh-row-h);
+    min-block-size: 0;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+    border-radius: 50%;
+  }
+
+  html .floor-plans .rh-plan-filter-open::before {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+  }
+
+  /* The floors: chips in a row that slides, between the filter and the round buttons. */
+  html .floor-plans .floor-plans__floors {
+    position: fixed;
+    inset-block: var(--rh-row-top) auto;
+    inset-inline: calc(var(--rh-edge) + var(--rh-row-h) + 0.5rem) var(--rh-right);
+    z-index: 4;
+    display: flex;
+    gap: 0.4rem;
+    inline-size: auto;
+    block-size: var(--rh-row-h);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html .floor-plans .floor-plans__floors::-webkit-scrollbar {
+    display: none;
+  }
+
+  html .floor-plans .floor-plans__floor {
+    flex: none;
+    min-block-size: var(--rh-row-h);
+    padding-inline: 1rem;
+    background: #ffffff;
+    border: 1px solid var(--wg-hairline-strong);
+    border-radius: 999px;
+  }
+
+  html .floor-plans .floor-plans__floor[aria-pressed='true'] {
+    color: #ffffff;
+    background: var(--rh-navy);
+    border-color: transparent;
+  }
+
+  /* The plan: the whole width, from under the row to the bottom (or the flat's sheet). */
+  html .floor-plans .scene-floor-plan .scene-floor-plan__stage {
+    inset-block: calc(var(--rh-row-top) + var(--rh-row-h) + 0.6rem) 0.75rem;
+    inset-inline: var(--rh-edge);
+  }
+
+  html .floor-plans:has(.scene-floor-plan__card) .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-card-h, 0px) + 0.5rem);
+  }
+
+  /* The chosen flat: a sheet along the bottom edge. */
+  html .floor-plans .scene-floor-plan__card {
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-block-size: 55vh;
+    padding-block-end: calc(var(--rh-card-pad, 1.1rem) + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 24px rgb(0 40 60 / 14%);
+    animation: rh-sheet-in 0.35s var(--wg-ease, ease) backwards;
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(1) {
+    inset-inline: auto var(--rh-card-pad);
+  }
+
+  html .floor-plans .plan-tools > button:nth-of-type(3) {
+    inset-inline: auto calc(var(--rh-card-pad) + var(--rh-icon) + 0.4rem);
+  }
+
+  /* The filter: a sheet from the bottom, the plan dimmed behind it. */
+  html .floor-plans[data-rh-filter='open'] .plan-tools {
+    inset-block: auto 0;
+    inset-inline: 0;
+    max-block-size: calc(100vh - var(--rh-row-top) - var(--rh-row-h) - 1rem);
+    padding: 1.6rem 1rem calc(var(--rh-avail) + 1.6rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 0 0 100vmax rgb(0 20 30 / 28%);
+    animation: rh-sheet-in 0.35s var(--wg-ease, ease) backwards;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__chip {
+    min-block-size: 40px;
+  }
+
+  html .floor-plans[data-rh-filter='open'] .rh-status {
+    inset-block: auto calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    inset-inline: 1rem;
+  }
+
+  /* While the filter is up, the round buttons and the flat's sheet wait under it. */
+  html .floor-plans[data-rh-filter='open'] :is(.scene-floor-plan__card, .plan-tools > button) {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The sheets' handle, on the flat's sheet and the plans' filter too. */
+  html .floor-plans .scene-floor-plan__card {
+    padding-block-start: 1.6rem;
+  }
+
+  html .floor-plans .scene-floor-plan__card::after,
+  html .floor-plans[data-rh-filter='open'] .plan-tools::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 50%;
+    inline-size: 2.25rem;
+    block-size: 4px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: rgb(0 83 124 / 18%);
+  }
+}
+
+/*
+ * ---- Phone, round two (Nour, 2026-11-29: West Gate's criteria, our look) ----
+ * After a tester's walk: the trail always says where you are; each page has one clear
+ * next step at the foot, under the thumb; the round buttons in one row; the plans'
+ * floors at the foot; no handle that does nothing.
+ */
+.rh-onward {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  /* Open, the trail shows every step, sliding when long. */
+  #root .breadcrumb-bar[data-rh-open='true'] .breadcrumb li {
+    display: list-item;
+    list-style: none;
+  }
+
+  /* Location: View masterplan, a white bar at the foot with its round blue arrow. */
+  .rh-onward:not([hidden]) {
+    position: fixed;
+    inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-block-size: 3.25rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+    font-family: var(--wg-font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--rh-navy);
+    background: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgb(0 40 60 / 18%);
+    cursor: pointer;
+    animation: rh-sheet-in 0.35s var(--wg-ease, ease) backwards;
+  }
+
+  :root[dir='rtl'] .rh-onward:not([hidden]) {
+    padding: 0.4rem 1.25rem 0.4rem 0.4rem;
+  }
+
+  .rh-onward__go {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    color: #ffffff;
+    background: var(--rh-navy);
+    border-radius: 50%;
+  }
+
+  .rh-onward__go svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :root[dir='rtl'] .rh-onward__go svg {
+    scale: -1 1;
+  }
+
+  /* Masterplan: Filter units at the foot, over the views, under the thumb. */
+  #root .unit-filters {
+    inset-block: auto calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + 0.4rem + env(safe-area-inset-bottom, 0px));
+    inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  }
+
+  #root .unit-filters__open {
+    min-block-size: 44px;
+  }
+
+  #root:has(.unit-card:not([data-discovering])) .unit-filters__bar {
+    visibility: hidden;
+  }
+
+  /*
+   * Favourites and Compare: one column under the language or the plans' close, Compare
+   * first and Favourites under it (Nour, 2026-11-30), the same gap between each.
+   */
+  html .flat-lists__bar {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  html .flat-lists {
+    inset-inline-end: calc(var(--fl-end) - var(--fl-h));
+  }
+
+  /* No handle that does nothing: the place's sheet, the flat's sheet and the filters are not dragged. */
+  html .floor-plans .scene-floor-plan__card::after,
+  html .floor-plans[data-rh-filter='open'] .plan-tools::after,
+  #root .unit-filters__panel::before {
+    content: none;
+  }
+
+  html .floor-plans .scene-floor-plan__card {
+    padding-block-start: var(--rh-card-pad, 1.1rem);
+  }
+
+  #root .unit-filters__panel {
+    padding-block-start: 1.1rem;
+  }
+
+  /*
+   * The plans: row two is the filter at the start and Favourites and Compare at the end;
+   * the floors at the foot (above the flat's sheet when one is chosen); the plan between,
+   * on the page's own colour rather than in a tall white box.
+   */
+  html .floor-plans {
+    --rh-floors-foot: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html .floor-plans .floor-plans__floors {
+    inset-block: auto var(--rh-floors-foot);
+    inset-inline: var(--rh-edge);
+    justify-content: safe center;
+  }
+
+  html .floor-plans:has(.scene-floor-plan__card) .floor-plans__floors {
+    inset-block-end: calc(var(--rh-card-h, 0px) + 0.6rem);
+  }
+
+  html .floor-plans .scene-floor-plan .scene-floor-plan__stage {
+    inset-block: calc(var(--rh-row-top) + var(--rh-row-h) + 0.75rem) calc(var(--rh-floors-foot) + var(--rh-row-h) + 0.75rem);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  html .floor-plans:has(.scene-floor-plan__card) .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-card-h, 0px) + var(--rh-row-h) + 1.2rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  /* While the plans' filter is up, the floors and Favourites and Compare wait under it. */
+  html .floor-plans[data-rh-filter='open'] .floor-plans__floors,
+  html:has(.floor-plans[data-rh-filter='open']) .flat-lists {
+    visibility: hidden;
+  }
+}
+
+/*
+ * ---- Phone, round three (Nour, 2026-11-30: a second tester's walk) ----
+ * Every control at least 40px to see and 44px to press; no text under 12px; the
+ * pins easier to hit; the unit's page the whole screen.
+ */
+@media (max-width: 40rem) {
+  /* The logo in the trail: a finger's room round it. */
+  html #root .breadcrumb-bar .breadcrumb-bar__logo {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    block-size: auto;
+    padding-block: 0.6rem;
+  }
+
+  html #root .breadcrumb-bar .breadcrumb-bar__logo img {
+    block-size: 0.65rem;
+    inline-size: auto;
+  }
+
+  /* The pins: a wider ring round each head that presses it, the head drawn the same. */
+  #root .place-mark:not([data-member='airport']) .place-mark__dot::after {
+    box-sizing: content-box;
+    margin: -8px;
+    border: 8px solid transparent;
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+
+  /* The airport's card: its words readable. */
+  #root .place-card .place-card__pill {
+    font-size: 0.8125rem;
+  }
+
+  /* The masterplan's views: bigger to press. */
+  #root .view-orbit__step {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  #root .view-picker__option {
+    min-inline-size: 40px;
+    min-block-size: 36px;
+  }
+
+  /* The building's sheet: its close and handle to press, its words to read. */
+  #root .unit-card__close {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  #root .unit-card__handle {
+    block-size: 1.6rem;
+  }
+
+  #root .unit-card[data-rh-full='false'] .unit-card__title {
+    padding-inline-end: 3rem;
+  }
+
+  #root .unit-card :is(.unit-card__status, .unit-card__row dt, .unit-card__row dd, .unit-card__kind) {
+    font-size: 0.8125rem;
+  }
+
+  /* The flat's sheet: its heart and compare to press, its figures to read. */
+  html .floor-plans {
+    --rh-icon: 2.5rem;
+  }
+
+  html .floor-plans .scene-floor-plan__card :is(span, li, dt, dd) {
+    font-size: max(0.75rem, 1em);
+  }
+
+  /* The plans' filter: each availability a finger's height. */
+  html .floor-plans {
+    --rh-avail: 7rem;
+  }
+
+  .floor-plans .rh-status__item {
+    min-block-size: 40px;
+  }
+
+  /*
+   * Discover it: on a phone the whole screen, the picture full-bleed with the words
+   * over its foot; its arrows and dots big enough to press.
+   */
+  html body .unit-page {
+    padding: 0;
+  }
+
+  html body .unit-page__box {
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    border-radius: 0;
+  }
+
+  html body .unit-page__gallery {
+    aspect-ratio: auto;
+    block-size: 100%;
+    max-block-size: none;
+  }
+
+  html body .unit-page__info {
+    padding-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html body .unit-page__turn {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  html body .unit-page__close {
+    inset-block-start: calc(0.75rem + env(safe-area-inset-top, 0px));
+    inset-inline-end: 0.75rem;
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  html body .unit-page .unit-card__action {
+    min-block-size: 44px;
+    font-size: 0.8125rem;
+  }
+
+  html body .unit-page__info :is(span, dd, dt, p) {
+    font-size: max(0.8125rem, 1em);
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The trail's arrow: a finger's width. */
+  #root .breadcrumb-bar__toggle {
+    inline-size: 2.6rem;
+  }
+
+  /* The unit's page has the whole screen: Favourites and Compare wait under it. */
+  html:has(.unit-page) .flat-lists {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The intro's sound button, the globe's size. */
+  #root .sound-toggle {
+    inline-size: var(--rh-phone-h);
+    block-size: var(--rh-phone-h);
+  }
+}
+
+/*
+ * ---- The big sheets move under the finger on a phone (Nour, 2026-11-30) ----
+ * src/ui/sheet-drag.ts gives each a grip along its top and moves it; lowered, only
+ * its top stays in view. The building card's own handle gives way to the grip.
+ */
+.rh-grip {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .rh-grip {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 2;
+    display: block;
+    block-size: 1.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .rh-grip::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.55rem;
+    inset-inline-start: 50%;
+    inline-size: 2.5rem;
+    block-size: 5px;
+    translate: -50% 0;
+    border-radius: 3px;
+    background: rgb(0 83 124 / 22%);
+  }
+
+  .rh-grip:active {
+    cursor: grabbing;
+  }
+
+  #root .unit-card .unit-card__handle {
+    display: none;
+  }
+
+  /* Room for the grip above each sheet's first line. */
+  #root .unit-filters__panel,
+  html .floor-plans .scene-floor-plan__card,
+  html .floor-plans[data-rh-filter='open'] .plan-tools {
+    padding-block-start: 1.75rem;
+  }
+
+  /* A lowered filter no longer dims the map or the plan: it is out of the way. */
+  #root .unit-filters__panel[data-rh-lowered],
+  html .floor-plans[data-rh-filter='open'] .plan-tools[data-rh-lowered] {
+    box-shadow: 0 -6px 24px rgb(0 40 60 / 14%);
+  }
+
+  /* The plans' availability rings ride with their sheet. */
+  html .floor-plans[data-rh-filter='open']:has(.plan-tools[data-rh-lowered]) .rh-status {
+    visibility: hidden;
+  }
+
+  /* The flat's sheet lowered: the floors and its two buttons follow it, and the plan takes the room. */
+  html .floor-plans:has(.scene-floor-plan__card) .floor-plans__floors {
+    inset-block-end: calc(var(--rh-card-h, 0px) - var(--rh-drop, 0px) + 0.6rem);
+  }
+
+  html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3)) {
+    inset-block: auto calc(var(--rh-card-foot) + var(--rh-card-h, 0px) - var(--rh-drop, 0px) - 1.75rem - var(--rh-icon) + 0.15rem);
+  }
+
+  /* The building card: its close under the grip. */
+  #root .unit-card {
+    padding-block-start: 2rem;
+  }
+
+  #root .unit-card[data-rh-full='false'] .unit-card__close {
+    inset-block-start: 1.75rem;
+  }
+
+  html .floor-plans:has(.scene-floor-plan__card) .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-card-h, 0px) - var(--rh-drop-settled, 0px) + var(--rh-row-h) + 1.2rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  /* Their opening animations let go once played, so the finger can move the sheet. */
+  html #root :is(.unit-card, .unit-filters__panel),
+  html .floor-plans .scene-floor-plan__card,
+  html .floor-plans[data-rh-filter='open'] .plan-tools {
+    animation-fill-mode: backwards;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* Its sheet open, the filter's button waits under it (the sheet has its own close). */
+  #root .unit-filters:has(.unit-filters__panel) .unit-filters__bar {
+    visibility: hidden;
+  }
+}
+
+/*
+ * ---- The buildings' badges on an iPhone (Nour, 2026-11-30: "Studio · 15" and a heart
+ * drawn huge across the screen) ----
+ * The badges are drawn inside the map's picture, which scales them. Safari draws any
+ * part in there that has its own layer — moved with `translate`, or measured as a
+ * size container — at full size, ignoring that scale. On a phone the badge is raised
+ * with a margin instead (the same distance: it is centred, so twice the lift) and its
+ * box is no size container (nothing here measures it).
+ */
+/*
+ * Moving it inside the picture did not do (Nour's iPhone: a white sliver, Safari cuts it
+ * to the picture's box). So on a phone the engine's badge is left unseen and drawn again
+ * beside its picture, at the screen's own size (src/ui/badge-overlay.ts).
+ */
+.rh-badge {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  html .mapview__badges svg[data-badge-box] {
+    visibility: hidden;
+  }
+
+  .rh-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: calc(0.18 * var(--badge-h));
+    translate: -50% -50%;
+    block-size: var(--badge-h);
+    padding: 0 calc(0.38 * var(--badge-h));
+    border-radius: var(--rh-radius, calc(0.32 * var(--badge-h)));
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 calc(0.06 * var(--badge-h)) calc(0.25 * var(--badge-h)) rgb(0 82 124 / 22%);
+    color: var(--wg-ink);
+    font-family: var(--wg-font);
+    font-size: calc(0.44 * var(--badge-h));
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .rh-badge[hidden] {
+    display: none;
+  }
+
+  .rh-badge__dot {
+    flex: none;
+    inline-size: calc(0.34 * var(--badge-h));
+    block-size: calc(0.34 * var(--badge-h));
+    border-radius: 50%;
+  }
+
+  .rh-badge__dot[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* Filter units on the same left edge as the views under it (Nour, 2026-11-30). */
+  html #root .unit-filters {
+    inset-inline-start: calc(0.625rem + var(--map-safe-inline, 0px));
+  }
+}
+
+/* The plans' filter's close (src/ui/sheet-drag.ts): a phone only, as the masterplan filter's. */
+.rh-sheet-close {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  html .floor-plans .plan-tools .rh-sheet-close {
+    position: absolute;
+    inset-block-start: 1.6rem;
+    inset-inline-end: 1rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    color: var(--rh-navy);
+    background: #eef4f7;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  html .floor-plans .plan-tools .rh-sheet-close svg {
+    inline-size: 14px;
+    block-size: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The plans' filter open: the plan stands above the sheet (and grows back as it is lowered). */
+  html .floor-plans[data-rh-filter='open'] .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-tools-h, 0px) - var(--rh-tools-drop, 0px) + 0.75rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  /*
+   * Favourites and Compare: 40px on a phone, the globe's size, set here rather than
+   * copied from the language button, which a phone may draw at its own height
+   * (Nour, 2026-11-30: "keep it, just 40px").
+   */
+  html .flat-lists {
+    --fl-h: var(--rh-phone-h, 40px) !important;
+  }
+}
+
+/* The plans' filter's Clear filters (src/ui/sheet-drag.ts): on a phone only, beside its close, as the masterplan filter's (the user, 2026-11-30: the phone batch is for phones only). */
+.rh-sheet-clear {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  html .floor-plans .plan-tools .rh-sheet-clear:not([hidden]) {
+    position: absolute;
+    inset-block-start: 1.6rem;
+    inset-inline-end: calc(1rem + 2.75rem + 0.75rem);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    block-size: 2.75rem;
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  /*
+   * The floors row slides sideways only (Nour, 2026-11-30: on her iPhone the words rose as
+   * she slid it): no up-and-down give.
+   */
+  html .floor-plans .floor-plans__floors {
+    overflow-y: hidden;
+  }
+}
+
+/*
+ * ---- One edge and one gap for every button on a phone (Nour, 2026-11-30: "equal spaces,
+ * and everything aligned") ----
+ * Every page keeps 0.625rem from the screen's edges, as the globe, the trail and the views
+ * do, and 0.5rem between buttons that stand together: the plans' close and its column, and
+ * Filter units over the views (40px steps in a 3px frame, ViewOrbit.css and above).
+ */
+@media (max-width: 40rem) {
+  html .floor-plans {
+    --rh-edge: 0.625rem;
+    --rh-floors-foot: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    --rh-row-top: calc(var(--rh-bar-y, 10px) + var(--rh-bar-h, 2.25rem) + 0.5rem);
+    --rh-row-h: var(--rh-phone-h, 40px);
+  }
+
+  html #root .unit-filters {
+    inset-block-end: calc(0.625rem + var(--map-safe-bottom, 0px) + 40px + 6px + 0.5rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The floors row runs edge to edge between the two margins, as the plan above it. */
+  html .floor-plans .floor-plans__floors {
+    max-inline-size: none;
+  }
+}
+
+/*
+ * No sound button on a phone once the map is up (Nour, 2026-11-30): the globe, Compare
+ * and Favourites take its place at the right edge. The intro keeps it, to hear the
+ * surf; the web keeps it on every page.
+ */
+@media (max-width: 40rem) {
+  #root:not(:has([data-intro])) .sound-toggle {
+    display: none;
+  }
+}
+
+/*
+ * ---- The rows of floors on a phone (Nour, 2026-11-30) ----
+ * The 3D building's floors slide sideways only: the row was a hair shorter than its
+ * buttons, so on her iPhone a finger moved it up too and the words rose. The plans'
+ * floors take the 3D row's look: one white capsule, the chosen floor deep blue in it.
+ * Under both, while they hold more than fits, a thin scroll line (src/ui/scroll-hint.ts).
+ */
+@media (max-width: 40rem) {
+  html .building-tour__floors,
+  html .floor-plans .floor-plans__floors {
+    block-size: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  html .building-tour__floors::-webkit-scrollbar {
+    display: none;
+  }
+
+  html .floor-plans .floor-plans__floors {
+    gap: 2px;
+    padding: 3px;
+    background: rgb(255 255 255 / 92%);
+    border-radius: 999px;
+    box-shadow: 0 1px 6px rgb(20 20 24 / 22%);
+  }
+
+  html .floor-plans .floor-plans__floors .floor-plans__floor {
+    flex: none;
+    block-size: 36px;
+    padding: 1px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d1d1f;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+  }
+
+  html .floor-plans .floor-plans__floors .floor-plans__floor[aria-pressed='true'] {
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--rh-navy);
+  }
+
+}
+
+/*
+ * The scroll line under a row of floors on a phone (src/ui/scroll-hint.ts), outside the
+ * bar, under it (Nour, 2026-11-30): a light track, and on it the share of the row in view.
+ */
+.rh-scroll-line {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .rh-scroll-line:not([hidden]) {
+    position: fixed;
+    z-index: 40;
+    display: block;
+    block-size: 3px;
+    background: rgb(0 83 124 / 15%);
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .rh-scroll-line__thumb {
+    position: absolute;
+    inset-block: 0;
+    background: rgb(0 83 124 / 55%);
+    border-radius: 999px;
+  }
+}
+
+/*
+ * ---- The trail on a phone, open: short (Nour, 2026-11-30, choice B) ----
+ * Every step did not fit beside the logo and ran under it. Open, the trail shows the
+ * step before and the one you are on; the step before, with a back arrow, takes you up
+ * one level. The steps before it are reached from there, a level at a time.
+ */
+@media (max-width: 40rem) {
+  #root .breadcrumb-bar[data-rh-open='true'] .breadcrumb li:not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+
+  #root .breadcrumb-bar[data-rh-open='true'] .breadcrumb li:nth-last-child(2) .breadcrumb__rung {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+  }
+
+  #root .breadcrumb-bar[data-rh-open='true'] .breadcrumb li:nth-last-child(2) .breadcrumb__rung::before {
+    content: '';
+    flex: none;
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8 10 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  :root[dir='rtl'] #root .breadcrumb-bar[data-rh-open='true'] .breadcrumb li:nth-last-child(2) .breadcrumb__rung::before {
+    scale: -1 1;
+  }
+}
+
+/*
+ * The building card's close on a phone (Nour, 2026-11-30: "too close to what is under
+ * it"): centred on the building's name, and the facts a little lower, so it has room.
+ */
+@media (max-width: 40rem) {
+  #root .unit-card[data-rh-full='false'] .unit-card__close {
+    inset-block-start: 1.45rem;
+  }
+
+  #root .unit-card .unit-card__rows {
+    margin-block-start: 0.5rem;
+  }
+}
+
+/*
+ * No play button over the intro's film on a phone (Nour, 2026-11-30): an iPhone in Low
+ * Power Mode does not start the film alone and draws its own button over it. Its still
+ * picture stands in, and a touch starts it (src/ui/intro-play.ts).
+ */
+@media (max-width: 40rem) {
+  .intro__picture::-webkit-media-controls,
+  .intro__picture::-webkit-media-controls-start-playback-button,
+  .intro__picture::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The plans' floors a little higher, so their scroll line has room under them above the screen's foot. */
+  html .floor-plans {
+    --rh-floors-foot: calc(0.625rem + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The 3D floors leave room under them for their scroll line, above Turn and Reset view. */
+  html .building-tour__floors {
+    margin-block-end: 8px;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The plans' floors follow the finger by hand (src/ui/scroll-hint.ts): the page leaves the finger to them. */
+  html .floor-plans .floor-plans__floors {
+    touch-action: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  /*
+   * Compare full's message on a phone (Nour, 2026-11-30: "it does not show"): it came out
+   * as wide as the small round button and no taller than its padding, so its words were
+   * cut away. Its own width and line now, under the button, above the flat's sheet.
+   */
+  .floor-plans .rh-compare-remove[data-rh-full='true']::after {
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 2rem);
+    min-block-size: 1.35em;
+    line-height: 1.35;
+    font-size: 0.8125rem;
+    white-space: normal;
+    inset-inline: auto -0.4rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  /*
+   * A flat's card no longer shrinks the plan on a phone (Nour, 2026-11-30: a card with
+   * many rooms squeezed the plan small): the plan keeps its size and its zoom, as with no
+   * card, and the card lies over its lower part. So it is not lost under a tall card, it
+   * rises, whole and at the same size, to the middle of the room left above the card (and
+   * comes back down as the card is lowered).
+   */
+  html .floor-plans:has(.scene-floor-plan__card) .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-floors-foot) + var(--rh-row-h) + 0.75rem);
+    translate: 0 min(0px, calc((var(--rh-floors-foot) + 0.75rem - var(--rh-card-h, 0px) + var(--rh-drop-settled, 0px) - 1.2rem) / 2));
+    transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }

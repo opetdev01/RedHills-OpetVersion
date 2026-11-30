@@ -1,6 +1,8 @@
 {
   "app.shell.name": "Red Hills",
   "ladder.rung.location": "الموقع",
+  "ladder.menu.open": "فتح القائمة",
+  "ladder.menu.close": "إغلاق القائمة",
   "app.shell.loading": "جارٍ التحميل…",
   "app.shell.noscript": "تحتاج هذه الخريطة إلى JavaScript لتعمل.",
   "app.shell.failed.title": "الخريطة غير متاحة",
@@ -135,6 +137,8 @@
   "unit.card.types": "أنواع الوحدات",
   "unit.card.area-unit": "م²",
   "unit.card.close": "إغلاق",
+  "unit.card.more": "عرض المزيد",
+  "unit.card.less": "عرض أقل",
   "unit.card.discover": "اكتشف",
   "unit.card.floors": "الطوابق والشقق",
   "unit.card.tour": "جولة افتراضية",
