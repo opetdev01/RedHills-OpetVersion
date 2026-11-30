@@ -4,7 +4,7 @@ import { redHillsMapPresentation } from '../../project/presentation.ts'
 
 /**
  * The region's zoom in three whole steps (2026-11-18; the masterplan had them
- * too from 2026-11-19, and since 2026-11-29 does not zoom): from the opening view, each step half as
+ * too from 2026-11-19, none on 2026-11-29, and again since 2026-11-30): from the opening view, each step half as
  * close again (×1.5, ×2.25, ×3.4), and no further — taken from the three views
  * the client marked on the region. Every way of zooming moves one whole step
  * and settles on it: + and −, the mouse wheel, a pinch, a double tap, and the
@@ -27,12 +27,12 @@ import { redHillsMapPresentation } from '../../project/presentation.ts'
 /** The altitudes whose zoom is stepped. */
 const STEPPED: readonly string[] = ['region', 'masterplan']
 /**
- * How many steps past the opening view each altitude has. The masterplan has
- * none: it does not zoom at all (the user, 2026-11-29: "msh 3ayz zooming fel
- * masterplan"); its wheel, pinch, double tap and keys are still caught here, so
- * nothing moves it, and its + and − are not shown (src/ui/ZoomButtons.tsx).
+ * How many steps past the opening view each altitude has. The masterplan's
+ * zoom was taken away on 2026-11-29 and given back, with its + and −, on
+ * 2026-11-30 (the user: "ana 3ayz fel masterplan dy"). An altitude with none
+ * would not zoom, and its + and − would not show (src/ui/ZoomButtons.tsx).
  */
-const STEPS: Readonly<Record<string, number>> = { region: 3, masterplan: 0 }
+const STEPS: Readonly<Record<string, number>> = { region: 3, masterplan: 3 }
 /** How much closer each step is. */
 const FACTOR = 1.5
 /*
