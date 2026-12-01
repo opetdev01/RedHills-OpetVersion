@@ -74,7 +74,7 @@ startScrollHint()
 startIntroPlay()
 // Zoomed in on the masterplan, only the picture it opened on can be reached (stopgap, the user, 2026-12-01).
 startPanBounds()
-// A building chosen on the masterplan comes to the middle, a little closer, on every screen (stopgap, the user, 2026-12-01).
+// A building chosen on the masterplan: a very slight zoom about it, on every screen (stopgap, the user, 2026-12-01).
 startChooseNudge()
 // Inside a 360° panorama, spots on the ground that walk to the others (stopgap, the user, 2026-12-01).
 startPanoramaWalk()

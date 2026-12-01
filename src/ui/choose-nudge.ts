@@ -2,18 +2,17 @@ import { Map as LeafletMap, point } from 'leaflet'
 import { watchAltitude } from './zoom-steps.ts'
 
 /**
- * Choosing a building on the masterplan brings it to the middle with a very slight
- * zoom (the user, 2026-12-01: "ye7sl zoom baset awy wa yeb2a centerd"), the same
- * on every screen.
+ * Choosing a building on the masterplan zooms in very slightly about it, the
+ * building staying where it was on the screen, the same on every screen (the user,
+ * 2026-12-01: "el3'y fekrt eno yeb2a el building centered 5aly zoom baset bas").
  *
  * The engine's `selection.zoomTo` sizes the building as a share of the view's
  * shorter side, so how far it zooms depends on the screen's shape: on a wide
  * computer screen the building is already that big and nothing moved at all (the
  * user, 2026-12-01: "el zoom bta3 el masterplan bayz"). So this nudges from
  * outside instead: a fixed half step in (about 1.4×) above the opening view, never
- * out, about the building's name point (where the engine rests its label). The
- * masterplan's frame (src/ui/pan-bounds.ts) still holds, so a building at the edge
- * comes as near the middle as the frame allows.
+ * out, about the building's name point (where the engine rests its label), which
+ * stays put. The masterplan's frame (src/ui/pan-bounds.ts) still holds.
  *
  * **A stopgap, from outside the engine.** When the engine can zoom to a chosen
  * building by a fixed step, that setting replaces this file.
@@ -38,7 +37,7 @@ export function startChooseNudge() {
   })
 }
 
-/** A building was chosen: bring it to the middle, a little closer. */
+/** A building was chosen: a little closer, about it, without moving it to the middle. */
 export function nudgeTo(building: string) {
   const map = current
   if (!map || !KEPT.includes(altitude ?? '')) return
@@ -47,8 +46,26 @@ export function nudgeTo(building: string) {
   if (!label) return
   const at = label.getBoundingClientRect()
   const frame = box.getBoundingClientRect()
-  const centre = map.containerPointToLatLng(point(at.left - frame.left, at.top - frame.top))
-  const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), map.getMinZoom() + NUDGE))
+  const opening = map.getMinZoom()
+  // Only from the opening view: zoomed in already, the visitor is left where they are.
+  if (map.getZoom() > opening + 1e-3) return
+  const zoom = Math.min(map.getMaxZoom(), opening + NUDGE)
+  if (zoom <= map.getZoom()) return
+  /*
+   * In the opening view's pixels: about the name point, as a wheel over it would, then
+   * kept inside the opening view (src/ui/pan-bounds.ts), so the move is one smooth
+   * step that never shows past the picture's edge and never snaps back after.
+   */
+  const scale = map.getZoomScale(zoom, opening)
+  const half = map.getSize().divideBy(2)
+  const middle = map.project(map.getCenter(), opening)
+  const under = map.project(map.containerPointToLatLng(point(at.left - frame.left, at.top - frame.top)), opening)
+  const room = half.multiplyBy(1 - 1 / scale)
+  const towards = under.add(middle.subtract(under).divideBy(scale))
+  const kept = point(
+    Math.min(middle.x + room.x, Math.max(middle.x - room.x, towards.x)),
+    Math.min(middle.y + room.y, Math.max(middle.y - room.y, towards.y)),
+  )
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  map.flyTo(centre, zoom, still ? { animate: false } : { duration: 0.6 })
+  map.setView(map.unproject(kept, opening), zoom, { animate: !still })
 }

@@ -81,7 +81,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   useEffect(() => {
     if (tourKey) prepareTour(tour, 'card', tourFiles, tourKey)
   }, [tourKey])
-  // The building chosen comes to the middle, a little closer (src/ui/choose-nudge.ts).
+  // The building chosen: a very slight zoom about it (src/ui/choose-nudge.ts).
   useEffect(() => {
     nudgeTo(id)
   }, [id])

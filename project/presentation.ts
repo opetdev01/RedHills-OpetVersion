@@ -26,8 +26,8 @@ export const redHillsMapPresentation = {
   /**
    * The engine's `selection.zoomTo` is not set: it sizes a chosen building as a share
    * of the view's shorter side, so on a wide screen it did nothing at all (the user,
-   * 2026-12-01: "el zoom bta3 el masterplan bayz"). The slight zoom to a chosen
-   * building, the same on every screen, is src/ui/choose-nudge.ts.
+   * 2026-12-01: "el zoom bta3 el masterplan bayz"). The slight zoom about a chosen
+   * building, not centring it, the same on every screen, is src/ui/choose-nudge.ts.
    */
   selection: {},
   /**
