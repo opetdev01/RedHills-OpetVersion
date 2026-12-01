@@ -1,0 +1,19 @@
+<svg width="228.415" height="254.135" viewBox="6905.79 4717.41 228.415 254.135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- medical-center.svg, chosen: orange, its icon white; written by scripts/take-region-pins-chosen.mjs -->
+<g filter="url(#filter3_d_2271_524)">
+<path d="M7017.44 4737.87C6967.17 4737.87 6926.25 4778.79 6926.25 4829.06C6926.25 4873.48 6953.37 4900.14 6987.51 4924.22L7017.44 4945.97L7047.37 4924.22C7081.51 4900.14 7108.63 4873.48 7108.63 4829.06C7108.63 4778.79 7067.71 4737.87 7017.44 4737.87Z" fill="#E96100"/>
+</g>
+<path d="M7001.96 4781.13H7031.89V4811.53H7061.35V4843.1H7031.89V4872.32H7001.96V4843.1H6972.5V4811.53H7001.96V4781.13Z" fill="#E96100" stroke-width="7.67232" stroke-linejoin="round" stroke="white"/>
+<defs>
+<filter id="filter3_d_2271_524" x="6905.79" y="4717.41" width="228.415" height="254.135" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.55744" dy="2.55744"/>
+<feGaussianBlur stdDeviation="11.5085"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2271_524"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2271_524" result="shape"/>
+</filter>
+</defs>
+</svg>

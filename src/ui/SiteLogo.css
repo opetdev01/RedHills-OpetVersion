@@ -66,3 +66,67 @@
     background-image: url('./site-logo-base.svg');
   }
 }
+
+/*
+ * The pointer on the site's shape and the wordmark's letters only (Nour, 2026-12-01,
+ * the phone too; src/ui/site-hit.ts). The button itself and the wordmark's whole
+ * picture let the pointer through; two unseen shapes, where the wordmark and the site
+ * stand, take it.
+ */
+.layer-way[data-layer='L1.1-site-outline'],
+.layer-way[data-layer='L1.1-site-outline']::after,
+.layer-way[data-layer='L1.1-site-outline'] .layer-way__ring {
+  pointer-events: none;
+}
+
+/* The button's own box, as the engine places each part of a button (absolute). */
+.layer-way[data-layer='L1.1-site-outline'] .rh-site-hit {
+  inset: 0;
+  display: block;
+  opacity: 0;
+}
+
+.rh-site-hit__word,
+.rh-site-hit__site {
+  position: absolute;
+  display: block;
+}
+
+.rh-site-hit__word {
+  left: var(--logo-left);
+  top: var(--logo-top);
+  inline-size: var(--logo-width);
+  block-size: var(--logo-height);
+}
+
+.rh-site-hit__site {
+  left: var(--base-left);
+  top: var(--base-top);
+  inline-size: var(--base-width);
+  block-size: var(--base-height);
+}
+
+.rh-site-hit svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rh-site-hit path {
+  fill: #000000;
+  stroke: #000000;
+  stroke-linejoin: round;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* The letters thickened, so the room between them counts; the site exactly as drawn. */
+.rh-site-hit__word path {
+  stroke-width: 18;
+}
+
+.rh-site-hit__site path {
+  stroke-width: 0;
+}

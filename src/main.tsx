@@ -31,6 +31,12 @@ import { startIntroPlay } from './ui/intro-play.ts'
 import { startPanBounds } from './ui/pan-bounds.ts'
 import { startPanoramaWalk } from './ui/panorama-walk.ts'
 import { startTourAhead } from './ui/tour-ahead.ts'
+import { startPlanFade } from './ui/plan-fade.ts'
+import { startPlanLabelSpot } from './ui/plan-label-spot.ts'
+import { startPlanStatusWord } from './ui/plan-status-word.ts'
+import { startPlansTourButton } from './ui/plans-tour-button.ts'
+import { startSiteHit } from './ui/site-hit.ts'
+import { startIntroFade } from './ui/intro-fade.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -72,6 +78,20 @@ startPanBounds()
 startPanoramaWalk()
 // The 3D tour fetched ahead once the masterplan's films are in, code and model together (stopgap, "what to fix", 2026-12-01).
 startTourAhead()
+
+// Only the plans' filter's flats show; the rest of the plan, stairs and corridors too, fades (Nour, 2026-12-01).
+startPlanFade()
+// Each flat's name in a fairly empty spot of its flat, off the plan's lines (Nour, 2026-12-01).
+startPlanLabelSpot()
+// A flat's status in its name while the pointer is on it (Nour, 2026-12-01).
+startPlanStatusWord()
+// A button from the floor plans to the building's 3D tour (Nour, 2026-12-01).
+startPlansTourButton()
+// On Location the site takes the pointer on its shape and the wordmark only (Nour, 2026-12-01).
+startSiteHit()
+// A light passage from the intro to Location (Nour, 2026-12-01).
+startIntroFade()
+
 
 const container = document.getElementById('root')
 

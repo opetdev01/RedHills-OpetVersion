@@ -1,0 +1,24 @@
+<svg width="228.415" height="254.135" viewBox="3162.79 72.4096 228.415 254.135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- sand-city.svg, chosen: orange, its icon white; written by scripts/take-region-pins-chosen.mjs -->
+<g filter="url(#filter9_d_2271_524)">
+<path d="M3274.44 92.8691C3224.17 92.8691 3183.25 133.788 3183.25 184.06C3183.25 228.486 3210.37 255.142 3244.51 279.226L3274.44 300.971L3304.37 279.226C3338.5 255.142 3365.63 228.486 3365.63 184.06C3365.63 133.788 3324.71 92.8691 3274.44 92.8691Z" fill="#E96100"/>
+</g>
+<path d="M3266.54 212.968V180.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M3271.68 140.431C3272.94 139.813 3274.32 139.492 3275.73 139.492C3277.13 139.492 3278.51 139.813 3279.77 140.431L3315.78 158.094C3316.24 158.322 3316.62 158.702 3316.84 159.171C3317.07 159.64 3317.12 160.171 3317 160.677C3316.89 161.183 3316.6 161.633 3316.19 161.956C3315.79 162.278 3315.28 162.453 3314.76 162.452H3236.69C3236.17 162.452 3235.67 162.277 3235.26 161.954C3234.86 161.631 3234.57 161.18 3234.45 160.675C3234.34 160.169 3234.39 159.639 3234.62 159.17C3234.84 158.702 3235.22 158.322 3235.68 158.094L3271.68 140.431Z" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M3284.91 212.968V180.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M3303.28 212.968V180.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M3234.4 231.348H3317.06" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M3248.17 212.968V180.82" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<defs>
+<filter id="filter9_d_2271_524" x="3162.79" y="72.4096" width="228.415" height="254.135" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.55744" dy="2.55744"/>
+<feGaussianBlur stdDeviation="11.5085"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2271_524"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2271_524" result="shape"/>
+</filter>
+</defs>
+</svg>

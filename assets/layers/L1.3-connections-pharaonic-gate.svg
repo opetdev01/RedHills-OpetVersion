@@ -1,7 +1,7 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- البوابة الفرعونية road.svg (Nour, 2026-11-18): the road from the site to pharaonic-gate -->
 <g transform="scale(0.9999333333333333 0.9998666666666667)">
-<path d="M7232.8 3595.88L7227.5 3640C7256.7 3644.75 7256.52 3639.8 7333.92 3644.55C7370.9 3646.82 7379.41 3667.64 7401.82 3706.34C7417.4 3733.25 7461.56 3763.37 7461.56 3763.37L7473.11 3755.22" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke="#E96100"/>
+<path d="M7232.8 3595.88L7227.5 3640C7256.7 3644.75 7256.52 3639.8 7333.92 3644.55C7370.9 3646.82 7379.41 3667.64 7401.82 3706.34C7417.4 3733.25 7461.56 3763.37 7461.56 3763.37L7473.11 3755.22" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke="#E96100"/>
 <circle cx="7490" cy="3746" r="19.0369" fill="#E96100" stroke-width="4.07373" stroke="white"/>
 </g>
 </svg>

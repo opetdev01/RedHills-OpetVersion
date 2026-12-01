@@ -24,11 +24,14 @@ export const redHillsMapPresentation = {
     'masterplan-3': 'view.frame.masterplan-3',
   },
   /**
-   * Choosing a building on the masterplan no longer flies to it (the user,
-   * 2026-11-29: "ashel el zooming da"); the map stays where the visitor left it.
-   * The engine's `selection.zoomTo` is simply not set.
+   * Choosing a building on the masterplan brings it to the middle with a very
+   * slight zoom (the user, 2026-12-01: "ye7sl zoom baset awy wa yeb2a centerd").
+   * The strong fly-to of 2026-11-19 (half the view) was taken out on 2026-11-29
+   * ("ashel el zooming da"); this one only nudges: the building's longer side to
+   * under a fifth of the view's shorter side, never zooming out when it is already
+   * bigger. A share of the view, not a measurement of the artwork.
    */
-  selection: {},
+  selection: { zoomTo: { fill: 0.18, at: { x: 0.5, y: 0.45 } } },
   /**
    * Each building's name over it, on hover, and kept while it is chosen
    * (2026-11-19). Set in words in every language, in the engine's own look;

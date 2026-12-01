@@ -1,0 +1,20 @@
+<svg width="228.415" height="254.135" viewBox="3075.79 383.406 228.415 254.135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- senzo-mall.svg, chosen: orange, its icon white; written by scripts/take-region-pins-chosen.mjs -->
+<g filter="url(#filter11_d_2271_524)">
+<path d="M3187.44 403.865C3137.17 403.865 3096.25 444.784 3096.25 495.056C3096.25 539.482 3123.37 566.138 3157.51 590.222L3187.44 611.967L3217.37 590.222C3251.5 566.138 3278.63 539.482 3278.63 495.056C3278.63 444.784 3237.71 403.865 3187.44 403.865Z" fill="#E96100"/>
+</g>
+<path d="M3142.5 526.398C3142.2 527.738 3142.21 529.127 3142.52 530.464C3142.83 531.8 3143.44 533.05 3144.3 534.12C3145.15 535.191 3146.24 536.055 3147.48 536.648C3148.72 537.242 3150.07 537.551 3151.44 537.551H3224.76C3226.13 537.551 3227.48 537.242 3228.72 536.648C3229.96 536.055 3231.04 535.191 3231.9 534.12C3232.76 533.05 3233.37 531.8 3233.68 530.464C3233.99 529.127 3234 527.738 3233.7 526.398L3224.54 485.16C3224.08 483.125 3222.95 481.305 3221.32 480C3219.7 478.696 3217.68 477.985 3215.59 477.984H3160.61C3158.52 477.985 3156.5 478.696 3154.87 480C3153.25 481.305 3152.12 483.125 3151.66 485.16L3142.5 526.398Z" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M3169.77 491.727V468.816C3169.77 463.956 3171.7 459.294 3175.14 455.856C3178.58 452.419 3183.24 450.488 3188.1 450.488C3192.96 450.488 3197.62 452.419 3201.06 455.856C3204.5 459.294 3206.43 463.956 3206.43 468.816V491.727" stroke-width="7.67232" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<defs>
+<filter id="filter11_d_2271_524" x="3075.79" y="383.406" width="228.415" height="254.135" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="2.55744" dy="2.55744"/>
+<feGaussianBlur stdDeviation="11.5085"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2271_524"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2271_524" result="shape"/>
+</filter>
+</defs>
+</svg>

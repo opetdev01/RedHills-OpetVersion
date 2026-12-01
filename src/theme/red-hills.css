@@ -1670,7 +1670,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     --rh-card-pad: 1.25rem;
     --rh-heart-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
     --rh-heart-full-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
-    --rh-compare-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E");
+    --rh-compare-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 19H5c-1 0-2-1-2-2V7c0-1 1-2 2-2h3M16 5h3c1 0 2 1 2 2v10c0 1-1 2-2 2h-3M12 3v18'/%3E%3C/svg%3E");
   }
 
   /* The card. */
@@ -1998,7 +1998,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     --rh-card-foot: 9rem;
     --rh-heart-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
     --rh-heart-full-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
-    --rh-compare-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'/%3E%3C/svg%3E");
+    --rh-compare-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 19H5c-1 0-2-1-2-2V7c0-1 1-2 2-2h3M16 5h3c1 0 2 1 2 2v10c0 1-1 2-2 2h-3M12 3v18'/%3E%3C/svg%3E");
     --rh-sliders-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='10' cy='17' r='2'/%3E%3C/svg%3E");
   }
 
@@ -2605,7 +2605,8 @@ html .floor-plans .scene-floor-plan__label[data-rh-kind='4'] { --rh-kind-colour:
  * plans' filter wears a small dot of its colour, as the masterplan filter's types do.
  */
 html .floor-plans {
-  --rh-kind-0: var(--rh-taupe);
+  /* Studio: sea green (Nour, 2026-12-01: the taupe number did not show on its tinted flat). */
+  --rh-kind-0: #2e9e8f;
   --rh-kind-1: #037caf;
   --rh-kind-2: var(--rh-navy);
   --rh-kind-3: #00d9e4;
@@ -2784,16 +2785,13 @@ html .floor-plans .scene-floor-plan__label[data-rh-loved][data-chosen='true']::a
 }
 
 /*
- * A place chosen on the Location map: every other place mark fades to a faint
- * 40%, so the chosen one stands out and the rest still read (the user, 2026-11-29). The airport
- * keeps its look: it is the bar at the top, not a mark among the others.
+ * A place chosen on the Location map wears its pin orange, its icon white (Nour,
+ * 2026-12-01), and the other places keep their white pins, not faded: they faded so far
+ * (the user, 2026-11-29) that the other places seemed gone. The heads are drawn by
+ * scripts/take-region-pins-chosen.mjs (src/ui/pins/chosen/, src/ui/place-pins-chosen.css).
  */
-#root .mapview:has(.place-mark[aria-pressed='true']) .place-mark:not([aria-pressed='true'], [data-member='airport']) {
-  opacity: 0.4;
-  transition: opacity 0.3s ease;
-}
-#root .mapview .place-mark {
-  transition: opacity 0.3s ease;
+#root .place-mark[aria-pressed='true']:not([data-member='airport']) .place-mark__dot::after {
+  background-image: var(--pin-head-chosen, var(--pin-head));
 }
 
 /*
@@ -4039,7 +4037,7 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
   }
 }
 
-/* The plans' filter's Clear filters (src/ui/sheet-drag.ts): on a phone only, beside its close, as the masterplan filter's (the user, 2026-11-30: the phone batch is for phones only). */
+/* The plans' filter's Clear filters (src/ui/sheet-drag.ts): on a phone beside its close, as the masterplan filter's; the web's is at the end of this file. */
 .rh-sheet-clear {
   display: none;
 }
@@ -4094,6 +4092,96 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
   /* The floors row runs edge to edge between the two margins, as the plan above it. */
   html .floor-plans .floor-plans__floors {
     max-inline-size: none;
+  }
+}
+
+/*
+ * The plans' filter's Clear filters on the web too (Nour, 2026-11-30), at the end of the
+ * card's title line, as the masterplan filter's (src/ui/sheet-drag.ts).
+ */
+@media (min-width: 40.0625rem) {
+  html .floor-plans .plan-tools .rh-sheet-clear:not([hidden]) {
+    position: absolute;
+    inset-block-start: calc(22 * var(--wg-u) + 10px);
+    inset-inline-end: calc(22 * var(--wg-u) + 10px);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    block-size: calc(1.2 * var(--wg-type-head, var(--wg-type-title)));
+    font-size: var(--wg-type-secondary);
+    font-weight: 500;
+    color: var(--wg-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  html .floor-plans .plan-tools .rh-sheet-clear:hover {
+    color: var(--wg-text-2);
+  }
+}
+
+/*
+ * Location on the web: View masterplan too (Nour, 2026-11-30), the phone's white pill
+ * with its round blue arrow, at the foot in the middle, where the masterplan's views sit
+ * (src/ui/place-sheet.ts).
+ */
+@media (min-width: 40.0625rem) {
+  .rh-onward:not([hidden]) {
+    position: fixed;
+    inset-block-end: calc(var(--wg-edge, 1rem) + env(safe-area-inset-bottom, 0px));
+    inset-inline-start: 50%;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3rem;
+    padding: 0.35rem 0.35rem 0.35rem 1.25rem;
+    font-family: var(--wg-font);
+    font-size: var(--wg-type-body, 0.9375rem);
+    font-weight: 600;
+    color: var(--rh-navy);
+    white-space: nowrap;
+    background: #ffffff;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: var(--wg-shadow, 0 6px 20px rgb(0 40 60 / 18%));
+    translate: -50% 0;
+    cursor: pointer;
+    animation: wg-fade var(--wg-fast, 0.2s) var(--wg-ease, ease);
+  }
+
+  :root[dir='rtl'] .rh-onward:not([hidden]) {
+    padding: 0.35rem 1.25rem 0.35rem 0.35rem;
+    translate: 50% 0;
+  }
+
+  .rh-onward:not([hidden]):hover .rh-onward__go {
+    background: color-mix(in srgb, var(--rh-navy) 80%, #ffffff);
+  }
+
+  .rh-onward__go {
+    display: grid;
+    place-items: center;
+    inline-size: 2.3rem;
+    block-size: 2.3rem;
+    color: #ffffff;
+    background: var(--rh-navy);
+    border-radius: 50%;
+  }
+
+  .rh-onward__go svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :root[dir='rtl'] .rh-onward__go svg {
+    scale: -1 1;
   }
 }
 
@@ -4393,4 +4481,341 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
   .rh-walk__ground {
     animation: none;
   }
+}
+
+/*
+ * ---- Only the filter's flats show (Nour, 2026-12-01) ----
+ * The flats the filter leaves out — by type or area (the engine marks them data-away)
+ * or by availability (data-rh-status above) — lose their tint and their numbers fade; a
+ * white veil over the whole plan, stairs and corridors too, with holes over the flats
+ * the filter chose, hides the rest (src/ui/plan-fade.ts). A chosen flat stays.
+ */
+html .floor-plans .scene-floor-plan__flat[data-away='true']:not([data-chosen='true']),
+html .floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-status='available'], [data-chosen='true']),
+html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-status='reserved'], [data-chosen='true']),
+html .floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-status='sold'], [data-chosen='true']),
+html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-status='blocked'], [data-chosen='true']) {
+  fill-opacity: 0;
+  stroke-opacity: 0;
+}
+
+html .floor-plans .scene-floor-plan__label[data-away='true']:not([data-chosen='true']),
+html .floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-status='available'], [data-chosen='true']),
+html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-status='reserved'], [data-chosen='true']),
+html .floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-status='sold'], [data-chosen='true']),
+html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-status='blocked'], [data-chosen='true']) {
+  opacity: 0.15;
+}
+
+html .floor-plans .rh-plan-veil {
+  fill: #ffffff;
+  fill-opacity: 0.85;
+  fill-rule: evenodd;
+  pointer-events: none;
+  animation: wg-fade var(--wg-fast, 0.2s) var(--wg-ease, ease);
+}
+
+/*
+ * ---- The plan plain, the filter's flats outlined (Nour, 2026-12-01) ----
+ * No coloured layer on the flats: with no filter the plan is the drawing alone; a flat
+ * hovered shows only its outline, a flat pressed its kind's colour, light. While the filter is on the flats it keeps
+ * (data-rh-kept, src/ui/plan-fade.ts) are outlined in their kind's colour.
+ */
+html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat {
+  fill-opacity: 0;
+  stroke-opacity: 0;
+  stroke-width: 2px;
+  transition: stroke-opacity var(--wg-fast, 0.2s) var(--wg-ease, ease);
+}
+
+html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat:is(:hover, [data-lit='true']) {
+  stroke: var(--rh-flat-kind, var(--rh-navy));
+  stroke-opacity: 0.8;
+}
+
+html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat[data-rh-kept] {
+  stroke: var(--rh-flat-kind, var(--rh-navy));
+  stroke-opacity: 1;
+}
+
+html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat:is([data-chosen='true'], :focus-visible) {
+  stroke: var(--rh-navy);
+  stroke-opacity: 1;
+}
+
+/* The flat pressed wears its kind's colour, light, as before (Nour, 2026-12-01). */
+html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat[data-chosen='true'] {
+  fill: var(--rh-flat-kind, var(--rh-sand));
+  fill-opacity: 0.3;
+}
+
+/*
+ * ---- A flat's name in its kind's colour (Nour, 2026-12-01) ----
+ * The name read poorly on the plan, so its pill is turned round: a flat as it is wears a
+ * pill of its kind's colour, the words white and its number white with the number in the
+ * kind's colour; the flat pressed (its fill in its kind's colour) a white pill, the words
+ * in its kind's colour. The 3 bedrooms' light cyan keeps navy words, to read on it.
+ */
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded])) {
+  color: #ffffff;
+  background: var(--rh-kind-colour, var(--rh-navy));
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded])) .scene-floor-plan__dot {
+  color: var(--rh-kind-colour, var(--rh-navy));
+  background: #ffffff;
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-rh-loved]::after {
+  background: #ffffff;
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-rh-kind='3'] {
+  color: var(--rh-navy);
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-rh-kind='3'][data-rh-loved]::after {
+  background: var(--rh-navy);
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-chosen='true'] {
+  color: var(--rh-kind-colour, var(--rh-navy));
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--rh-kind-colour, var(--rh-navy));
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-chosen='true'] .scene-floor-plan__dot {
+  color: #ffffff;
+  background: var(--rh-kind-colour, var(--rh-navy));
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-chosen='true'][data-rh-kind='3'] .scene-floor-plan__dot {
+  color: var(--rh-navy);
+}
+
+html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole]:not([data-rh-crowded]))[data-chosen='true'][data-rh-loved]::after {
+  background: var(--rh-kind-colour, var(--rh-navy));
+}
+
+/*
+ * ---- A flat's status over its name, under the pointer (Nour, 2026-12-01, B) ----
+ * Over the lit flat's name, a small white chip: a dot in the status's colour and its word
+ * in that colour (src/ui/plan-status-word.ts). It stands apart from the name, so the
+ * name neither grows nor moves.
+ */
+html .floor-plans .scene-floor-plan__label .rh-label-status {
+  position: absolute;
+  inset-block-end: calc(100% + 5px);
+  inset-inline-start: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.7em;
+  font-size: 0.92em;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--rh-status-colour);
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--rh-status-colour) 30%, #ffffff);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgb(0 40 60 / 14%);
+  translate: -50% 0;
+  pointer-events: none;
+  animation: wg-fade var(--wg-fast, 0.2s) var(--wg-ease, ease);
+}
+
+:root[dir='rtl'] .floor-plans .scene-floor-plan__label .rh-label-status {
+  translate: 50% 0;
+}
+
+/* Shown under the pointer; a phone has none, so there it shows over the flat pressed (Nour, 2026-12-01). */
+html .floor-plans .scene-floor-plan__label:not([data-lit='true']) .rh-label-status {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  html .floor-plans .scene-floor-plan__label[data-chosen='true'] .rh-label-status {
+    display: inline-flex;
+  }
+}
+
+html .floor-plans .rh-label-status__dot {
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--rh-status-colour);
+}
+
+html .floor-plans .rh-label-status[data-status='available'] { --rh-status-colour: var(--unit-available); }
+html .floor-plans .rh-label-status[data-status='reserved'] { --rh-status-colour: var(--unit-reserved); }
+html .floor-plans .rh-label-status[data-status='sold'] { --rh-status-colour: var(--unit-sold); }
+html .floor-plans .rh-label-status[data-status='blocked'] { --rh-status-colour: var(--unit-blocked); }
+
+/*
+ * A label the engine drew as its number alone, given its name on a wide screen
+ * (data-rh-whole, src/ui/plan-status-word.ts): drawn as a whole one, the engine's room
+ * round its words and no ring round its number.
+ */
+html .floor-plans .scene-floor-plan__label[data-fit='dot'][data-rh-whole]:not([data-rh-crowded]) {
+  padding: calc(2 * var(--map-unit)) calc(8 * var(--map-unit)) calc(2 * var(--map-unit)) calc(2 * var(--map-unit));
+}
+
+html .floor-plans .scene-floor-plan__label[data-fit='dot'][data-rh-whole]:not([data-rh-crowded]) .scene-floor-plan__dot {
+  box-shadow: none;
+}
+
+/* Where the name would not fit inside its flat, the number alone, as the engine drew it (src/ui/plan-label-spot.ts). */
+html .floor-plans .scene-floor-plan__label[data-rh-crowded] .rh-label-code {
+  display: none;
+}
+
+/*
+ * ---- The plans' way to the 3D tour (Nour, 2026-12-01, src/ui/plans-tour-button.ts) ----
+ * A wide screen: a white pill with its round blue icon at the foot's end, level with the
+ * floors, as View masterplan on Location. A phone: the round icon alone, in the column
+ * of round buttons on the right, under Favourites.
+ */
+html .floor-plans .rh-plans-tour {
+  position: absolute;
+  z-index: 6;
+  inset-block-end: 12px;
+  inset-inline-end: var(--rh-bar-x, 1.25rem);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 36px;
+  padding: 3px 3px 3px 1rem;
+  font-family: var(--wg-font);
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  color: var(--rh-navy);
+  white-space: nowrap;
+  background: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: var(--wg-shadow, 0 6px 20px rgb(0 40 60 / 18%));
+  cursor: pointer;
+  animation: wg-fade var(--wg-fast, 0.2s) var(--wg-ease, ease);
+}
+
+:root[dir='rtl'] .floor-plans .rh-plans-tour {
+  padding: 3px 1rem 3px 3px;
+}
+
+html .floor-plans .rh-plans-tour__go {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  color: #ffffff;
+  background: var(--rh-navy);
+  border-radius: 50%;
+  transition: background var(--wg-fast, 0.2s) var(--wg-ease, ease);
+}
+
+html .floor-plans .rh-plans-tour:hover .rh-plans-tour__go {
+  background: color-mix(in srgb, var(--rh-navy) 80%, #ffffff);
+}
+
+html .floor-plans .rh-plans-tour__go svg {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 40rem) {
+  html .floor-plans .rh-plans-tour {
+    position: fixed;
+    z-index: 45;
+    inset-block: var(--rh-pt-top) auto;
+    inset-inline-end: var(--rh-pt-end);
+    padding: 0;
+    min-block-size: 0;
+    inline-size: var(--rh-pt-size, 40px);
+    block-size: var(--rh-pt-size, 40px);
+    justify-content: center;
+  }
+
+  html .floor-plans .rh-plans-tour__words {
+    display: none;
+  }
+
+  html .floor-plans .rh-plans-tour__go {
+    inline-size: var(--rh-pt-size, 40px);
+    block-size: var(--rh-pt-size, 40px);
+  }
+
+  html .floor-plans .rh-plans-tour__go svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}
+
+/*
+ * The plans' floors and Virtual tour as tall as the trail at the top (Nour, 2026-12-01):
+ * each button the trail's step's height, in the same thin white edge.
+ */
+@media (min-width: 40.0625rem) {
+  html .floor-plans .floor-plans__floor {
+    min-block-size: calc(var(--wg-control) - 12 * var(--wg-u));
+    block-size: calc(var(--wg-control) - 12 * var(--wg-u));
+  }
+
+  html .floor-plans .rh-plans-tour {
+    min-block-size: calc(var(--wg-control) - 12 * var(--wg-u) + 6px);
+  }
+
+  html .floor-plans .rh-plans-tour__go {
+    inline-size: calc(var(--wg-control) - 12 * var(--wg-u));
+    block-size: calc(var(--wg-control) - 12 * var(--wg-u));
+  }
+}
+
+/*
+ * ---- From the intro to Location, lightly (Nour, 2026-12-01; src/ui/intro-fade.ts) ----
+ * The intro film's last frame over the page fades onto the bare base map (rh-bare: the
+ * map's own picture alone, at its opening zoom), and then what lies on it comes in
+ * (rh-content-in), the controls and the pins after (rh-chrome-in).
+ */
+.rh-intro-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 1;
+  /* Even all through, slow at both ends (Nour, 2026-12-01: the map came too suddenly). */
+  transition: opacity var(--rh-intro-fade, 1.4s) cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.rh-intro-fade__frame {
+  position: fixed;
+  display: block;
+}
+
+.rh-intro-fade.is-going {
+  opacity: 0;
+}
+
+/* Bare: the base map alone; the film after Start, the map's content and the page's controls out of sight. */
+html.rh-bare #root .cliplayer,
+html.rh-bare #root .mapview .leaflet-map-pane > .leaflet-pane:not(.leaflet-variant-day-pane),
+html.rh-bare #root .mapview .leaflet-control-container,
+html.rh-bare #root > * > :not(.mapview),
+html.rh-bare .map-corner,
+html.rh-bare .rh-onward {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Then what lies on the map comes in, softly. */
+html.rh-content-in #root .mapview .leaflet-map-pane > .leaflet-pane:not(.leaflet-variant-day-pane) {
+  animation: rh-places-in 1.1s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+html.rh-content-in .rh-onward {
+  animation: rh-places-in 0.6s var(--wg-ease, ease) 0.6s both;
 }

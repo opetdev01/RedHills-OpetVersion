@@ -3,7 +3,7 @@ import type { AltitudeLadderProps } from 'map-engine/core'
 import logo from '../../assets/intro/intro-logo.webp'
 import { publishLabel } from './words.ts'
 import { publishAltitude } from './zoom-steps.ts'
-import { closeBuilding, closePlans, openTour, usePlansFloor } from './plans-floor.ts'
+import { closeBuilding, closePlans, usePlansFloor } from './plans-floor.ts'
 import { FlatLists } from './FlatLists.tsx'
 import './Breadcrumb.css'
 
@@ -54,7 +54,8 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
    *
    * From the plans or the tour, the page they were opened from takes the
    * visitor back to it with the building still chosen; pressed again there, it
-   * lets the building go. From the plans, the building opens its 3D tour.
+   * lets the building go. From the plans or the tour, the building takes the visitor
+   * back to the masterplan with it chosen.
    */
   const reached = Math.max(0, ladder.findIndex((rung) => rung.id === current))
   const steps: Step[] = ladder.slice(0, reached + 1).map((rung, index) => ({
@@ -70,11 +71,10 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
   }))
   if (building && reached === ladder.length - 1) {
     const name = label(`building.${building}.name`)
-    const toTour = () => {
-      closePlans()
-      openTour()
-    }
-    if (name !== `building.${building}.name`) steps.push({ key: 'building', words: name, go: toTour })
+    // Back to the masterplan with the building still chosen, its card open (Nour, 2026-12-01: not its
+    // 3D tour; the plans have their own button to the tour, src/ui/plans-tour-button.ts).
+    const toBuilding = () => closePlans()
+    if (name !== `building.${building}.name`) steps.push({ key: 'building', words: name, go: toBuilding })
   }
   // The floor on the plans only; in the 3D tour the trail ends on the building (Nour, 2026-11-26).
   if (plans.open === 'plans' && plans.floor && steps.at(-1)?.key === 'building') {

@@ -39,7 +39,8 @@ function timeToCut(film: HTMLVideoElement) {
 
 function cut(film: HTMLVideoElement) {
   film.parentElement?.classList.add('rh-film-done')
-  document.documentElement.classList.add('rh-chrome-in')
+  // While the intro fades onto the bare map (src/ui/intro-fade.ts), that brings the controls in once it is done.
+  if (!document.documentElement.hasAttribute('data-rh-intro-fade')) document.documentElement.classList.add('rh-chrome-in')
 }
 
 function watch(film: HTMLVideoElement) {
