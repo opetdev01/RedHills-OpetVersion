@@ -28,8 +28,11 @@ import floorPlans from './floor-plans.json' with { type: 'json' }
  * The middle building (b11, "Building 11") is no longer drawn (the user,
  * 2026-11-30: "remove svg for building 11"): its three outlines, labels and
  * badges were taken out, and it is no longer one of the buildings.
+ * b02, which the visitor reads as "Building 6" (the client's B06), went the same
+ * way (the user, 2026-12-01: "building 6 etshal mn el map"). View 1's files and
+ * the buildings' numbers follow each id's own number, so the gap stays a gap.
  */
-const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10'] as const
+const BUILDING_IDS = ['b01', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10'] as const
 /*
  * The new outlines (2026-11-24). Views 2 and 3 number their buildings their own
  * way, matched to View 1 by eye: the large white building with balconies, the one
@@ -37,11 +40,11 @@ const BUILDING_IDS = ['b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b
  * the ring runs the other way: the cul-de-sac by 2 and 3, the gate by 7).
  */
 const VIEW_2_FILES = {
-  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10', '6-01': 'b02',
+  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10',
   '7-01': 'b03', '8-01': 'b04', '9-01': 'b05', '10-01': 'b06', '11-01': 'b07',
 } as const
 const VIEW_3_FILES = {
-  '1-01': 'b01', '10-01': 'b02', '9-01': 'b03', '8-01': 'b04', '7-01': 'b05', '6-01': 'b06',
+  '1-01': 'b01', '9-01': 'b03', '8-01': 'b04', '7-01': 'b05', '6-01': 'b06',
   '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10',
 } as const
 
@@ -55,6 +58,9 @@ const placeholderArt = (view: string, kind: 'labels' | 'badges') => ({
   byBuilding: Object.fromEntries(BUILDING_IDS.map((id) => [id, id])),
 })
 
+/** The number in a building's id: View 1's file `<n>-01` draws `b<n>`. */
+const idNumber = (id: string) => Number(id.slice(1))
+
 export const redHillsBuildings = {
   frame: 'masterplan-1',
   /** The unit types and the hotel, each named in `strings/` (`placeholder-units.ts`). */
@@ -65,11 +71,11 @@ export const redHillsBuildings = {
       categoryKey: 'building.category.residential',
       folders: ['masterplan-1'],
       fields: ['number', 'typeId', 'areas'],
-      files: Object.fromEntries(BUILDING_IDS.map((id, i) => [`${i + 1}-01`, id])),
+      files: Object.fromEntries(BUILDING_IDS.map((id) => [`${idNumber(id)}-01`, id])),
       /* Each unit's type and built-up area: placeholders until the client's figures (`placeholder-units.ts`). */
-      entries: BUILDING_IDS.map((id, i) => ({
+      entries: BUILDING_IDS.map((id) => ({
         id,
-        number: i + 1,
+        number: idNumber(id),
         typeId: PLACEHOLDER_UNITS[id]!.type,
         ...(PLACEHOLDER_UNITS[id]!.area !== undefined ? { areas: { buaAchieved: PLACEHOLDER_UNITS[id]!.area } } : {}),
       })),
@@ -204,7 +210,6 @@ export const CLIENT_BUILDINGS = {
   b03: 'b05',
   b04: 'b04',
   b05: 'b03',
-  b06: 'b02',
   b07: 'b01',
   b08: 'b08',
   b09: 'b09',

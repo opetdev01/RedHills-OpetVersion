@@ -15,20 +15,6 @@
       }
     },
     {
-      "building": "b02",
-      "path": "labels/b02-c75ae94f.svg",
-      "rect": {
-        "x": 1769.19,
-        "y": 2687.49,
-        "width": 296.82,
-        "height": 154.02
-      },
-      "pin": {
-        "x": 1917.6,
-        "y": 2835.8
-      }
-    },
-    {
       "building": "b03",
       "path": "labels/b03-f710a994.svg",
       "rect": {
@@ -152,21 +138,6 @@
       "pin": {
         "x": 2753.7,
         "y": 2590.7
-      },
-      "frame": "masterplan-2"
-    },
-    {
-      "building": "b02",
-      "path": "labels/b02-404fd5dc.svg",
-      "rect": {
-        "x": 3001.73,
-        "y": 1963.93,
-        "width": 263.64,
-        "height": 136.94
-      },
-      "pin": {
-        "x": 3133.5,
-        "y": 2095.8
       },
       "frame": "masterplan-2"
     },
@@ -302,21 +273,6 @@
       "pin": {
         "x": 2631.3,
         "y": 2581
-      },
-      "frame": "masterplan-3"
-    },
-    {
-      "building": "b02",
-      "path": "labels/b02-b66f1056.svg",
-      "rect": {
-        "x": 3546.72,
-        "y": 2589.82,
-        "width": 347.57,
-        "height": 180.47
-      },
-      "pin": {
-        "x": 3720.5,
-        "y": 2763.6
       },
       "frame": "masterplan-3"
     },
