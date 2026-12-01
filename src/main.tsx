@@ -28,6 +28,7 @@ import { startBadgeOverlay } from './ui/badge-overlay.ts'
 import { startOneCard } from './ui/one-card.ts'
 import { startScrollHint } from './ui/scroll-hint.ts'
 import { startIntroPlay } from './ui/intro-play.ts'
+import { startPanBounds } from './ui/pan-bounds.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -63,6 +64,8 @@ startOneCard()
 startScrollHint()
 // The intro's film starts on the first touch where the phone would not start it alone (Nour, 2026-11-30).
 startIntroPlay()
+// Zoomed in on the masterplan, only the picture it opened on can be reached (stopgap, the user, 2026-12-01).
+startPanBounds()
 
 const container = document.getElementById('root')
 
