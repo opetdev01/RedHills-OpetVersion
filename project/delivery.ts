@@ -31,8 +31,12 @@ import floorPlans from './floor-plans.json' with { type: 'json' }
  * b02, which the visitor reads as "Building 6" (the client's B06), went the same
  * way (the user, 2026-12-01: "building 6 etshal mn el map"). View 1's files and
  * the buildings' numbers follow each id's own number, so the gap stays a gap.
+ * The design team's redrawn outlines (2026-12-01, Buildings_svgs View1–View3)
+ * replace all three views' files and draw b11 again, which the user brought
+ * back on the map ("Rag3o"); they leave b02 out. They number the files their
+ * own way; scripts/take-building-outlines.mjs renames them to the names below.
  */
-const BUILDING_IDS = ['b01', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10'] as const
+const BUILDING_IDS = ['b01', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11'] as const
 /*
  * The new outlines (2026-11-24). Views 2 and 3 number their buildings their own
  * way, matched to View 1 by eye: the large white building with balconies, the one
@@ -40,12 +44,12 @@ const BUILDING_IDS = ['b01', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b
  * the ring runs the other way: the cul-de-sac by 2 and 3, the gate by 7).
  */
 const VIEW_2_FILES = {
-  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10',
+  '1-01': 'b01', '2-01': 'b08', '3-01': 'b09', '4-01': 'b10', '5-01': 'b11',
   '7-01': 'b03', '8-01': 'b04', '9-01': 'b05', '10-01': 'b06', '11-01': 'b07',
 } as const
 const VIEW_3_FILES = {
   '1-01': 'b01', '9-01': 'b03', '8-01': 'b04', '7-01': 'b05', '6-01': 'b06',
-  '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10',
+  '5-01': 'b07', '4-01': 'b08', '3-01': 'b09', '2-01': 'b10', '11-01': 'b11',
 } as const
 
 /**
