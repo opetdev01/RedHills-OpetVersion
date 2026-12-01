@@ -30,6 +30,18 @@ export default defineConfig(({ command }) => {
       ]
     : []
 
+  /*
+   * The engine's 3D tour view, by the very file its tour door loads, so this
+   * project can fetch it ahead (src/ui/tour-ahead.ts) and the build still makes one
+   * file of it: the source's when the dev server runs on it, else the installed one.
+   * A stopgap until the engine has a setting to fetch the tour ahead.
+   */
+  const sourceTourView = `${engineSource}scene/tour/BuildingTour.tsx`
+  const tourView =
+    useEngineSource && existsSync(sourceTourView)
+      ? sourceTourView
+      : fileURLToPath(new URL('./node_modules/map-engine/dist/src/engine/scene/tour/BuildingTour.js', import.meta.url))
+
   return {
     plugins: [
       react(),
@@ -44,7 +56,11 @@ export default defineConfig(({ command }) => {
       jsonImportsInDev(),
     ],
     resolve: {
-      alias: [...engineAliases, { find: /^@project\//, replacement: here('project') }],
+      alias: [
+        ...engineAliases,
+        { find: /^@project\//, replacement: here('project') },
+        { find: /^@engine-tour-view$/, replacement: tourView },
+      ],
       // One copy of each library the engine shares with the app, while the
       // engine's source comes from a checkout with its own node_modules.
       ...(useEngineSource ? { dedupe: ['react', 'react-dom', 'leaflet', 'zustand', 'zod'] } : {}),

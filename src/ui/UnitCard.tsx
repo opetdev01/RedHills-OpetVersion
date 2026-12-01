@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { TourDoor, tourOffered } from 'map-engine/tour'
 import type { SelectedBuildingProps } from 'map-engine/core'
 import placeholderPicture from '../../assets/units/placeholder.webp'
@@ -8,10 +8,11 @@ import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
-import { redHillsMapPresentation } from '@project/presentation.ts'
+import { pictureAndTypeOnly, redHillsMapPresentation } from '@project/presentation.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
+import { tourCardShown, tourPressed } from './tour-ahead.ts'
 import './UnitCard.css'
 
 /**
@@ -72,9 +73,19 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const card = useRef<HTMLElement>(null)
   // On a phone the card is a sheet from the bottom, short until its handle is pressed (Nour, 2026-11-29, direction A).
   const [full, setFull] = useState(false)
-  if (!label) return null
   /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
-  const tourKey = type && tourOffered(tour, type.id) ? type.id : undefined
+  // Some buildings show only their picture and type, with no way in (project/presentation.ts).
+  const bare = pictureAndTypeOnly.includes(id)
+  const tourKey = !bare && type && tourOffered(tour, type.id) ? type.id : undefined
+  // The card's tour fetched ahead, so a press finds it ready (src/ui/tour-ahead.ts).
+  useEffect(() => {
+    if (tourKey) tourCardShown(tourKey)
+  }, [tourKey])
+  if (!label) return null
+  const openTour = (key: string) => {
+    tourPressed(key)
+    setTouring(true)
+  }
 
   const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
@@ -85,13 +96,13 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
    * 2026-11-25): how many, and the smallest to the largest, counted from the
    * plans (src/ui/flat-figures.ts) in place of the placeholder area.
    */
-  const flats = FLAT_FIGURES[id]
+  const flats = bare ? undefined : FLAT_FIGURES[id]
   const rows: [string, string][] = []
   /* No unit code on the card (the user, 2026-11-26). */
   if (flats) {
     rows.push([label('unit.card.flats'), flats.flats.toLocaleString(locale)])
     rows.push([label('unit.card.area'), `${areaRange(flats, locale)} ${label('unit.card.area-unit')}`])
-  } else if (area !== undefined) {
+  } else if (area !== undefined && !bare) {
     rows.push([label('unit.card.area'), `${area.toLocaleString(locale)} ${label('unit.card.area-unit')}`])
   }
   /*
@@ -110,7 +121,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   ]
 
   return (
-    <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined} data-rh-full={full ? 'true' : 'false'}>
+    <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined} data-rh-full={full || bare ? 'true' : 'false'}>
+      {bare ? null : (
       <button
         type="button"
         className="unit-card__handle"
@@ -118,6 +130,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         aria-label={label(full ? 'unit.card.less' : 'unit.card.more')}
         onClick={() => setFull((was) => !was)}
       />
+      )}
       {/*
        * The building's picture (Nour, 2026-11-23). A PLACEHOLDER for every
        * building — a piece of the masterplan render (assets/units/placeholder.webp)
@@ -172,6 +185,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
        * its content, so the design can be reviewed (the user's choice); a
        * button with nothing behind it yet does nothing.
        */}
+      {bare ? null : (
       <div className="unit-card__actions">
         <button type="button" className="unit-card__action unit-card__action--primary" onClick={() => setDiscovering(true)}>
           {label('unit.card.discover')}
@@ -184,7 +198,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           <span className="unit-card__action-words">{label('unit.card.floors')}</span>
         </button>
         {/* data-way: the top bar's trail opens the tour through it, from the floor plans (src/ui/plans-floor.ts). */}
-        <button type="button" className="unit-card__action" data-way="tour" onClick={() => (tourKey ? setTouring(true) : onSpin?.())}>
+        <button type="button" className="unit-card__action" data-way="tour" onClick={() => (tourKey ? openTour(tourKey) : onSpin?.())}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
             <path d="M10 8.8v6.4l5.2-3.2z" />
@@ -192,6 +206,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           <span className="unit-card__action-words">{label('unit.card.tour')}</span>
         </button>
       </div>
+      )}
       {discovering ? (
         <UnitPage
           name={name}
@@ -206,7 +221,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           }}
           onTour={() => {
             setDiscovering(false)
-            if (tourKey) setTouring(true)
+            if (tourKey) openTour(tourKey)
             else onSpin?.()
           }}
           from={card.current}

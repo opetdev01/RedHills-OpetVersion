@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5760 5760">
   <!-- Where each 360° panorama stands (2026-11-29): matched by eye to View 1's spots, the user's, against the buildings and pools round each. -->
-  <circle id="01panorama" cx="2608" cy="2872" r="29" fill="#7a2fd0"/>
+  <circle id="06panorama" cx="2608" cy="2872" r="29" fill="#7a2fd0"/>
   <circle id="02panorama" cx="2478" cy="2946" r="29" fill="#7a2fd0"/>
   <circle id="03panorama" cx="2210" cy="2836" r="29" fill="#7a2fd0"/>
   <circle id="04panorama" cx="1840" cy="2456" r="29" fill="#7a2fd0"/>
-  <circle id="06panorama" cx="2534" cy="3094" r="29" fill="#7a2fd0"/>
+  <circle id="01panorama" cx="2534" cy="3094" r="29" fill="#7a2fd0"/>
   <circle id="07panorama" cx="3422" cy="2595" r="29" fill="#7a2fd0"/>
   <circle id="08panorama" cx="3949" cy="2595" r="29" fill="#7a2fd0"/>
 </svg>

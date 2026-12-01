@@ -244,3 +244,10 @@ export const redHillsMapPresentation = {
     dragKey: 'panorama.drag.label',
   },
 } as const
+
+/**
+ * Buildings whose card shows only its picture and its unit type, with no way in:
+ * no page, no floors, no tour (the user, 2026-12-01: Building 11, "sheel meno kol el
+ * buttons, 5aly bas el unit type wel sora"). Its close cross stays, so it can be shut.
+ */
+export const pictureAndTypeOnly: readonly string[] = ['b11']

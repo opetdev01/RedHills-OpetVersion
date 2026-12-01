@@ -4296,3 +4296,101 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
     transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
+
+/*
+ * ---- A walk through the 360° panoramas (the user, 2026-12-01) ----
+ * On the ground of an open panorama, a spot towards each other one, with its name
+ * (src/ui/panorama-walk.ts): a glass ring lying on the floor with an arrow, the name
+ * on a pill over it. The veil is the soft blur the walk passes through.
+ */
+.rh-walk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Placed in pixels from the picture's left edge, whatever the language's direction; each name keeps its own. */
+  direction: ltr;
+  pointer-events: none;
+}
+
+.rh-walk[hidden],
+.rh-walk__spot[hidden] {
+  display: none;
+}
+
+.rh-walk__spot {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 50%;
+}
+
+.rh-walk__ground {
+  display: grid;
+  place-items: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border: 2px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 35%), rgb(255 255 255 / 12%) 70%);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 18%), 0 8px 24px rgb(0 0 0 / 35%);
+  transform: perspective(14rem) rotateX(58deg);
+  transition: background-color 150ms, box-shadow 150ms, scale 150ms;
+  animation: rh-walk-breathe 2.4s ease-in-out infinite;
+}
+
+.rh-walk__arrow {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-block-start: 3px solid #fff;
+  border-inline-start: 3px solid #fff;
+  transform: translateY(0.3rem) rotate(45deg);
+}
+
+.rh-walk__name {
+  order: -1;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: blur(6px);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rh-walk__spot:hover .rh-walk__ground,
+.rh-walk__spot:focus-visible .rh-walk__ground {
+  background: radial-gradient(circle, rgb(255 255 255 / 60%), rgb(255 255 255 / 25%) 70%);
+  box-shadow: 0 0 0 8px rgb(255 255 255 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  scale: 1.08;
+}
+
+.rh-walk__veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: rgb(255 255 255 / 18%);
+  backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+
+@keyframes rh-walk-breathe {
+  50% {
+    box-shadow: 0 0 0 12px rgb(255 255 255 / 8%), 0 8px 24px rgb(0 0 0 / 35%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-walk__ground {
+    animation: none;
+  }
+}

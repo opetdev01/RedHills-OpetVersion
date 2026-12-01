@@ -29,6 +29,8 @@ import { startOneCard } from './ui/one-card.ts'
 import { startScrollHint } from './ui/scroll-hint.ts'
 import { startIntroPlay } from './ui/intro-play.ts'
 import { startPanBounds } from './ui/pan-bounds.ts'
+import { startPanoramaWalk } from './ui/panorama-walk.ts'
+import { startTourAhead } from './ui/tour-ahead.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -66,6 +68,10 @@ startScrollHint()
 startIntroPlay()
 // Zoomed in on the masterplan, only the picture it opened on can be reached (stopgap, the user, 2026-12-01).
 startPanBounds()
+// Inside a 360° panorama, spots on the ground that walk to the others (stopgap, the user, 2026-12-01).
+startPanoramaWalk()
+// The 3D tour fetched ahead once the masterplan's films are in, code and model together (stopgap, "what to fix", 2026-12-01).
+startTourAhead()
 
 const container = document.getElementById('root')
 

@@ -102,3 +102,16 @@ yours to keep. `DEVELOPER.md` explains each in plain words.
   `npm run build` and refuses the push when it fails. Fix the failure; never
   skip the check.
 <!-- map-engine standard: end -->
+
+## Speed rules
+
+- Never raise a size limit or ceiling to make a file fit. Make the file
+  smaller (lower quality, smaller width) and tell me what you changed.
+- Every large picture, video or model has a phone version, and phones
+  never load the desktop version. Test at phone size (375 px wide).
+- npm run build must pass before any commit. Never skip, disable or
+  work around a check. If a check fails, fix the cause.
+- After updating the engine or any library, run the full check at once
+  and fix what it reports before doing anything else.
+- Before any release, report: what the first screen downloads, the
+  three biggest files, and how both changed since the last release.

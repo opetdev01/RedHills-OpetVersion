@@ -34,117 +34,171 @@
     "masterplan-1-to-2": {
       "sources": [
         {
-          "path": "clips/masterplan-1-to-2-960w-9d6c55fd.mp4",
+          "path": "clips/masterplan-1-to-2-960w-53ea227f.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-1-to-2-1920w-0cd9b4b5.mp4",
+          "path": "clips/masterplan-1-to-2-1920w-c7f809e5.mp4",
           "width": 1920,
           "height": 1920
+        },
+        {
+          "path": "clips/masterplan-1-to-2-extra-1280w-48bb695f.mp4",
+          "width": 1280,
+          "height": 1280,
+          "ceiling": 2621440
         }
       ],
       "seconds": 1,
       "ceiling": {
-        "phone": 3145728,
-        "desktop": 8388608
+        "phone": 1468006,
+        "desktop": 2621440
+      },
+      "widest": {
+        "phone": 1280
       }
     },
     "masterplan-2-to-3": {
       "sources": [
         {
-          "path": "clips/masterplan-2-to-3-960w-8fdead2e.mp4",
+          "path": "clips/masterplan-2-to-3-960w-9e62fd57.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-2-to-3-1920w-f6c68f3a.mp4",
+          "path": "clips/masterplan-2-to-3-1920w-3d75a1f0.mp4",
           "width": 1920,
           "height": 1920
+        },
+        {
+          "path": "clips/masterplan-2-to-3-extra-1280w-bcdbc508.mp4",
+          "width": 1280,
+          "height": 1280,
+          "ceiling": 2621440
         }
       ],
       "seconds": 1,
       "ceiling": {
-        "phone": 3145728,
-        "desktop": 8388608
+        "phone": 1468006,
+        "desktop": 2621440
+      },
+      "widest": {
+        "phone": 1280
       }
     },
     "masterplan-3-to-1": {
       "sources": [
         {
-          "path": "clips/masterplan-3-to-1-960w-00dabc14.mp4",
+          "path": "clips/masterplan-3-to-1-960w-9263165f.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-3-to-1-1920w-d779af7f.mp4",
+          "path": "clips/masterplan-3-to-1-1920w-e2c2fc92.mp4",
           "width": 1920,
           "height": 1920
+        },
+        {
+          "path": "clips/masterplan-3-to-1-extra-1280w-170248ce.mp4",
+          "width": 1280,
+          "height": 1280,
+          "ceiling": 2621440
         }
       ],
       "seconds": 1,
       "ceiling": {
-        "phone": 3145728,
-        "desktop": 8388608
+        "phone": 1468006,
+        "desktop": 2621440
+      },
+      "widest": {
+        "phone": 1280
       }
     },
     "masterplan-2-to-1": {
       "sources": [
         {
-          "path": "clips/masterplan-1-to-2-960w-9d6c55fd.mp4",
+          "path": "clips/masterplan-1-to-2-960w-53ea227f.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-1-to-2-1920w-0cd9b4b5.mp4",
+          "path": "clips/masterplan-1-to-2-1920w-c7f809e5.mp4",
           "width": 1920,
           "height": 1920
+        },
+        {
+          "path": "clips/masterplan-1-to-2-extra-1280w-48bb695f.mp4",
+          "width": 1280,
+          "height": 1280,
+          "ceiling": 2621440
         }
       ],
       "seconds": 1,
       "ceiling": {
-        "phone": 3145728,
-        "desktop": 8388608
+        "phone": 1468006,
+        "desktop": 2621440
+      },
+      "widest": {
+        "phone": 1280
       },
       "backwards": true
     },
     "masterplan-3-to-2": {
       "sources": [
         {
-          "path": "clips/masterplan-2-to-3-960w-8fdead2e.mp4",
+          "path": "clips/masterplan-2-to-3-960w-9e62fd57.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-2-to-3-1920w-f6c68f3a.mp4",
+          "path": "clips/masterplan-2-to-3-1920w-3d75a1f0.mp4",
           "width": 1920,
           "height": 1920
+        },
+        {
+          "path": "clips/masterplan-2-to-3-extra-1280w-bcdbc508.mp4",
+          "width": 1280,
+          "height": 1280,
+          "ceiling": 2621440
         }
       ],
       "seconds": 1,
       "ceiling": {
-        "phone": 3145728,
-        "desktop": 8388608
+        "phone": 1468006,
+        "desktop": 2621440
+      },
+      "widest": {
+        "phone": 1280
       },
       "backwards": true
     },
     "masterplan-1-to-3": {
       "sources": [
         {
-          "path": "clips/masterplan-3-to-1-960w-00dabc14.mp4",
+          "path": "clips/masterplan-3-to-1-960w-9263165f.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-3-to-1-1920w-d779af7f.mp4",
+          "path": "clips/masterplan-3-to-1-1920w-e2c2fc92.mp4",
           "width": 1920,
           "height": 1920
+        },
+        {
+          "path": "clips/masterplan-3-to-1-extra-1280w-170248ce.mp4",
+          "width": 1280,
+          "height": 1280,
+          "ceiling": 2621440
         }
       ],
       "seconds": 1,
       "ceiling": {
-        "phone": 3145728,
-        "desktop": 8388608
+        "phone": 1468006,
+        "desktop": 2621440
+      },
+      "widest": {
+        "phone": 1280
       },
       "backwards": true
     }

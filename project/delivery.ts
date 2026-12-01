@@ -115,8 +115,12 @@ const PLACES = [
   'airport', 'sand-city', 'senzo-mall',
 ] as const
 
-/** The most, in megabytes, one served copy of a masterplan turn may weigh. */
-const MASTERPLAN_FILM_CEILING = { phone: 3, desktop: 8 }
+/** How heavy, in megabytes, each served copy of a masterplan turn may be, and the 1280-wide copy phones take. */
+const MASTERPLAN_FILM = {
+  ceiling: { phone: 1.4, desktop: 2.5 },
+  widths: [{ width: 1280, ceiling: 2.5 }],
+  widest: { phone: 1280 },
+} as const
 
 export const redHillsMapDelivery = {
   frames: {
@@ -152,6 +156,9 @@ export const redHillsMapDelivery = {
      * one circle a panorama, named by its id. Placed by eye from the render
      * team's PanoKey.jpg at the user's word, until the render team draws them;
      * a panorama hidden on a view has no circle there (02 on View 2). Never drawn.
+     * 01 and 06 had each other's circle on all three views (2026-12-01): set right
+     * against the key and the pictures (06 is by the small pool and the rocks, 01 at
+     * the lagoon's southern tip).
      */
     'panorama-spots-mp01': { frame: 'masterplan-1' },
     'panorama-spots-mp02': { frame: 'masterplan-2' },
@@ -183,14 +190,15 @@ export const redHillsMapDelivery = {
        * time; the map never serves a film wider than 1920, so the files in
        * assets/clips/ are the delivered films scaled to 1920×1920 first (x264,
        * CRF 10, near-lossless). Scale them again whenever the films are re-delivered.
-       * Square 6K footage full of fine detail: at the lowest quality the build
-       * serves it is 2.6 MB at phone width and 7.1 MB at desktop width, over the
-       * 0.8 and 1.6 MB defaults, so these
-       * three carry a raised ceiling (see "A film too heavy for its ceiling").
+       * Square footage full of fine detail, so over the 0.8 and 1.6 MB defaults;
+       * but the 8 MB ceiling they had kept them at the finest quality, 7 MB a turn.
+       * Held lower now (2026-12-01, "what to fix"): 1.4 MB a phone, 2.5 MB a
+       * desktop, and a 1280-wide copy at 2.5 MB that phones take instead of the
+       * widest — the same to the eye (scored by `npm run clips`).
        */
-      'masterplan-1-to-2': { film: 'masterplan 1-2', ceiling: MASTERPLAN_FILM_CEILING },
-      'masterplan-2-to-3': { film: 'masterplan 2-3', ceiling: MASTERPLAN_FILM_CEILING },
-      'masterplan-3-to-1': { film: 'masterplan 3-1', ceiling: MASTERPLAN_FILM_CEILING },
+      'masterplan-1-to-2': { film: 'masterplan 1-2', ...MASTERPLAN_FILM },
+      'masterplan-2-to-3': { film: 'masterplan 2-3', ...MASTERPLAN_FILM },
+      'masterplan-3-to-1': { film: 'masterplan 3-1', ...MASTERPLAN_FILM },
       'masterplan-2-to-1': { reverseOf: 'masterplan-1-to-2' },
       'masterplan-3-to-2': { reverseOf: 'masterplan-2-to-3' },
       'masterplan-1-to-3': { reverseOf: 'masterplan-3-to-1' },
