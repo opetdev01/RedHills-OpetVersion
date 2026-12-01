@@ -29,6 +29,7 @@ import { startOneCard } from './ui/one-card.ts'
 import { startScrollHint } from './ui/scroll-hint.ts'
 import { startIntroPlay } from './ui/intro-play.ts'
 import { startPanBounds } from './ui/pan-bounds.ts'
+import { startChooseNudge } from './ui/choose-nudge.ts'
 import { startPanoramaWalk } from './ui/panorama-walk.ts'
 import { startPlanFade } from './ui/plan-fade.ts'
 import { startPlanLabelSpot } from './ui/plan-label-spot.ts'
@@ -73,6 +74,8 @@ startScrollHint()
 startIntroPlay()
 // Zoomed in on the masterplan, only the picture it opened on can be reached (stopgap, the user, 2026-12-01).
 startPanBounds()
+// A building chosen on the masterplan comes to the middle, a little closer, on every screen (stopgap, the user, 2026-12-01).
+startChooseNudge()
 // Inside a 360° panorama, spots on the ground that walk to the others (stopgap, the user, 2026-12-01).
 startPanoramaWalk()
 

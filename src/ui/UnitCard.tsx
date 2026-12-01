@@ -12,6 +12,7 @@ import { pictureAndTypeOnly, redHillsMapPresentation } from '@project/presentati
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
+import { nudgeTo } from './choose-nudge.ts'
 import './UnitCard.css'
 
 /**
@@ -80,6 +81,10 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   useEffect(() => {
     if (tourKey) prepareTour(tour, 'card', tourFiles, tourKey)
   }, [tourKey])
+  // The building chosen comes to the middle, a little closer (src/ui/choose-nudge.ts).
+  useEffect(() => {
+    nudgeTo(id)
+  }, [id])
   if (!label) return null
   const openTour = () => setTouring(true)
 

@@ -24,14 +24,12 @@ export const redHillsMapPresentation = {
     'masterplan-3': 'view.frame.masterplan-3',
   },
   /**
-   * Choosing a building on the masterplan brings it to the middle with a very
-   * slight zoom (the user, 2026-12-01: "ye7sl zoom baset awy wa yeb2a centerd").
-   * The strong fly-to of 2026-11-19 (half the view) was taken out on 2026-11-29
-   * ("ashel el zooming da"); this one only nudges: the building's longer side to
-   * under a fifth of the view's shorter side, never zooming out when it is already
-   * bigger. A share of the view, not a measurement of the artwork.
+   * The engine's `selection.zoomTo` is not set: it sizes a chosen building as a share
+   * of the view's shorter side, so on a wide screen it did nothing at all (the user,
+   * 2026-12-01: "el zoom bta3 el masterplan bayz"). The slight zoom to a chosen
+   * building, the same on every screen, is src/ui/choose-nudge.ts.
    */
-  selection: { zoomTo: { fill: 0.18, at: { x: 0.5, y: 0.45 } } },
+  selection: {},
   /**
    * Each building's name over it, on hover, and kept while it is chosen
    * (2026-11-19). Set in words in every language, in the engine's own look;
