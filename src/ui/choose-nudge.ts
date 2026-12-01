@@ -1,4 +1,4 @@
-import { Map as LeafletMap, point } from 'leaflet'
+import { LatLngBounds, Map as LeafletMap, point } from 'leaflet'
 import { watchAltitude } from './zoom-steps.ts'
 
 /**
@@ -37,7 +37,7 @@ export function startChooseNudge() {
   })
 }
 
-/** A building was chosen: a little closer, about it, without moving it to the middle. */
+/** A building was chosen: from the opening view a little closer about it; zoomed in, the camera glides to it. */
 export function nudgeTo(building: string) {
   const map = current
   if (!map || !KEPT.includes(altitude ?? '')) return
@@ -47,8 +47,29 @@ export function nudgeTo(building: string) {
   const at = label.getBoundingClientRect()
   const frame = box.getBoundingClientRect()
   const opening = map.getMinZoom()
-  // Only from the opening view: zoomed in already, the visitor is left where they are.
-  if (map.getZoom() > opening + 1e-3) return
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const pressed = point(at.left - frame.left, at.top - frame.top)
+  /*
+   * Zoomed in already (after a first building, or by the visitor): the camera glides
+   * to the next one at the same zoom (the user, 2026-12-01: "law dost 3ala wa7ed tany
+   * el camera tet7rk 3aleh"), its end kept inside the masterplan's frame
+   * (src/ui/pan-bounds.ts) so it never shows past the picture or snaps back.
+   */
+  if (map.getZoom() > opening + 1e-3) {
+    const zoom = map.getZoom()
+    const target = map.project(map.containerPointToLatLng(pressed), zoom)
+    // Set by src/ui/pan-bounds.ts once zoomed in, always as bounds.
+    const limit = map.options.maxBounds instanceof LatLngBounds ? map.options.maxBounds : undefined
+    let end = target
+    if (limit) {
+      const half = map.getSize().divideBy(2)
+      const low = map.project(limit.getNorthWest(), zoom).add(half)
+      const high = map.project(limit.getSouthEast(), zoom).subtract(half)
+      end = point(Math.min(Math.max(target.x, low.x), Math.max(low.x, high.x)), Math.min(Math.max(target.y, low.y), Math.max(low.y, high.y)))
+    }
+    map.panTo(map.unproject(end, zoom), still ? { animate: false } : { duration: 0.6, easeLinearity: 0.3 })
+    return
+  }
   const zoom = Math.min(map.getMaxZoom(), opening + NUDGE)
   if (zoom <= map.getZoom()) return
   /*
@@ -59,13 +80,12 @@ export function nudgeTo(building: string) {
   const scale = map.getZoomScale(zoom, opening)
   const half = map.getSize().divideBy(2)
   const middle = map.project(map.getCenter(), opening)
-  const under = map.project(map.containerPointToLatLng(point(at.left - frame.left, at.top - frame.top)), opening)
+  const under = map.project(map.containerPointToLatLng(pressed), opening)
   const room = half.multiplyBy(1 - 1 / scale)
   const towards = under.add(middle.subtract(under).divideBy(scale))
   const kept = point(
     Math.min(middle.x + room.x, Math.max(middle.x - room.x, towards.x)),
     Math.min(middle.y + room.y, Math.max(middle.y - room.y, towards.y)),
   )
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   map.setView(map.unproject(kept, opening), zoom, { animate: !still })
 }
