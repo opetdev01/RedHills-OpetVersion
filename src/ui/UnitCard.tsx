@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { TourDoor, tourOffered } from 'map-engine/tour'
+import { TourDoor, prepareTour, tourOffered } from 'map-engine/tour'
 import type { SelectedBuildingProps } from 'map-engine/core'
 import placeholderPicture from '../../assets/units/placeholder.webp'
 import placeholder1 from '../../assets/units/placeholder-1.webp'
@@ -12,7 +12,6 @@ import { pictureAndTypeOnly, redHillsMapPresentation } from '@project/presentati
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
-import { tourCardShown, tourPressed } from './tour-ahead.ts'
 import './UnitCard.css'
 
 /**
@@ -77,15 +76,12 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   // Some buildings show only their picture and type, with no way in (project/presentation.ts).
   const bare = pictureAndTypeOnly.includes(id)
   const tourKey = !bare && type && tourOffered(tour, type.id) ? type.id : undefined
-  // The card's tour fetched ahead, so a press finds it ready (src/ui/tour-ahead.ts).
+  // The card's tour made ready while it shows, as the tour's `preload` says (project/tour.ts).
   useEffect(() => {
-    if (tourKey) tourCardShown(tourKey)
+    if (tourKey) prepareTour(tour, 'card', tourFiles, tourKey)
   }, [tourKey])
   if (!label) return null
-  const openTour = (key: string) => {
-    tourPressed(key)
-    setTouring(true)
-  }
+  const openTour = () => setTouring(true)
 
   const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
@@ -198,7 +194,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           <span className="unit-card__action-words">{label('unit.card.floors')}</span>
         </button>
         {/* data-way: the top bar's trail opens the tour through it, from the floor plans (src/ui/plans-floor.ts). */}
-        <button type="button" className="unit-card__action" data-way="tour" onClick={() => (tourKey ? openTour(tourKey) : onSpin?.())}>
+        <button type="button" className="unit-card__action" data-way="tour" onClick={() => (tourKey ? openTour() : onSpin?.())}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
             <path d="M10 8.8v6.4l5.2-3.2z" />
@@ -221,7 +217,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           }}
           onTour={() => {
             setDiscovering(false)
-            if (tourKey) openTour(tourKey)
+            if (tourKey) openTour()
             else onSpin?.()
           }}
           from={card.current}

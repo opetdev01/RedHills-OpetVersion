@@ -30,7 +30,6 @@ import { startScrollHint } from './ui/scroll-hint.ts'
 import { startIntroPlay } from './ui/intro-play.ts'
 import { startPanBounds } from './ui/pan-bounds.ts'
 import { startPanoramaWalk } from './ui/panorama-walk.ts'
-import { startTourAhead } from './ui/tour-ahead.ts'
 import { startPlanFade } from './ui/plan-fade.ts'
 import { startPlanLabelSpot } from './ui/plan-label-spot.ts'
 import { startPlanStatusWord } from './ui/plan-status-word.ts'
@@ -76,8 +75,6 @@ startIntroPlay()
 startPanBounds()
 // Inside a 360° panorama, spots on the ground that walk to the others (stopgap, the user, 2026-12-01).
 startPanoramaWalk()
-// The 3D tour fetched ahead once the masterplan's films are in, code and model together (stopgap, "what to fix", 2026-12-01).
-startTourAhead()
 
 // Only the plans' filter's flats show; the rest of the plan, stairs and corridors too, fades (Nour, 2026-12-01).
 startPlanFade()

@@ -93,6 +93,11 @@
   background: #fbf4ef;
 }
 
+/* No blue flash from the phone's browser under a tap either (the user, 2026-12-01; src/ui/sea.ts). */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* ---- Sea: water rings where a visitor presses ---- */
 
 .rh-ripple {

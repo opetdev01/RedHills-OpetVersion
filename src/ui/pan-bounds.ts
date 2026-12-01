@@ -30,9 +30,14 @@ export function startPanBounds() {
     const map = this
     /** The picture's middle, read while the map stands at its opening view. */
     let middle: LatLng | undefined
+    // A map taken away (going between pages) before a waiting `keep` runs has no panes left to read.
+    let gone = false
+    map.on('unload', () => {
+      gone = true
+    })
 
     const keep = () => {
-      if (map.getSize().x === 0) return
+      if (gone || map.getSize().x === 0) return
       const opening = map.getMinZoom()
       if (map.getZoom() <= opening + 1e-3) {
         // At the opening view the engine holds the map still itself; only remember where it stands.

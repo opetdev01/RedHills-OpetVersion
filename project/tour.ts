@@ -92,4 +92,10 @@ export const redHillsTour = {
   floorKeys: FLOOR_KEYS.slice(0, 4),
   units: {},
   insides: [],
+  /*
+   * A building's tour fetched while its card shows, code and model together, so a tap
+   * finds it ready ("Red Hills map: what to fix", 2026-12-01: a tour took about 30
+   * seconds to open). The engine's own; it fetches nothing for a visitor saving data.
+   */
+  preload: 'card' as const,
 }

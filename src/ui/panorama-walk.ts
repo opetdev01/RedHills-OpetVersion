@@ -267,7 +267,14 @@ function fetchAhead(canvas: HTMLCanvasElement, current: Viewer['picture'], from:
   const next = served[to]
   if (!mine || !next) return Promise.resolve()
   const gl = canvas.getContext('webgl')
-  const most = gl ? (gl.getParameter(gl.MAX_TEXTURE_SIZE) as number) : 4096
+  const drawable = gl ? (gl.getParameter(gl.MAX_TEXTURE_SIZE) as number) : 4096
+  /*
+   * No wider than the engine chose for the picture showing: it picks by screen (a phone
+   * takes 4096, never 8192), and the copies it fetched are the ones the browser has seen.
+   */
+  const fetched = new Set(performance.getEntriesByType('resource').map((entry) => entry.name))
+  const chosen = current.widths.filter((w) => [...fetched].some((name) => name.endsWith(w.path))).map((w) => w.width)
+  const most = Math.min(drawable, chosen.length > 0 ? Math.max(...chosen) : (current.widths[0]?.width ?? drawable))
   const pick = [...next.widths].reverse().find((w) => w.width <= most) ?? next.widths[0]
   const handed = current.widths[0]?.path
   const own = mine.widths[0]?.path
