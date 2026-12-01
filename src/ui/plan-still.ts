@@ -1,9 +1,10 @@
 /**
- * The floor plans do not zoom (the user, 2026-11-30: "in the floor plans i
- * dont want any zooming"). The engine's plan zooms with the wheel, a two-finger
- * pinch and the + − 0 keys; each is caught here, on the way down to the plan,
- * and goes no further. A plan at its whole size cannot be slid either, so one
- * finger and the mouse still press flats as before.
+ * The floor plans on a wide screen zoom with the mouse wheel only (the user,
+ * 2026-12-01: "el floor plans 3ayz yeb2a 3andy el emkanya a zoom bel scroller";
+ * before, 2026-11-30, no zooming at all). The engine's plan also zooms with a
+ * two-finger pinch and the + − 0 keys; those are still caught here, on the way down
+ * to the plan, and go no further. Zoomed in, a drag slides the plan; at its whole
+ * size it cannot be slid, so one finger and the mouse still press flats as before.
  */
 const STAGE = '.scene-floor-plan__stage'
 const ZOOM_KEYS = new Set(['+', '=', '-', '0'])
@@ -27,7 +28,6 @@ export function startPlanStill() {
   const down = new Set<number>()
   const held = new Set<number>()
 
-  window.addEventListener('wheel', (event) => { if (event.isTrusted && onStage(event)) stop(event) }, { capture: true, passive: false })
   window.addEventListener('keydown', (event) => { if (onStage(event) && ZOOM_KEYS.has(event.key)) stop(event) }, true)
 
   window.addEventListener('pointerdown', (event) => {
