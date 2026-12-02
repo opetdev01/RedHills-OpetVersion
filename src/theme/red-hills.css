@@ -4841,6 +4841,127 @@ html.rh-content-in .rh-onward {
 }
 
 /*
+ * ---- The plan before a filter is chosen: outlines, coloured under the pointer (Nour, 2026-12-02) ----
+ * On the plain plan the flats' edges did not show. Until a filter is chosen every flat is
+ * outlined in one dark blue, and the one under the pointer takes its type's colour,
+ * light; once a filter is chosen, only its flats are outlined (plan-fade.ts).
+ */
+html .floor-plans svg.scene-floor-plan__outlines:not(:has(.rh-plan-veil)) .scene-floor-plan__flat.scene-floor-plan__flat:not([data-chosen='true']) {
+  stroke: var(--rh-navy);
+  stroke-opacity: 0.85;
+  stroke-width: 2px;
+}
+
+/* Under the pointer: any flat with no filter on, and only the filter's own flats with one. */
+html .floor-plans svg.scene-floor-plan__outlines:not(:has(.rh-plan-veil)) .scene-floor-plan__flat.scene-floor-plan__flat:not([data-chosen='true']):is(:hover, [data-lit='true']),
+html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat[data-rh-kept]:not([data-chosen='true']):is(:hover, [data-lit='true']) {
+  fill: var(--rh-flat-kind, var(--rh-sand));
+  fill-opacity: 0.3;
+  transition: fill-opacity var(--wg-fast, 0.2s) var(--wg-ease, ease);
+}
+
+/*
+ * ---- The place's card grows a little as the map zooms out (Nour, 2026-12-02) ----
+ * --pill-boost and --pill-origin from src/ui/mark-scale.ts; on a wide screen, where the
+ * card stands beside its pin (a phone shows the place as a sheet at the foot).
+ */
+@media (min-width: 40.0625rem) {
+  #root .place-mark .place-mark__pill {
+    scale: var(--pill-boost, 1);
+    transform-origin: var(--pill-origin, left center);
+  }
+}
+
+/*
+ * ---- One loading look: the ripple (Nour, 2026-12-02; src/ui/ripple.ts) ----
+ * Two rings spreading from the middle, in the page's blue, wherever the map waits. The
+ * engine's own words stay for screen readers; its bars and the card round them go.
+ */
+.rh-ripple {
+  display: block;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  color: var(--rh-navy);
+}
+
+/* The 3D tour: the rings alone in the middle, no card. A tour that failed shows its words as before. */
+.building-tour .building-tour__status:has(.building-tour__bar) {
+  display: grid;
+  place-items: center;
+  inline-size: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  translate: 0 -50%;
+}
+
+.building-tour .building-tour__status:has(.building-tour__bar) :is(p, .building-tour__bar) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.building-tour .building-tour__status:not(:has(.building-tour__bar)) .rh-ripple {
+  display: none;
+}
+
+/* The turning building: the rings at the foot, in the middle, while its pictures arrive, in place of the thin bar. */
+.spin-view .spin-view__loading {
+  inset: auto 0 1.5rem;
+  display: grid;
+  place-items: center;
+  block-size: auto;
+  background: none;
+}
+
+.spin-view .spin-view__loading .spin-view__loaded {
+  display: none;
+}
+
+.spin-view .spin-view__loading .rh-ripple {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 3px rgb(0 40 60 / 40%));
+}
+
+/* A place's road: one width on the screen at every zoom (Nour, 2026-12-02; src/ui/road-thicken.ts). */
+:root {
+  --rh-road-width: 6px;
+}
+
+/* The road's line drawn again with one width on the screen (src/ui/road-thicken.ts). */
+.rh-road .rh-road__line {
+  stroke-width: var(--rh-road-width);
+}
+
+/* A phone's badge that is a heart alone: round, with Favourites' heart, filled (src/ui/badge-overlay.ts). */
+@media (max-width: 40rem) {
+  .rh-badge[data-rh-heart] {
+    inline-size: var(--badge-h);
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .rh-badge[data-rh-heart] .rh-badge__words {
+    display: none;
+  }
+
+  .rh-badge[data-rh-heart]::after {
+    content: '';
+    inline-size: calc(0.5 * var(--badge-h));
+    block-size: calc(0.5 * var(--badge-h));
+    background: var(--rh-navy);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2.6 3.25 18.8 18.8'%3E%3Cpath fill='black' d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+/*
  * The small map inside a panorama, with its radar (the user, 2026-12-02; src/ui/panorama-walk.ts):
  * the top view in a rounded square in the bottom corner on the right (the user, 2026-12-02), a dot for each panorama, a fan
  * showing which way the visitor looks. Smaller on a phone.

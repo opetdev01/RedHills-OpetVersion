@@ -34,6 +34,8 @@ const ALTITUDE = 'masterplan'
  * have. A building passes a kind when one of its flats is of it.
  */
 const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
+/** The favourites' heart, filled and drawn in the middle of its own box, for a building's badge (Nour, 2026-12-02). */
+const HEART_ICON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2.6 3.25 18.8 18.8'%3E%3Cpath fill='black' d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E")`
 const PLANNED = new Set(Object.values(FLAT_FIGURES).flatMap((flats) => [...flats.types]))
 const FLAT_KINDS = [...Object.keys(KIND_KEYS).filter((kind) => PLANNED.has(kind)), ...[...PLANNED].filter((kind) => !(kind in KIND_KEYS))]
 
@@ -305,6 +307,20 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           .join('')}
         {/* A badge that only counts flats, with no status chosen, wears no status dot (the user, 2026-11-25). */}
         {statuses.size === 0 ? '.map-badge::before{display:none}' : ''}
+        {/*
+         * A heart alone (a building holding a favourite, with no words beside it) is drawn
+         * larger in its round badge (Nour, 2026-12-02: "the heart is very small for the
+         * circle"): no filter chosen, or the building not among those lit.
+         */}
+        {lovedBuildings
+          .split(' ')
+          .filter((id) => id && (!(statuses.size > 0 || types.size > 0 || area !== undefined) || !matchKey.split(' ').includes(id)))
+          .map(
+            (id) =>
+              `.map-badge[data-badge='${id}']{font-size:0;color:transparent;inline-size:var(--bh);padding:0;gap:0}` +
+              `.map-badge[data-badge='${id}']::after{content:'';inline-size:calc(0.5 * var(--bh));block-size:calc(0.5 * var(--bh));background:var(--rh-navy);mask:${HEART_ICON} center / contain no-repeat}`,
+          )
+          .join('')}
         {/*
          * Every building wears its type's colour at all times (Nour, 2026-11-23; 2026-11-25: set
          * only while lit or chosen, a building let go faded out in the engine's blue). The engine's

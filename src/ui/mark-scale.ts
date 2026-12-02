@@ -22,6 +22,9 @@ const { layerAssets } = redHillsMap
 const SITE = 'img.layerstack__layer[src*="L1.1-site-outline"]'
 /** Each place mark's measured artwork, by member: its dot's radius on the picture. */
 const MARKS = 'L1.2-destinations-'
+/** How much of its shrink a card is given back as the map zooms out, and the most it grows (a share and a ratio, not sizes). */
+const PILL_BOOST_SHARE = 0.6
+const PILL_BOOST_MAX = 1.6
 type Assets = Record<string, { mark?: { dot: { r: number } } } | undefined>
 
 const px = (style: CSSStyleDeclaration, name: string) => Number.parseFloat(style.getPropertyValue(name))
@@ -84,6 +87,20 @@ function measure() {
     sets.push([root, '--pin-fit', (1 / (2 * r)).toFixed(5)])
   }
   sets.push([root, '--mark-fit', fit.toFixed(4)])
+  /*
+   * The chosen place's card grows back a little as the map zooms out (Nour, 2026-12-02:
+   * "a bit, not much, so it shows"): it shrinks with the map as the pins do, and is
+   * given back part of that shrink (--pill-boost, red-hills.css), never past its cap.
+   * Each card grows from its end that meets its line, so it stays on it (--pill-origin).
+   */
+  const shrunk = card / engine / fit
+  sets.push([root, '--pill-boost', shrunk > 1 ? Math.min(PILL_BOOST_MAX, shrunk ** PILL_BOOST_SHARE).toFixed(3) : '1'])
+  for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
+    const dot = mark.querySelector<HTMLElement>('.place-mark__dot')?.getBoundingClientRect()
+    const pill = mark.querySelector<HTMLElement>('.place-mark__pill')?.getBoundingClientRect()
+    if (!dot || !pill || pill.width === 0) continue
+    sets.push([mark, '--pill-origin', pill.left + pill.width / 2 < dot.left + dot.width / 2 ? 'right center' : 'left center'])
+  }
   return apply
 }
 

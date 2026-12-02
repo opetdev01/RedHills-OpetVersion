@@ -79,6 +79,9 @@ function draw(spots: Spot[]) {
     }
     const holder = copy.querySelector<HTMLElement>('.rh-badge__words')!
     if (holder.textContent !== spot.words) holder.textContent = spot.words
+    // A heart alone wears Favourites' heart, filled, in a round badge, as on the web (Nour, 2026-12-02; red-hills.css).
+    const heartOnly = spot.words === '♥'
+    if (copy.hasAttribute('data-rh-heart') !== heartOnly) copy.toggleAttribute('data-rh-heart', heartOnly)
     const dotEl = copy.querySelector<HTMLElement>('.rh-badge__dot')!
     if (dotEl.hidden === (spot.dot !== null)) dotEl.hidden = spot.dot === null
     if (spot.dot !== null && dotEl.style.backgroundColor !== spot.dot) dotEl.style.backgroundColor = spot.dot

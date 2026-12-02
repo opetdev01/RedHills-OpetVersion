@@ -38,6 +38,8 @@ import { startPlansTourButton } from './ui/plans-tour-button.ts'
 import { startSiteHit } from './ui/site-hit.ts'
 import { startIntroFade } from './ui/intro-fade.ts'
 import { startPlanFlatZoom } from './ui/plan-flat-zoom.ts'
+import { startRoadThicken } from './ui/road-thicken.ts'
+import { startLoadingLook } from './ui/ripple.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -94,6 +96,10 @@ startSiteHit()
 startIntroFade()
 // A flat pressed on the plans: a little closer to it, or the plan glides to it when zoomed in (stopgap, the user, 2026-12-02).
 startPlanFlatZoom()
+// A place's road keeps its weight as the map zooms out (Nour, 2026-12-02).
+startRoadThicken()
+// One loading look, the ripple, wherever the map waits (Nour, 2026-12-02).
+startLoadingLook()
 
 
 const container = document.getElementById('root')
