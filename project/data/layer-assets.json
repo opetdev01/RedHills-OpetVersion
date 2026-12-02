@@ -3769,18 +3769,18 @@
     "frame": "masterplan-1",
     "layer": "panorama-spots-mp01",
     "kind": "vector",
-    "path": "layers/panorama-spots-mp01-ece9324a.svg",
+    "path": "layers/panorama-spots-mp01-ae06d3d7.svg",
     "target": {
-      "x": 1943,
+      "x": 2184,
       "y": 2291,
-      "width": 1686,
+      "width": 1445,
       "height": 1168
     },
     "spots": [
       {
         "id": "01panorama",
-        "x": 1972,
-        "y": 2522
+        "x": 2213,
+        "y": 2623
       },
       {
         "id": "02panorama",
@@ -3789,28 +3789,28 @@
       },
       {
         "id": "03panorama",
-        "x": 2700,
-        "y": 2390
-      },
-      {
-        "id": "04panorama",
-        "x": 3600,
-        "y": 2320
-      },
-      {
-        "id": "06panorama",
-        "x": 2213,
-        "y": 2623
-      },
-      {
-        "id": "07panorama",
         "x": 2730,
         "y": 2975
       },
       {
-        "id": "08panorama",
+        "id": "04panorama",
         "x": 2255,
         "y": 3430
+      },
+      {
+        "id": "05panorama",
+        "x": 3480,
+        "y": 2560
+      },
+      {
+        "id": "06panorama",
+        "x": 2700,
+        "y": 2390
+      },
+      {
+        "id": "07panorama",
+        "x": 3600,
+        "y": 2320
       }
     ]
   },
@@ -3818,18 +3818,18 @@
     "frame": "masterplan-2",
     "layer": "panorama-spots-mp02",
     "kind": "vector",
-    "path": "layers/panorama-spots-mp02-397bd67b.svg",
+    "path": "layers/panorama-spots-mp02-570d22d4.svg",
     "target": {
-      "x": 2468,
+      "x": 2271,
       "y": 2085,
-      "width": 1151,
+      "width": 1156,
       "height": 881
     },
     "spots": [
       {
         "id": "01panorama",
-        "x": 3590,
-        "y": 2601
+        "x": 3394,
+        "y": 2576
       },
       {
         "id": "02panorama",
@@ -3838,28 +3838,28 @@
       },
       {
         "id": "03panorama",
-        "x": 3089,
-        "y": 2780
-      },
-      {
-        "id": "04panorama",
-        "x": 2497,
-        "y": 2937
-      },
-      {
-        "id": "06panorama",
-        "x": 3394,
-        "y": 2576
-      },
-      {
-        "id": "07panorama",
         "x": 2654,
         "y": 2345
       },
       {
-        "id": "08panorama",
+        "id": "04panorama",
         "x": 2534,
         "y": 2114
+      },
+      {
+        "id": "05panorama",
+        "x": 2300,
+        "y": 2750
+      },
+      {
+        "id": "06panorama",
+        "x": 3089,
+        "y": 2780
+      },
+      {
+        "id": "07panorama",
+        "x": 2497,
+        "y": 2937
       }
     ]
   },
@@ -3867,18 +3867,18 @@
     "frame": "masterplan-3",
     "layer": "panorama-spots-mp03",
     "kind": "vector",
-    "path": "layers/panorama-spots-mp03-ba1726ca.svg",
+    "path": "layers/panorama-spots-mp03-b8299b5e.svg",
     "target": {
       "x": 1811,
-      "y": 2427,
+      "y": 2346,
       "width": 2167,
-      "height": 696
+      "height": 629
     },
     "spots": [
       {
         "id": "01panorama",
-        "x": 2534,
-        "y": 3094
+        "x": 2608,
+        "y": 2872
       },
       {
         "id": "02panorama",
@@ -3887,28 +3887,28 @@
       },
       {
         "id": "03panorama",
-        "x": 2210,
-        "y": 2836
-      },
-      {
-        "id": "04panorama",
-        "x": 1840,
-        "y": 2456
-      },
-      {
-        "id": "06panorama",
-        "x": 2608,
-        "y": 2872
-      },
-      {
-        "id": "07panorama",
         "x": 3422,
         "y": 2595
       },
       {
-        "id": "08panorama",
+        "id": "04panorama",
         "x": 3949,
         "y": 2595
+      },
+      {
+        "id": "05panorama",
+        "x": 2550,
+        "y": 2375
+      },
+      {
+        "id": "06panorama",
+        "x": 2210,
+        "y": 2836
+      },
+      {
+        "id": "07panorama",
+        "x": 1840,
+        "y": 2456
       }
     ]
   }

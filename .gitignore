@@ -10,6 +10,9 @@ assets/clips/
 
 # Delivered 360° panoramas: heavy, and re-encoded from into public/panoramas/, not served.
 assets/panoramas/
+# The render team's panorama key and top view (PanoramasUpdate02-12): heavy, and measured into
+# src/ui/panorama-key.json and src/ui/panorama-minimap.webp by scripts/measure-panorama-key.mjs.
+assets/panorama-key/
 
 # Delivered 3D models: heavy, and simplified and compressed from, not served.
 assets/scenes/

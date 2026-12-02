@@ -2,6 +2,8 @@ import key from './panorama-key.json' with { type: 'json' }
 import pictures from '@project/data/panorama-assets.json' with { type: 'json' }
 import { panoramaFacing } from '@project/panorama-walk.ts'
 import { onPage } from './page-watch.ts'
+import { currentLabel } from './words.ts'
+import minimapPicture from './panorama-minimap.webp?url'
 
 /**
  * A walk through the 360° panoramas (the user, 2026-12-01: "spots inside, that take
@@ -29,10 +31,10 @@ type Viewer = { view: View; onView: (view: View) => void; picture: { path: strin
 
 const SCREEN = '.panorama-screen'
 const MARKS = '.panorama-mark[data-panorama]'
-/** How high the eye seems over the key's ground, in key pixels: the spots lie lower the nearer they are. */
-const EYE = 30
-/** The spot of a panorama this near (key pixels) is drawn at full size; farther, smaller. */
-const FULL_AT = 60
+/** How high the eye seems over the key's ground, as a share of the key's width: the spots lie lower the nearer they are. */
+const EYE = 0.031
+/** The spot of a panorama this near (a share of the key's width) is drawn at full size; farther, smaller. */
+const FULL_AT = 0.063
 /** The walk: turning and stepping in, the change under the blur, stepping out (ms). */
 const IN_MS = 650
 const CHANGE_MS = 320
@@ -203,6 +205,90 @@ function spotButton(layer: HTMLElement, id: string, mark: HTMLElement) {
   return button
 }
 
+/*
+ * The small map inside a panorama (the user, 2026-12-02: "mini map gowa kol 360 … feha
+ * radar"): the top view round the site (src/ui/panorama-minimap.webp, measured with the
+ * key), a dot where each panorama stands — pressed, the visitor walks there — and on the
+ * one shown a radar: a fan the width of the picture in sight, turning as the visitor
+ * looks round. In a corner, out of the way of the picture (red-hills.css, .rh-minimap).
+ */
+const crop = key.crop
+const onMap = (id: string) => {
+  const at = spots[id]
+  return at ? { x: ((at.x - crop.x) / crop.size) * 100, y: ((at.y - crop.y) / crop.size) * 100 } : undefined
+}
+
+function minimapOf(screen: HTMLElement) {
+  let map = screen.querySelector<HTMLElement>(':scope > .rh-minimap')
+  if (!map) {
+    map = document.createElement('div')
+    map.className = 'rh-minimap'
+    map.setAttribute('data-rh-own', '')
+    map.setAttribute('role', 'group')
+    map.innerHTML =
+      `<img class="rh-minimap__picture" src="${minimapPicture}" alt="" draggable="false">` +
+      '<span class="rh-minimap__radar" aria-hidden="true"><svg viewBox="-50 -50 100 100"><defs><radialGradient id="rh-radar-fade"><stop offset="0" stop-color="var(--rh-radar)" stop-opacity="0.75"/><stop offset="1" stop-color="var(--rh-radar)" stop-opacity="0.08"/></radialGradient></defs><path class="rh-minimap__fan" fill="url(#rh-radar-fade)"/></svg></span>' +
+      '<span class="rh-minimap__here" aria-hidden="true"></span>'
+    screen.append(map)
+  }
+  const name = currentLabel()?.('panorama.map.label') ?? ''
+  if (map.getAttribute('aria-label') !== name) map.setAttribute('aria-label', name)
+  return map
+}
+
+/** A fan opening `width` degrees round the top, `reach` of the radius long. */
+function fan(width: number) {
+  const half = rad(Math.min(170, width) / 2)
+  const r = 48
+  const x = Math.sin(half) * r
+  const y = -Math.cos(half) * r
+  return `M0 0L${(-x).toFixed(2)} ${y.toFixed(2)}A${r} ${r} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}Z`
+}
+
+function paintMinimap(screen: HTMLElement, viewer: Viewer, here: string, marks: Map<string, HTMLElement>) {
+  const map = minimapOf(screen)
+  const at = onMap(here)
+  map.hidden = !at
+  if (!at) return
+  // The panoramas, each a dot to walk to; the one shown wears the radar instead.
+  const shown = new Set<string>()
+  for (const [id, mark] of marks) {
+    const place = onMap(id)
+    if (!place || id === here) continue
+    shown.add(id)
+    let dot = map.querySelector<HTMLButtonElement>(`:scope > [data-map="${id}"]`)
+    if (!dot) {
+      dot = document.createElement('button')
+      dot.type = 'button'
+      dot.className = 'rh-minimap__dot'
+      dot.dataset['map'] = id
+      map.append(dot)
+    }
+    const label = mark.getAttribute('aria-label') ?? ''
+    if (dot.getAttribute('aria-label') !== label) dot.setAttribute('aria-label', label)
+    dot.style.left = `${place.x.toFixed(2)}%`
+    dot.style.top = `${place.y.toFixed(2)}%`
+    dot.onclick = () => void walk(here, id)
+  }
+  for (const dot of map.querySelectorAll<HTMLElement>(':scope > [data-map]')) {
+    if (!shown.has(dot.dataset['map']!)) dot.remove()
+  }
+  // Where the visitor looks, as a bearing on the top view; how wide the picture in sight is.
+  const bearing = wrap(viewer.view.yaw - facing[here]!)
+  const aspect = screen.clientWidth / Math.max(1, screen.clientHeight)
+  const across = 2 * deg(Math.atan(Math.tan(rad(viewer.view.fov) / 2) * aspect))
+  const radar = map.querySelector<HTMLElement>('.rh-minimap__radar')!
+  const here2 = map.querySelector<HTMLElement>('.rh-minimap__here')!
+  for (const el of [radar, here2]) {
+    el.style.left = `${at.x.toFixed(2)}%`
+    el.style.top = `${at.y.toFixed(2)}%`
+  }
+  radar.style.transform = `translate(-50%, -50%) rotate(${bearing.toFixed(1)}deg)`
+  const d = fan(across)
+  const path = radar.querySelector('path')!
+  if (path.getAttribute('d') !== d) path.setAttribute('d', d)
+}
+
 function paint() {
   const screen = document.querySelector<HTMLElement>(SCREEN)
   const canvas = screen?.querySelector('.panorama__canvas')
@@ -210,6 +296,7 @@ function paint() {
   const viewer = viewerOf(canvas)
   const marks = marksOutside(screen)
   const here = viewer ? idOf(viewer.picture, marks) : undefined
+  if (viewer && here && facing[here] !== undefined) paintMinimap(screen, viewer, here, marks)
   const layer = layerOf(screen)
   layer.hidden = walking || !viewer || !here || facing[here] === undefined
   if (layer.hidden || !viewer || !here) return true

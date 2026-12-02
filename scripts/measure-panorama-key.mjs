@@ -1,125 +1,96 @@
 #!/usr/bin/env node
 /**
- * Where each 360° panorama stands, seen from straight above (the user, 2026-12-01:
- * spots inside a panorama that walk to the others).
+ * Where each 360° panorama stands, seen from straight above, and the small map shown
+ * inside a panorama (the user, 2026-12-02: "mini map gowa kol 360 … feha radar").
  *
  *   node scripts/measure-panorama-key.mjs
  *
- * Reads the render team's key (assets/panorama-key/PanoKey.jpg, from
- * Renders/Panoramas: the site from above, a white disc with a purple number where
- * each panorama was taken) and finds each disc by its purple number. The key is
- * top-down, so the directions and distances between panoramas read true on it, as
- * they do not on the slanted masterplan views.
+ * Reads the render team's key and top view (assets/panorama-key/, from
+ * Renders/PanoramasUpdate02-12): the same picture of the site from above, the key with
+ * a numbered disc where each panorama was taken. What differs between the two is the
+ * discs, so each disc is found there, its middle measured; nothing is typed.
  *
- * Which disc is which panorama is not read from its digits: the discs are matched
- * to the panorama marks `npm run layers` measured on masterplan view 1
- * (layer-assets.json), as the arrangement that lays one over the other best by a
- * move, a turn and a scale. Nothing is typed; a re-delivered key is taken by
- * running this again. Writes src/ui/panorama-key.json, beside the walk that reads it
- * (project/data/ holds only the engine's own collections).
+ * Which disc is which number is read by eye, once, from the key (left to right, below):
+ * a number in a picture is not something this script reads. A re-delivered key with
+ * the discs in another order needs that line read again.
+ *
+ * Writes src/ui/panorama-key.json (each panorama's place on the top view, and the part
+ * of it the small map shows, as shares of the top view's width) and src/ui/panorama-minimap.webp (that part,
+ * small: the map inside a panorama is a few centimetres across). project/data/ holds
+ * only the engine's own collections.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
 
 const root = path.join(import.meta.dirname, '..')
 const KEY = path.join(root, 'assets', 'panorama-key', 'PanoKey.jpg')
+const TOP = path.join(root, 'assets', 'panorama-key', 'TopView.jpg')
 const OUT = path.join(root, 'src', 'ui', 'panorama-key.json')
+const MINI = path.join(root, 'src', 'ui', 'panorama-minimap.webp')
 
-/** The numbers' purple: strongly blue, little green. */
-const purple = (r, g, b) => b > 150 && g < 90 && r < 170 && b - g > 90
-/** Digits of one number lie this close together (a share of the key's width). */
-const SAME_NUMBER = 0.02
+/** The discs' numbers, left to right on the key, as read by eye (2026-12-02). */
+const LEFT_TO_RIGHT = ['07', '06', '05', '02', '01', '03', '04']
+/** Read at half size: plenty to find a disc's middle. */
+const STEP = 2
+/** How far a pixel of the key must differ from the top view to be part of a disc. */
+const DIFFERS = 60
+/** The part of the top view the small map shows: round the panoramas, this much wider than they spread, so the site shows round them. */
+const ROOM = 1.6
+/** The small map's picture, square, in pixels: twice what it is shown at, for a sharp screen. */
+const MINI_SIZE = 640
 
-const { data, info } = await sharp(KEY).removeAlpha().raw().toBuffer({ resolveWithObject: true })
-const { width, height } = info
+const read = async (file) => sharp(file).resize({ width: Math.round((await sharp(file).metadata()).width / STEP) }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+const [key, top] = await Promise.all([read(KEY), read(TOP)])
+const { width, height } = key.info
+if (top.info.width !== width || top.info.height !== height) throw new Error('The key and the top view are not the same picture size.')
+
 const on = new Uint8Array(width * height)
-for (let i = 0; i < width * height; i++) on[i] = purple(data[i * 3], data[i * 3 + 1], data[i * 3 + 2]) ? 1 : 0
+for (let i = 0; i < width * height; i++) {
+  const d = Math.max(...[0, 1, 2].map((c) => Math.abs(key.data[i * 3 + c] - top.data[i * 3 + c])))
+  on[i] = d > DIFFERS ? 1 : 0
+}
 
-// Each glyph: a patch of purple, gathered by flood fill.
+// Each disc: a patch of differing pixels, gathered by flood fill; small specks are noise.
 const seen = new Uint8Array(width * height)
-const glyphs = []
+const discs = []
 for (let start = 0; start < on.length; start++) {
   if (!on[start] || seen[start]) continue
   const stack = [start]
   seen[start] = 1
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, count = 0
+  let n = 0, sx = 0, sy = 0
   while (stack.length) {
     const at = stack.pop()
     const x = at % width, y = (at - x) / width
-    count++
-    minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y)
-    for (let dy = -2; dy <= 2; dy++)
-      for (let dx = -2; dx <= 2; dx++) {
-        const nx = x + dx, ny = y + dy
-        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue
-        const n = ny * width + nx
-        if (on[n] && !seen[n]) {
-          seen[n] = 1
-          stack.push(n)
-        }
-      }
+    n++; sx += x; sy += y
+    for (const next of [at - 1, at + 1, at - width, at + width]) {
+      if (next < 0 || next >= on.length || seen[next] || !on[next]) continue
+      if (Math.abs((next % width) - x) > 1) continue
+      seen[next] = 1
+      stack.push(next)
+    }
   }
-  glyphs.push({ minX, maxX, minY, maxY, count })
+  if (n * STEP * STEP > 2000) discs.push({ x: (sx / n) * STEP, y: (sy / n) * STEP, n })
+}
+// The largest are the discs; a stray patch is left out.
+discs.sort((a, b) => b.n - a.n)
+const found = discs.slice(0, LEFT_TO_RIGHT.length).sort((a, b) => a.x - b.x)
+if (found.length !== LEFT_TO_RIGHT.length) throw new Error(`Found ${found.length} discs on the key, not ${LEFT_TO_RIGHT.length}.`)
+
+const fullW = width * STEP, fullH = height * STEP
+/* As shares of the top view's width (both across and down), so a distance reads alike both ways and no picture size is written down. */
+const share = (v) => Math.round((v / fullW) * 1e5) / 1e5
+const spots = Object.fromEntries(found.map((d, i) => [`${LEFT_TO_RIGHT[i]}panorama`, { x: share(d.x), y: share(d.y) }]))
+const xs = found.map((d) => d.x), ys = found.map((d) => d.y)
+const size = Math.min(fullW, fullH, Math.round(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * ROOM))
+const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2
+const crop = {
+  x: Math.round(Math.min(fullW - size, Math.max(0, cx - size / 2))),
+  y: Math.round(Math.min(fullH - size, Math.max(0, cy - size / 2))),
+  size,
 }
 
-// Glyphs of a real size, then those of one number joined.
-const tall = Math.max(...glyphs.map((g) => g.maxY - g.minY))
-const digits = glyphs.filter((g) => g.maxY - g.minY >= tall * 0.7 && g.count >= 8)
-const numbers = []
-for (const g of digits) {
-  const near = numbers.find((n) => Math.abs((n.minX + n.maxX) / 2 - (g.minX + g.maxX) / 2) < width * SAME_NUMBER && Math.abs((n.minY + n.maxY) / 2 - (g.minY + g.maxY) / 2) < width * SAME_NUMBER)
-  if (near) Object.assign(near, { minX: Math.min(near.minX, g.minX), maxX: Math.max(near.maxX, g.maxX), minY: Math.min(near.minY, g.minY), maxY: Math.max(near.maxY, g.maxY) })
-  else numbers.push({ ...g })
-}
-const discs = numbers.map((n) => ({ x: (n.minX + n.maxX) / 2, y: (n.minY + n.maxY) / 2 }))
-
-// The panoramas as measured on masterplan view 1.
-const layers = JSON.parse(readFileSync(path.join(root, 'project', 'data', 'layer-assets.json'), 'utf8'))
-let marks
-const look = (o) => {
-  if (!o || typeof o !== 'object' || marks) return
-  if (o.layer === 'panorama-spots-mp01' && Array.isArray(o.spots)) marks = o.spots
-  else for (const v of Object.values(o)) look(v)
-}
-look(layers)
-if (!marks) throw new Error('panorama-spots-mp01 is not measured: run npm run layers')
-if (discs.length !== marks.length) {
-  console.error(`The key shows ${discs.length} numbered discs; masterplan view 1 marks ${marks.length} panoramas. Nothing was written.`)
-  process.exit(1)
-}
-
-/** How badly `a` laid over `b` (same order) fits by the best move, turn and scale. */
-function misfit(a, b) {
-  const n = a.length
-  const ca = a.reduce((s, p) => ({ x: s.x + p.x / n, y: s.y + p.y / n }), { x: 0, y: 0 })
-  const cb = b.reduce((s, p) => ({ x: s.x + p.x / n, y: s.y + p.y / n }), { x: 0, y: 0 })
-  let sxx = 0, sxy = 0, na = 0, nb = 0
-  for (let i = 0; i < n; i++) {
-    const ax = a[i].x - ca.x, ay = a[i].y - ca.y, bx = b[i].x - cb.x, by = b[i].y - cb.y
-    sxx += ax * bx + ay * by
-    sxy += ax * by - ay * bx
-    na += ax * ax + ay * ay
-    nb += bx * bx + by * by
-  }
-  // Both scaled to one size: what is left after the best turn.
-  return 1 - Math.hypot(sxx, sxy) / Math.sqrt(na * nb)
-}
-
-function* orders(items) {
-  if (items.length <= 1) return yield items
-  for (let i = 0; i < items.length; i++) for (const rest of orders([...items.slice(0, i), ...items.slice(i + 1)])) yield [items[i], ...rest]
-}
-let best
-for (const order of orders(discs.map((_, i) => i))) {
-  const score = misfit(order.map((i) => discs[i]), marks)
-  if (!best || score < best.score) best = { score, order }
-}
-
-const spots = Object.fromEntries(marks.map((mark, i) => {
-  const disc = discs[best.order[i]]
-  return [mark.id, { x: Math.round(disc.x * 10) / 10, y: Math.round(disc.y * 10) / 10 }]
-}))
-writeFileSync(OUT, JSON.stringify({ width, height, spots }, null, 2) + '\n', 'utf8')
-console.log(`panorama key: ${discs.length} panoramas placed (misfit ${best.score.toFixed(3)})`)
-for (const [id, at] of Object.entries(spots)) console.log(`  ${id}  ${at.x}, ${at.y}`)
+await sharp(TOP).extract({ left: crop.x, top: crop.y, width: crop.size, height: crop.size }).resize(MINI_SIZE, MINI_SIZE).webp({ quality: 78 }).toFile(MINI)
+writeFileSync(OUT, `${JSON.stringify({ crop: { x: share(crop.x), y: share(crop.y), size: share(crop.size) }, spots }, null, 2)}\n`)
+for (const [id, at] of Object.entries(spots)) console.log(`  ${id}: ${at.x}, ${at.y} of the width`)
+console.log(`  the small map: ${crop.size} px square from ${crop.x}, ${crop.y}, written at ${MINI_SIZE} px`)

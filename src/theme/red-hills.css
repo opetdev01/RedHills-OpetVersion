@@ -4824,3 +4824,106 @@ html.rh-content-in #root .mapview .leaflet-map-pane > .leaflet-pane:not(.leaflet
 html.rh-content-in .rh-onward {
   animation: rh-places-in 0.6s var(--wg-ease, ease) 0.6s both;
 }
+
+/*
+ * The small map inside a panorama, with its radar (the user, 2026-12-02; src/ui/panorama-walk.ts):
+ * the top view in a rounded square in the bottom corner on the right (the user, 2026-12-02), a dot for each panorama, a fan
+ * showing which way the visitor looks. Smaller on a phone.
+ */
+.rh-minimap {
+  /* A see-through white fan (the user, 2026-12-02: not yellow). */
+  --rh-radar: #ffffff;
+  --rh-minimap-size: 184px;
+  position: absolute;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 3;
+  inline-size: var(--rh-minimap-size);
+  block-size: var(--rh-minimap-size);
+  overflow: hidden;
+  direction: ltr;
+  border: 3px solid #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
+  background: #1d2a2f;
+}
+
+.rh-minimap__picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rh-minimap__radar {
+  position: absolute;
+  inline-size: 62%;
+  block-size: 62%;
+  pointer-events: none;
+  transition: transform 60ms linear;
+}
+
+.rh-minimap__radar svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.rh-minimap__here {
+  position: absolute;
+  inline-size: 12px;
+  block-size: 12px;
+  translate: -50% -50%;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--rh-navy, #00537c);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 25%);
+  pointer-events: none;
+}
+
+.rh-minimap__dot {
+  position: absolute;
+  inline-size: 22px;
+  block-size: 22px;
+  padding: 0;
+  translate: -50% -50%;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* A small dot, with room round it for a finger. */
+.rh-minimap__dot::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--rh-navy, #00537c);
+  border-radius: 50%;
+  background: #ffffff;
+  transition: scale var(--wg-fast, 120ms) ease;
+}
+
+.rh-minimap__dot:hover::before,
+.rh-minimap__dot:focus-visible::before {
+  scale: 1.35;
+}
+
+@media (max-width: 40rem) {
+  .rh-minimap {
+    --rh-minimap-size: 124px;
+    inset-block-end: 14px;
+    inset-inline-end: 14px;
+    border-width: 2px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-minimap__radar {
+    transition: none;
+  }
+}
