@@ -24,11 +24,12 @@ const PLACEHOLDER_PICTURES = [placeholderPicture, placeholder1, placeholder2, pl
 /*
  * Each unit type's own pictures (Nour, 2026-11-25), taken by scripts/take-unit-gallery.mjs
  * into assets/units/<type>/, in the delivery's order: every building of a type shows them.
- * A building with none of its own (the hotel) keeps the placeholders.
+ * The hotel's (Building 11) is assets/units/hotel/ (the user, 2026-12-02). A type with
+ * none of its own keeps the placeholders.
  */
 const TYPE_PICTURES: Record<string, string[]> = {}
 for (const [file, url] of Object.entries(
-  import.meta.glob<string>('../../assets/units/type-*/*.webp', { eager: true, query: '?url', import: 'default' }),
+  import.meta.glob<string>('../../assets/units/*/*.webp', { eager: true, query: '?url', import: 'default' }),
 ).sort(([a], [b]) => a.localeCompare(b))) {
   const type = file.split('/').at(-2)!
   ;(TYPE_PICTURES[type] ??= []).push(url)
