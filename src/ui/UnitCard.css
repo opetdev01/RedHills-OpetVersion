@@ -242,6 +242,13 @@
   background: var(--wg-material-hover);
 }
 
+/* A building whose ways in are not open yet (project/presentation.ts, waysInDimmed): there, dimmed, not pressable. */
+.unit-card__action:disabled {
+  opacity: 0.4;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
 .unit-card__action:focus-visible {
   outline: var(--wg-focus);
   outline-offset: 2px;

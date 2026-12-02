@@ -3897,6 +3897,7 @@
         ".unit-card__actions",
         ".unit-card__action",
         ".unit-card__action:hover",
+        ".unit-card__action:disabled",
         ".unit-card__action:focus-visible",
         ".unit-card__action svg",
         ".unit-card__action--primary",

@@ -252,3 +252,12 @@ export const redHillsMapPresentation = {
  * buttons, 5aly bas el unit type wel sora"). Its close cross stays, so it can be shut.
  */
 export const pictureAndTypeOnly: readonly string[] = ['b11']
+
+/**
+ * Buildings whose card shows its ways in — Discover it, Floors & apartments, Virtual tour —
+ * dimmed, there but not pressable (the user, 2026-12-02: Buildings 5, 7, 9 and 10, "el
+ * buttons el feha 3ayzha teb2a aknha matfya keda, el hya mawgoda bas msh hynf3 yedas
+ * 3aleha"). Their close cross still shuts the card.
+ */
+// By id: Building 5 is b03 and Building 7 is b01 (the names in project/strings/).
+export const waysInDimmed: readonly string[] = ['b03', 'b01', 'b09', 'b10']

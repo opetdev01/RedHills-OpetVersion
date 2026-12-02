@@ -8,7 +8,7 @@ import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
-import { pictureAndTypeOnly, redHillsMapPresentation } from '@project/presentation.ts'
+import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
@@ -77,7 +77,9 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
   // Some buildings show only their picture and type, with no way in (project/presentation.ts).
   const bare = pictureAndTypeOnly.includes(id)
-  const tourKey = !bare && type && tourOffered(tour, type.id) ? type.id : undefined
+  // Some show their ways in dimmed, there but not pressable (project/presentation.ts).
+  const dimmed = waysInDimmed.includes(id)
+  const tourKey = !bare && !dimmed && type && tourOffered(tour, type.id) ? type.id : undefined
   // The card's tour made ready while it shows, as the tour's `preload` says (project/tour.ts).
   useEffect(() => {
     if (tourKey) prepareTour(tour, 'card', tourFiles, tourKey)
@@ -189,10 +191,10 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
        */}
       {bare ? null : (
       <div className="unit-card__actions">
-        <button type="button" className="unit-card__action unit-card__action--primary" onClick={() => setDiscovering(true)}>
+        <button type="button" className="unit-card__action unit-card__action--primary" disabled={dimmed} onClick={() => setDiscovering(true)}>
           {label('unit.card.discover')}
         </button>
-        <button type="button" className="unit-card__action" onClick={() => onPlans?.()}>
+        <button type="button" className="unit-card__action" disabled={dimmed} onClick={() => onPlans?.()}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.5 9.5A8 8 0 0 0 5.3 7.2M4.5 14.5a8 8 0 0 0 14.2 2.3" />
             <path d="M5 3.5v4h4M19 20.5v-4h-4" />
@@ -200,7 +202,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           <span className="unit-card__action-words">{label('unit.card.floors')}</span>
         </button>
         {/* data-way: the top bar's trail opens the tour through it, from the floor plans (src/ui/plans-floor.ts). */}
-        <button type="button" className="unit-card__action" data-way="tour" onClick={() => (tourKey ? openTour() : onSpin?.())}>
+        <button type="button" className="unit-card__action" data-way="tour" disabled={dimmed} onClick={() => (tourKey ? openTour() : onSpin?.())}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
             <path d="M10 8.8v6.4l5.2-3.2z" />
