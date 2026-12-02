@@ -2593,6 +2593,20 @@ html .floor-plans .scene-floor-plan__flat[data-away] {
   stroke-opacity: 0.3;
 }
 
+/*
+ * A flat the plans' filter leaves out — by type, area (data-away, the engine's) or
+ * availability (data-rh-status, the project's) — takes no pointer: no outline on hover,
+ * no status over it, no press (the user, 2026-12-02: "mynf3sh teb2a selected"). The
+ * chosen flat stays pressable, to be let go.
+ */
+html .floor-plans .scene-floor-plan__flat[data-away],
+.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-status='available'], [data-chosen='true']),
+.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-status='reserved'], [data-chosen='true']),
+.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-status='sold'], [data-chosen='true']),
+.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-status='blocked'], [data-chosen='true']) {
+  pointer-events: none;
+}
+
 html .floor-plans .scene-floor-plan__label .scene-floor-plan__dot {
   color: #ffffff;
   background: var(--rh-kind-colour, var(--rh-taupe));
@@ -4514,7 +4528,8 @@ html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-s
 
 html .floor-plans .rh-plan-veil {
   fill: #ffffff;
-  fill-opacity: 0.85;
+  /* Dimmed, still seen (the user, 2026-12-02: the flats left out "tefdl mawgoda bas dimmed"); they take no press. */
+  fill-opacity: 0.6;
   fill-rule: evenodd;
   pointer-events: none;
   animation: wg-fade var(--wg-fast, 0.2s) var(--wg-ease, ease);

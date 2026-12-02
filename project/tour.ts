@@ -31,6 +31,9 @@ const HALF_VIEW = { wide: 27.5, upright: 19 }
  * the model is framed by the ball round it, which is roomier than its box.
  */
 const MARGIN = 0.85
+/** How close the view may come, against the ball round the model, and how far out, against where an upright phone starts. */
+const ZOOM_IN = 1.2
+const ZOOM_OUT = 1.0
 /** Degrees above the horizon the eye may sink to: lower shows what hangs under the ground. */
 const LOWEST_ELEVATION = 15
 
@@ -60,7 +63,12 @@ function framing({ min, max, ground }: Extent) {
     focus: [middle[0], middle[1]] as [number, number],
     reach: span / 2,
     targetHeight: [z0, z1] as [number, number],
-    distance: [radius * 0.5, upright * 1.3] as [number, number],
+    /*
+     * The zoom held tighter (the user, 2026-12-02: "Gaussian locking … tighter zoom
+     * limits"): in no closer than the building's own size, so it never fills past the
+     * screen; out no farther than a little beyond where the view starts.
+     */
+    distance: [radius * ZOOM_IN, upright * ZOOM_OUT] as [number, number],
     lowestAngle: 90 - LOWEST_ELEVATION,
     lowestEye: z0 + height * 0.1,
     farthestEye: upright * 1.5,
@@ -98,4 +106,21 @@ export const redHillsTour = {
    * seconds to open). The engine's own; it fetches nothing for a visitor saving data.
    */
   preload: 'card' as const,
+}
+
+/**
+ * Which model each building's tour shows, by building id, where it is not its unit
+ * type's own (2026-12-02): Buildings 2, 3 and 4 — and 7, once its data arrives —
+ * show Building 1's model; Buildings 5, 8, 9 and 10 show Building 2's as it was.
+ * Building 1 is b07 (type B), Building 2 b06 (type A); the names are project/strings/.
+ */
+export const tourModelOf: Readonly<Record<string, string>> = {
+  b06: 'type-b',
+  b05: 'type-b',
+  b04: 'type-b',
+  b01: 'type-b',
+  b03: 'type-a',
+  b08: 'type-a',
+  b09: 'type-a',
+  b10: 'type-a',
 }

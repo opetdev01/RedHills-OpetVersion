@@ -64,16 +64,37 @@ function look() {
 const listeners = new Set<() => void>()
 let timer: number | undefined
 
+const tell = () => {
+  if (look()) for (const each of listeners) each()
+}
+
+/*
+ * A press anywhere may have put a flat in a list (Add to compare, the heart): looked at
+ * at once, the frame after the engine has written it, and once more a moment later
+ * (the user, 2026-12-02: Compare "byzhar met25ar wa sa3at msh byzhar asln 3'er lma 25od
+ * action tany" — with only the look twice a second, Compare stayed shut, or opened on a
+ * list it still read as empty and closed at once).
+ */
+const soon = () => {
+  requestAnimationFrame(tell)
+  // The card's buttons press the engine's a moment later (src/ui/plan-layout.ts): looked at again as it does.
+  for (const ms of [120, 300, 600]) window.setTimeout(tell, ms)
+}
+
 function subscribe(listener: () => void) {
+  if (listeners.size === 0) {
+    document.addEventListener('click', soon, true)
+    window.addEventListener('storage', soon)
+  }
   listeners.add(listener)
-  // The engine writes as the visitor works the plans; a look twice a second keeps up.
-  timer ??= window.setInterval(() => {
-    if (look()) for (const each of listeners) each()
-  }, 500)
+  // And a look twice a second, for anything the engine writes without a press.
+  timer ??= window.setInterval(tell, 500)
   return () => {
     listeners.delete(listener)
-    if (listeners.size === 0 && timer !== undefined) {
-      window.clearInterval(timer)
+    if (listeners.size === 0) {
+      document.removeEventListener('click', soon, true)
+      window.removeEventListener('storage', soon)
+      if (timer !== undefined) window.clearInterval(timer)
       timer = undefined
     }
   }
@@ -95,7 +116,7 @@ export function letGo(list: 'favourites' | 'compared', ref: FlatRef) {
   } catch {
     // Storage refused: the list stays as it is.
   }
-  if (look()) for (const each of listeners) each()
+  tell()
 }
 
 export const same = (a: FlatRef, b: FlatRef) => a.building === b.building && a.floor === b.floor && a.flat === b.flat
@@ -129,6 +150,7 @@ export function factsOf(ref: FlatRef): FlatFacts | undefined {
 
 /** The kept flats as they stand now, for code outside React (src/ui/plan-layout.ts). */
 export function keptNow(): { favourites: readonly FlatRef[]; compared: readonly FlatRef[] } {
-  look()
+  // A change seen here is told to the lists too: seen here alone, Compare kept its old count until something else redrew it.
+  tell()
   return lists
 }

@@ -9,6 +9,7 @@ import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
 import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
+import { tourModelOf } from '@project/tour.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
@@ -74,12 +75,14 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const card = useRef<HTMLElement>(null)
   // On a phone the card is a sheet from the bottom, short until its handle is pressed (Nour, 2026-11-29, direction A).
   const [full, setFull] = useState(false)
-  /* The tour is keyed by unit type: every building of a type shows that type's model (project/tour.ts). */
+  /* The tour is keyed by model: a building's own where project/tour.ts names one, else its unit type's. */
   // Some buildings show only their picture and type, with no way in (project/presentation.ts).
   const bare = pictureAndTypeOnly.includes(id)
   // Some show their ways in dimmed, there but not pressable (project/presentation.ts).
   const dimmed = waysInDimmed.includes(id)
-  const tourKey = !bare && !dimmed && type && tourOffered(tour, type.id) ? type.id : undefined
+  // The model a building shows: its own where project/tour.ts names one, else its unit type's.
+  const model = tourModelOf[id] ?? type?.id
+  const tourKey = !bare && !dimmed && model && tourOffered(tour, model) ? model : undefined
   // The card's tour made ready while it shows, as the tour's `preload` says (project/tour.ts).
   useEffect(() => {
     if (tourKey) prepareTour(tour, 'card', tourFiles, tourKey)

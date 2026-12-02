@@ -264,7 +264,8 @@ function update() {
  * wide screen with no sheet held does nothing at all.
  */
 export function startSheetDrag() {
-  const soon = onPage(null, () => (phone.matches || known.size > 0 ? update : undefined), ['data-rh-filter', 'data-discovering', 'lang'])
+  // A phone's sheets; and on any screen the plans' filter, for its Clear filters (on a wide screen too, 2026-12-02).
+  const soon = onPage(null, () => (phone.matches || known.size > 0 || document.querySelector('.floor-plans .plan-tools') ? update : undefined), ['data-rh-filter', 'data-discovering', 'lang'])
   phone.addEventListener('change', soon)
   window.addEventListener('resize', soon)
   // A choice made or let go in the plans' filter: Clear filters shows or goes.

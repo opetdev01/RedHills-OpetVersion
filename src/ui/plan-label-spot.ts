@@ -38,6 +38,11 @@ const SLIVER = 0.03
 
 const inks = new Map<string, Ink | 'loading'>()
 const spots = new Map<string, Spot>()
+/** Each flat's last spot found, whatever its size: kept while the visitor zooms, so no search runs mid-zoom. */
+const lastSpot = new Map<string, Spot>()
+/** When the visitor last zoomed or dragged the plan; a search waits until they have stopped a moment. */
+let movedAt = 0
+const QUIET_MS = 200
 const moved = new WeakMap<HTMLElement, { x: number; y: number }>()
 /** A label given its name (plan-status-word.ts): its size with the name, in screen pixels. */
 const named = new WeakMap<HTMLElement, { width: number; height: number }>()
@@ -143,6 +148,15 @@ function place() {
     const stage = plans.querySelector('.scene-floor-plan__stage')?.getBoundingClientRect()
     const labels = [...plans.querySelectorAll<HTMLElement>(LABEL)]
     const boxes = new Map(labels.map((one) => [one, one.getBoundingClientRect()]))
+    /*
+     * Where each label will stand once this pass is made, for the labels after it to keep
+     * clear of: decided one after another, as if each change were made before the next is
+     * read. Decided all at once, two names over each other each saw the other small, both
+     * showed, then both saw the other big and both hid, over and over (the user,
+     * 2026-12-02: "kol el asamy 3ayza tezhar fa wa2t wa7ed").
+     */
+    const decided = new Map<HTMLElement, { left: number; right: number; top: number; bottom: number }>()
+    const dotOf = (one: HTMLElement) => one.querySelector('.scene-floor-plan__dot')?.getBoundingClientRect()
     const svg = plans.querySelector<SVGSVGElement>(OUTLINES)
     const picture = plans.querySelector<HTMLImageElement>(PICTURE)
     const matrix = svg?.getScreenCTM()
@@ -169,12 +183,22 @@ function place() {
       const find = (width: number, height: number) => {
         const w = (width + 2 * ROOM) / scale
         const h = (height + 2 * ROOM) / scale
-        const key = `${picture.currentSrc}|${label.dataset['flat']}|${Math.round(w / 4)}|${Math.round(h / 4)}`
+        /*
+         * The best spot is costly to find: found again only when the label's size against
+         * the plan has changed by a fifth, so a zoom does not search afresh every frame (the
+         * user, 2026-12-02: the plan's zoom "bate2 wa bythaz").
+         */
+        const step = (v: number) => Math.round(Math.log(v) / Math.log(1.2))
+        const key = `${picture.currentSrc}|${label.dataset['flat']}|${step(w)}|${step(h)}`
+        const flatKey = `${picture.currentSrc}|${label.dataset['flat']}`
         let found = spots.get(key)
+        // Mid-zoom, the spot it had: the new one is found once the zoom has stopped.
+        if (!found && performance.now() - movedAt < QUIET_MS && lastSpot.has(flatKey)) return lastSpot.get(flatKey)
         if (!found) {
           found = bestSpot(ink, view, d, w, h, engine.x, engine.y)
           if (found) spots.set(key, found)
         }
+        if (found) lastSpot.set(flatKey, found)
         return found
       }
       /*
@@ -198,13 +222,20 @@ function place() {
           for (const other of labels) {
             if (!fits) break
             if (other === label) continue
-            const them = boxes.get(other)!
-            if (them.width === 0) continue
+            const them = decided.get(other) ?? boxes.get(other)!
+            if (them.right - them.left === 0) continue
             if (mine.left < them.right + GAP && mine.right > them.left - GAP && mine.top < them.bottom + GAP && mine.bottom > them.top - GAP) {
               fits = false
               break
             }
           }
+        }
+        if (fits && withName && size) {
+          const at = new DOMPoint(withName.x, withName.y).matrixTransform(matrix)
+          decided.set(label, { left: at.x - size.width / 2, right: at.x + size.width / 2, top: at.y - size.height / 2, bottom: at.y + size.height / 2 })
+        } else {
+          const dot = dotOf(label)
+          if (dot) decided.set(label, dot)
         }
         if (fits === crowded) {
           changes.push({ label, crowded: !fits })
@@ -244,5 +275,15 @@ let again: () => void = () => {}
  */
 export function startPlanLabelSpot() {
   again = onPage(PLANS, place, ['data-fit', 'data-rh-whole'])
+  // A zoom or a drag on the plan: the spots wait, and are found again once it stops.
+  let settle = 0
+  const moving = (event: Event) => {
+    if (!(event.target as Element | null)?.closest?.(PLANS)) return
+    if (event.type === 'pointermove' && (event as PointerEvent).buttons === 0) return
+    movedAt = performance.now()
+    window.clearTimeout(settle)
+    settle = window.setTimeout(() => again(), QUIET_MS + 20)
+  }
+  for (const type of ['wheel', 'pointermove'] as const) window.addEventListener(type, moving, { capture: true, passive: true })
   busyFor(() => (document.querySelector(PLANS) ? place() : undefined), 500)
 }
