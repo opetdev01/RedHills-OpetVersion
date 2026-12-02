@@ -1,16 +1,26 @@
 {
   "intro": {
-    "poster": "clips/intro-poster-77026975.webp",
+    "poster": "clips/intro-poster-21428761.webp",
     "sources": [
       {
-        "path": "clips/intro-960w-887f4a32.mp4",
+        "path": "clips/intro-960w-7c83ccc5.mp4",
         "width": 960,
         "height": 540
       },
       {
-        "path": "clips/intro-1920w-348002ed.mp4",
+        "path": "clips/intro-1920w-b3069bcc.mp4",
         "width": 1920,
         "height": 1080
+      }
+    ],
+    "posters": [
+      {
+        "width": 960,
+        "path": "clips/intro-poster-960w-bddb242b.webp"
+      },
+      {
+        "width": 1280,
+        "path": "clips/intro-poster-1280w-b422b375.webp"
       }
     ],
     "sound": "clips/intro-sound-e6b65b6d.m4a"

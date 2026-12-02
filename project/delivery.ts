@@ -166,8 +166,9 @@ export const redHillsMapDelivery = {
   },
   /*
    * The intro (Nour, 2026-11-15): aerial waves on a beach, a 6-second loop
-   * behind Start, and a surf sound with no voices. Delivered as Nour's
-   * 1920-wide copies; the source film is not in the delivery.
+   * behind Start, and a surf sound with no voices. The film is Nour's 4K source,
+   * "Intro Vid_1" (2026-12-02), in place of her softer 1920-wide copy; its own
+   * sound is not used, the surf stays.
    *
    * After Start (Nour, 2026-11-15, re-cut 2026-11-18): the waves from Nour's
    * film, dissolving into the region's opening view as a bare picture, then
