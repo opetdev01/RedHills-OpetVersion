@@ -11,6 +11,8 @@
  * the globe (red-hills.css): it keeps the engine's list as it was.
  */
 
+import { onPage } from './page-watch.ts'
+
 const SWITCH = '.language-switch'
 
 let globe: HTMLButtonElement | undefined
@@ -46,16 +48,26 @@ function fill(select: HTMLSelectElement) {
   )
 }
 
+/** Where the engine's list is, read first; the globe put over it with the other changes. */
 function place() {
   const select = document.querySelector<HTMLSelectElement>(SWITCH)
   if (!select) {
-    globe?.remove()
-    menu?.remove()
-    globe = menu = undefined
-    return
+    if (!globe && !menu) return
+    return () => {
+      globe?.remove()
+      menu?.remove()
+      globe = menu = undefined
+    }
   }
   const corner = select.parentElement
   if (!corner) return
+  const at = `${select.offsetLeft}px`
+  const top = `${select.offsetTop}px`
+  const name = select.getAttribute('aria-label') ?? ''
+  return () => put(corner, at, top, name)
+}
+
+function put(corner: HTMLElement, at: string, top: string, name: string) {
   if (!globe || globe.parentElement !== corner) {
     globe?.remove()
     menu?.remove()
@@ -76,29 +88,18 @@ function place() {
     menu = document.createElement('div')
     menu.className = 'rh-language-menu'
     menu.hidden = true
+    globe.setAttribute('data-rh-own', '')
+    menu.setAttribute('data-rh-own', '')
     corner.append(globe, menu)
   }
   // Over the engine's list, wherever the corner has put it.
-  const at = `${select.offsetLeft}px`
-  const top = `${select.offsetTop}px`
   if (globe.style.left !== at) globe.style.left = at
   if (globe.style.top !== top) globe.style.top = top
-  const name = select.getAttribute('aria-label') ?? ''
   if (globe.getAttribute('aria-label') !== name) globe.setAttribute('aria-label', name)
 }
 
-let queued = false
-function soon() {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    place()
-  })
-}
-
 export function startLanguageMenu() {
-  new MutationObserver(soon).observe(document.body, { childList: true, subtree: true })
+  const soon = onPage(null, place)
   window.addEventListener('resize', soon)
   // A press anywhere else, or Escape, closes the list.
   document.addEventListener(
@@ -113,5 +114,4 @@ export function startLanguageMenu() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close()
   })
-  soon()
 }

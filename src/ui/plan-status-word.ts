@@ -1,4 +1,5 @@
 import { currentLabel, onLabel } from './words.ts'
+import { onPage } from './page-watch.ts'
 
 /**
  * A flat's status over its name on the plans, while the pointer is on it (Nour,
@@ -35,13 +36,20 @@ function wholeName(flat: HTMLElement) {
   if (!code) {
     code = document.createElement('span')
     code.className = `scene-floor-plan__label-code ${CODE}`
+    code.setAttribute('data-rh-own', '')
     flat.querySelector('.scene-floor-plan__dot')?.after(code)
   }
   if (code.textContent !== name) code.textContent = name
   if (!flat.hasAttribute('data-rh-whole')) flat.setAttribute('data-rh-whole', '')
 }
 
+/** Nothing is measured here: the labels' marks are read and their words written. */
 function paint() {
+  if (!currentLabel()) return
+  return draw
+}
+
+function draw() {
   const label = currentLabel()
   if (!label) return
   for (const flat of document.querySelectorAll<HTMLElement>(LABEL)) {
@@ -53,6 +61,7 @@ function paint() {
     if (!part) {
       part = document.createElement('span')
       part.className = PART
+      part.setAttribute('data-rh-own', '')
       part.innerHTML = '<span class="rh-label-status__dot"></span><span class="rh-label-status__word"></span>'
       flat.append(part)
     }
@@ -64,21 +73,8 @@ function paint() {
   }
 }
 
-let queued = false
-function soon() {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    paint()
-  })
-}
-
+/** Only while a plan's labels are on the page; its own parts are not a change to answer. */
 export function startPlanStatusWord() {
-  new MutationObserver((records) => {
-    if (records.every((r) => r.target instanceof Element && r.target.closest(`.${PART}, .${CODE}`))) return
-    soon()
-  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-status', 'data-fit'] })
+  const soon = onPage(LABEL, paint, ['data-status', 'data-fit'])
   onLabel(soon)
-  soon()
 }

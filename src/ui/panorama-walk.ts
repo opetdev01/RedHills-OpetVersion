@@ -1,6 +1,7 @@
 import key from './panorama-key.json' with { type: 'json' }
 import pictures from '@project/data/panorama-assets.json' with { type: 'json' }
 import { panoramaFacing } from '@project/panorama-walk.ts'
+import { onPage } from './page-watch.ts'
 
 /**
  * A walk through the 360° panoramas (the user, 2026-12-01: "spots inside, that take
@@ -349,6 +350,6 @@ function soon() {
 }
 
 export function startPanoramaWalk() {
-  new MutationObserver(soon).observe(document.body, { childList: true })
-  soon()
+  // Only while a panorama is open; its loop stops when the panorama closes.
+  onPage(SCREEN, () => soon())
 }

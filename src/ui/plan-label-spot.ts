@@ -12,6 +12,8 @@
  * places it, sizes it and zooms it; only the spot moves. Nothing is typed: the drawing,
  * the outlines and the label's size are all read as they are.
  */
+import { busyFor, onPage } from './page-watch.ts'
+
 const PLANS = '.floor-plans'
 const OUTLINES = 'svg.scene-floor-plan__outlines'
 const PICTURE = 'img.scene-floor-plan__picture'
@@ -60,6 +62,7 @@ function inkOf(src: string): Ink | undefined {
       dark[at] = a > SOLID && 0.299 * r + 0.587 * g + 0.114 * b < DARK ? 1 : 0
     }
     inks.set(src, { width: canvas.width, height: canvas.height, dark })
+    again()
   }
   image.src = src
   return undefined
@@ -131,8 +134,15 @@ function bestSpot(ink: Ink, view: DOMRect, d: string, w: number, h: number, near
   return { x: (left + best.col + bw / 2) / sx + view.x, y: (top + best.row + bh / 2) / sy + view.y, inside: fits && past <= SLIVER * bw * bh }
 }
 
+/** A label's change: its crowded mark, its shift. Read for every label first, then all made. */
+type Change = { label: HTMLElement; crowded?: boolean; shift?: { x: number; y: number } }
+
 function place() {
+  const changes: Change[] = []
   for (const plans of document.querySelectorAll<HTMLElement>(PLANS)) {
+    const stage = plans.querySelector('.scene-floor-plan__stage')?.getBoundingClientRect()
+    const labels = [...plans.querySelectorAll<HTMLElement>(LABEL)]
+    const boxes = new Map(labels.map((one) => [one, one.getBoundingClientRect()]))
     const svg = plans.querySelector<SVGSVGElement>(OUTLINES)
     const picture = plans.querySelector<HTMLImageElement>(PICTURE)
     const matrix = svg?.getScreenCTM()
@@ -142,11 +152,11 @@ function place() {
     const view = svg.viewBox.baseVal as unknown as DOMRect
     const scale = Math.hypot(matrix.a, matrix.b)
     if (!(scale > 0)) continue
-    for (const label of plans.querySelectorAll<HTMLElement>(LABEL)) {
+    for (const label of labels) {
       const flat = svg.querySelector(`.scene-floor-plan__flat[data-flat="${label.dataset['flat']}"]`)
       const d = flat?.getAttribute('d')
       if (!d) continue
-      const box = label.getBoundingClientRect()
+      const box = boxes.get(label)!
       if (box.width === 0) continue
       const was = moved.get(label) ?? { x: 0, y: 0 }
       // Where the engine put it: its centre, less what was added here.
@@ -184,12 +194,11 @@ function place() {
           const at = new DOMPoint(withName.x, withName.y).matrixTransform(matrix)
           const mine = { left: at.x - size.width / 2, right: at.x + size.width / 2, top: at.y - size.height / 2, bottom: at.y + size.height / 2 }
           // Nor past the plan's own box, where the screen's edge would cut it.
-          const stage = plans.querySelector('.scene-floor-plan__stage')?.getBoundingClientRect()
           if (stage && (mine.left < stage.left || mine.right > stage.right || mine.top < stage.top || mine.bottom > stage.bottom)) fits = false
-          for (const other of plans.querySelectorAll<HTMLElement>(LABEL)) {
+          for (const other of labels) {
             if (!fits) break
             if (other === label) continue
-            const them = other.getBoundingClientRect()
+            const them = boxes.get(other)!
             if (them.width === 0) continue
             if (mine.left < them.right + GAP && mine.right > them.left - GAP && mine.top < them.bottom + GAP && mine.bottom > them.top - GAP) {
               fits = false
@@ -198,37 +207,42 @@ function place() {
           }
         }
         if (fits === crowded) {
-          label.toggleAttribute('data-rh-crowded', !fits)
+          changes.push({ label, crowded: !fits })
           continue
         }
         spot = fits ? withName : find(box.width - extra, box.height)
       } else {
-        if (label.hasAttribute('data-rh-crowded')) label.removeAttribute('data-rh-crowded')
+        if (label.hasAttribute('data-rh-crowded')) changes.push({ label, crowded: false })
         spot = find(box.width - extra, box.height)
       }
       if (!spot) continue
       const there = new DOMPoint(spot.x, spot.y).matrixTransform(matrix)
       const shift = { x: there.x - cx, y: there.y - cy }
       if (Math.abs(shift.x - was.x) < 0.25 && Math.abs(shift.y - was.y) < 0.25) continue
-      moved.set(label, shift)
-      label.style.translate = `${shift.x.toFixed(1)}px ${shift.y.toFixed(1)}px`
+      changes.push({ label, shift })
     }
   }
-}
-
-let running = false
-function frame() {
-  place()
-  if (document.querySelector(PLANS)) requestAnimationFrame(frame)
-  else running = false
-}
-
-export function startPlanLabelSpot() {
-  const wake = () => {
-    if (running || !document.querySelector(PLANS)) return
-    running = true
-    requestAnimationFrame(frame)
+  if (changes.length === 0) return
+  return () => {
+    for (const change of changes) {
+      if (change.crowded !== undefined) change.label.toggleAttribute('data-rh-crowded', change.crowded)
+      if (change.shift) {
+        moved.set(change.label, change.shift)
+        change.label.style.translate = `${change.shift.x.toFixed(1)}px ${change.shift.y.toFixed(1)}px`
+      }
+    }
+    // A label made whole or crowded changes size: read once more on the next frame.
+    if (changes.some((change) => change.crowded !== undefined)) again()
   }
-  new MutationObserver(wake).observe(document.body, { childList: true, subtree: true })
-  wake()
+}
+
+let again: () => void = () => {}
+
+/*
+ * When the plans or their labels change, and every frame only for a moment while the
+ * visitor zooms, drags or slides on the page; not every frame the plans are open.
+ */
+export function startPlanLabelSpot() {
+  again = onPage(PLANS, place, ['data-fit', 'data-rh-whole'])
+  busyFor(() => (document.querySelector(PLANS) ? place() : undefined), 500)
 }

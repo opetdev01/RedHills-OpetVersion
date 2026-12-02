@@ -16,6 +16,8 @@
  * film (CLIP_FADE_MS, 200 ms) and a little over.
  */
 
+import { onPage } from './page-watch.ts'
+
 const PLAYING = '.cliplayer[data-running]:not(.rh-film-done), .cliplayer[data-waiting]'
 /** How long presses stay locked after the film has gone: its fade out, and a breath. */
 const SETTLE_MS = 350
@@ -57,9 +59,9 @@ export function startFilmLock() {
   for (const name of EVENTS) window.addEventListener(name, swallow, { capture: true, passive: false })
   // A film that ends with nothing pressed still holds the lock for its settling time, from its end.
   let playing = false
-  new MutationObserver(() => {
+  onPage(null, () => {
     const now = document.querySelector(PLAYING) !== null
     if (playing && !now) lockedUntil = performance.now() + SETTLE_MS
     playing = now
-  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-running', 'data-waiting', 'class'], childList: true })
+  }, ['data-running', 'data-waiting'])
 }

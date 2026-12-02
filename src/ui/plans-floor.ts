@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { onPage } from './page-watch.ts'
 
 /**
  * The floor shown on the floor plans or in the 3D tour, for the top bar's trail
@@ -30,10 +31,19 @@ function read(): PlansState {
   return state
 }
 
+const listeners = new Set<() => void>()
+let watching = false
+
+/** One watch for every listener, on the page's shared one (src/ui/page-watch.ts). */
 function subscribe(changed: () => void) {
-  const watch = new MutationObserver(changed)
-  watch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] })
-  return () => watch.disconnect()
+  listeners.add(changed)
+  if (!watching) {
+    watching = true
+    onPage(null, () => (listeners.size > 0 ? () => listeners.forEach((listener) => listener()) : undefined), ['aria-pressed'])
+  }
+  return () => {
+    listeners.delete(changed)
+  }
 }
 
 export function usePlansFloor(): PlansState {

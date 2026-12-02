@@ -1,4 +1,5 @@
 import { redHillsMap } from '@project/index.ts'
+import { onMap, onPage } from './page-watch.ts'
 
 const { layerAssets } = redHillsMap
 
@@ -25,6 +26,7 @@ type Assets = Record<string, { mark?: { dot: { r: number } } } | undefined>
 
 const px = (style: CSSStyleDeclaration, name: string) => Number.parseFloat(style.getPropertyValue(name))
 
+/** Everything read first; then every property is set (src/ui/page-watch.ts). */
 function measure() {
   const root = document.documentElement
   const site = document.querySelector<HTMLImageElement>(SITE)
@@ -44,9 +46,14 @@ function measure() {
   if (!(base > 0 && min > 0 && max > 0 && engine > 0)) return
 
   const wanted = Math.min(max, Math.max(min, base * zoom))
-  root.style.setProperty('--mark-scale', (wanted / engine).toFixed(3))
-  // The engine's capsule height, for parts sized from the names (the site logo, src/ui/SiteLogo.css).
-  root.style.setProperty('--mark-engine-height', `${engine.toFixed(2)}px`)
+  const sets: [HTMLElement, string, string][] = [
+    [root, '--mark-scale', (wanted / engine).toFixed(3)],
+    // The engine's capsule height, for parts sized from the names (the site logo, src/ui/SiteLogo.css).
+    [root, '--mark-engine-height', `${engine.toFixed(2)}px`],
+  ]
+  const apply = () => {
+    for (const [el, name, value] of sets) if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value)
+  }
   /*
    * Location pins and cards (Nour, 2026-11-22) are the size she drew them on
    * the map while the map is zoomed out, and stop growing once a card is
@@ -61,7 +68,7 @@ function measure() {
    * drew it beside its card: as drawn, a dot of radius r is 2r long.
    */
   const card = px(look, '--place-card-h')
-  if (!(card > 0)) return
+  if (!(card > 0)) return apply
   let fit = card / engine
   for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
     const dot = mark.querySelector<HTMLElement>('.place-mark__dot')
@@ -71,32 +78,17 @@ function measure() {
     fit = Math.min(fit, drawn / (dotPx / (2 * r)))
     const x = Number.parseFloat(dot.style.left) + dotPx / 2
     const y = Number.parseFloat(dot.style.top) + Number.parseFloat(dot.style.height) / 2
-    mark.style.setProperty('--mark-dot', `${x.toFixed(2)}px ${y.toFixed(2)}px`)
+    sets.push([mark, '--mark-dot', `${x.toFixed(2)}px ${y.toFixed(2)}px`])
     // The engine's dot as drawn, so a phone can draw the pin at its full size rather than enlarge a small one (PlaceMarks.css).
-    mark.style.setProperty('--rh-dot-w', `${dotPx.toFixed(3)}px`)
-    root.style.setProperty('--pin-fit', (1 / (2 * r)).toFixed(5))
+    sets.push([mark, '--rh-dot-w', `${dotPx.toFixed(3)}px`])
+    sets.push([root, '--pin-fit', (1 / (2 * r)).toFixed(5)])
   }
-  root.style.setProperty('--mark-fit', fit.toFixed(4))
+  sets.push([root, '--mark-fit', fit.toFixed(4)])
+  return apply
 }
 
-let queued = false
-const soon = () => {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    measure()
-  })
-}
-
-/** Keep `--mark-scale` current: on every change the map makes, and on resize. */
+/** Keep `--mark-scale` current: when the Region's marks come, and while its map moves or zooms. */
 export function startMarkScale() {
-  new MutationObserver(soon).observe(document.body, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['style', 'src'],
-  })
-  window.addEventListener('resize', soon)
-  soon()
+  onPage('.place-mark', measure, ['src'])
+  onMap(() => (document.querySelector(SITE) ? measure() : undefined))
 }

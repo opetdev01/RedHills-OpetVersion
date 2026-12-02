@@ -1,4 +1,5 @@
 import { currentLabel } from './words.ts'
+import { onPage } from './page-watch.ts'
 
 /**
  * The big sheets on a phone move up and down under the finger (Nour, 2026-11-30:
@@ -258,23 +259,16 @@ function update() {
   refreshClear()
 }
 
-let queued = false
-function soon() {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    update()
-  })
-}
-
+/*
+ * On the page's shared watch (src/ui/page-watch.ts), with the other helpers' changes: a
+ * wide screen with no sheet held does nothing at all.
+ */
 export function startSheetDrag() {
-  new MutationObserver(soon).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-rh-filter', 'data-discovering', 'lang'] })
+  const soon = onPage(null, () => (phone.matches || known.size > 0 ? update : undefined), ['data-rh-filter', 'data-discovering', 'lang'])
   phone.addEventListener('change', soon)
   window.addEventListener('resize', soon)
   // A choice made or let go in the plans' filter: Clear filters shows or goes.
   const later = () => requestAnimationFrame(refreshClear)
   document.addEventListener('click', later)
   document.addEventListener('input', later)
-  soon()
 }

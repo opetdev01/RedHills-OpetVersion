@@ -10,6 +10,8 @@
  * side by side, is left as it was.
  */
 
+import { onPage } from './page-watch.ts'
+
 type Card = { name: string; open: () => boolean; close: () => void }
 
 // A press as a click (a flat on a plan is a shape, which has no click() of its own).
@@ -41,38 +43,27 @@ const CARDS: Card[] = [
 const phone = window.matchMedia('(max-width: 40rem)')
 let before = new Set<string>()
 
+/** Which cards are open is read first; the closing is done with the other helpers' changes. */
 function update() {
+  if (!phone.matches && before.size === 0) return
   const now = new Set(phone.matches ? CARDS.filter((card) => card.open()).map((card) => card.name) : [])
   const opened = [...now].filter((name) => !before.has(name))
   before = now
   if (opened.length === 0 || now.size < 2) return
-  for (const card of CARDS) {
-    // The trail at the top leaves the building's or flat's sheet at the foot open: they never meet, and it names them.
-    if (opened.length === 1 && opened[0] === 'trail' && (card.name === 'building' || card.name === 'flat')) continue
-    if (now.has(card.name) && !opened.includes(card.name)) {
-      card.close()
-      before.delete(card.name)
-    }
+  const closing = CARDS.filter(
+    (card) =>
+      // The trail at the top leaves the building's or flat's sheet at the foot open: they never meet, and it names them.
+      !(opened.length === 1 && opened[0] === 'trail' && (card.name === 'building' || card.name === 'flat')) &&
+      now.has(card.name) &&
+      !opened.includes(card.name),
+  )
+  for (const card of closing) before.delete(card.name)
+  return () => {
+    for (const card of closing) card.close()
   }
 }
 
-let queued = false
-function soon() {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    update()
-  })
-}
-
 export function startOneCard() {
-  new MutationObserver(soon).observe(document.body, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['hidden', 'data-rh-open', 'data-rh-filter'],
-  })
+  const soon = onPage(null, update, ['hidden', 'data-rh-open', 'data-rh-filter'])
   phone.addEventListener('change', soon)
-  soon()
 }

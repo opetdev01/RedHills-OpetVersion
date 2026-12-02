@@ -1,5 +1,6 @@
 import { currentLabel, onLabel } from './words.ts'
 import { openTour } from './plans-floor.ts'
+import { onPage } from './page-watch.ts'
 
 /**
  * A button from the floor plans to the building's 3D tour (Nour, 2026-12-01: the trail's
@@ -27,10 +28,18 @@ function go() {
   look()
 }
 
+/** Where the column of round buttons is, read first; the button made and put there with the other changes. */
 function paint() {
   const plans = document.querySelector<HTMLElement>(PLANS)
   if (!plans) return
   const has = document.querySelector(CARD_TOUR) !== null
+  const column = has ? document.querySelector('.flat-lists__bar')?.getBoundingClientRect() : undefined
+  const rtl = column ? getComputedStyle(document.documentElement).direction === 'rtl' : false
+  const width = document.documentElement.clientWidth
+  return () => put(plans, has, column, rtl, width)
+}
+
+function put(plans: HTMLElement, has: boolean, column: DOMRect | undefined, rtl: boolean, width: number) {
   let button = plans.querySelector<HTMLButtonElement>(`:scope > .${BUTTON}`)
   if (!has) {
     button?.remove()
@@ -40,17 +49,16 @@ function paint() {
     button = document.createElement('button')
     button.type = 'button'
     button.className = BUTTON
+    button.setAttribute('data-rh-own', '')
     button.innerHTML =
       '<span class="rh-plans-tour__words"></span><span class="rh-plans-tour__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>'
     button.addEventListener('click', go)
     plans.append(button)
   }
   // On a phone it is a round icon in the column of round buttons on the right, under Favourites.
-  const column = document.querySelector('.flat-lists__bar')?.getBoundingClientRect()
   if (column && column.height > 0) {
     const top = `${(column.bottom + 8).toFixed(1)}px`
-    const rtl = getComputedStyle(document.documentElement).direction === 'rtl'
-    const end = `${(rtl ? column.left : document.documentElement.clientWidth - column.right).toFixed(1)}px`
+    const end = `${(rtl ? column.left : width - column.right).toFixed(1)}px`
     if (button.style.getPropertyValue('--rh-pt-top') !== top) button.style.setProperty('--rh-pt-top', top)
     if (button.style.getPropertyValue('--rh-pt-end') !== end) button.style.setProperty('--rh-pt-end', end)
     // As wide as the buttons in the column.
@@ -65,22 +73,9 @@ function paint() {
   }
 }
 
-let queued = false
-function soon() {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    paint()
-  })
-}
-
+/** Only while the plans are open; its own button is not a change to answer. */
 export function startPlansTourButton() {
-  new MutationObserver((records) => {
-    if (records.every((r) => r.target instanceof Element && r.target.closest(`.${BUTTON}`))) return
-    soon()
-  }).observe(document.body, { childList: true, subtree: true })
+  const soon = onPage(PLANS, paint)
   onLabel(soon)
   window.addEventListener('resize', soon)
-  soon()
 }

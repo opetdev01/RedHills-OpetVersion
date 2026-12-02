@@ -1,4 +1,5 @@
 import { currentLabel } from './words.ts'
+import { onPage } from './page-watch.ts'
 
 /**
  * The chosen place on a phone (Nour, 2026-11-29, phone direction A): a sheet at
@@ -37,6 +38,7 @@ function updateOnward(placeChosen: boolean) {
     onward = document.createElement('button')
     onward.type = 'button'
     onward.className = 'rh-onward'
+    onward.setAttribute('data-rh-own', '')
     onward.innerHTML = '<span class="rh-onward__words"></span><span class="rh-onward__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
     onward.addEventListener('click', () => document.querySelector<HTMLElement>(SITE)?.click())
     document.body.append(onward)
@@ -60,6 +62,7 @@ function unquote(value: string) {
 function build() {
   const root = document.createElement('div')
   root.className = 'rh-place-sheet'
+  root.setAttribute('data-rh-own', '')
   root.hidden = true
   root.innerHTML =
     '<span class="rh-place-sheet__icon" aria-hidden="true"></span>' +
@@ -72,19 +75,25 @@ function build() {
   return root
 }
 
+/** The chosen mark's name, drive and icon read first; the sheet filled with the other changes. */
 function update() {
   const mark = document.querySelector<HTMLElement>(CHOSEN)
-  updateOnward(mark !== null)
+  if (!mark) return () => show(undefined, '', '', 'none')
+  const pill = mark.querySelector<HTMLElement>('.place-mark__pill')
+  const name = pill?.textContent?.trim() ?? ''
+  const trip = unquote(getComputedStyle(mark).getPropertyValue('--place-trip'))
+  const icon = pill ? getComputedStyle(pill, '::before').backgroundImage : 'none'
+  return () => show(mark, name, trip, icon)
+}
+
+function show(mark: HTMLElement | undefined, name: string, trip: string, icon: string) {
+  updateOnward(mark !== undefined)
   if (!mark) {
     if (sheet && !sheet.hidden) sheet.hidden = true
     shownFor = undefined
     return
   }
   sheet ??= build()
-  const pill = mark.querySelector<HTMLElement>('.place-mark__pill')
-  const name = pill?.textContent?.trim() ?? ''
-  const trip = unquote(getComputedStyle(mark).getPropertyValue('--place-trip'))
-  const icon = pill ? getComputedStyle(pill, '::before').backgroundImage : 'none'
   const key = `${mark.dataset['member']}|${name}|${trip}`
   if (key !== shownFor) {
     shownFor = key
@@ -100,22 +109,6 @@ function update() {
   if (sheet.hidden) sheet.hidden = false
 }
 
-let queued = false
-function soon() {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    update()
-  })
-}
-
 export function startPlaceSheet() {
-  new MutationObserver(soon).observe(document.body, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['aria-pressed', 'lang'],
-  })
-  soon()
+  onPage(null, update, ['aria-pressed', 'lang'])
 }

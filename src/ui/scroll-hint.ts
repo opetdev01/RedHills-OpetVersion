@@ -16,9 +16,10 @@ const TRACK = 0.3
 /** The room between the row's foot and the line. */
 const GAP = 5
 
+import { busyFor, onPage } from './page-watch.ts'
+
 const phone = window.matchMedia('(max-width: 40rem)')
 const lines = new Map<HTMLElement, HTMLElement>()
-let running = false
 
 function lineFor(row: HTMLElement) {
   let line = lines.get(row)
@@ -26,6 +27,7 @@ function lineFor(row: HTMLElement) {
     line = document.createElement('div')
     line.className = 'rh-scroll-line'
     line.setAttribute('aria-hidden', 'true')
+    line.setAttribute('data-rh-own', '')
     line.innerHTML = '<span class="rh-scroll-line__thumb"></span>'
     lines.set(row, line)
   }
@@ -35,48 +37,60 @@ function lineFor(row: HTMLElement) {
   return line
 }
 
-function paint(row: HTMLElement) {
+/** A row read: whether its line shows, and where. */
+type Seen = { row: HTMLElement; shown: boolean; left: string; top: string; width: string; thumbX: string; thumbW: string }
+
+function read(row: HTMLElement): Seen {
   const box = row.getBoundingClientRect()
   const shown = phone.matches && row.isConnected && box.width > 0 && getComputedStyle(row).visibility !== 'hidden' && row.scrollWidth > row.clientWidth + 1
-  const line = shown ? lineFor(row) : lines.get(row)
-  if (!line) return
-  if (line.hidden === shown) line.hidden = !shown
-  if (!shown) return
   const trackW = box.width * TRACK
-  const thumbW = Math.max(12, trackW * (row.clientWidth / row.scrollWidth))
+  const thumbW = Math.max(12, trackW * (row.clientWidth / Math.max(1, row.scrollWidth)))
   const travel = row.scrollWidth - row.clientWidth
   // In a right-to-left row the start is at the right and scrollLeft runs negative.
   const done = travel > 0 ? Math.min(1, Math.abs(row.scrollLeft) / travel) : 0
-  const rtl = getComputedStyle(row).direction === 'rtl'
+  const rtl = shown && getComputedStyle(row).direction === 'rtl'
   const thumbX = (rtl ? 1 - done : done) * (trackW - thumbW)
+  return {
+    row,
+    shown,
+    left: `${(box.left + (box.width - trackW) / 2).toFixed(1)}px`,
+    top: `${(box.bottom + GAP).toFixed(1)}px`,
+    width: `${trackW.toFixed(1)}px`,
+    thumbX: `${thumbX.toFixed(1)}px`,
+    thumbW: `${thumbW.toFixed(1)}px`,
+  }
+}
+
+function paint(seen: Seen) {
+  const line = seen.shown ? lineFor(seen.row) : lines.get(seen.row)
+  if (!line) return
+  if (line.hidden === seen.shown) line.hidden = !seen.shown
+  if (!seen.shown) return
   const set = (el: HTMLElement, name: string, value: string) => {
     if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value)
   }
-  set(line, 'left', `${(box.left + (box.width - trackW) / 2).toFixed(1)}px`)
-  set(line, 'top', `${(box.bottom + GAP).toFixed(1)}px`)
-  set(line, 'width', `${trackW.toFixed(1)}px`)
+  set(line, 'left', seen.left)
+  set(line, 'top', seen.top)
+  set(line, 'width', seen.width)
   const thumb = line.firstElementChild as HTMLElement
-  set(thumb, 'left', `${thumbX.toFixed(1)}px`)
-  set(thumb, 'width', `${thumbW.toFixed(1)}px`)
+  set(thumb, 'left', seen.thumbX)
+  set(thumb, 'width', seen.thumbW)
 }
 
-function frame() {
+/** Every row read first, then every line drawn (src/ui/page-watch.ts). */
+function measure() {
   const rows = new Set(document.querySelectorAll<HTMLElement>(ROWS))
-  for (const [row, line] of lines) {
-    if (!rows.has(row)) {
-      line.remove()
-      lines.delete(row)
+  if (rows.size === 0 && lines.size === 0) return
+  const seen = [...rows].map(read)
+  return () => {
+    for (const [row, line] of lines) {
+      if (!rows.has(row)) {
+        line.remove()
+        lines.delete(row)
+      }
     }
+    for (const one of seen) paint(one)
   }
-  for (const row of rows) paint(row)
-  if (rows.size > 0 && phone.matches) requestAnimationFrame(frame)
-  else running = false
-}
-
-function soon() {
-  if (running) return
-  running = true
-  requestAnimationFrame(frame)
 }
 
 /*
@@ -157,10 +171,13 @@ function slideByHand() {
   }, true)
 }
 
+/*
+ * When a row comes or goes, and every frame only for a moment after the visitor touches,
+ * scrolls or a sheet slides — the rows move with the sheets — never while all is still.
+ */
 export function startScrollHint() {
   slideByHand()
-  new MutationObserver(soon).observe(document.body, { subtree: true, childList: true })
+  const soon = onPage(null, () => (phone.matches || lines.size > 0 ? measure() : undefined))
+  busyFor(() => (phone.matches && document.querySelector(ROWS) ? measure() : undefined), 700)
   phone.addEventListener('change', soon)
-  window.addEventListener('resize', soon)
-  soon()
 }

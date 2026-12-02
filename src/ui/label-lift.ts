@@ -9,6 +9,9 @@
  * is read from the drawn shape at every change the map makes.
  */
 
+import { placeBadgesAgain } from './badge-overlay.ts'
+import { onMap, onPage } from './page-watch.ts'
+
 const LABEL = '.mapview__label[data-label="words"]'
 const SHAPE = 'path.mapview__hotspot'
 
@@ -30,9 +33,13 @@ function topAbove(shape: SVGPathElement, x: number, y: number): number | null {
   return null
 }
 
+type Change = [HTMLElement, string, string]
+
+/** Every name's and badge's lift read first; then all are set (src/ui/page-watch.ts). */
 function measure() {
   const shapes = [...document.querySelectorAll<SVGPathElement>(SHAPE)]
-  measureBadges(shapes)
+  if (shapes.length === 0) return
+  const sets: Change[] = measureBadges(shapes)
   for (const label of document.querySelectorAll<HTMLElement>(LABEL)) {
     if (label.dataset['showing'] !== 'true') continue
     const name = label.querySelector('.label-words__name')?.textContent?.trim()
@@ -47,11 +54,19 @@ function measure() {
     const badge = id ? document.querySelector(`.map-badge[data-badge="${CSS.escape(id)}"]`) : null
     const box = badge?.closest('foreignObject')?.ownerSVGElement?.getBoundingClientRect()
     const x = box && box.width > 0 ? box.left + box.width / 2 : at.left
-    const shift = `${(x - at.left).toFixed(1)}px`
-    if (label.style.getPropertyValue('--label-shift') !== shift) label.style.setProperty('--label-shift', shift)
+    sets.push([label, '--label-shift', `${(x - at.left).toFixed(1)}px`])
     const edge = shape ? topAbove(shape, x, at.top) : null
-    const lift = edge === null ? '0px' : `${Math.max(0, at.top - edge).toFixed(1)}px`
-    if (label.style.getPropertyValue('--label-lift') !== lift) label.style.setProperty('--label-lift', lift)
+    sets.push([label, '--label-lift', edge === null ? '0px' : `${Math.max(0, at.top - edge).toFixed(1)}px`])
+  }
+  return () => {
+    let badges = false
+    for (const [el, name, value] of sets) {
+      if (el.style.getPropertyValue(name) === value) continue
+      el.style.setProperty(name, value)
+      if (name === '--badge-edge') badges = true
+    }
+    // The phone's badges stand under the roofs' edges: they follow on the next frame.
+    if (badges) placeBadgesAgain()
   }
 }
 
@@ -64,7 +79,8 @@ function measure() {
  * The badge names its building by id; the building's name, which its shape
  * wears, is read from the building's own label.
  */
-function measureBadges(shapes: SVGPathElement[]) {
+function measureBadges(shapes: SVGPathElement[]): Change[] {
+  const sets: Change[] = []
   for (const room of document.querySelectorAll<HTMLElement>('.map-badge-room')) {
     const id = room.querySelector<HTMLElement>('.map-badge')?.dataset['badge']
     const box = room.closest('foreignObject')?.ownerSVGElement?.getBoundingClientRect()
@@ -74,29 +90,17 @@ function measureBadges(shapes: SVGPathElement[]) {
     const x = box.left + box.width / 2
     const y = box.top + box.height / 2
     const edge = shape ? topAbove(shape, x, y) : null
-    const below = edge === null ? '0px' : `${Math.max(0, y - edge).toFixed(1)}px`
-    if (room.style.getPropertyValue('--badge-edge') !== below) room.style.setProperty('--badge-edge', below)
+    sets.push([room, '--badge-edge', edge === null ? '0px' : `${Math.max(0, y - edge).toFixed(1)}px`])
   }
+  return sets
 }
 
-let queued = false
-const soon = () => {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    measure()
-  })
-}
-
-/** Keep `--label-lift` current: on every change the map makes, and on resize. */
+/**
+ * Keep `--label-lift` current: when a name shows or a shape changes, and once the map
+ * has settled after a move or zoom. Reading a roof's edge walks down its shape, too
+ * costly for every frame of a move; the names ride with the map meanwhile.
+ */
 export function startLabelLift() {
-  new MutationObserver(soon).observe(document.body, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['style', 'data-showing', 'd'],
-  })
-  window.addEventListener('resize', soon)
-  soon()
+  onPage(SHAPE, measure, ['data-showing', 'd'])
+  onMap(() => (document.querySelector(SHAPE) ? measure() : undefined), true)
 }

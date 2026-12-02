@@ -10,38 +10,29 @@
  * (`--badge-h`) at every zoom. Nothing here is a size.
  */
 
+import { onMap, onPage } from './page-watch.ts'
+
 const BOX = '.map-badge-room'
 
+/** Every badge's scale read first; then all are set (src/ui/page-watch.ts). */
 function measure() {
+  const found: [HTMLElement, string][] = []
   for (const room of document.querySelectorAll<HTMLElement>(BOX)) {
     const svg = room.closest('foreignObject')?.ownerSVGElement
     const box = svg?.viewBox.baseVal
     const shown = svg?.getBoundingClientRect()
     if (!svg || !box || !shown || !(box.width > 0 && box.height > 0 && shown.width > 0)) continue
     // The picture keeps its proportions inside its element: the smaller of the two scales is the one drawn.
-    const k = Math.min(shown.width / box.width, shown.height / box.height).toFixed(5)
-    if (room.style.getPropertyValue('--badge-k') !== k) room.style.setProperty('--badge-k', k)
+    found.push([room, Math.min(shown.width / box.width, shown.height / box.height).toFixed(5)])
+  }
+  if (found.length === 0) return
+  return () => {
+    for (const [room, k] of found) if (room.style.getPropertyValue('--badge-k') !== k) room.style.setProperty('--badge-k', k)
   }
 }
 
-let queued = false
-const soon = () => {
-  if (queued) return
-  queued = true
-  requestAnimationFrame(() => {
-    queued = false
-    measure()
-  })
-}
-
-/** Keep `--badge-k` current: on every change the map makes, and on resize. */
+/** Keep `--badge-k` current: when badges come, and while the map moves or zooms. */
 export function startBadgeScale() {
-  new MutationObserver(soon).observe(document.body, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['style', 'transform', 'viewBox', 'width', 'height'],
-  })
-  window.addEventListener('resize', soon)
-  soon()
+  onPage(BOX, measure, ['viewBox', 'width', 'height'])
+  onMap(() => (document.querySelector(BOX) ? measure() : undefined))
 }

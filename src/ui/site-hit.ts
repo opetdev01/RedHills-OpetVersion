@@ -1,5 +1,6 @@
 import wordArt from './site-logo-word.svg?raw'
 import baseArt from './site-logo-base.svg?raw'
+import { onPage } from './page-watch.ts'
 
 /**
  * On Location, the site answers the pointer only on its own shape and on the wordmark
@@ -35,17 +36,21 @@ function hitMarkup() {
 }
 
 function paint() {
-  for (const site of document.querySelectorAll<HTMLElement>(SITE)) {
-    if (site.querySelector(`:scope > .${HIT}`)) continue
-    const hit = document.createElement('span')
-    hit.className = HIT
-    hit.setAttribute('aria-hidden', 'true')
-    hit.innerHTML = hitMarkup()
-    site.append(hit)
+  const bare = [...document.querySelectorAll<HTMLElement>(SITE)].filter((site) => !site.querySelector(`:scope > .${HIT}`))
+  if (bare.length === 0) return
+  return () => {
+    for (const site of bare) {
+      const hit = document.createElement('span')
+      hit.className = HIT
+      hit.setAttribute('aria-hidden', 'true')
+      hit.setAttribute('data-rh-own', '')
+      hit.innerHTML = hitMarkup()
+      site.append(hit)
+    }
   }
 }
 
+/** Only while the site's button is on the page. */
 export function startSiteHit() {
-  new MutationObserver(paint).observe(document.body, { childList: true, subtree: true })
-  paint()
+  onPage(SITE, paint)
 }

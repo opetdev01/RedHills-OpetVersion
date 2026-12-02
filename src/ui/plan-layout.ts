@@ -17,6 +17,7 @@ import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
 import { currentLabel, onLabel } from './words.ts'
 import { factsOf, keptNow } from './flat-store.ts'
 import { UNIT_STATUSES } from '@project/placeholder-units.ts'
+import { onPage } from './page-watch.ts'
 
 const PLANS = '.floor-plans'
 
@@ -392,7 +393,8 @@ export function startPlanLayout() {
     parts = now
     watch(plans)
   }
-  new MutationObserver(look).observe(document.body, { childList: true, subtree: true })
+  // On the page's shared watch: only while the plans are open, or just closed.
+  onPage(null, () => (watched || document.querySelector(PLANS) ? look : undefined))
   // A handle dragged: the blue span follows it.
   document.addEventListener('input', (event) => {
     if (watched && (event.target as Element | null)?.closest?.('.floor-plans .plan-tools__size')) span(watched as HTMLElement)
