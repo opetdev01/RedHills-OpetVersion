@@ -128,6 +128,7 @@
   "unit.card.types": "Unit types",
   "unit.card.area-unit": "m²",
   "unit.card.close": "Close",
+  "unit.card.no-data": "No data available",
   "unit.card.more": "Show more",
   "unit.card.less": "Show less",
   "unit.card.discover": "Discover it",

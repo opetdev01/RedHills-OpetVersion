@@ -90,6 +90,13 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   }, [id])
   if (!label) return null
   const openTour = () => setTouring(true)
+  /*
+   * A dimmed way in (project/presentation.ts, waysInDimmed): marked unavailable rather
+   * than disabled, so a pointer over it still shows "No data available" (UnitCard.css),
+   * and a press does nothing.
+   */
+  const dim = (press: () => void) =>
+    dimmed ? { 'aria-disabled': true, 'data-rh-tip': label('unit.card.no-data'), onClick: undefined } : { onClick: press }
 
   const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
@@ -191,10 +198,10 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
        */}
       {bare ? null : (
       <div className="unit-card__actions">
-        <button type="button" className="unit-card__action unit-card__action--primary" disabled={dimmed} onClick={() => setDiscovering(true)}>
+        <button type="button" className="unit-card__action unit-card__action--primary" {...dim(() => setDiscovering(true))}>
           {label('unit.card.discover')}
         </button>
-        <button type="button" className="unit-card__action" disabled={dimmed} onClick={() => onPlans?.()}>
+        <button type="button" className="unit-card__action" {...dim(() => onPlans?.())}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.5 9.5A8 8 0 0 0 5.3 7.2M4.5 14.5a8 8 0 0 0 14.2 2.3" />
             <path d="M5 3.5v4h4M19 20.5v-4h-4" />
@@ -202,7 +209,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           <span className="unit-card__action-words">{label('unit.card.floors')}</span>
         </button>
         {/* data-way: the top bar's trail opens the tour through it, from the floor plans (src/ui/plans-floor.ts). */}
-        <button type="button" className="unit-card__action" data-way="tour" disabled={dimmed} onClick={() => (tourKey ? openTour() : onSpin?.())}>
+        <button type="button" className="unit-card__action" data-way="tour" {...dim(() => (tourKey ? openTour() : onSpin?.()))}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z" />
             <path d="M10 8.8v6.4l5.2-3.2z" />
