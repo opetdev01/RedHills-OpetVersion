@@ -37,6 +37,7 @@ import { startPlanStatusWord } from './ui/plan-status-word.ts'
 import { startPlansTourButton } from './ui/plans-tour-button.ts'
 import { startSiteHit } from './ui/site-hit.ts'
 import { startIntroFade } from './ui/intro-fade.ts'
+import { startPlanFlatZoom } from './ui/plan-flat-zoom.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -91,6 +92,8 @@ startPlansTourButton()
 startSiteHit()
 // A light passage from the intro to Location (Nour, 2026-12-01).
 startIntroFade()
+// A flat pressed on the plans: a little closer to it, or the plan glides to it when zoomed in (stopgap, the user, 2026-12-02).
+startPlanFlatZoom()
 
 
 const container = document.getElementById('root')
