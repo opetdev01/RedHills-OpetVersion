@@ -106,6 +106,14 @@ export const redHillsTour = {
    * seconds to open). The engine's own; it fetches nothing for a visitor saving data.
    */
   preload: 'card' as const,
+  /*
+   * The tour turns and zooms more gently (the user, 2026-12-02: "Gaussian locking (zoom
+   * and turn speed)"): a drag turns the building half as far as the engine's own pace, a
+   * wheel or a pinch zooms three quarters as far. Multiples of the engine's speed, chosen
+   * by feel; the building turning by itself keeps its own pace.
+   */
+  turnSpeed: 0.5,
+  zoomSpeed: 0.75,
 }
 
 /**
