@@ -207,15 +207,15 @@ function spotButton(layer: HTMLElement, id: string, mark: HTMLElement) {
 
 /*
  * The small map inside a panorama (the user, 2026-12-02: "mini map gowa kol 360 … feha
- * radar"): the top view round the site (src/ui/panorama-minimap.webp, measured with the
- * key), a dot where each panorama stands — pressed, the visitor walks there — and on the
+ * radar"): the whole top view, uncut, as delivered (src/ui/panorama-minimap.webp,
+ * measured with the key; the user: "el sora kolha teban gowa el minimap"), a dot where each panorama stands — pressed, the visitor walks there — and on the
  * one shown a radar: a fan the width of the picture in sight, turning as the visitor
  * looks round. In a corner, out of the way of the picture (red-hills.css, .rh-minimap).
  */
-const crop = key.crop
 const onMap = (id: string) => {
   const at = spots[id]
-  return at ? { x: ((at.x - crop.x) / crop.size) * 100, y: ((at.y - crop.y) / crop.size) * 100 } : undefined
+  // The places are shares of the top view's width, down as across: down is read against its height.
+  return at ? { x: at.x * 100, y: (at.y / key.tall) * 100 } : undefined
 }
 
 function minimapOf(screen: HTMLElement) {

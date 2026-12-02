@@ -14,9 +14,9 @@
  * a number in a picture is not something this script reads. A re-delivered key with
  * the discs in another order needs that line read again.
  *
- * Writes src/ui/panorama-key.json (each panorama's place on the top view, and the part
- * of it the small map shows, as shares of the top view's width) and src/ui/panorama-minimap.webp (that part,
- * small: the map inside a panorama is a few centimetres across). project/data/ holds
+ * Writes src/ui/panorama-key.json (each panorama's place on the top view, and how tall
+ * the top view is, as shares of its width) and src/ui/panorama-minimap.webp (the whole top
+ * view, small: the map inside a panorama is a few centimetres across). project/data/ holds
  * only the engine's own collections.
  */
 import { writeFileSync } from 'node:fs'
@@ -35,10 +35,8 @@ const LEFT_TO_RIGHT = ['07', '06', '05', '02', '01', '03', '04']
 const STEP = 2
 /** How far a pixel of the key must differ from the top view to be part of a disc. */
 const DIFFERS = 60
-/** The part of the top view the small map shows: round the panoramas, this much wider than they spread, so the site shows round them. */
-const ROOM = 1.6
-/** The small map's picture, square, in pixels: twice what it is shown at, for a sharp screen. */
-const MINI_SIZE = 640
+/** The small map's picture, in pixels across: twice what it is shown at, for a sharp screen. The whole top view, as delivered, uncut (the user, 2026-12-02). */
+const MINI_WIDTH = 640
 
 const read = async (file) => sharp(file).resize({ width: Math.round((await sharp(file).metadata()).width / STEP) }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
 const [key, top] = await Promise.all([read(KEY), read(TOP)])
@@ -81,16 +79,9 @@ const fullW = width * STEP, fullH = height * STEP
 /* As shares of the top view's width (both across and down), so a distance reads alike both ways and no picture size is written down. */
 const share = (v) => Math.round((v / fullW) * 1e5) / 1e5
 const spots = Object.fromEntries(found.map((d, i) => [`${LEFT_TO_RIGHT[i]}panorama`, { x: share(d.x), y: share(d.y) }]))
-const xs = found.map((d) => d.x), ys = found.map((d) => d.y)
-const size = Math.min(fullW, fullH, Math.round(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * ROOM))
-const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2
-const crop = {
-  x: Math.round(Math.min(fullW - size, Math.max(0, cx - size / 2))),
-  y: Math.round(Math.min(fullH - size, Math.max(0, cy - size / 2))),
-  size,
-}
 
-await sharp(TOP).extract({ left: crop.x, top: crop.y, width: crop.size, height: crop.size }).resize(MINI_SIZE, MINI_SIZE).webp({ quality: 78 }).toFile(MINI)
-writeFileSync(OUT, `${JSON.stringify({ crop: { x: share(crop.x), y: share(crop.y), size: share(crop.size) }, spots }, null, 2)}\n`)
+await sharp(TOP).resize({ width: MINI_WIDTH }).webp({ quality: 78 }).toFile(MINI)
+/* The small map is the whole top view: how tall it is against its width, for placing the dots. */
+writeFileSync(OUT, `${JSON.stringify({ tall: share(fullH), spots }, null, 2)}\n`)
 for (const [id, at] of Object.entries(spots)) console.log(`  ${id}: ${at.x}, ${at.y} of the width`)
-console.log(`  the small map: ${crop.size} px square from ${crop.x}, ${crop.y}, written at ${MINI_SIZE} px`)
+console.log(`  the small map: the whole top view, written ${MINI_WIDTH} px across`)

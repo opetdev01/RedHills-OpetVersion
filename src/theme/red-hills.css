@@ -4833,13 +4833,13 @@ html.rh-content-in .rh-onward {
 .rh-minimap {
   /* A see-through white fan (the user, 2026-12-02: not yellow). */
   --rh-radar: #ffffff;
-  --rh-minimap-size: 184px;
+  --rh-minimap-size: 232px;
   position: absolute;
   inset-block-end: 20px;
   inset-inline-end: 20px;
   z-index: 3;
+  /* As wide as set, as tall as the top view is against that: the whole picture, uncut. */
   inline-size: var(--rh-minimap-size);
-  block-size: var(--rh-minimap-size);
   overflow: hidden;
   direction: ltr;
   border: 3px solid #ffffff;
@@ -4851,16 +4851,16 @@ html.rh-content-in .rh-onward {
 .rh-minimap__picture {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
+  block-size: auto;
   pointer-events: none;
   user-select: none;
 }
 
 .rh-minimap__radar {
   position: absolute;
-  inline-size: 62%;
-  block-size: 62%;
+  /* Sized to the site, which fills only the middle of the whole top view. */
+  inline-size: 34%;
+  aspect-ratio: 1;
   pointer-events: none;
   transition: transform 60ms linear;
 }
@@ -4914,7 +4914,7 @@ html.rh-content-in .rh-onward {
 
 @media (max-width: 40rem) {
   .rh-minimap {
-    --rh-minimap-size: 124px;
+    --rh-minimap-size: 156px;
     inset-block-end: 14px;
     inset-inline-end: 14px;
     border-width: 2px;
