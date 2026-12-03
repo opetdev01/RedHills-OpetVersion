@@ -9,6 +9,9 @@ import { compose, project } from './composition.ts'
 import { stopZoomBounce } from './ui/no-bounce.ts'
 // Before any map is made: a pinch stops at the zoom floor (2026-12-03).
 stopZoomBounce()
+import { startRegionEdge } from './ui/region-edge.ts'
+// Before any map is made: on a phone, the region stops at its opening view's right edge (2026-12-03).
+startRegionEdge()
 import inventory from '@project/inventory-snapshot.json' with { type: 'json' }
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
