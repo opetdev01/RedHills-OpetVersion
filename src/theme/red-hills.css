@@ -5063,3 +5063,53 @@ html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-f
     transition: none;
   }
 }
+
+/*
+ * Inside a flat's interior 360°, its small map (src/ui/interior-map.ts): the flat cut from
+ * its floor's plan, as tall as the cut is against its width, its dots and radar as the
+ * site's map has them. Its radar a little bigger: a flat's rooms lie close together.
+ */
+.rh-minimap--flat {
+  --rh-radar: var(--rh-navy, #00537c);
+  inline-size: calc(var(--rh-minimap-size) / max(1, var(--rh-flat-tall, 1)));
+  background: #ffffff;
+}
+
+.rh-minimap--flat .rh-minimap__radar {
+  inline-size: 70%;
+}
+
+/* A flat's rooms each have an action on its card, for the small map to press: only the first, "360° tour", is seen. */
+.floor-plans .scene-floor-plan__action ~ .scene-floor-plan__action {
+  display: none;
+}
+
+/*
+ * A point's name over it, while the pointer is on it (src/ui/minimap-tip.ts): drawn beside
+ * the small map, so the map's edge never cuts it. The dot where the visitor stands answers
+ * the pointer too, to name the place shown.
+ */
+.rh-minimap__here[data-rh-name] {
+  pointer-events: auto;
+  cursor: default;
+}
+
+.rh-minimap-tip {
+  position: absolute;
+  z-index: 4;
+  padding: 0.35em 0.7em;
+  translate: -50% calc(-100% - 8px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #ffffff;
+  background: var(--rh-navy, #00537c);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  pointer-events: none;
+}
+
+.rh-minimap-tip[hidden] {
+  display: none;
+}

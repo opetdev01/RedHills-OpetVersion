@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4800 1524" data-floor="Typical-B04">
+  <!-- Where each room's 360° was taken in flat B04-04-403F (renders 20261203), on its floor's plan (Typical-B04):
+       placed by eye from what each picture shows (the front door, the counter, the sofa and window, the two doors, the bed, the shower), until the render team draws them. -->
+  <circle id="i403fentrance" cx="3000" cy="1140" r="20" fill="#7a2fd0"/>
+  <circle id="i403fkitchen" cx="2996" cy="850" r="20" fill="#7a2fd0"/>
+  <circle id="i403fliving" cx="2900" cy="480" r="20" fill="#7a2fd0"/>
+  <circle id="i403fhall" cx="3140" cy="660" r="20" fill="#7a2fd0"/>
+  <circle id="i403fbedroom" cx="3140" cy="440" r="20" fill="#7a2fd0"/>
+  <circle id="i403fbathroom" cx="3296" cy="740" r="20" fill="#7a2fd0"/>
+</svg>

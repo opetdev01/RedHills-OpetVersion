@@ -1,3 +1,4 @@
+import { interiors } from './interiors.ts'
 /**
  * What the product looks like: which altitudes exist, and the words its ids wear.
  *
@@ -188,22 +189,26 @@ export const redHillsMapPresentation = {
       },
     },
     /*
-     * SAMPLE ONLY, not for commit (the user, 2026-11-25): one masterplan panorama on one
-     * flat, so the 360° tour button can be seen before CDS delivers the interiors.
+     * The flats' interior 360°s (renders 20261203, project/interiors.ts). The first
+     * action, "360° tour", opens a flat's first room; one more for each kind of room,
+     * named for it, lies unseen on the card (red-hills.css) and is what the small map
+     * inside the tour presses to move to that room (src/ui/interior-map.ts).
      */
     flatActions: [
       {
         labelKey: 'plans.tour.label',
         closeKey: 'plans.tour.close',
         dragKey: 'plans.tour.drag',
-        panoramas: {
-          'B01-G0-1B': '01panorama',
-          'B02-G0-2B': '02panorama',
-          'B03-G0-3B': '03panorama',
-          'B04-G0-4B': '04panorama',
-          'B08-L0-8A': '07panorama',
-        },
+        panoramas: Object.fromEntries(Object.entries(interiors).map(([code, flat]) => [code, flat.rooms[0].panorama])),
       },
+      ...[...new Set(Object.values(interiors).flatMap((flat) => flat.rooms.map((room) => room.wordKey)))].map((wordKey) => ({
+        labelKey: wordKey,
+        closeKey: 'plans.tour.close',
+        dragKey: 'plans.tour.drag',
+        panoramas: Object.fromEntries(
+          Object.entries(interiors).flatMap(([code, flat]) => flat.rooms.filter((room) => room.wordKey === wordKey).map((room) => [code, room.panorama])),
+        ),
+      })),
     ],
   },
   /**

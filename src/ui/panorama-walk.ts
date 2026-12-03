@@ -47,14 +47,14 @@ const still = window.matchMedia('(prefers-reduced-motion: reduce)')
 const spots = key.spots as Record<string, { x: number; y: number } | undefined>
 const facing = panoramaFacing as Record<string, number | undefined>
 const served = pictures as Record<string, { widths: readonly { width: number; path: string }[] } | undefined>
-const rad = (deg: number) => (deg * Math.PI) / 180
-const deg = (r: number) => (r * 180) / Math.PI
-const wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180
+export const rad = (deg: number) => (deg * Math.PI) / 180
+export const deg = (r: number) => (r * 180) / Math.PI
+export const wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
 /** The engine's viewer behind its canvas, as React holds it. */
-function viewerOf(canvas: Element): Viewer | undefined {
+export function viewerOf(canvas: Element): Viewer | undefined {
   const fiberKey = Object.keys(canvas).find((name) => name.startsWith('__reactFiber$'))
   let fiber = fiberKey ? (canvas as unknown as Record<string, unknown>)[fiberKey] : undefined
   while (fiber && typeof fiber === 'object') {
@@ -227,7 +227,7 @@ function minimapOf(screen: HTMLElement) {
     map.setAttribute('role', 'group')
     map.innerHTML =
       `<img class="rh-minimap__picture" src="${minimapPicture}" alt="" draggable="false">` +
-      '<span class="rh-minimap__radar" aria-hidden="true"><svg viewBox="-50 -50 100 100"><defs><radialGradient id="rh-radar-fade"><stop offset="0" stop-color="var(--rh-radar)" stop-opacity="0.75"/><stop offset="1" stop-color="var(--rh-radar)" stop-opacity="0.08"/></radialGradient></defs><path class="rh-minimap__fan" fill="url(#rh-radar-fade)"/></svg></span>' +
+      RADAR +
       '<span class="rh-minimap__here" aria-hidden="true"></span>'
     screen.append(map)
   }
@@ -236,13 +236,22 @@ function minimapOf(screen: HTMLElement) {
   return map
 }
 
+/** The radar's fan, as both small maps draw it (this and src/ui/interior-map.ts). */
+export const RADAR =
+  '<span class="rh-minimap__radar" aria-hidden="true"><svg viewBox="-50 -50 100 100"><defs><radialGradient id="rh-radar-fade"><stop offset="0" stop-color="var(--rh-radar)" stop-opacity="0.75"/><stop offset="1" stop-color="var(--rh-radar)" stop-opacity="0.08"/></radialGradient></defs><path class="rh-minimap__fan" fill="url(#rh-radar-fade)"/></svg></span>'
+
 /** A fan opening `width` degrees round the top, `reach` of the radius long. */
-function fan(width: number) {
+export function fan(width: number) {
   const half = rad(Math.min(170, width) / 2)
   const r = 48
   const x = Math.sin(half) * r
   const y = -Math.cos(half) * r
   return `M0 0L${(-x).toFixed(2)} ${y.toFixed(2)}A${r} ${r} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}Z`
+}
+
+/** A spot's name as its mark shows it, "Main pool": the small map's note (src/ui/minimap-tip.ts). */
+function nameOf(mark: HTMLElement) {
+  return mark.textContent?.trim() || (mark.getAttribute('aria-label') ?? '')
 }
 
 function paintMinimap(screen: HTMLElement, viewer: Viewer, here: string, marks: Map<string, HTMLElement>) {
@@ -266,6 +275,8 @@ function paintMinimap(screen: HTMLElement, viewer: Viewer, here: string, marks: 
     }
     const label = mark.getAttribute('aria-label') ?? ''
     if (dot.getAttribute('aria-label') !== label) dot.setAttribute('aria-label', label)
+    const name = nameOf(mark)
+    if (dot.dataset['rhName'] !== name) dot.dataset['rhName'] = name
     dot.style.left = `${place.x.toFixed(2)}%`
     dot.style.top = `${place.y.toFixed(2)}%`
     dot.onclick = () => void walk(here, id)
@@ -279,6 +290,9 @@ function paintMinimap(screen: HTMLElement, viewer: Viewer, here: string, marks: 
   const across = 2 * deg(Math.atan(Math.tan(rad(viewer.view.fov) / 2) * aspect))
   const radar = map.querySelector<HTMLElement>('.rh-minimap__radar')!
   const here2 = map.querySelector<HTMLElement>('.rh-minimap__here')!
+  const hereMark = marks.get(here)
+  const hereName = hereMark ? nameOf(hereMark) : ''
+  if (here2.dataset['rhName'] !== hereName) here2.dataset['rhName'] = hereName
   for (const el of [radar, here2]) {
     el.style.left = `${at.x.toFixed(2)}%`
     el.style.top = `${at.y.toFixed(2)}%`

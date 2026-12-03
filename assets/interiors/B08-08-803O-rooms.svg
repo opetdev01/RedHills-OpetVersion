@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4800 3153" data-floor="Third-B08">
+  <!-- Where each room's 360° was taken in flat B08-08-803O (renders 20261203), on its floor's plan (Third-B08):
+       placed by eye from what each picture shows (the counter and hob, the dining table, the sofa and balcony, the three doors, the beds and windows, the basin), until the render team draws them. -->
+  <circle id="i803oliving" cx="3900" cy="2620" r="20" fill="#7a2fd0"/>
+  <circle id="i803okitchen" cx="3920" cy="1880" r="20" fill="#7a2fd0"/>
+  <circle id="i803obedroom" cx="4400" cy="2080" r="20" fill="#7a2fd0"/>
+  <circle id="i803obathroom" cx="4390" cy="2360" r="20" fill="#7a2fd0"/>
+  <circle id="i803odining" cx="3960" cy="2140" r="20" fill="#7a2fd0"/>
+  <circle id="i803omaster" cx="4380" cy="2640" r="20" fill="#7a2fd0"/>
+  <circle id="i803ocorridor" cx="4175" cy="2330" r="20" fill="#7a2fd0"/>
+</svg>

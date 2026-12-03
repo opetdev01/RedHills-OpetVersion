@@ -31,6 +31,8 @@ import { startIntroPlay } from './ui/intro-play.ts'
 import { startPanBounds } from './ui/pan-bounds.ts'
 import { startChooseNudge } from './ui/choose-nudge.ts'
 import { startPanoramaWalk } from './ui/panorama-walk.ts'
+import { startInteriorMap } from './ui/interior-map.ts'
+import { startMinimapTip } from './ui/minimap-tip.ts'
 import { startPlanFade } from './ui/plan-fade.ts'
 import { startPlanLabelSpot } from './ui/plan-label-spot.ts'
 import { startPlanStatusWord } from './ui/plan-status-word.ts'
@@ -81,6 +83,10 @@ startPanBounds()
 startChooseNudge()
 // Inside a 360° panorama, spots on the ground that walk to the others (stopgap, the user, 2026-12-01).
 startPanoramaWalk()
+// Inside a flat's interior 360°, a small map of the flat to move between its rooms (stopgap, the user, 2026-12-03).
+startInteriorMap()
+// A point of either small map, under the pointer: its name in a small note (the user, 2026-12-03).
+startMinimapTip()
 
 // Only the plans' filter's flats show; the rest of the plan, stairs and corridors too, fades (Nour, 2026-12-01).
 startPlanFade()

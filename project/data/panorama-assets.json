@@ -89,5 +89,226 @@
         "path": "panoramas/07panorama-421ad907b796/8192.webp"
       }
     ]
+  },
+  "i103ebathroom": {
+    "path": "panoramas/i103ebathroom-fc313aedc847/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i103ebathroom-658526a14b86/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i103ebathroom-fc313aedc847/6000.webp"
+      }
+    ]
+  },
+  "i103ebedroom": {
+    "path": "panoramas/i103ebedroom-7d436e852ecb/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i103ebedroom-16cf7eb209e5/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i103ebedroom-7d436e852ecb/6000.webp"
+      }
+    ]
+  },
+  "i103ecorridor": {
+    "path": "panoramas/i103ecorridor-3ebfd19b2d41/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i103ecorridor-14ca89d300a5/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i103ecorridor-3ebfd19b2d41/6000.webp"
+      }
+    ]
+  },
+  "i103ekitchen": {
+    "path": "panoramas/i103ekitchen-877c94c40a96/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i103ekitchen-f9f294edfa8f/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i103ekitchen-877c94c40a96/6000.webp"
+      }
+    ]
+  },
+  "i403fbathroom": {
+    "path": "panoramas/i403fbathroom-3fc36b62cbf6/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i403fbathroom-b2f46f359d33/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i403fbathroom-3fc36b62cbf6/6000.webp"
+      }
+    ]
+  },
+  "i403fbedroom": {
+    "path": "panoramas/i403fbedroom-2996f15b790f/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i403fbedroom-43101abcc889/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i403fbedroom-2996f15b790f/6000.webp"
+      }
+    ]
+  },
+  "i403fentrance": {
+    "path": "panoramas/i403fentrance-e2e5ca23ada2/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i403fentrance-1521c8821780/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i403fentrance-e2e5ca23ada2/6000.webp"
+      }
+    ]
+  },
+  "i403fhall": {
+    "path": "panoramas/i403fhall-cb943a384fb8/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i403fhall-32dcdb4f7f06/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i403fhall-cb943a384fb8/6000.webp"
+      }
+    ]
+  },
+  "i403fkitchen": {
+    "path": "panoramas/i403fkitchen-97adac15f51d/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i403fkitchen-c5e4f99411e5/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i403fkitchen-97adac15f51d/6000.webp"
+      }
+    ]
+  },
+  "i403fliving": {
+    "path": "panoramas/i403fliving-a28d2d8e6897/6000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i403fliving-4dbdd6a8028a/4096.webp"
+      },
+      {
+        "width": 6000,
+        "path": "panoramas/i403fliving-a28d2d8e6897/6000.webp"
+      }
+    ]
+  },
+  "i803obathroom": {
+    "path": "panoramas/i803obathroom-0db8a4ca2a61/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803obathroom-2ab6587e3d94/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803obathroom-0db8a4ca2a61/7000.webp"
+      }
+    ]
+  },
+  "i803obedroom": {
+    "path": "panoramas/i803obedroom-c2ac7e0601d8/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803obedroom-4d70387ff2ac/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803obedroom-c2ac7e0601d8/7000.webp"
+      }
+    ]
+  },
+  "i803ocorridor": {
+    "path": "panoramas/i803ocorridor-d946a9fcc035/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803ocorridor-d1149676b5b6/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803ocorridor-d946a9fcc035/7000.webp"
+      }
+    ]
+  },
+  "i803odining": {
+    "path": "panoramas/i803odining-c1aeea10520a/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803odining-00f6ac0bba95/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803odining-c1aeea10520a/7000.webp"
+      }
+    ]
+  },
+  "i803okitchen": {
+    "path": "panoramas/i803okitchen-815e06ad374f/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803okitchen-248d6ee3e6aa/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803okitchen-815e06ad374f/7000.webp"
+      }
+    ]
+  },
+  "i803oliving": {
+    "path": "panoramas/i803oliving-bc49c208f93d/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803oliving-12d4f0d350c8/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803oliving-bc49c208f93d/7000.webp"
+      }
+    ]
+  },
+  "i803omaster": {
+    "path": "panoramas/i803omaster-d89cd4b140af/7000.webp",
+    "widths": [
+      {
+        "width": 4096,
+        "path": "panoramas/i803omaster-4e38d6c8363d/4096.webp"
+      },
+      {
+        "width": 7000,
+        "path": "panoramas/i803omaster-d89cd4b140af/7000.webp"
+      }
+    ]
   }
 }
