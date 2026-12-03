@@ -53,14 +53,31 @@ export const wrap = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
-/** The engine's viewer behind its canvas, as React holds it. */
+type Fiber = { memoizedProps?: Partial<Viewer>; return?: Fiber | null; alternate?: Fiber | null; tag?: number; stateNode?: { current?: Fiber } }
+
+/** Whether a fiber is in the tree React shows now, not its copy from the render before. */
+function shown(fiber: Fiber) {
+  let top = fiber
+  while (top.return) top = top.return
+  return top.stateNode?.current === top
+}
+
+/**
+ * The engine's viewer behind its canvas, as React holds it. React keeps two copies of
+ * each part, this render's and the one before, and the canvas may point into either:
+ * read from the one shown, or what is drawn over the picture trails it by a turn (the
+ * user, 2026-12-03: "the door's sign moves with me as I turn").
+ */
 export function viewerOf(canvas: Element): Viewer | undefined {
   const fiberKey = Object.keys(canvas).find((name) => name.startsWith('__reactFiber$'))
-  let fiber = fiberKey ? (canvas as unknown as Record<string, unknown>)[fiberKey] : undefined
-  while (fiber && typeof fiber === 'object') {
-    const props = (fiber as { memoizedProps?: Partial<Viewer> }).memoizedProps
+  const found = fiberKey ? ((canvas as unknown as Record<string, unknown>)[fiberKey] as Fiber | undefined) : undefined
+  if (!found) return undefined
+  const start = found.alternate && !shown(found) ? found.alternate : found
+  let fiber: Fiber | null | undefined = start
+  while (fiber) {
+    const props = fiber.memoizedProps
     if (props?.view && typeof props.onView === 'function' && props.picture) return props as Viewer
-    fiber = (fiber as { return?: unknown }).return
+    fiber = fiber.return
   }
   return undefined
 }
@@ -71,10 +88,15 @@ function idOf(picture: Viewer['picture'], marks: Map<string, HTMLElement>): stri
   return [...marks.keys()].find((id) => served.some((path) => path.includes(`/${id}-`)))
 }
 
+type Spot = { x: number; y: number }
+
 /** From one panorama towards another, on the key: the bearing from its top, clockwise, and how far. */
 function towards(from: string, to: string) {
-  const a = spots[from]
-  const b = spots[to]
+  return wayBetween(spots[from], spots[to])
+}
+
+/** From one place to another on a plan (shares of its width): the bearing from its top, clockwise, and how far. */
+export function wayBetween(a: Spot | undefined, b: Spot | undefined) {
   if (!a || !b) return undefined
   const dx = b.x - a.x
   const dy = b.y - a.y
@@ -82,7 +104,7 @@ function towards(from: string, to: string) {
 }
 
 /** Where a direction (yaw, pitch) falls on the screen, by the viewer's own projection; nothing behind. */
-function onScreen(yaw: number, pitch: number, view: View, width: number, height: number) {
+export function onScreen(yaw: number, pitch: number, view: View, width: number, height: number) {
   const lat = rad(pitch)
   const lon = rad(yaw)
   let x = Math.sin(lon) * Math.cos(lat)
@@ -119,7 +141,11 @@ function marksOutside(screen: Element) {
  * makes one walk round the site, each place leading on and back.
  */
 function neighbours(here: string, ids: readonly string[]) {
-  const at = (id: string) => spots[id]
+  return neighboursOf((id) => spots[id], here, ids)
+}
+
+/** The same rule on any plan: the places next to `here`, none lying behind another. */
+function neighboursOf(at: (id: string) => Spot | undefined, here: string, ids: readonly string[]) {
   const apart = (a: string, b: string) => {
     const p = at(a)!
     const q = at(b)!
@@ -149,6 +175,13 @@ function placesFrom(here: string, ids: readonly string[]) {
     const way = towards(here, id)
     return way ? [{ id, way, yaw: facing[here]! + way.bearing, pitch: -deg(Math.atan2(EYE, way.distance)) }] : []
   })
+  const result = new Map(spreadApart(list).map((p) => [p.id, { yaw: wrap(p.yaw), pitch: p.pitch, way: p.way }]))
+  placed.set(cacheKey, result)
+  return result
+}
+
+/** Spots closer round than `APART` eased apart, the nearer moving least (above). */
+function spreadApart<T extends { yaw: number; way: { distance: number } }>(list: T[]) {
   for (let round = 0; round < 60; round++) {
     let moved = false
     for (let i = 0; i < list.length; i++)
@@ -167,15 +200,15 @@ function placesFrom(here: string, ids: readonly string[]) {
       }
     if (!moved) break
   }
-  const result = new Map(list.map((p) => [p.id, { yaw: wrap(p.yaw), pitch: p.pitch, way: p.way }]))
-  placed.set(cacheKey, result)
-  return result
+  return list
 }
 
 let walking = false
 
+export const isWalking = () => walking
+
 function layerOf(screen: HTMLElement) {
-  let layer = screen.querySelector<HTMLElement>(':scope > .rh-walk')
+  let layer = screen.querySelector<HTMLElement>(':scope > .rh-walk:not(.rh-walk--rooms)')
   if (!layer) {
     layer = document.createElement('div')
     layer.className = 'rh-walk'
@@ -188,8 +221,13 @@ function layerOf(screen: HTMLElement) {
 }
 
 function spotButton(layer: HTMLElement, id: string, mark: HTMLElement) {
-  let button = layer.querySelector<HTMLButtonElement>(`:scope > [data-walk="${id}"]`)
   const name = mark.querySelector('.panorama-mark__name')?.textContent ?? ''
+  return spotIn(layer, id, name, mark.getAttribute('aria-label') ?? name)
+}
+
+/** A spot on the ground: a ring with an arrow, its name over it (red-hills.css, .rh-walk__spot). */
+export function spotIn(layer: HTMLElement, id: string, name: string, label: string) {
+  let button = layer.querySelector<HTMLButtonElement>(`:scope > [data-walk="${id}"]`)
   if (!button) {
     button = document.createElement('button')
     button.type = 'button'
@@ -198,7 +236,6 @@ function spotButton(layer: HTMLElement, id: string, mark: HTMLElement) {
     button.innerHTML = '<span class="rh-walk__ground" aria-hidden="true"><span class="rh-walk__arrow"></span></span><span class="rh-walk__name" dir="auto"></span>'
     layer.append(button)
   }
-  const label = mark.getAttribute('aria-label') ?? name
   if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label)
   const nameEl = button.querySelector('.rh-walk__name')!
   if (nameEl.textContent !== name) nameEl.textContent = name
@@ -389,21 +426,36 @@ function fetchAhead(canvas: HTMLCanvasElement, current: Viewer['picture'], from:
 
 async function walk(from: string, to: string) {
   const screen = document.querySelector<HTMLElement>(SCREEN)
-  const canvas = screen?.querySelector<HTMLCanvasElement>('.panorama__canvas')
   const mark = screen ? marksOutside(screen).get(to) : undefined
   const way = towards(from, to)
-  if (!screen || !canvas || !mark || !way || walking) return
-  const first = viewerOf(canvas)
   const arriveYaw = facing[to]
-  if (!first || arriveYaw === undefined) return
+  if (!screen || !mark || !way || arriveYaw === undefined) return
   // Towards the spot as it is drawn; the arrival faces the true way walked.
   const goYaw = placesFrom(from, [...marksOutside(screen).keys()]).get(to)?.yaw ?? facing[from]! + way.bearing
-  const facingThere = wrap(arriveYaw + way.bearing)
+  await stepThrough(from, to, goYaw, wrap(arriveYaw + way.bearing), () => mark.click())
+}
+
+/** The viewer of the panorama open now, found again each time: the picture may change under it. */
+const liveViewer = () => {
+  const canvas = document.querySelector(SCREEN)?.querySelector('.panorama__canvas')
+  return canvas ? viewerOf(canvas) : undefined
+}
+
+/**
+ * The walk itself, from one panorama to another: turn to `goYaw` and step in, `open`
+ * the next under a soft blur, and step out facing `facingThere`. Both walks use it,
+ * round the site and between a flat's rooms (src/ui/interior-map.ts).
+ */
+export async function stepThrough(from: string, to: string, goYaw: number, facingThere: number, open: () => void) {
+  const screen = document.querySelector<HTMLElement>(SCREEN)
+  const canvas = screen?.querySelector<HTMLCanvasElement>('.panorama__canvas')
+  const first = canvas ? viewerOf(canvas) : undefined
+  if (!screen || !canvas || !first || walking) return
 
   if (still.matches) {
-    mark.click()
+    open()
     await wait(50)
-    viewerOf(canvas)?.onView({ yaw: facingThere, pitch: 0, fov: OPEN_FOV })
+    liveViewer()?.onView({ yaw: facingThere, pitch: 0, fov: OPEN_FOV })
     return
   }
 
@@ -417,20 +469,20 @@ async function walk(from: string, to: string) {
     // Turn to it and step in; the blur comes up over the last of the step.
     await over(IN_MS, (t) => {
       const e = ease(t)
-      viewerOf(canvas)?.onView({ yaw: wrap(start.yaw + turn * e), pitch: start.pitch * (1 - e), fov: start.fov + (CLOSE_FOV - start.fov) * e })
+      liveViewer()?.onView({ yaw: wrap(start.yaw + turn * e), pitch: start.pitch * (1 - e), fov: start.fov + (CLOSE_FOV - start.fov) * e })
       if (veil) veil.style.opacity = String(Math.max(0, (t - 0.45) / 0.55))
     })
     // Under the blur, until the next picture has arrived (on a slow line, no longer than a few seconds).
     await Promise.race([ahead, wait(4000)])
     // The next panorama, close, facing on the way the visitor walked; the engine fades it in.
-    mark.click()
+    open()
     await wait(0)
-    viewerOf(canvas)?.onView({ yaw: facingThere, pitch: 0, fov: CLOSE_FOV })
+    liveViewer()?.onView({ yaw: facingThere, pitch: 0, fov: CLOSE_FOV })
     await wait(CHANGE_MS)
     // And step out as the blur clears.
     await over(OUT_MS, (t) => {
       const e = easeOut(t)
-      viewerOf(canvas)?.onView({ yaw: facingThere, pitch: 0, fov: CLOSE_FOV + (OPEN_FOV - CLOSE_FOV) * e })
+      liveViewer()?.onView({ yaw: facingThere, pitch: 0, fov: CLOSE_FOV + (OPEN_FOV - CLOSE_FOV) * e })
       if (veil) veil.style.opacity = String(Math.max(0, 1 - t / 0.6))
     })
   } finally {
