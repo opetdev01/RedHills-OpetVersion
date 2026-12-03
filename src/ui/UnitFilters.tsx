@@ -6,6 +6,7 @@ import { useAltitude } from './zoom-steps.ts'
 import { useKeptFlats } from './flat-store.ts'
 import { AREA_SPAN, AreaRange, type Span } from './AreaRange.tsx'
 import { FLAT_FIGURES } from './flat-figures.ts'
+import { useSalesUnits } from './sales-now.ts'
 import './UnitFilters.css'
 
 /**
@@ -74,16 +75,34 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     const flats = FLAT_FIGURES[id]
     return flats !== undefined && [...kinds].some((kind) => flats.types.has(kind))
   }
+  /*
+   * How many of each building's homes are in each status, from the sales snapshot's
+   * homes (src/ui/sales-now.ts), as its card counts them (the user, 2026-12-03:
+   * "above each building, exactly how many are available"). A building passes a
+   * status when one of its homes is in it; a building the snapshot does not list
+   * has no count, and a chosen status leaves it out. The sales data knows no
+   * Blocked, so Blocked lights nothing until it does.
+   */
+  const units = useSalesUnits()
+  const inStatus = useMemo(() => {
+    const out: Record<string, Partial<Record<UnitStatus, number>>> = {}
+    for (const unit of units ?? []) {
+      const counts = (out[unit.building] ??= {})
+      counts[unit.status] = (counts[unit.status] ?? 0) + 1
+    }
+    return out
+  }, [units])
+  const homesIn = (id: string, status: UnitStatus) => inStatus[id]?.[status] ?? 0
   const matching = (byKind: ReadonlySet<string>, byStatus: ReadonlySet<UnitStatus>, byArea: Span | undefined) =>
     entries
       .filter((entry) => {
-        const status = PLACEHOLDER_UNITS[entry.id]?.status
-        return hasKind(entry.id, byKind) && (byStatus.size === 0 || (status && byStatus.has(status))) && inArea(entry.id, byArea)
+        const inStatuses = byStatus.size === 0 || [...byStatus].some((status) => homesIn(entry.id, status) > 0)
+        return hasKind(entry.id, byKind) && inStatuses && inArea(entry.id, byArea)
       })
       .map((entry) => entry.id)
 
   const filtering = types.size > 0 || statuses.size > 0 || area !== undefined
-  const matches = useMemo(() => matching(types, statuses, area), [entries, types, statuses, area]) // eslint-disable-line react-hooks/exhaustive-deps
+  const matches = useMemo(() => matching(types, statuses, area), [entries, types, statuses, area, inStatus]) // eslint-disable-line react-hooks/exhaustive-deps
   const matchKey = matches.join(' ')
 
   /*
@@ -118,8 +137,9 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
       const lit = new Set(matchKey.split(' '))
       for (const entry of entries) {
         if (!lit.has(entry.id)) continue
-        const status = PLACEHOLDER_UNITS[entry.id]?.status
-        const words = [status && statuses.size > 0 ? statusWords[status] : undefined, counted(entry.id)].filter(Boolean)
+        // The chosen status and how many of the building's homes are in it: "Available · 12".
+        const said = [...statuses].map((status) => `${statusWords[status]} · ${homesIn(entry.id, status).toLocaleString(document.documentElement.lang || undefined)}`)
+        const words = [...said, counted(entry.id)].filter(Boolean)
         if (words.length > 0) badges[entry.id] = words.join(' · ')
       }
     }
@@ -132,7 +152,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     onBadges(badges)
     return () => onBadges({})
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `counted` reads types, area and the words
-  }, [entries, onBadges, statusWords, showing, statuses, types, area, matchKey, label, lovedBuildings])
+  }, [entries, onBadges, statusWords, showing, statuses, types, area, matchKey, label, lovedBuildings, inStatus])
 
   // Light what matches; put the light away when nothing is chosen, nothing matches, or the masterplan is left.
   useEffect(() => {
@@ -303,8 +323,9 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
 
       {/* The badges are drawn by the engine with only the building's id on them; this colours each by its status. */}
       <style>
+        {/* With a status chosen, every badge counts homes in it, so wears its colour. */}
         {entries
-          .map((entry) => [entry.id, PLACEHOLDER_UNITS[entry.id]?.status] as const)
+          .map((entry) => [entry.id, statuses.size > 0 ? [...statuses][0] : PLACEHOLDER_UNITS[entry.id]?.status] as const)
           .filter(([, status]) => status)
           .map(([id, status]) => `.map-badge[data-badge='${id}']{--badge-status:var(--unit-${status})}`)
           .join('')}

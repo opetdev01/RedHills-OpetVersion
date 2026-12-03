@@ -10,6 +10,7 @@ import { stopZoomBounce } from './ui/no-bounce.ts'
 // Before any map is made: a pinch stops at the zoom floor (2026-12-03).
 stopZoomBounce()
 import { startRegionEdge } from './ui/region-edge.ts'
+import { setSalesNow } from './ui/sales-now.ts'
 // Before any map is made: on a phone, the region stops at its opening view's right edge (2026-12-03).
 startRegionEdge()
 import inventory from '@project/inventory-snapshot.json' with { type: 'json' }
@@ -184,6 +185,7 @@ let shown: AvailabilitySnapshot | undefined = project.presentation.availability 
 
 const draw = (availability: AvailabilitySnapshot | undefined = shown) => {
   shown = availability
+  setSalesNow(availability)
   root.render(
     <StrictMode>
       <App {...composition} availability={availability} analytics={analytics} language={language} />
