@@ -432,3 +432,26 @@
 .unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:not(.unit-card__row--kinds) dd {
   white-space: nowrap;
 }
+
+/*
+ * How many of a building's flats are in each status (2026-12-03): capsules as its kinds
+ * are, each with a dot in its status's colour, the floor plans' own (UnitFilters.css).
+ */
+.unit-card__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.unit-card__count::before {
+  content: '';
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  border-radius: 50%;
+  background: var(--rh-count, var(--wg-ink));
+}
+
+.unit-card__count[data-status='available'] { --rh-count: var(--unit-available, #2f8a50); }
+.unit-card__count[data-status='reserved'] { --rh-count: var(--unit-reserved, #c58a14); }
+.unit-card__count[data-status='sold'] { --rh-count: var(--unit-sold, #b23a2b); }
+.unit-card__count[data-status='blocked'] { --rh-count: var(--unit-blocked, #6b7c88); }

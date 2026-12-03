@@ -10,6 +10,7 @@ import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
 import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
 import { tourModelOf } from '@project/tour.ts'
+import { UNIT_STATUSES } from '@project/placeholder-units.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
@@ -68,7 +69,7 @@ function kindCounts(homes: readonly { readonly type?: string | undefined }[]): [
   return [...counts].sort(([a], [b]) => rank(a) - rank(b))
 }
 
-export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
+export function UnitCard({ id, name, building, type, sales, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
   const label = useLabel()
   const [touring, setTouring] = useState(false)
   const closeTour = useCallback(() => setTouring(false), [])
@@ -140,12 +141,28 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
    */
   const kinds = flats ? kindCounts(flats.homes).map(([kind, count]) => ({ word: KIND_KEYS[kind] ? label(KIND_KEYS[kind]) : kind, count: count.toLocaleString(locale) })) : []
   if (kinds.length === 0 && type) rows.push([label('unit.card.type'), label(type.nameKey)])
+  /*
+   * How many of its flats are in each status (the user, 2026-12-03: "number of units in
+   * the building: available, sold, reserved, blocked"), from the sales snapshot the engine
+   * hands the card; in place of 2026-11-29's "no status on a building". Each status the
+   * sales data knows, in the filter's order; a building the snapshot does not cover shows
+   * none. Zero is a true count here: none left.
+   */
+  const counts = sales?.counts as Readonly<Record<string, number>> | undefined
+  const statuses = counts
+    ? UNIT_STATUSES.filter((status) => status in counts).map((status) => ({
+        status,
+        word: label(`unit.status.${status}`),
+        count: (counts[status] ?? 0).toLocaleString(locale),
+      }))
+    : []
   /* The popup lists them in one line; the card shows them as small capsules below the figures. */
   /* Each figure and each kind kept whole (no-break spaces): the popup's line breaks only between them. */
   const whole = (words: string) => words.replace(/ /g, ' ')
   const pageRows: [string, string][] = [
     ...rows.map(([term, value]): [string, string] => [term, whole(value)]),
     ...(kinds.length > 0 ? [[label('unit.card.types'), kinds.map((k) => whole(`${k.word} ${k.count}`)).join(' · ')] as [string, string]] : []),
+    ...(statuses.length > 0 ? [[label('unit.filters.availability'), statuses.map((k) => whole(`${k.word} ${k.count}`)).join(' · ')] as [string, string]] : []),
   ]
 
   return (
@@ -172,7 +189,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
               {name}
             </h2>
           </div>
-          {rows.length > 0 ? (
+          {rows.length > 0 || statuses.length > 0 ? (
             <dl className="unit-card__rows">
               {rows.map(([term, value]) => (
                 /* The type's row wears a dot in the type's colour (Nour, 2026-11-25). */
@@ -192,6 +209,18 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
                     {kinds.map((kind) => (
                       <span className="unit-card__kind" key={kind.word}>
                         {kind.word} <b>{kind.count}</b>
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ) : null}
+              {statuses.length > 0 ? (
+                <div className="unit-card__row unit-card__row--kinds unit-card__row--sales">
+                  <dt>{label('unit.filters.availability')}</dt>
+                  <dd>
+                    {statuses.map((each) => (
+                      <span className="unit-card__kind unit-card__count" data-status={each.status} key={each.status}>
+                        {each.word} <b>{each.count}</b>
                       </span>
                     ))}
                   </dd>

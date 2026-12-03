@@ -3923,6 +3923,7 @@
         "unit-card__action-words",
         "unit-card__actions",
         "unit-card__close",
+        "unit-card__count",
         "unit-card__handle",
         "unit-card__head",
         "unit-card__kind",
@@ -3930,6 +3931,7 @@
         "unit-card__picture",
         "unit-card__row",
         "unit-card__row--kinds",
+        "unit-card__row--sales",
         "unit-card__rows",
         "unit-card__title",
         "unit-card__words"
@@ -3988,7 +3990,13 @@
         ".unit-card__kind",
         ".unit-card__kind b",
         ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row",
-        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:not(.unit-card__row--kinds) dd"
+        ".unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:not(.unit-card__row--kinds) dd",
+        ".unit-card__count",
+        ".unit-card__count::before",
+        ".unit-card__count[data-status='available']",
+        ".unit-card__count[data-status='reserved']",
+        ".unit-card__count[data-status='sold']",
+        ".unit-card__count[data-status='blocked']"
       ]
     },
     {
