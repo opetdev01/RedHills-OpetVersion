@@ -5330,10 +5330,11 @@ html:has(.unit-page) .flat-lists {
  * top edge, so a tap on Close could open Favourites. While a card is open (not its page)
  * Favourites and Compare wait, as they do for the filter, and Close stands over the grip
  * with room round it. A phone's width, or a screen no taller than 500 px: tablets and
- * computers are untouched.
+ * computers are untouched. The floors' plans opened from the card keep them (Nour,
+ * 2026-12-03: the card stays open behind the plans).
  */
 @media (max-width: 40rem), (max-height: 500px) {
-  html:has(#root .unit-card:not([data-discovering])) .flat-lists {
+  html:has(#root .unit-card:not([data-discovering])):not(:has(.floor-plans)) .flat-lists {
     visibility: hidden;
   }
 

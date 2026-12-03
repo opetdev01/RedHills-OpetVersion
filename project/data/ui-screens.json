@@ -3623,7 +3623,7 @@
         "#root .intro::before",
         ".unit-filters__choices",
         "#root .unit-filters__choices",
-        "html:has(#root .unit-card:not([data-discovering])) .flat-lists",
+        "html:has(#root .unit-card:not([data-discovering])):not(:has(.floor-plans)) .flat-lists",
         "#root .unit-card .unit-card__close",
         "#root .unit-card .unit-card__picture",
         "#root .unit-card .unit-card__actions",

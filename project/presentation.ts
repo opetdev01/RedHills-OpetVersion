@@ -74,8 +74,12 @@ export const redHillsMapPresentation = {
     { from: 'masterplan-3', to: 'masterplan-2', clip: 'masterplan-3-to-2' },
     { from: 'masterplan-1', to: 'masterplan-3', clip: 'masterplan-1-to-3' },
   ],
-  /** On a touch screen, a sideways swipe turns to the masterplan's next view (2026-11-19). */
-  frameSwipe: { on: true },
+  /*
+   * No swipe between the masterplan's views (the user, 2026-12-03: "on the phone the view
+   * changes only with its button, not with a swipe"): the view buttons turn it, and a
+   * finger on the picture slides it (src/composition.ts). It was on from 2026-11-19.
+   */
+  frameSwipe: { on: false },
   /** The map opens on the region, and the masterplan loads only when a visitor goes down to it. */
   opensAt: 'region',
   /**
