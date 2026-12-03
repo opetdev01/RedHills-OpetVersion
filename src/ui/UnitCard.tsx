@@ -40,6 +40,9 @@ for (const [file, url] of Object.entries(
 const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
 
 /** Where the tour's files are, loaded only when a tour is opened. */
+/** How long a tapped dimmed button shows its note. */
+const TIP_MS = 2200
+
 const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
 
 /**
@@ -98,8 +101,19 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
    * than disabled, so a pointer over it still shows "No data available" (UnitCard.css),
    * and a press does nothing.
    */
+  /*
+   * A tap has no pointer resting on the button, so a touch screen never showed the note and
+   * the press seemed to do nothing (2026-12-03, a phone sideways and an iPad): pressed, the
+   * note shows for a moment (UnitCard.css, data-rh-tip-shown). It still opens nothing.
+   */
+  const showTip = (event: { currentTarget: HTMLElement }) => {
+    const button = event.currentTarget
+    button.setAttribute('data-rh-tip-shown', '')
+    window.clearTimeout(Number(button.dataset['rhTipTimer']))
+    button.dataset['rhTipTimer'] = String(window.setTimeout(() => button.removeAttribute('data-rh-tip-shown'), TIP_MS))
+  }
   const dim = (press: () => void) =>
-    dimmed ? { 'aria-disabled': true, 'data-rh-tip': label('unit.card.no-data'), onClick: undefined } : { onClick: press }
+    dimmed ? { 'aria-disabled': true, 'data-rh-tip': label('unit.card.no-data'), onClick: showTip } : { onClick: press }
 
   const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved

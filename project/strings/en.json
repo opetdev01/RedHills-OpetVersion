@@ -161,6 +161,7 @@
   "plans.screen.area": "{area} m²",
   "plans.room.size": "{first} × {second} m",
   "plans.tour.label": "360° tour",
+  "plans.tour.type": "360° tour of this type",
   "plans.tour.close": "Close the tour",
   "plans.tour.drag": "Drag to look around",
   "plans.room.kitchen": "Kitchen",

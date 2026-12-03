@@ -168,7 +168,11 @@ export const redHillsMapDelivery = {
    * The intro (Nour, 2026-11-15): aerial waves on a beach, a 6-second loop
    * behind Start, and a surf sound with no voices. The film is Nour's 4K source,
    * "Intro Vid_1" (2026-12-02), in place of her softer 1920-wide copy; its own
-   * sound is not used, the surf stays.
+   * sound is not used, the surf stays. It jumped where it looped (Nour,
+   * 2026-12-03), so intro-loop is her film made to loop: from its second
+   * second to its end, with its first second dissolving in over the last, so
+   * its last frame runs into its first (4.6 seconds; made with ffmpeg from
+   * "Intro Vid_1", scaled to 1920 wide, CRF 10).
    *
    * After Start (Nour, 2026-11-15, re-cut 2026-11-18): the waves from Nour's
    * film, dissolving into the region's opening view as a bare picture, then

@@ -6,6 +6,9 @@ import { beaconAnalytics, browserBeacon } from 'map-engine/adapters/beacon-analy
 import type { AvailabilitySnapshot } from 'map-engine/core'
 import './index.css'
 import { compose, project } from './composition.ts'
+import { stopZoomBounce } from './ui/no-bounce.ts'
+// Before any map is made: a pinch stops at the zoom floor (2026-12-03).
+stopZoomBounce()
 import inventory from '@project/inventory-snapshot.json' with { type: 'json' }
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
@@ -42,6 +45,7 @@ import { startIntroFade } from './ui/intro-fade.ts'
 import { startPlanFlatZoom } from './ui/plan-flat-zoom.ts'
 import { startRoadThicken } from './ui/road-thicken.ts'
 import { startLoadingLook } from './ui/ripple.ts'
+import { startTouchRoom } from './ui/touch-room.ts'
 
 /* Water rings where a visitor presses a button. */
 startSea()
@@ -106,6 +110,8 @@ startPlanFlatZoom()
 startRoadThicken()
 // One loading look, the ripple, wherever the map waits (Nour, 2026-12-02).
 startLoadingLook()
+// Touch areas of close-set buttons reach halfway to the next, never over it (2026-12-03).
+startTouchRoom()
 
 
 const container = document.getElementById('root')

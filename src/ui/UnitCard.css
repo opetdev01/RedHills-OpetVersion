@@ -289,7 +289,9 @@
 }
 
 .unit-card__action[data-rh-tip]:hover::before,
-.unit-card__action[data-rh-tip]:focus-visible::before {
+.unit-card__action[data-rh-tip]:focus-visible::before,
+/* Tapped on a touch screen, for a moment (UnitCard.tsx, showTip). */
+.unit-card__action[data-rh-tip][data-rh-tip-shown]::before {
   opacity: 1;
 }
 

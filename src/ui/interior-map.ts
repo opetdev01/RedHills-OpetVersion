@@ -26,6 +26,8 @@ import { onPage } from './page-watch.ts'
  * engine's flat tour takes several rooms, this goes.
  */
 const SCREEN = '.panorama-screen'
+/** The room left round a flat's plan in its small map, in pixels, for the points at its edge. */
+const EDGE = 9
 const ACTIONS = '.floor-plans .scene-floor-plan__card .scene-floor-plan__action'
 
 /** The way on from a room, as its picture shows it (project/interiors.ts, `ways`). */
@@ -62,7 +64,7 @@ function mapOf(screen: HTMLElement, code: string) {
     map.dataset['flat'] = code
     map.setAttribute('data-rh-own', '')
     map.setAttribute('role', 'group')
-    map.innerHTML = `<img class="rh-minimap__picture" src="${plans[`./interior-${code}.webp`] ?? ''}" alt="" draggable="false">${RADAR}<span class="rh-minimap__here" aria-hidden="true"></span>`
+    map.innerHTML = `<span class="rh-minimap__plan"><img class="rh-minimap__picture" src="${plans[`./interior-${code}.webp`] ?? ''}" alt="" draggable="false">${RADAR}<span class="rh-minimap__here" aria-hidden="true"></span></span>`
     screen.append(map)
   }
   return map
@@ -124,7 +126,8 @@ function paintSpots(screen: HTMLElement, code: string, here: Room, view: { yaw: 
     return r ? [r] : []
   })
   const clear = (left: number, top: number) =>
-    left > 0 && left < width && top > 0 && top < height &&
+    // Whole on the screen, never cut at its edge: half the widest sign (its name) from each side.
+    left > 64 && left < width - 64 && top > 48 && top < height - 40 &&
     !covers.some((r) => left > r.left - box.left - 36 && left < r.right - box.left + 36 && top > r.top - box.top - 36 && top < r.bottom - box.top + 36)
   const scale = Math.max(0.62, Math.min(1, (80 / view.fov) ** 0.6))
   const shown = new Set<string>()
@@ -172,8 +175,9 @@ function paintRooms(screen: HTMLElement, map: HTMLElement, code: string, here: R
   const label = currentLabel()
   const name = label?.('plans.room.list') ?? ''
   if (bar.getAttribute('aria-label') !== name) bar.setAttribute('aria-label', name)
-  const room = `${map.offsetWidth}px`
-  if (bar.style.getPropertyValue('--rh-rooms-map') !== room) bar.style.setProperty('--rh-rooms-map', room)
+  // The small map stands over the row (red-hills.css): how tall the row is.
+  const tall = `${bar.offsetHeight}px`
+  if (map.style.getPropertyValue('--rh-rooms-h') !== tall) map.style.setProperty('--rh-rooms-h', tall)
   bar.hidden = isWalking()
   const rooms = flats[code]!.rooms
   for (const one of rooms) {
@@ -192,7 +196,8 @@ function paintRooms(screen: HTMLElement, map: HTMLElement, code: string, here: R
     if (current !== (button.getAttribute('aria-current') === 'true')) {
       if (current) {
         button.setAttribute('aria-current', 'true')
-        button.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        // Where the row slides, the room shown brought into it.
+        bar.scrollTo({ left: button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' })
       } else button.removeAttribute('aria-current')
     }
     button.onclick = () => goTo(code, here, one)
@@ -222,6 +227,20 @@ function paint() {
   const name = label?.('plans.room.map') ?? ''
   if (map.getAttribute('aria-label') !== name) map.setAttribute('aria-label', name)
   map.style.setProperty('--rh-flat-tall', String(key.tall))
+  /*
+   * A flat taller than wide lies on its side (the user, 2026-12-03: the small map was
+   * squeezed narrow): the box as large as the site's small map, the plan turned a quarter
+   * into it, its points and radar with it. Turned, the plan is as wide as the box is tall.
+   */
+  const plan = map.querySelector<HTMLElement>('.rh-minimap__plan')!
+  const turned = key.tall > 1
+  map.toggleAttribute('data-turned', turned)
+  // A margin round the plan, so a point or the radar at its edge is never cut by the box (the user, 2026-12-03).
+  const margin = 2 * EDGE
+  const planW = turned ? `${map.clientHeight - margin}px` : ''
+  const planH = turned ? `${map.clientWidth - margin * map.clientWidth / map.clientHeight}px` : ''
+  if (plan.style.width !== planW) plan.style.width = planW
+  if (plan.style.height !== planH) plan.style.height = planH
   const at = (id: string) => {
     const spot = key.rooms[id]
     return spot ? { x: spot.x * 100, y: (spot.y / key.tall) * 100 } : undefined
@@ -232,13 +251,13 @@ function paint() {
     const place = at(room.panorama)
     if (!place || room === found.room) continue
     shown.add(room.panorama)
-    let dot = map.querySelector<HTMLButtonElement>(`:scope > [data-room="${room.panorama}"]`)
+    let dot = plan.querySelector<HTMLButtonElement>(`:scope > [data-room="${room.panorama}"]`)
     if (!dot) {
       dot = document.createElement('button')
       dot.type = 'button'
       dot.className = 'rh-minimap__dot'
       dot.dataset['room'] = room.panorama
-      map.append(dot)
+      plan.append(dot)
     }
     dot.onclick = () => goTo(found.code, found.room, room)
     const words = label?.(room.wordKey) ?? ''
@@ -249,7 +268,7 @@ function paint() {
     dot.style.left = `${place.x.toFixed(2)}%`
     dot.style.top = `${place.y.toFixed(2)}%`
   }
-  for (const dot of map.querySelectorAll<HTMLElement>(':scope > [data-room]')) {
+  for (const dot of plan.querySelectorAll<HTMLElement>(':scope > [data-room]')) {
     if (!shown.has(dot.dataset['room']!)) dot.remove()
   }
   // The room shown: where it is, and the radar the way the visitor looks.

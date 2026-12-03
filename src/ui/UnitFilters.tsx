@@ -242,6 +242,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
             </button>
           </div>
 
+          {/* The choices: one box, so on a short screen they scroll above Show … units (red-hills.css); elsewhere it is no box at all. */}
+          <div className="unit-filters__choices">
           <fieldset className="unit-filters__group">
             <legend>{label('unit.filters.type')}</legend>
             <div className="unit-filters__chips">
@@ -290,6 +292,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
               <AreaRange span={AREA_SPAN} value={area ?? AREA_SPAN} unit={label('unit.card.area-unit')} label={label} onChange={(next) => setArea(next[0] === AREA_SPAN![0] && next[1] === AREA_SPAN![1] ? undefined : next)} />
             </fieldset>
           ) : null}
+          </div>
 
           <button type="button" className="unit-filters__show" onClick={() => setOpen(false)}>
             {/* Nothing chosen, nothing shown: Show 0 units (Nour, 2026-11-24). */}
@@ -318,6 +321,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           .map(
             (id) =>
               `.map-badge[data-badge='${id}']{font-size:0;color:transparent;inline-size:var(--bh);padding:0;gap:0}` +
+              // No status dot beside a heart alone (the building is not among those the filter lights): the heart only.
+              `.map-badge[data-badge='${id}']::before{display:none}` +
               `.map-badge[data-badge='${id}']::after{content:'';inline-size:calc(0.5 * var(--bh));block-size:calc(0.5 * var(--bh));background:var(--rh-navy);mask:${HEART_ICON} center / contain no-repeat}`,
           )
           .join('')}

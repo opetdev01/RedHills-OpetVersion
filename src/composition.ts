@@ -63,6 +63,13 @@ export const project = asProjectData({
   buildingGroups: redHillsMap.buildingGroups as readonly BuildingGroup[],
   presentation: {
     ...redHillsMap.presentation,
+    /*
+     * The masterplan's views are locked in place (project/presentation.ts, `pan`), for a
+     * wide screen. On a screen held upright the picture fills its height and its sides
+     * fall off the screen (the user, 2026-12-03: "the masterplan is not all shown on the
+     * phone"): there a finger slides along it to the rest. Read as the map opens.
+     */
+    ...(uprightScreen() ? { pan: {} } : {}),
     /* `as const` makes the ways in a read-only list; the schema reads a plain one. */
     floorPlans: {
       ...redHillsMap.presentation.floorPlans,
@@ -74,6 +81,11 @@ export const project = asProjectData({
 })
 
 export type { Composition }
+
+/** A screen taller than wide, as the map opens; false where there is no screen to ask. */
+function uprightScreen() {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(orientation: portrait)').matches
+}
 
 /** This project's own controls, over the engine's reference set. */
 /**

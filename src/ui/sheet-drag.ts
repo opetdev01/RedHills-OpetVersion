@@ -35,7 +35,9 @@ const LESS_KEY = 'unit.card.less'
 
 const phone = window.matchMedia('(max-width: 40rem)')
 
-type State = { drop: number; grip: HTMLElement; close?: HTMLElement }
+/** Where a sheet rests: open, part-way (the building's card only), or lowered to its first line. */
+type Stop = 'open' | 'part' | 'low'
+type State = { drop: number; stop: Stop; grip: HTMLElement; close?: HTMLElement }
 
 /*
  * Clear filters on the plans' filter (Nour, 2026-11-30), as the masterplan filter has:
@@ -113,6 +115,39 @@ function lowest(sheet: HTMLElement) {
   return Math.max(0, sheet.offsetHeight - PEEK)
 }
 
+/*
+ * The building's card opens part-way (Nour, 2026-12-03: "the card covers the whole screen;
+ * by default show part of it, the rest when swiped up"): its picture and its name in view,
+ * the rest below the screen until the visitor swipes it up. Other sheets have no such stop.
+ */
+const PART_ROOM = 16
+function part(sheet: HTMLElement): number | undefined {
+  if (!sheet.classList.contains('unit-card')) return undefined
+  const name = sheet.querySelector<HTMLElement>('.unit-card__title')
+  if (!name) return undefined
+  const shown = name.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top + PART_ROOM
+  const drop = sheet.offsetHeight - shown
+  return drop > PEEK / 2 ? Math.min(drop, lowest(sheet)) : undefined
+}
+
+function dropOf(sheet: HTMLElement, stop: Stop) {
+  if (stop === 'low') return lowest(sheet)
+  if (stop === 'part') return part(sheet) ?? 0
+  return 0
+}
+
+/** The sheet's stops, top to bottom, as drops. */
+function stops(sheet: HTMLElement): [Stop, number][] {
+  const middle = part(sheet)
+  return [['open', 0], ...(middle !== undefined ? [['part', middle] as [Stop, number]] : []), ['low', lowest(sheet)]]
+}
+
+function rest(sheet: HTMLElement, stop: Stop, animate: boolean) {
+  const state = states.get(sheet)
+  if (state) state.stop = stop
+  show(sheet, dropOf(sheet, stop), animate)
+}
+
 function show(sheet: HTMLElement, drop: number, animate: boolean) {
   const state = states.get(sheet)
   if (!state) return
@@ -149,7 +184,7 @@ function attach(sheet: HTMLElement) {
     event.preventDefault()
     grip.click()
   })
-  const state: State = { drop: 0, grip }
+  const state: State = { drop: 0, stop: 'open', grip }
   states.set(sheet, state)
   known.add(sheet)
 
@@ -185,9 +220,12 @@ function attach(sheet: HTMLElement) {
     if (event.pointerId !== pointer) return
     pointer = undefined
     if (!moved) return
-    const end = lowest(sheet)
-    const down = Math.abs(speed) > FLING ? speed > 0 : state.drop > end / 2
-    show(sheet, down ? end : 0, true)
+    // A flick goes on to the next stop its way; else the nearest stop.
+    const all = stops(sheet)
+    let pick: [Stop, number] | undefined
+    if (Math.abs(speed) > FLING) pick = speed > 0 ? all.find(([, drop]) => drop > state.drop + 1) ?? all.at(-1) : [...all].reverse().find(([, drop]) => drop < state.drop - 1) ?? all[0]
+    pick ??= all.reduce((best, stop) => (Math.abs(stop[1] - state.drop) < Math.abs(best[1] - state.drop) ? stop : best))
+    rest(sheet, pick![0], true)
   }
   grip.addEventListener('pointerup', release)
   grip.addEventListener('pointercancel', release)
@@ -197,7 +235,8 @@ function attach(sheet: HTMLElement) {
       moved = false
       return
     }
-    show(sheet, state.drop > 0 ? 0 : lowest(sheet), true)
+    // Open: down to part-way (or lowered where there is none); anywhere else: open.
+    rest(sheet, state.stop === 'open' ? (part(sheet) !== undefined ? 'part' : 'low') : 'open', true)
   })
 
   sheet.append(grip)
@@ -220,7 +259,8 @@ function attach(sheet: HTMLElement) {
     sheet.append(close)
     state.close = close
   }
-  show(sheet, 0, false)
+  // The building's card opens part-way; the others open whole.
+  rest(sheet, part(sheet) !== undefined ? 'part' : 'open', false)
 }
 
 function detach(sheet: HTMLElement) {
@@ -252,7 +292,7 @@ function update() {
     else {
       if (!state.grip.isConnected) sheet.append(state.grip)
       if (state.close && !state.close.isConnected) sheet.append(state.close)
-      if (state.drop > 0 && Math.abs(state.drop - lowest(sheet)) > 1) show(sheet, lowest(sheet), false)
+      if (state.stop !== 'open' && Math.abs(state.drop - dropOf(sheet, state.stop)) > 1) show(sheet, dropOf(sheet, state.stop), false)
     }
   }
   ensureClear()

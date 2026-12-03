@@ -1007,6 +1007,22 @@ html {
 }
 
 /*
+ * The card's buttons stay at its foot while its rooms scroll (the user, 2026-12-03: a
+ * long card hid "360° tour" under its fold): white behind them, from edge to edge, so
+ * the rows pass under, not through.
+ */
+html .floor-plans .scene-floor-plan__card .scene-floor-plan__actions {
+  position: sticky;
+  inset-block-end: calc(-1 * var(--rh-card-pad, 1.1rem));
+  z-index: 1;
+  margin-inline: -1.35rem;
+  margin-block-end: calc(-1 * var(--rh-card-pad, 1.1rem));
+  padding-block: 0.6rem var(--rh-card-pad, 1.1rem);
+  padding-inline: 1.35rem;
+  background: #ffffff;
+}
+
+/*
  * ---- The floor plans' toolbar (engine 0433bbb, 2026-11-26) ----
  * Type, size, favourites and compare at the plans' foot, in the floors bar's
  * look (the user, 2026-11-26: "shklha m3fn"): one white capsule with a soft
@@ -5109,6 +5125,275 @@ html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-f
   }
 }
 
+/* A phone's heart alone: no status dot beside it (src/ui/badge-overlay.ts). */
+@media (max-width: 40rem) {
+  .rh-badge[data-rh-heart] .rh-badge__dot {
+    display: none;
+  }
+}
+
+/*
+ * A phone: the language list open stands over the round buttons under it (Nour, 2026-12-03:
+ * it opened under Compare and Favourites). Those stand in a layer of their own above the map's,
+ * so while the list is open they step out of sight; it opens where they are.
+ */
+@media (max-width: 40rem) {
+  body:has(.rh-language-menu:not([hidden])) .flat-lists {
+    visibility: hidden;
+  }
+}
+
+/*
+ * ---- A building's page on a phone: wide, as on the web (Nour, 2026-12-03) ----
+ * The page had the whole screen, standing tall, so its pictures (made wide) were cut to a
+ * tall strip. It is a card again, the masterplan blurred round it as on the web: the
+ * picture at its own wide shape across the top, and under it, on the same deep blue the
+ * web fades into, the name, the figures and the two ways in (a phone is too narrow to
+ * lay them over the picture).
+ */
+@media (max-width: 40rem) {
+  html body .unit-page {
+    padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html body .unit-page__box {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 100%;
+    overflow: hidden;
+    border-radius: var(--wg-radius-group);
+    background: rgb(0 40 60);
+  }
+
+  html body .unit-page__gallery {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    block-size: auto;
+    max-block-size: none;
+  }
+
+  html body .unit-page__info {
+    position: relative;
+    inset: auto;
+    padding: 1rem 1rem 1.1rem;
+    overflow-y: auto;
+    background: rgb(0 40 60);
+  }
+
+  html body .unit-page__close {
+    inset-block-start: 0.6rem;
+    inset-inline-end: 0.6rem;
+  }
+}
+
+/*
+ * A building's page open: Favourites and Compare wait under it, on the web too (Nour,
+ * 2026-12-03; a phone already hid them).
+ */
+html:has(.unit-page) .flat-lists {
+  visibility: hidden;
+}
+
+/*
+ * A phone: the airport road's arrows grown to --rh-road-arrow on the screen and edged in
+ * white, so they read on the line (Nour, 2026-12-03; src/ui/road-thicken.ts).
+ */
+@media (max-width: 40rem) {
+  :root {
+    --rh-road-arrow: 16px;
+  }
+
+  .rh-road .rh-road__arrow {
+    stroke: #ffffff;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+    paint-order: stroke;
+  }
+}
+
+/*
+ * A phone: the buildings' badges a little smaller (Nour, 2026-12-03: with a filter on they
+ * covered the building beside them): their height a share of the place card's, as on the web,
+ * only a smaller share; the words and the room round them follow it (UnitFilters.css, .rh-badge).
+ */
+@media (max-width: 40rem) {
+  :root {
+    --badge-h: calc(0.48 * var(--place-card-h));
+  }
+}
+
+/*
+ * A phone: every building's card shows its picture from the first open (Nour, 2026-12-03:
+ * only the Hotel's did, as its card has no short state; "picture in all").
+ */
+@media (max-width: 40rem) {
+  #root .unit-card[data-rh-full='false'] .unit-card__picture {
+    display: block;
+  }
+}
+
+/*
+ * A tablet held upright (an iPad, 820x1180; 2026-12-03): the building card sat on the
+ * view strip's "Next view" arrow, so the arrow could not be tapped. Wider than a phone
+ * and taller than wide, the card rises above the strip, as it does on a phone. Held
+ * sideways the two are apart already, and a phone and a wide screen are untouched.
+ */
+@media (min-width: 40.0625rem) and (orientation: portrait) {
+  #root .unit-card {
+    inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
+    max-block-size: calc(100% - 2 * var(--wg-edge) - 2 * (var(--wg-control) + var(--wg-gap)) - var(--map-safe-bottom, 0px));
+  }
+}
+
+/*
+ * The intro on a short screen (a phone held sideways, 932x430; 2026-12-03): START was
+ * drawn over the foot of the "Red Hills" title. Up to 500 px tall only, the title is a
+ * little smaller and stands a set gap above START, instead of at its place over the
+ * film; START sits a little lower. Taller screens are untouched.
+ */
+@media (max-height: 500px) {
+  #root .intro-start {
+    inset-block-end: calc(6dvh + var(--map-safe-bottom, 0px));
+  }
+
+  #root .intro::before {
+    --rh-start-h: calc(max(36px, calc(72 * var(--wg-u))) + 12px);
+    inline-size: calc(0.8 * 775 / 4096 * max(100vw, 100dvh * 16 / 9));
+    inset-block: auto calc(6dvh + var(--map-safe-bottom, 0px) + var(--rh-start-h) + 4dvh);
+    transform: translateX(calc(-50% - 0.8 * 2.5 / 4096 * max(100vw, 100dvh * 16 / 9)));
+  }
+}
+
+/*
+ * The filter on a short screen (a phone held sideways, 932x430 and 640x360; 2026-12-03):
+ * the panel ran past the screen's foot, "Show N units" out of sight, or slid over the
+ * last choices (Sold, Blocked). Up to 500 px tall only, the panel ends above the screen's
+ * foot; its choices (one box, src/ui/UnitFilters.tsx) scroll inside it, and Show N units
+ * stands under them, never over them. Measured on the visible screen (dvh), so a phone's
+ * browser bar does not hide the foot. Elsewhere the box is no box (display: contents),
+ * and taller screens are untouched.
+ */
+.unit-filters__choices {
+  display: contents;
+}
+
+@media (min-width: 40.0625rem) and (max-height: 500px) {
+  #root .unit-filters {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-block-size: calc(100dvh - 2 * var(--wg-edge) - var(--wg-control) - var(--wg-gap) - var(--map-safe-top, 0px) - var(--map-safe-bottom, 0px));
+  }
+
+  #root .unit-filters__panel {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 40rem) and (max-height: 500px) {
+  #root .unit-filters__panel {
+    max-block-size: calc(100dvh - 4.25rem);
+    overflow: hidden;
+  }
+
+  #root .unit-filters__show {
+    position: static;
+    margin-block: 0.75rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: none;
+  }
+}
+
+@media (max-height: 500px) {
+  #root .unit-filters__head,
+  #root .unit-filters__show {
+    flex: none;
+  }
+
+  #root .unit-filters__choices {
+    display: block;
+    flex: 0 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/*
+ * A building card on a phone, upright or sideways (430x932, 640x360, 932x430; 2026-12-03):
+ * Favourites and Compare stood over the card's Close, and the grip's band over Close's
+ * top edge, so a tap on Close could open Favourites. While a card is open (not its page)
+ * Favourites and Compare wait, as they do for the filter, and Close stands over the grip
+ * with room round it. A phone's width, or a screen no taller than 500 px: tablets and
+ * computers are untouched.
+ */
+@media (max-width: 40rem), (max-height: 500px) {
+  html:has(#root .unit-card:not([data-discovering])) .flat-lists {
+    visibility: hidden;
+  }
+
+  #root .unit-card .unit-card__close {
+    z-index: 3;
+    box-shadow: 0 0 0 6px #ffffff;
+  }
+}
+
+/*
+ * A building card on a short screen (a phone held sideways, 932x430 and 640x360;
+ * 2026-12-03): a building with plans holds more lines (its flats), so Discover it,
+ * Floors & apartments and Virtual tour sat below the card's foot, out of sight unless
+ * the card was scrolled. Up to 500 px tall only, the picture is shorter and the three
+ * stay pinned at the card's foot, on white, the rest scrolling above them. Taller
+ * screens are untouched.
+ */
+@media (max-height: 500px) {
+  #root .unit-card .unit-card__picture {
+    aspect-ratio: 3 / 1;
+  }
+
+  #root .unit-card .unit-card__actions {
+    position: sticky;
+    inset-block-end: calc(-1 * var(--unit-card-pad));
+    z-index: 2;
+    margin-block-end: calc(-1 * var(--unit-card-pad));
+    padding-block: calc(var(--wg-gap) * 0.6) var(--unit-card-pad);
+    background: #ffffff;
+    box-shadow: 0 -8px 8px -8px rgb(0 40 60 / 18%);
+  }
+}
+
+/*
+ * Touch areas that never overlap (2026-12-03). The engine's unseen 44 x 44 touch area
+ * (its ::after) reaches at most halfway to the next button of the same row or grid,
+ * measured by src/ui/touch-room.ts (--rh-room-*); a free side keeps the full 44. Touch
+ * screens only; nothing seen changes. Discover it is left out: its ::after is its arrow.
+ */
+@media (pointer: coarse) {
+  :where([data-map-touch]) :is(.unit-page__dot, .view-picker__option, .unit-filters__chip, .unit-filters__item, .plan-tools__chip, .rh-status__item, .floor-plans__floor, .unit-card__action:not(.unit-card__action--primary))::after {
+    inset-block-start: max(min(0px, (100% - var(--map-touch-target)) / 2), -1 * var(--rh-room-top, 100vmax));
+    inset-block-end: max(min(0px, (100% - var(--map-touch-target)) / 2), -1 * var(--rh-room-bottom, 100vmax));
+    /* Left and right as the screen has them, not start and end: touch-room.ts measures the gaps as seen, the same in Arabic. */
+    right: max(min(0px, (100% - var(--map-touch-target)) / 2), -1 * var(--rh-room-right, 100vmax));
+    left: max(min(0px, (100% - var(--map-touch-target)) / 2), -1 * var(--rh-room-left, 100vmax));
+  }
+}
+
+/*
+ * A touch tablet held upright: the view strip is taller there (its steps 40 px for a
+ * finger, src/ui/ViewOrbit.css), so the building card rises above that height, not the
+ * strip's usual one, and the two never meet (an iPad, 820x1180).
+ */
+@media (min-width: 40.0625rem) and (orientation: portrait) and (pointer: coarse) {
+  #root .unit-card {
+    inset-block-end: calc(var(--wg-edge) + max(var(--wg-control), 40px + 10 * var(--wg-u)) + var(--wg-gap) + var(--map-safe-bottom, 0px));
+  }
+}
+
 /*
  * Inside a flat's interior 360°, its small map (src/ui/interior-map.ts): the flat cut from
  * its floor's plan, as tall as the cut is against its width, its dots and radar as the
@@ -5116,8 +5401,29 @@ html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-f
  */
 .rh-minimap--flat {
   --rh-radar: var(--rh-navy, #00537c);
-  inline-size: calc(var(--rh-minimap-size) / max(1, var(--rh-flat-tall, 1)));
   background: #ffffff;
+}
+
+/* The flat's plan, and its points and radar, in one piece: turned with it when the flat lies on its side (src/ui/interior-map.ts). */
+.rh-minimap__plan {
+  position: relative;
+  display: block;
+}
+
+/* On its side: the box as wide as the site's small map, as tall as the flat is narrow. */
+.rh-minimap--flat[data-turned] {
+  aspect-ratio: var(--rh-flat-tall) / 1;
+}
+
+.rh-minimap--flat[data-turned] .rh-minimap__plan {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.rh-minimap--flat[data-turned] .rh-minimap__picture {
+  block-size: 100%;
 }
 
 .rh-minimap--flat .rh-minimap__radar {
@@ -5166,14 +5472,27 @@ html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-f
 .rh-rooms {
   position: absolute;
   inset-block-end: 20px;
-  inset-inline-start: 20px;
-  inset-inline-end: calc(var(--rh-rooms-map, 0px) + 40px);
+  inset-inline: 20px;
   z-index: 3;
   display: flex;
+  /*
+   * One row, side by side, across the screen's foot (the user, 2026-12-03: "all beside
+   * each other, nothing under another"); the small map stands over it. Where the screen
+   * is too narrow for them all, the row slides sideways, its ends fading to say so.
+   */
   gap: 0.5rem;
   justify-content: safe center;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.rh-rooms::-webkit-scrollbar {
+  display: none;
+}
+
+/* The small map over the row of rooms, not beside it (src/ui/interior-map.ts sets --rh-rooms-h). */
+.rh-minimap--flat {
+  inset-block-end: calc(20px + var(--rh-rooms-h, 0px) + 12px);
 }
 
 .rh-rooms[hidden] {
@@ -5210,12 +5529,37 @@ html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-f
 @media (max-width: 640px) {
   .rh-rooms {
     inset-block-end: 14px;
-    inset-inline-start: 14px;
-    inset-inline-end: calc(var(--rh-rooms-map, 0px) + 28px);
-    gap: 0.375rem;
+    inset-inline: 0;
+    padding-inline: 14px;
+    gap: 0.3rem;
+    justify-content: safe center;
+    mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
   }
 
-  .rh-rooms__room {
-    padding-inline: 0.75rem;
+  .rh-minimap--flat {
+    inset-block-end: calc(14px + var(--rh-rooms-h, 0px) + 10px);
   }
+
+  /* Narrower on a phone, so a flat's rooms fit one row where they can; still a finger tall. */
+  .rh-rooms__room {
+    padding-inline: 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
+/*
+ * A 360's title (the flat's or the place's name) under the bar at the top, not behind it
+ * (the user, 2026-12-03: only its first letter showed past the bar): moved down clear of
+ * the bar, on a dark pill so it reads over any picture. Moved by its offset, so the close
+ * button beside it stays where it is.
+ */
+.panorama-screen .panorama-screen__title {
+  position: relative;
+  inset-block-start: 3.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.875rem;
 }

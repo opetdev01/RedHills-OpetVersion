@@ -162,6 +162,7 @@
   "plans.screen.area": "{area} m²",
   "plans.room.size": "{first} × {second} m",
   "plans.tour.label": "Visite 360°",
+  "plans.tour.type": "Visite 360° de ce type",
   "plans.tour.close": "Fermer la visite",
   "plans.tour.drag": "Faites glisser pour regarder autour",
   "plans.room.kitchen": "Cuisine",

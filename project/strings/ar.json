@@ -170,6 +170,7 @@
   "plans.screen.area": "{area} م²",
   "plans.room.size": "{first} × {second} م",
   "plans.tour.label": "جولة 360°",
+  "plans.tour.type": "جولة 360° لهذا النوع من الشقق",
   "plans.tour.close": "إغلاق الجولة",
   "plans.tour.drag": "اسحب للنظر حولك",
   "plans.room.kitchen": "المطبخ",

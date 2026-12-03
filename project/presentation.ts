@@ -1,4 +1,5 @@
 import { interiors } from './interiors.ts'
+import floorPlans from './data/floor-plans.json' with { type: 'json' }
 /**
  * What the product looks like: which altitudes exist, and the words its ids wear.
  *
@@ -10,6 +11,29 @@ import { interiors } from './interiors.ts'
  * Anything absent from a `*Keys` map is not offered. A control the product
  * cannot name is absent rather than shown as its own id.
  */
+type Toured = keyof typeof interiors
+
+/**
+ * Which toured flat lends its tour to which other flat: each flat whose type, as the
+ * unit sheets give it (project/data/floor-plans.json), is a toured flat's type.
+ */
+const lent: ReadonlyMap<string, Toured> = (() => {
+  const typeOf = new Map<string, string>()
+  for (const group of Object.values(floorPlans))
+    for (const floor of group.floors) for (const flat of floor.apartments) if (flat.type) typeOf.set(flat.code, flat.type)
+  const byType = new Map<string, Toured>()
+  for (const code of Object.keys(interiors) as Toured[]) {
+    const type = typeOf.get(code)
+    if (type && !byType.has(type)) byType.set(type, code)
+  }
+  const pairs = new Map<string, Toured>()
+  for (const [code, type] of typeOf) {
+    const from = byType.get(type)
+    if (from && !(code in interiors)) pairs.set(code, from)
+  }
+  return pairs
+})()
+
 export const redHillsMapPresentation = {
   ladder: [
     { id: 'region', labelKey: 'altitude.region.name', frames: ['region'] },
@@ -190,7 +214,10 @@ export const redHillsMapPresentation = {
     },
     /*
      * The flats' interior 360°s (renders 20261203, project/interiors.ts). The first
-     * action, "360° tour", opens a flat's first room; one more for each kind of room,
+     * action, "360° tour", opens a toured flat's first room. Every other flat of the
+     * same type (the unit sheets' Studio, 1 BR, 2 BR) is lent its type's tour (the user,
+     * 2026-12-03: "by type"), under "360° tour of this type": a look at the type, not at
+     * that flat, whose rooms may stand otherwise. One more action for each kind of room,
      * named for it, lies unseen on the card (red-hills.css) and is what the small map
      * inside the tour presses to move to that room (src/ui/interior-map.ts).
      */
@@ -201,12 +228,22 @@ export const redHillsMapPresentation = {
         dragKey: 'plans.tour.drag',
         panoramas: Object.fromEntries(Object.entries(interiors).map(([code, flat]) => [code, flat.rooms[0].panorama])),
       },
+      {
+        labelKey: 'plans.tour.type',
+        closeKey: 'plans.tour.close',
+        dragKey: 'plans.tour.drag',
+        panoramas: Object.fromEntries(
+          [...lent].map(([code, from]) => [code, interiors[from].rooms[0].panorama]),
+        ),
+      },
       ...[...new Set(Object.values(interiors).flatMap((flat) => flat.rooms.map((room) => room.wordKey)))].map((wordKey) => ({
         labelKey: wordKey,
         closeKey: 'plans.tour.close',
         dragKey: 'plans.tour.drag',
         panoramas: Object.fromEntries(
-          Object.entries(interiors).flatMap(([code, flat]) => flat.rooms.filter((room) => room.wordKey === wordKey).map((room) => [code, room.panorama])),
+          [...(Object.keys(interiors) as Toured[]).map((code) => [code, code] as const), ...lent].flatMap(([code, from]) =>
+            (interiors[from].rooms as readonly { panorama: string; wordKey: string }[]).filter((room) => room.wordKey === wordKey).map((room) => [code, room.panorama]),
+          ),
         ),
       })),
     ],

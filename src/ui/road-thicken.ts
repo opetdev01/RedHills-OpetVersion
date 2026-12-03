@@ -21,6 +21,73 @@ const SVG_NS = 'http://www.w3.org/2000/svg'
 /** The revealing pen's room round the line, as a share of the line. */
 const PEN_ROOM = 1.3
 
+/**
+ * A drawing's path of straight lines as its closed shapes, each a list of points in the
+ * drawing's own units (M, L, H, V and Z, upper and lower case: what the road files hold).
+ */
+function polygons(d: string): [number, number][][] {
+  const out: [number, number][][] = []
+  let shape: [number, number][] = []
+  let x = 0
+  let y = 0
+  let startX = 0
+  let startY = 0
+  const tokens = d.match(/[MmLlHhVvZz]|-?\d*\.?\d+(?:e-?\d+)?/g) ?? []
+  let command = ''
+  for (let at = 0; at < tokens.length; ) {
+    const token = tokens[at]!
+    if (/[A-Za-z]/.test(token)) {
+      command = token
+      at++
+      if (command === 'Z' || command === 'z') {
+        if (shape.length > 0) out.push(shape)
+        shape = []
+        x = startX
+        y = startY
+      }
+      continue
+    }
+    const n = (k: number) => Number(tokens[at + k])
+    switch (command) {
+      case 'M':
+      case 'm':
+        if (shape.length > 0) out.push(shape)
+        x = command === 'M' ? n(0) : x + n(0)
+        y = command === 'M' ? n(1) : y + n(1)
+        startX = x
+        startY = y
+        shape = [[x, y]]
+        at += 2
+        // Further pairs after a move are lines.
+        command = command === 'M' ? 'L' : 'l'
+        break
+      case 'L':
+      case 'l':
+        x = command === 'L' ? n(0) : x + n(0)
+        y = command === 'L' ? n(1) : y + n(1)
+        shape.push([x, y])
+        at += 2
+        break
+      case 'H':
+      case 'h':
+        x = command === 'H' ? n(0) : x + n(0)
+        shape.push([x, y])
+        at += 1
+        break
+      case 'V':
+      case 'v':
+        y = command === 'V' ? n(0) : y + n(0)
+        shape.push([x, y])
+        at += 1
+        break
+      default:
+        at++
+    }
+  }
+  if (shape.length > 0) out.push(shape)
+  return out.filter((points) => points.length >= 3)
+}
+
 /** Each road's drawing, parsed from its file, once. */
 const drawings = new Map<string, SVGSVGElement | 'loading'>()
 
@@ -40,6 +107,24 @@ function drawingOf(href: string): SVGSVGElement | undefined {
         if (line.getAttribute('fill') && line.getAttribute('fill') !== 'none') continue
         line.setAttribute('vector-effect', 'non-scaling-stroke')
         line.setAttribute('class', `${DRAWN}__line`)
+      }
+      // The arrows along a road (the airport's): each its own shape, to grow about its own middle.
+      for (const arrows of svg.querySelectorAll('[fill="#e96100" i], [fill="#E96100"]')) {
+        if (arrows.nodeName !== 'path') continue
+        const group = doc.createElementNS(SVG_NS, 'g')
+        group.setAttribute('class', `${DRAWN}__arrows`)
+        for (const points of polygons(arrows.getAttribute('d') ?? '')) {
+          const xs = points.map(([x]) => x)
+          const ys = points.map(([, y]) => y)
+          const arrow = arrows.cloneNode() as Element
+          arrow.setAttribute('d', `M${points.map(([x, y]) => `${x},${y}`).join('L')}Z`)
+          arrow.setAttribute('class', `${DRAWN}__arrow`)
+          arrow.setAttribute('data-cx', String((Math.min(...xs) + Math.max(...xs)) / 2))
+          arrow.setAttribute('data-cy', String((Math.min(...ys) + Math.max(...ys)) / 2))
+          arrow.setAttribute('data-size', String(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys))))
+          group.append(arrow)
+        }
+        arrows.replaceWith(group)
       }
       drawings.set(href, svg)
       wake()
@@ -84,11 +169,33 @@ function place(road: SVGImageElement) {
   const matrix = svg.getScreenCTM()
   const onScreen = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rh-road-width'))
   const trace = svg.querySelector<SVGElement>('.layerstack__trace')
+  /*
+   * A road's arrows (the airport's) at --rh-road-arrow on the screen, where it is set
+   * (a phone: Nour, 2026-12-03, they could not be seen), each grown about its own middle
+   * and never shrunk below its drawn size; elsewhere as drawn.
+   */
+  const arrowPx = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rh-road-arrow'))
+  if (matrix) {
+    const scale = Math.hypot(matrix.a, matrix.b)
+    for (const arrow of copy.querySelectorAll<SVGPathElement>(`.${DRAWN}__arrow`)) {
+      const size = Number(arrow.dataset['size'])
+      const grow = arrowPx > 0 && size > 0 && scale > 0 ? Math.max(1, arrowPx / (size * scale)) : 1
+      const cx = arrow.dataset['cx']
+      const cy = arrow.dataset['cy']
+      const transform = grow === 1 ? '' : `translate(${cx} ${cy}) scale(${grow.toFixed(3)}) translate(${-Number(cx)} ${-Number(cy)})`
+      if ((arrow.getAttribute('transform') ?? '') !== transform) {
+        if (transform) arrow.setAttribute('transform', transform)
+        else arrow.removeAttribute('transform')
+      }
+    }
+  }
   if (matrix && trace && onScreen > 0) {
     const scale = Math.hypot(matrix.a, matrix.b)
     trace.dataset['rhPen'] ??= trace.getAttribute('stroke-width') ?? ''
     const own = Number.parseFloat(trace.dataset['rhPen'] ?? '')
-    const pen = Math.max(own || 0, (onScreen / scale) * PEN_ROOM)
+    // As wide as the line, and as the arrows where they are grown, with room round them.
+    const widest = Math.max(onScreen, arrowPx > 0 ? arrowPx : 0)
+    const pen = Math.max(own || 0, (widest / scale) * PEN_ROOM)
     if (Math.abs(Number.parseFloat(trace.getAttribute('stroke-width') ?? '') - pen) > 0.5) trace.setAttribute('stroke-width', pen.toFixed(1))
   }
 }

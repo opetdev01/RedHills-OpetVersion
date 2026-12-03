@@ -162,6 +162,7 @@
   "plans.screen.area": "{area} m²",
   "plans.room.size": "{first} × {second} m",
   "plans.tour.label": "360°-Rundgang",
+  "plans.tour.type": "360°-Rundgang dieses Wohnungstyps",
   "plans.tour.close": "Rundgang schließen",
   "plans.tour.drag": "Ziehen, um sich umzusehen",
   "plans.room.kitchen": "Küche",
