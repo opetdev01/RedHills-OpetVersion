@@ -2616,10 +2616,10 @@ html .floor-plans .scene-floor-plan__flat[data-away] {
  * chosen flat stays pressable, to be let go.
  */
 html .floor-plans .scene-floor-plan__flat[data-away],
-.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-status='available'], [data-chosen='true']),
-.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-status='reserved'], [data-chosen='true']),
-.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-status='sold'], [data-chosen='true']),
-.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-status='blocked'], [data-chosen='true']) {
+.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-rh-st='available'], [data-chosen='true']),
+.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-rh-st='reserved'], [data-chosen='true']),
+.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-rh-st='sold'], [data-chosen='true']),
+.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-rh-st='blocked'], [data-chosen='true']) {
   pointer-events: none;
 }
 
@@ -2967,18 +2967,18 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
 }
 
 /* The flats of the other statuses step back; the chosen flat stays whole. */
-.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-status='available'], [data-chosen='true']),
-.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-status='reserved'], [data-chosen='true']),
-.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-status='sold'], [data-chosen='true']),
-.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-status='blocked'], [data-chosen='true']) {
+.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-rh-st='available'], [data-chosen='true']),
+.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-rh-st='reserved'], [data-chosen='true']),
+.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-rh-st='sold'], [data-chosen='true']),
+.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-rh-st='blocked'], [data-chosen='true']) {
   fill-opacity: 0.04;
   stroke-opacity: 0.15;
 }
 
-.floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-status='available'], [data-chosen='true']),
-.floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-status='reserved'], [data-chosen='true']),
-.floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-status='sold'], [data-chosen='true']),
-.floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-status='blocked'], [data-chosen='true']) {
+.floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-rh-st='available'], [data-chosen='true']),
+.floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-rh-st='reserved'], [data-chosen='true']),
+.floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-rh-st='sold'], [data-chosen='true']),
+.floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-rh-st='blocked'], [data-chosen='true']) {
   opacity: 0.3;
 }
 
@@ -4571,19 +4571,19 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
  * the filter chose, hides the rest (src/ui/plan-fade.ts). A chosen flat stays.
  */
 html .floor-plans .scene-floor-plan__flat[data-away='true']:not([data-chosen='true']),
-html .floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-status='available'], [data-chosen='true']),
-html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-status='reserved'], [data-chosen='true']),
-html .floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-status='sold'], [data-chosen='true']),
-html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-status='blocked'], [data-chosen='true']) {
+html .floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-rh-st='available'], [data-chosen='true']),
+html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-rh-st='reserved'], [data-chosen='true']),
+html .floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-rh-st='sold'], [data-chosen='true']),
+html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-rh-st='blocked'], [data-chosen='true']) {
   fill-opacity: 0;
   stroke-opacity: 0;
 }
 
 html .floor-plans .scene-floor-plan__label[data-away='true']:not([data-chosen='true']),
-html .floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-status='available'], [data-chosen='true']),
-html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-status='reserved'], [data-chosen='true']),
-html .floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-status='sold'], [data-chosen='true']),
-html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-status='blocked'], [data-chosen='true']) {
+html .floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-rh-st='available'], [data-chosen='true']),
+html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-rh-st='reserved'], [data-chosen='true']),
+html .floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-rh-st='sold'], [data-chosen='true']),
+html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-rh-st='blocked'], [data-chosen='true']) {
   opacity: 0.15;
 }
 
@@ -5587,4 +5587,27 @@ html:has(.unit-page) .flat-lists {
 
 .panorama-screen .panorama {
   background: var(--rh-wait-white) center / 3.75rem no-repeat;
+}
+
+
+/*
+ * A Blocked flat's card on the plans (src/ui/plan-status-word.ts): the engine's mark and
+ * word (Reserved, as its sales data has it) set aside, this project's Blocked shown in
+ * their place, in Blocked's colour.
+ */
+.floor-plans .scene-floor-plan__sale .rh-sale-blocked {
+  display: none;
+}
+
+.floor-plans .scene-floor-plan__sale[data-rh-blocked] > .scene-floor-plan__mark,
+.floor-plans .scene-floor-plan__sale[data-rh-blocked] > .scene-floor-plan__status {
+  display: none;
+}
+
+.floor-plans .scene-floor-plan__sale[data-rh-blocked] > .rh-sale-blocked {
+  display: contents;
+}
+
+.floor-plans .rh-sale-blocked__mark {
+  background: var(--unit-blocked);
 }

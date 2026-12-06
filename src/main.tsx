@@ -10,7 +10,7 @@ import { stopZoomBounce } from './ui/no-bounce.ts'
 // Before any map is made: a pinch stops at the zoom floor (2026-12-03).
 stopZoomBounce()
 import { startRegionEdge } from './ui/region-edge.ts'
-import { setSalesNow } from './ui/sales-now.ts'
+import { setSalesNow, startBlocked } from './ui/sales-now.ts'
 // Before any map is made: on a phone, the region stops at its opening view's right edge (2026-12-03).
 startRegionEdge()
 import inventory from '@project/inventory-snapshot.json' with { type: 'json' }
@@ -245,6 +245,8 @@ if (offered.project.presentation.availability) {
       }
     })
   ask()
+  // And which flats the sheet marks Blocked, which the snapshot calls Reserved (src/ui/sales-now.ts).
+  startBlocked()
   /*
    * Asked again every minute while the page is in sight, and as soon as it
    * comes back into sight (2026-11-19): a home sold in the sales sheet shows

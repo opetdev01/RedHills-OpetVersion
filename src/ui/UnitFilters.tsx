@@ -65,8 +65,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
    * buildings, not units"), and the counts agree with the building's card and
    * Compare. A flat passes when it is of a chosen kind, in the chosen area and in
    * the chosen status (each left open when nothing is chosen in it); a building is
-   * lit when one of its flats passes. The sales data knows no Blocked: it counts a
-   * blocked flat as reserved, so Blocked lights nothing until the engine knows it.
+   * lit when one of its flats passes. Blocked is the sheet's own (api/blocked.ts): the
+   * engine's sales data counts a blocked flat as reserved.
    */
   const homes = useHomesNow()
   const passes = (home: HomeNow, byKind: ReadonlySet<string>, byStatus: ReadonlySet<UnitStatus>, byArea: Span | undefined) =>
