@@ -6,7 +6,7 @@ import { useAltitude } from './zoom-steps.ts'
 import { useKeptFlats } from './flat-store.ts'
 import { AREA_SPAN, AreaRange, type Span } from './AreaRange.tsx'
 import { FLAT_FIGURES } from './flat-figures.ts'
-import { useSalesUnits } from './sales-now.ts'
+import { useHomesNow, type HomeNow } from './sales-now.ts'
 import './UnitFilters.css'
 
 /**
@@ -60,88 +60,50 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
   const statusWords = useMemo(() => Object.fromEntries(UNIT_STATUSES.map((s) => [s, label(`unit.status.${s}`)])), [label])
 
   /*
-   * A building passes the area when one of its flats does: its smallest to
-   * largest flat (src/ui/flat-figures.ts) reaches into the span. A building
-   * whose plans were not delivered has no flats to measure, so a narrowed area
-   * leaves it out.
+   * Every flat once, with its kind, area and status (src/ui/sales-now.ts), so the
+   * filter counts flats, not buildings (the review, 2026-12-06: "the counter counts
+   * buildings, not units"), and the counts agree with the building's card and
+   * Compare. A flat passes when it is of a chosen kind, in the chosen area and in
+   * the chosen status (each left open when nothing is chosen in it); a building is
+   * lit when one of its flats passes. The sales data knows no Blocked: it counts a
+   * blocked flat as reserved, so Blocked lights nothing until the engine knows it.
    */
-  const inArea = (id: string, span: Span | undefined) => {
-    if (!span) return true
-    const flats = FLAT_FIGURES[id]
-    return flats !== undefined && flats.smallest <= span[1] && flats.largest >= span[0]
-  }
-  const hasKind = (id: string, kinds: ReadonlySet<string>) => {
-    if (kinds.size === 0) return true
-    const flats = FLAT_FIGURES[id]
-    return flats !== undefined && [...kinds].some((kind) => flats.types.has(kind))
-  }
-  /*
-   * How many of each building's homes are in each status, from the sales snapshot's
-   * homes (src/ui/sales-now.ts), as its card counts them (the user, 2026-12-03:
-   * "above each building, exactly how many are available"). A building passes a
-   * status when one of its homes is in it; a building the snapshot does not list
-   * has no count, and a chosen status leaves it out. The sales data knows no
-   * Blocked, so Blocked lights nothing until it does.
-   */
-  const units = useSalesUnits()
-  const inStatus = useMemo(() => {
-    const out: Record<string, Partial<Record<UnitStatus, number>>> = {}
-    for (const unit of units ?? []) {
-      const counts = (out[unit.building] ??= {})
-      counts[unit.status] = (counts[unit.status] ?? 0) + 1
-    }
-    return out
-  }, [units])
-  const homesIn = (id: string, status: UnitStatus) => inStatus[id]?.[status] ?? 0
-  const matching = (byKind: ReadonlySet<string>, byStatus: ReadonlySet<UnitStatus>, byArea: Span | undefined) =>
-    entries
-      .filter((entry) => {
-        const inStatuses = byStatus.size === 0 || [...byStatus].some((status) => homesIn(entry.id, status) > 0)
-        return hasKind(entry.id, byKind) && inStatuses && inArea(entry.id, byArea)
-      })
-      .map((entry) => entry.id)
+  const homes = useHomesNow()
+  const passes = (home: HomeNow, byKind: ReadonlySet<string>, byStatus: ReadonlySet<UnitStatus>, byArea: Span | undefined) =>
+    (byKind.size === 0 || (home.type !== undefined && byKind.has(home.type))) &&
+    (byStatus.size === 0 || (home.status !== undefined && byStatus.has(home.status))) &&
+    (byArea === undefined || (home.area !== undefined && home.area >= byArea[0] && home.area <= byArea[1]))
 
   const filtering = types.size > 0 || statuses.size > 0 || area !== undefined
-  const matches = useMemo(() => matching(types, statuses, area), [entries, types, statuses, area, inStatus]) // eslint-disable-line react-hooks/exhaustive-deps
+  /* How many flats pass in each building. */
+  const passing = useMemo(() => {
+    const out = new Map<string, number>()
+    for (const home of homes) if (passes(home, types, statuses, area)) out.set(home.building, (out.get(home.building) ?? 0) + 1)
+    return out
+  }, [homes, types, statuses, area]) // eslint-disable-line react-hooks/exhaustive-deps
+  const matches = useMemo(() => entries.map((entry) => entry.id).filter((id) => (passing.get(id) ?? 0) > 0), [entries, passing])
   const matchKey = matches.join(' ')
+  const unitsMatching = matches.reduce((sum, id) => sum + (passing.get(id) ?? 0), 0)
+  const unitsAll = useMemo(() => homes.filter((home) => entries.some((entry) => entry.id === home.building)).length, [homes, entries])
 
   /*
-   * Each building's status as its badge, in the visitor's language — only
-   * once a status is chosen in the filter, and only on the buildings it lights
-   * (the user, 2026-11-25): with none chosen the masterplan wears no badges.
-   */
-  /*
-   * With a kind of flat or an area chosen, each lit building's badge also says
-   * how many of its flats pass (the user, 2026-11-25): "Studio · 4", or
-   * "Apartments · 10" for more than one kind, counted from its floor plans
-   * (src/ui/flat-figures.ts). The words are the kinds' and the card's own.
+   * Each lit building's badge says how many of its flats pass (the user, 2026-12-03:
+   * "above each building, exactly how many are available"): "Available · 12", "Studio · 4",
+   * "Available · Studio · 3", or "Apartments · 10" with only an area or several kinds.
+   * With nothing chosen the masterplan wears no counts.
    */
   const { favourites } = useKeptFlats()
   const lovedBuildings = [...new Set(favourites.map((ref) => ref.building))].sort().join(' ')
-  const counted = (id: string): string | undefined => {
-    if (types.size === 0 && area === undefined) return undefined
-    const flats = FLAT_FIGURES[id]
-    if (!flats) return undefined
-    const count = flats.homes.filter(
-      (home) =>
-        (types.size === 0 || (home.type !== undefined && types.has(home.type))) &&
-        (area === undefined || (home.area !== undefined && home.area >= area[0] && home.area <= area[1])),
-    ).length
-    const only = types.size === 1 ? [...types][0]! : undefined
-    const what = only ? (KIND_KEYS[only] ? label(KIND_KEYS[only]) : only) : label('unit.card.flats')
-    return `${what} · ${count.toLocaleString(document.documentElement.lang || undefined)}`
-  }
   useEffect(() => {
     const badges: Record<string, string> = {}
-    if (showing && (statuses.size > 0 || types.size > 0 || area !== undefined)) {
-      const lit = new Set(matchKey.split(' '))
-      for (const entry of entries) {
-        if (!lit.has(entry.id)) continue
-        // The chosen status and how many of the building's homes are in it: "Available · 12".
-        const said = [...statuses].map((status) => `${statusWords[status]} · ${homesIn(entry.id, status).toLocaleString(document.documentElement.lang || undefined)}`)
-        const words = [...said, counted(entry.id)].filter(Boolean)
-        if (words.length > 0) badges[entry.id] = words.join(' · ')
-      }
+    if (showing && filtering) {
+      const locale = document.documentElement.lang || undefined
+      const onlyStatus = statuses.size === 1 ? statusWords[[...statuses][0]!] : undefined
+      const onlyKind = types.size === 1 ? [...types][0]! : undefined
+      const kindWord = onlyKind ? (KIND_KEYS[onlyKind] ? label(KIND_KEYS[onlyKind]) : onlyKind) : undefined
+      const what = [onlyStatus, kindWord].filter(Boolean)
+      const head = what.length > 0 ? what.join(' · ') : label('unit.card.flats')
+      for (const id of matches) badges[id] = `${head} · ${(passing.get(id) ?? 0).toLocaleString(locale)}`
     }
     /*
      * A building holding a favourite flat wears a heart on the masterplan (Nour, 2026-11-26),
@@ -151,8 +113,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
       for (const id of lovedBuildings.split(' ').filter(Boolean)) badges[id] = badges[id] ? '♥ ' + badges[id] : '♥'
     onBadges(badges)
     return () => onBadges({})
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `counted` reads types, area and the words
-  }, [entries, onBadges, statusWords, showing, statuses, types, area, matchKey, label, lovedBuildings, inStatus])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `matches` is `matchKey`
+  }, [onBadges, statusWords, showing, filtering, statuses, types, matchKey, passing, label, lovedBuildings])
 
   // Light what matches; put the light away when nothing is chosen, nothing matches, or the masterplan is left.
   useEffect(() => {
@@ -315,8 +277,8 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
           </div>
 
           <button type="button" className="unit-filters__show" onClick={() => setOpen(false)}>
-            {/* Nothing chosen, nothing shown: Show 0 units (Nour, 2026-11-24). */}
-            {!filtering ? showWords(0) : matches.length === 0 ? label('unit.filters.none') : showWords(matches.length)}
+            {/* Every flat that passes (the review, 2026-12-06): with nothing chosen, every flat there is, in place of Show 0 units. */}
+            {!filtering ? showWords(unitsAll) : unitsMatching === 0 ? label('unit.filters.none') : showWords(unitsMatching)}
           </button>
         </section>
       ) : null}

@@ -254,5 +254,6 @@
   "tour.unit.enter": "Hineingehen",
   "tour.unit.enter-hint": "Erneut wählen, um hineinzugehen",
   "tour.unit.enter-type": "Im Inneren: {type}",
-  "scene.area.said": "{area} m²"
+  "scene.area.said": "{area} m²",
+  "app.share.description": "Entdecken Sie Red Hills auf der interaktiven Karte: den Masterplan, jedes Gebäude, seine Grundrisse und 360°-Rundgänge durch die Wohnungen."
 }

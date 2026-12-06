@@ -8,6 +8,8 @@ import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
+import { statusCounts, useHomesNow } from './sales-now.ts'
+import { BackCloses } from './back-closes.ts'
 import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
 import { tourModelOf } from '@project/tour.ts'
 import { UNIT_STATUSES } from '@project/placeholder-units.ts'
@@ -69,7 +71,8 @@ function kindCounts(homes: readonly { readonly type?: string | undefined }[]): [
   return [...counts].sort(([a], [b]) => rank(a) - rank(b))
 }
 
-export function UnitCard({ id, name, building, type, sales, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
+export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
+  const homesNow = useHomesNow()
   const label = useLabel()
   const [touring, setTouring] = useState(false)
   const closeTour = useCallback(() => setTouring(false), [])
@@ -148,7 +151,12 @@ export function UnitCard({ id, name, building, type, sales, onDismiss, onPlans, 
    * sales data knows, in the filter's order; a building the snapshot does not cover shows
    * none. Zero is a true count here: none left.
    */
-  const counts = sales?.counts as Readonly<Record<string, number>> | undefined
+  /*
+   * Counted a flat once (src/ui/sales-now.ts; the review, 2026-12-06: building 8 said 41
+   * flats against 43 by status, its two duplexes counted on both their floors), so they
+   * add up to its flats and agree with the masterplan's filter and Compare.
+   */
+  const counts = statusCounts(homesNow, id) as Readonly<Record<string, number>> | undefined
   const statuses = counts
     ? UNIT_STATUSES.filter((status) => status in counts).map((status) => ({
         status,
@@ -167,6 +175,10 @@ export function UnitCard({ id, name, building, type, sales, onDismiss, onPlans, 
 
   return (
     <section ref={card} className="unit-card" aria-label={name} data-map-cover="" data-discovering={discovering || undefined} data-rh-full={full || bare ? 'true' : 'false'}>
+      {/* Back closes the card, then its page or tour over it, before it leaves the masterplan (src/ui/back-closes.ts). */}
+      <BackCloses onClose={onDismiss} />
+      {discovering ? <BackCloses onClose={closePage} /> : null}
+      {touring ? <BackCloses onClose={closeTour} /> : null}
       {bare ? null : (
       <button
         type="button"

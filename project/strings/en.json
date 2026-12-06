@@ -253,5 +253,6 @@
   "tour.unit.enter": "Go inside",
   "tour.unit.enter-hint": "Choose it again to go inside",
   "tour.unit.enter-type": "Inside a {type}",
-  "scene.area.said": "{area} m²"
+  "scene.area.said": "{area} m²",
+  "app.share.description": "Explore Red Hills on the interactive map: the masterplan, every building, its floor plans and 360° tours of the flats."
 }

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
-import sheets from '../../assets/floor-plans/units.json' with { type: 'json' }
+import { statusOfCode } from './sales-now.ts'
 
 /**
  * The flats a visitor keeps (Nour, 2026-11-26): favourites and those to compare, as
@@ -132,20 +132,18 @@ export interface FlatFacts {
 }
 
 type Plans = Record<string, { floors: { nameKey: string; apartments: Record<string, { number: number; code?: string; type?: string; area?: number; view?: string }> }[] }>
-type Sheets = Record<string, { units: { Code?: string; Availability?: string }[] }>
-
-const STATUS_OF_CODE: ReadonlyMap<string, string> = (() => {
-  const out = new Map<string, string>()
-  for (const { units } of Object.values(sheets as unknown as Sheets))
-    for (const unit of units) if (unit.Code && unit.Availability) out.set(unit.Code, unit.Availability.trim().toLowerCase())
-  return out
-})()
+/*
+ * A flat's status is the sales data's now (src/ui/sales-now.ts), as the floor plans'
+ * own card reads it (the review, 2026-12-06: Compare said Blocked where the card said
+ * Reserved, for B01-G0-1C and many more): it read the client's unit sheets of
+ * November, which still say Blocked, while the map follows the live sales sheet.
+ */
 
 export function factsOf(ref: FlatRef): FlatFacts | undefined {
   const floor = (floorPlans as unknown as Plans)[ref.building]?.floors[ref.floor]
   const flat = floor && Object.values(floor.apartments).find((each) => each.number === ref.flat)
   if (!floor || !flat?.code) return undefined
-  return { code: flat.code, type: flat.type, area: flat.area, view: flat.view, status: STATUS_OF_CODE.get(flat.code), floorKey: floor.nameKey }
+  return { code: flat.code, type: flat.type, area: flat.area, view: flat.view, status: statusOfCode(flat.code), floorKey: floor.nameKey }
 }
 
 /** The kept flats as they stand now, for code outside React (src/ui/plan-layout.ts). */

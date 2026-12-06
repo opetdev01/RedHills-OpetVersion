@@ -5564,3 +5564,27 @@ html:has(.unit-page) .flat-lists {
   color: #fff;
   font-size: 0.875rem;
 }
+
+
+/*
+ * A picture or a 360° view still arriving shows the map's one loading look (the
+ * review, 2026-12-06: "the pictures and the 3D model show empty or black while they
+ * load"): the Ripple (src/ui/ripple.ts) drawn behind it, on the page's light surface,
+ * or on the panorama's dark one, until the picture covers it. Behind the picture
+ * itself, so nothing has to watch for it arriving: a picture drawn hides it.
+ */
+:root {
+  --rh-wait-navy: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" stroke="%2300537c"%3E%3Cg fill="none" fill-rule="evenodd" stroke-width="2"%3E%3Ccircle cx="22" cy="22" r="1"%3E%3Canimate attributeName="r" begin="0s" calcMode="spline" dur="1.8s" keySplines="0.165, 0.84, 0.44, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 20"/%3E%3Canimate attributeName="stroke-opacity" begin="0s" calcMode="spline" dur="1.8s" keySplines="0.3, 0.61, 0.355, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 0"/%3E%3C/circle%3E%3Ccircle cx="22" cy="22" r="1"%3E%3Canimate attributeName="r" begin="-0.9s" calcMode="spline" dur="1.8s" keySplines="0.165, 0.84, 0.44, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 20"/%3E%3Canimate attributeName="stroke-opacity" begin="-0.9s" calcMode="spline" dur="1.8s" keySplines="0.3, 0.61, 0.355, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 0"/%3E%3C/circle%3E%3C/g%3E%3C/svg%3E');
+  --rh-wait-white: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" stroke="%23ffffff"%3E%3Cg fill="none" fill-rule="evenodd" stroke-width="2"%3E%3Ccircle cx="22" cy="22" r="1"%3E%3Canimate attributeName="r" begin="0s" calcMode="spline" dur="1.8s" keySplines="0.165, 0.84, 0.44, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 20"/%3E%3Canimate attributeName="stroke-opacity" begin="0s" calcMode="spline" dur="1.8s" keySplines="0.3, 0.61, 0.355, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 0"/%3E%3C/circle%3E%3Ccircle cx="22" cy="22" r="1"%3E%3Canimate attributeName="r" begin="-0.9s" calcMode="spline" dur="1.8s" keySplines="0.165, 0.84, 0.44, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 20"/%3E%3Canimate attributeName="stroke-opacity" begin="-0.9s" calcMode="spline" dur="1.8s" keySplines="0.3, 0.61, 0.355, 1" keyTimes="0; 1" repeatCount="indefinite" values="1; 0"/%3E%3C/circle%3E%3C/g%3E%3C/svg%3E');
+}
+
+.unit-card__picture,
+.unit-page__picture,
+.gallery-screen__photo,
+.view-picker__thumb img {
+  background: #eef3f6 var(--rh-wait-navy) center / 3.25rem no-repeat;
+}
+
+.panorama-screen .panorama {
+  background: var(--rh-wait-white) center / 3.75rem no-repeat;
+}

@@ -255,5 +255,6 @@
   "tour.unit.enter": "Entrer",
   "tour.unit.enter-hint": "Choisissez-le à nouveau pour entrer",
   "tour.unit.enter-type": "À l’intérieur : {type}",
-  "scene.area.said": "{area} m²"
+  "scene.area.said": "{area} m²",
+  "app.share.description": "Découvrez Red Hills sur la carte interactive : le plan masse, chaque bâtiment, ses plans d’étage et des visites 360° des appartements."
 }

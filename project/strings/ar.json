@@ -266,5 +266,6 @@
   "tour.unit.enter": "ادخل",
   "tour.unit.enter-hint": "اختره مرة أخرى للدخول",
   "tour.unit.enter-type": "داخل {type}",
-  "scene.area.said": "{area} م²"
+  "scene.area.said": "{area} م²",
+  "app.share.description": "اكتشف ريد هيلز على الخريطة التفاعلية: المخطط العام وكل مبنى ومخططات طوابقه وجولات 360° داخل الشقق."
 }
