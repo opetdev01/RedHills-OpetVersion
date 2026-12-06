@@ -45,6 +45,7 @@ import { startPlanLabelSpot } from './ui/plan-label-spot.ts'
 import { startPlanStatusWord } from './ui/plan-status-word.ts'
 import { startPlansTourButton } from './ui/plans-tour-button.ts'
 import { startSiteHit } from './ui/site-hit.ts'
+import { startSiteArt } from './ui/site-art.ts'
 import { startIntroFade } from './ui/intro-fade.ts'
 import { startPlanFlatZoom } from './ui/plan-flat-zoom.ts'
 import { startRoadThicken } from './ui/road-thicken.ts'
@@ -106,6 +107,8 @@ startPlanStatusWord()
 startPlansTourButton()
 // On Location the site takes the pointer on its shape and the wordmark only (Nour, 2026-12-01).
 startSiteHit()
+// On Location the wordmark and the site drawn sharp, in a layer of their own over the map (Nour, 2026-12-06).
+startSiteArt()
 // A light passage from the intro to Location (Nour, 2026-12-01).
 startIntroFade()
 // A flat pressed on the plans: a little closer to it, or the plan glides to it when zoomed in (stopgap, the user, 2026-12-02).

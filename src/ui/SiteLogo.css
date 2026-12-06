@@ -130,3 +130,67 @@
 .rh-site-hit__site path {
   stroke-width: 0;
 }
+
+/*
+ * Sharp, on the web and the phone (Nour, 2026-12-06: "very pixelated"). The wordmark
+ * and the site's shape (with its line) are drawn as drawings, in a layer of their own
+ * over the map (src/ui/site-art.ts), in the same boxes as the pictures above, so the
+ * browser draws them again at every zoom instead of stretching the map's layer ("still
+ * pixelated on the web", the same day). The pictures step aside:
+ * the engine's picture of the shape stays unseen (its place is still read), the two
+ * background pictures are not drawn.
+ */
+#root img.layerstack__layer[src*='L1.1-site-outline'] {
+  visibility: hidden;
+}
+
+.layer-way[data-layer='L1.1-site-outline']::before,
+.layer-way[data-layer='L1.1-site-outline']::after {
+  background: none;
+}
+
+/* A layer of its own over the map, in the site's button's place (src/ui/site-art.ts). */
+.rh-site-art {
+  position: absolute;
+  z-index: 400;
+  display: block;
+  pointer-events: none;
+}
+
+.rh-site-art__site,
+.rh-site-art__word {
+  position: absolute;
+  display: block;
+}
+
+.rh-site-art__site {
+  left: var(--base-left);
+  top: var(--base-top);
+  inline-size: var(--base-width);
+  block-size: var(--base-height);
+}
+
+.rh-site-art__word {
+  left: var(--logo-left);
+  top: var(--logo-top);
+  inline-size: var(--logo-width);
+  block-size: var(--logo-height);
+  transition: translate var(--wg-medium) var(--wg-ease);
+}
+
+.rh-site-art svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* On hover the wordmark rises a little; its line stays where it is (as before). */
+.rh-site-art[data-hover] .rh-site-art__word {
+  translate: 0 -2.5%;
+}
+
+/* Not drawn over the intro (as before). */
+#root:has([data-intro]) .rh-site-art {
+  display: none;
+}

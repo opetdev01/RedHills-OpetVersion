@@ -5611,3 +5611,15 @@ html:has(.unit-page) .flat-lists {
 .floor-plans .rh-sale-blocked__mark {
   background: var(--unit-blocked);
 }
+
+/*
+ * The filter's Show N units on a phone only (Nour, 2026-12-06: "keep this button on the
+ * phone only, not on the web"). On the web a choice already lights what matches, and
+ * the Filter units button or Escape closes the panel. A phone held sideways (no taller
+ * than 500 px) is still a phone and keeps it.
+ */
+@media (min-width: 40.0625rem) and (min-height: 500.02px) {
+  #root .unit-filters__show {
+    display: none;
+  }
+}

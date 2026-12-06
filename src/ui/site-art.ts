@@ -1,0 +1,116 @@
+import wordArt from './site-logo-word.svg?raw'
+import baseArt from './site-logo-base.svg?raw'
+import { busyFor, onMap, onPage } from './page-watch.ts'
+
+/**
+ * The Red Hills wordmark and the site's shape on Location, drawn sharp (Nour,
+ * 2026-12-06: "the logo on Location is very pixelated, it and the site's shape, on the
+ * web and the phone"; then "still pixelated on the web").
+ *
+ * They were pictures inside the map's picture of the Region: the wordmark a background
+ * picture on the site's button, the shape the engine's picture of the whole Region,
+ * exported with its smoothing off (crispEdges). A browser draws that whole layer once
+ * and stretches it as the map zooms, so its edges came out blocky; drawn as drawings
+ * inside the same layer they were still stretched with it on a computer.
+ *
+ * So the same drawings (her "Red Hills Site location" file, src/ui/site-logo-*.svg)
+ * stand in a layer of their own over the map, as the places' pins do, never stretched:
+ * each frame the map moves they take the site's button's place and size on the screen
+ * and are drawn again at that size. Their boxes against the button are the ones the
+ * pictures had (--logo-* and --base-*, site-logo.css and site-logo-base.css): nothing
+ * is measured here but where the button is. The button stays, unseen, for the pointer
+ * (site-hit.ts) and for what reads its place (mark-scale.ts, open-closer.ts).
+ * Drawn by src/ui/SiteLogo.css.
+ */
+const SITE = ".layer-way[data-layer='L1.1-site-outline']"
+const ART = 'rh-site-art'
+const BOXES = ['--logo-left', '--logo-top', '--logo-width', '--logo-height', '--base-left', '--base-top', '--base-width', '--base-height']
+
+/** A drawing as inline SVG filling its box, its edges smoothed, its ids its own. */
+function inline(art: string, tag: string): string {
+  const doc = new DOMParser().parseFromString(art, 'image/svg+xml')
+  const svg = doc.documentElement
+  svg.removeAttribute('width')
+  svg.removeAttribute('height')
+  svg.setAttribute('preserveAspectRatio', 'none')
+  svg.setAttribute('aria-hidden', 'true')
+  for (const part of svg.querySelectorAll('[shape-rendering]')) part.removeAttribute('shape-rendering')
+  let text = new XMLSerializer().serializeToString(svg)
+  for (const element of svg.querySelectorAll('[id]')) {
+    const id = element.id
+    text = text.replaceAll(`"${id}"`, `"${tag}-${id}"`).replaceAll(`#${id})`, `#${tag}-${id})`).replaceAll(`"#${id}"`, `"#${tag}-${id}"`)
+  }
+  return text
+}
+
+let art: HTMLElement | undefined
+function artFor(host: HTMLElement): HTMLElement {
+  if (art && art.parentElement === host) return art
+  art?.remove()
+  art = document.createElement('div')
+  art.className = ART
+  art.setAttribute('aria-hidden', 'true')
+  art.setAttribute('data-rh-own', '')
+  art.innerHTML =
+    `<span class="${ART}__site">${inline(baseArt, `${ART}-site`)}</span>` +
+    `<span class="${ART}__word">${inline(wordArt, `${ART}-word`)}</span>`
+  host.append(art)
+  return art
+}
+
+/** How much of the button shows: its own fade and its layer's (a view coming or going). */
+function shown(site: HTMLElement): number {
+  let opacity = 1
+  for (let at: HTMLElement | null = site; at && !at.classList.contains('leaflet-container'); at = at.parentElement) {
+    const look = getComputedStyle(at)
+    if (look.display === 'none' || look.visibility === 'hidden') return 0
+    opacity *= Number(look.opacity)
+  }
+  return opacity
+}
+
+let hooked: HTMLElement | undefined
+function follow() {
+  const site = document.querySelector<HTMLElement>(SITE)
+  const host = site?.closest<HTMLElement>('.leaflet-container')
+  if (!site || !host) {
+    if (art?.isConnected && art.style.display !== 'none') return () => (art!.style.display = 'none')
+    return
+  }
+  const box = site.getBoundingClientRect()
+  const room = host.getBoundingClientRect()
+  const opacity = shown(site)
+  /*
+   * A view fading in or out (the intro's way to Location among them) moves no map:
+   * while the button is not fully shown, look again shortly, until it is.
+   */
+  if (opacity < 1) setTimeout(() => again?.(), 150)
+  const hovered = site.matches(':hover')
+  const look = getComputedStyle(site)
+  const boxes = BOXES.map((name) => [name, look.getPropertyValue(name).trim()] as const)
+  return () => {
+    const node = artFor(host)
+    if (hooked !== site) {
+      hooked = site
+      // The wordmark rises on hover, as it did on the button.
+      site.addEventListener('pointerover', () => art?.setAttribute('data-hover', ''))
+      site.addEventListener('pointerout', () => art?.removeAttribute('data-hover'))
+    }
+    for (const [name, value] of boxes) if (value && node.style.getPropertyValue(name) !== value) node.style.setProperty(name, value)
+    node.style.display = box.width > 0 && opacity > 0 ? '' : 'none'
+    node.style.left = `${box.left - room.left}px`
+    node.style.top = `${box.top - room.top}px`
+    node.style.width = `${box.width}px`
+    node.style.height = `${box.height}px`
+    node.style.opacity = String(opacity)
+    node.toggleAttribute('data-hover', hovered)
+  }
+}
+
+/** While the site's button is on the page, as the map moves, and a moment after any move (a zoom glides). */
+let again: (() => void) | undefined
+export function startSiteArt() {
+  again = onPage(SITE, follow, ['style', 'class'])
+  onMap(follow)
+  busyFor(follow, 900)
+}
