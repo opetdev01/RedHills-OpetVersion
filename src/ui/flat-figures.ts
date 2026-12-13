@@ -19,7 +19,7 @@ export interface FlatFigures {
   readonly homes: readonly { readonly type?: string | undefined; readonly area?: number | undefined }[]
 }
 
-type Plans = Readonly<Record<string, { floors: readonly { apartments: Readonly<Record<string, { code?: string; area?: number; type?: string }>> }[] }>>
+type Plans = Readonly<Record<string, { floors: readonly { apartments: Readonly<Record<string, { code?: string; area?: number; type?: string; facts?: { type?: string; view?: string } }>> }[] }>>
 
 function figuresOf(plans: Plans): Readonly<Record<string, FlatFigures>> {
   const out: Record<string, FlatFigures> = {}
@@ -29,9 +29,11 @@ function figuresOf(plans: Plans): Readonly<Record<string, FlatFigures>> {
     const types = new Set<string>()
     for (const floor of floors)
       for (const flat of Object.values(floor.apartments)) {
+        // The engine now keeps a flat's type in its facts (`npm run scenes`, 2026-12-13); older manifests kept it on the flat.
+        const type = flat.type ?? flat.facts?.type
         if (flat.code) areas.set(flat.code, flat.area)
-        if (flat.code) homes.set(flat.code, { type: flat.type, area: flat.area })
-        if (flat.type) types.add(flat.type)
+        if (flat.code) homes.set(flat.code, { type, area: flat.area })
+        if (type) types.add(type)
       }
     const known = [...areas.values()].filter((area): area is number => area !== undefined)
     if (areas.size === 0 || known.length === 0) continue

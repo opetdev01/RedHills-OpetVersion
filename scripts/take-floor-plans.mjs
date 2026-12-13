@@ -6,6 +6,9 @@
  *   node scripts/take-floor-plans.mjs "<FinalData folder>"
  *   npm run scenes
  *
+ * (2026-12-13) B05, B07, B09 and B10 came as slide decks; read-unit-slides.py
+ * makes the same files from them first, and this script takes them alike.
+ *
  * The delivery (RED-HILLS-HANDOFF.md) gives each building a picture per floor
  * and one SVG per flat, drawn over that picture in its pixels. The engine takes
  * a floor as a folder holding its picture and one SVG with a shape per flat,
@@ -43,7 +46,7 @@ const sheets = JSON.parse(readFileSync(path.join(root, 'assets', 'floor-plans', 
 const out = path.join(root, 'assets', 'floor-plans')
 
 /** A picture's floor, by the first word of its name. */
-const LEVELS = { Ground: { level: 'G', key: 'plans.floor.ground' }, First: { level: '1', key: 'plans.floor.first' }, Second: { level: '2', key: 'plans.floor.second' }, Third: { level: '3', key: 'plans.floor.third' } }
+const LEVELS = { Basement: { level: 'B', key: 'plans.floor.basement' }, Ground: { level: 'G', key: 'plans.floor.ground' }, First: { level: '1', key: 'plans.floor.first' }, Second: { level: '2', key: 'plans.floor.second' }, Third: { level: '3', key: 'plans.floor.third' }, Fourth: { level: '4', key: 'plans.floor.fourth' } }
 
 /** A flat's outline in its own file: its one path, and where its corners' middle is. */
 function flatOf(file) {
@@ -58,13 +61,14 @@ function flatOf(file) {
 }
 
 /** Floors from the ground up. */
-const ORDER = ['G', '1', '2', '3']
+const ORDER = ['B', 'G', '1', '2', '3', '4']
 const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const problems = []
 const plans = {}
 
 for (const [building, sheet] of Object.entries(sheets)) {
-  const folder = path.join(delivery, sheet.folder)
+  // B05, B07, B09 and B10 were read from the client's slides (scripts/read-unit-slides.py), into this project's own .capture.
+  const folder = sheet.root ? path.join(root, sheet.root) : path.join(delivery, sheet.folder)
   // Every placement: a flat on a picture. A duplex has two.
   const placements = sheet.units.flatMap((unit) => [
     { unit, svg: unit['SVG file'], picture: unit['Floor JPEG'] },
@@ -79,7 +83,7 @@ for (const [building, sheet] of Object.entries(sheets)) {
     // The floors this picture serves: its own, or, for a Typical one, each flat's inventory floor.
     const serves = word === 'Typical' ? [...new Set(here.map(({ unit }) => unit.Floor))].sort((a, b) => LEVELS[a].level.localeCompare(LEVELS[b].level)) : [word]
     if (serves.some((floor) => !LEVELS[floor])) {
-      problems.push(`${building} ${picture}: a floor that is not Ground, First, Second or Third (${serves.join(', ')})`)
+      problems.push(`${building} ${picture}: a floor that is not Basement, Ground, First, Second, Third or Fourth (${serves.join(', ')})`)
       continue
     }
     const drawn = word === 'Typical' ? here.filter(({ unit }) => unit.Floor === serves[0]) : here

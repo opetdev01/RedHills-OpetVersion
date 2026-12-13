@@ -131,7 +131,7 @@ export interface FlatFacts {
   readonly floorKey: string
 }
 
-type Plans = Record<string, { floors: { nameKey: string; apartments: Record<string, { number: number; code?: string; type?: string; area?: number; view?: string }> }[] }>
+type Plans = Record<string, { floors: { nameKey: string; apartments: Record<string, { number: number; code?: string; type?: string; area?: number; view?: string; facts?: { type?: string; view?: string } }> }[] }>
 /*
  * A flat's status is the sales data's now (src/ui/sales-now.ts), as the floor plans'
  * own card reads it (the review, 2026-12-06: Compare said Blocked where the card said
@@ -143,7 +143,7 @@ export function factsOf(ref: FlatRef): FlatFacts | undefined {
   const floor = (floorPlans as unknown as Plans)[ref.building]?.floors[ref.floor]
   const flat = floor && Object.values(floor.apartments).find((each) => each.number === ref.flat)
   if (!floor || !flat?.code) return undefined
-  return { code: flat.code, type: flat.type, area: flat.area, view: flat.view, status: statusOfCode(flat.code), floorKey: floor.nameKey }
+  return { code: flat.code, type: flat.type ?? flat.facts?.type, area: flat.area, view: flat.view ?? flat.facts?.view, status: statusOfCode(flat.code), floorKey: floor.nameKey }
 }
 
 /** The kept flats as they stand now, for code outside React (src/ui/plan-layout.ts). */

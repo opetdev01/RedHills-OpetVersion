@@ -20,7 +20,11 @@ type Toured = keyof typeof interiors
 const lent: ReadonlyMap<string, Toured> = (() => {
   const typeOf = new Map<string, string>()
   for (const group of Object.values(floorPlans))
-    for (const floor of group.floors) for (const flat of floor.apartments) if (flat.type) typeOf.set(flat.code, flat.type)
+    for (const floor of group.floors) for (const flat of floor.apartments as readonly { code: string; type?: string; facts?: { type?: string } }[]) {
+      // In the flat's facts since the engine's newer manifests (2026-12-13), on the flat itself before.
+      const type = flat.type ?? flat.facts?.type
+      if (type) typeOf.set(flat.code, type)
+    }
   const byType = new Map<string, Toured>()
   for (const code of Object.keys(interiors) as Toured[]) {
     const type = typeOf.get(code)
@@ -191,6 +195,9 @@ export const redHillsMapPresentation = {
       '2 BR': 'plans.type.two-bed',
       '3 BR': 'plans.type.three-bed',
       'I villa 4 BR': 'plans.type.villa-four-bed',
+      // B09 and B10's duplexes (their slides, 2026-12-13).
+      '2 BR Duplex': 'plans.type.two-bed-duplex',
+      Duplex: 'plans.type.duplex',
     },
     /*
      * The toolbar at the plans' foot (engine 0433bbb, the user, 2026-11-26): type
@@ -307,4 +314,5 @@ export const pictureAndTypeOnly: readonly string[] = ['b11']
  * 3aleha"). Their close cross still shuts the card.
  */
 // By id: Building 5 is b03 and Building 7 is b01 (the names in project/strings/).
-export const waysInDimmed: readonly string[] = ['b03', 'b01', 'b09', 'b10']
+// None now (the user, 2026-12-13): the four buildings' plans came, so their ways in open.
+export const waysInDimmed: readonly string[] = []

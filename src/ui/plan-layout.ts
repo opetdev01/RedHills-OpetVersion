@@ -254,11 +254,12 @@ async function uncompare(plans: HTMLElement) {
 const KIND_ORDER = Object.keys(redHillsMapPresentation.floorPlans.wordKeys)
 const KIND_OF_CODE: ReadonlyMap<string, number> = (() => {
   const out = new Map<string, number>()
-  const plans = floorPlans as unknown as Record<string, { floors: { apartments: Record<string, { code?: string; type?: string }> }[] }>
+  const plans = floorPlans as unknown as Record<string, { floors: { apartments: Record<string, { code?: string; type?: string; facts?: { type?: string; view?: string } }> }[] }>
   for (const { floors } of Object.values(plans))
     for (const floor of floors)
       for (const flat of Object.values(floor.apartments)) {
-        const at = flat.type ? KIND_ORDER.indexOf(flat.type) : -1
+        const type = flat.type ?? flat.facts?.type
+        const at = type ? KIND_ORDER.indexOf(type) : -1
         if (flat.code && at >= 0) out.set(flat.code, at)
       }
   return out

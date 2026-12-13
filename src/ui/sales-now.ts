@@ -29,7 +29,7 @@ export interface HomeNow {
 }
 
 type Plans = Readonly<
-  Record<string, { floors: readonly { unitLevel?: string; apartments: Readonly<Record<string, { number: number; code?: string; type?: string; area?: number }>> }[] }>
+  Record<string, { floors: readonly { unitLevel?: string; apartments: Readonly<Record<string, { number: number; code?: string; type?: string; area?: number; facts?: { type?: string; view?: string } }>> }[] }>
 >
 
 /*
@@ -53,7 +53,7 @@ function join(units: Units | undefined): readonly HomeNow[] {
         const sold = statusOf.get(`${building}|${floor.unitLevel}|${flat.number}`)
         // Blocked where the sheet says so, of a flat the sales data lists and does not call sold or available.
         const status: Status | undefined = sold === 'reserved' && blocked?.has(flat.code) ? 'blocked' : sold
-        out.push({ building, code: flat.code, type: flat.type, area: flat.area, status })
+        out.push({ building, code: flat.code, type: flat.type ?? flat.facts?.type, area: flat.area, status })
       }
   return out
 }

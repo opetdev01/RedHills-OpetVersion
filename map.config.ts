@@ -22,15 +22,16 @@ const config: MapConfig = {
     redHillsMapPresentation.reveals.layers.map((id) => [id, { centreOf: redHillsMapPresentation.reveals.from }]),
   ),
   traceReveals: true,
-  /* The client's floor plans of B01, B02, B03, B04 and B08 (`npm run scenes`). */
+  /* The client's floor plans of B01, B02, B03, B04 and B08, and of B05, B07, B09 and B10 from their slides (`npm run scenes`). */
   floorPlans: redHillsFloorPlans,
   /*
    * What is for sale (2026-11-24): the sales sheet's building names against the
    * map's buildings. Only the five whose flats were delivered are for sale;
    * the sheet has a row for every flat on their plans. Prices are not shown.
+   * (2026-12-13) B05, B07, B09 and B10 too, their flats all Blocked to begin.
    */
   availability: {
-    buildings: { B01: CLIENT_BUILDINGS.b01, B02: CLIENT_BUILDINGS.b02, B03: CLIENT_BUILDINGS.b03, B04: CLIENT_BUILDINGS.b04, B08: CLIENT_BUILDINGS.b08 },
+    buildings: { B01: CLIENT_BUILDINGS.b01, B02: CLIENT_BUILDINGS.b02, B03: CLIENT_BUILDINGS.b03, B04: CLIENT_BUILDINGS.b04, B05: CLIENT_BUILDINGS.b05, B07: CLIENT_BUILDINGS.b07, B08: CLIENT_BUILDINGS.b08, B09: CLIENT_BUILDINGS.b09, B10: CLIENT_BUILDINGS.b10 },
     prices: 'hidden',
   },
 }
