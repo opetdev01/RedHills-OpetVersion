@@ -20771,8 +20771,8 @@
     ],
     "floors": [
       {
-        "nameKey": "plans.floor.basement",
-        "unitLevel": "B",
+        "nameKey": "plans.floor.ground",
+        "unitLevel": "G",
         "plan": {
           "phone": {
             "path": "scenes/plans-b09-outlines-f90518eb.webp",
@@ -20953,8 +20953,8 @@
         ]
       },
       {
-        "nameKey": "plans.floor.ground",
-        "unitLevel": "G",
+        "nameKey": "plans.floor.first",
+        "unitLevel": "1",
         "plan": {
           "phone": {
             "path": "scenes/plans-b09-outlines-12746a5c.webp",
@@ -21359,8 +21359,8 @@
         ]
       },
       {
-        "nameKey": "plans.floor.first",
-        "unitLevel": "1",
+        "nameKey": "plans.floor.second",
+        "unitLevel": "2",
         "plan": {
           "phone": {
             "path": "scenes/plans-b09-outlines-aed1c09d.webp",
@@ -21765,8 +21765,8 @@
         ]
       },
       {
-        "nameKey": "plans.floor.second",
-        "unitLevel": "2",
+        "nameKey": "plans.floor.third",
+        "unitLevel": "3",
         "plan": {
           "phone": {
             "path": "scenes/plans-b09-outlines-f932d6dc.webp",
@@ -22178,8 +22178,8 @@
     ],
     "floors": [
       {
-        "nameKey": "plans.floor.basement",
-        "unitLevel": "B",
+        "nameKey": "plans.floor.ground",
+        "unitLevel": "G",
         "plan": {
           "phone": {
             "path": "scenes/plans-b10-outlines-f90518eb.webp",
@@ -22360,8 +22360,8 @@
         ]
       },
       {
-        "nameKey": "plans.floor.ground",
-        "unitLevel": "G",
+        "nameKey": "plans.floor.first",
+        "unitLevel": "1",
         "plan": {
           "phone": {
             "path": "scenes/plans-b10-outlines-12746a5c.webp",
@@ -22766,8 +22766,8 @@
         ]
       },
       {
-        "nameKey": "plans.floor.first",
-        "unitLevel": "1",
+        "nameKey": "plans.floor.second",
+        "unitLevel": "2",
         "plan": {
           "phone": {
             "path": "scenes/plans-b10-outlines-aed1c09d.webp",
@@ -23172,8 +23172,8 @@
         ]
       },
       {
-        "nameKey": "plans.floor.second",
-        "unitLevel": "2",
+        "nameKey": "plans.floor.third",
+        "unitLevel": "3",
         "plan": {
           "phone": {
             "path": "scenes/plans-b10-outlines-f932d6dc.webp",

@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4888 3245">
-<path id="B10-10-1001A-outline" d="M 3855 1690 L 4800 1690 L 4800 3215 L 3855 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001B-outline" d="M 3013 1690 L 3855 1690 L 3855 3215 L 3013 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001C-outline" d="M 2446 1690 L 3013 1690 L 3013 3215 L 2446 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001D-outline" d="M 1896 1690 L 2446 1690 L 2446 3215 L 1896 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001E-outline" d="M 1042 1690 L 1896 1690 L 1896 3215 L 1042 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001F-outline" d="M 104 1690 L 1042 1690 L 1042 3215 L 104 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001G-outline" d="M 104 31 L 1042 31 L 1042 1506 L 104 1506 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001H-outline" d="M 1042 31 L 1896 31 L 1896 1506 L 1042 1506 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001I-outline" d="M 1896 31 L 2446 31 L 2446 1506 L 1896 1506 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001J-outline" d="M 2446 31 L 3013 31 L 3013 1506 L 2446 1506 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001K-outline" d="M 3013 31 L 3855 31 L 3855 1506 L 3013 1506 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B10-10-1001L-outline" d="M 3855 31 L 4800 31 L 4800 1506 L 3855 1506 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4888 3455">
+<path id="B10-G0-10A-outline" d="M 3855 1690 L 4800 1690 L 4800 3215 L 3855 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B10-G0-10B-outline" d="M 3013 1690 L 3855 1690 L 3855 3215 L 3013 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B10-G0-10C-outline" d="M 1896 1690 L 2446 1690 L 2446 3215 L 1896 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B10-G0-10D-outline" d="M 1042 1690 L 1896 1690 L 1896 3215 L 1042 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B10-G0-10E-outline" d="M 104 1690 L 1042 1690 L 1042 3215 L 104 3215 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
 </svg>

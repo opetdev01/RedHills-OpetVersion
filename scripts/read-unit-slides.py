@@ -22,7 +22,11 @@ where a flat is not a rectangle. The flat's slide also gives its type and area.
 - A picture used by more than one floor (B07's second and third) is a
   "Typical" one, like the first five's.
 - A duplex (B09 and B10) is drawn on the floor of its slide, which is its
-  upper level. Its lower level has no box on the basement plan.
+  upper level. Its lower level has no box on the plan below.
+- A deck whose lowest floor is a basement (B09 and B10) has every floor named
+  one up: its basement is our Ground, its ground our First, and so on (the
+  user, 2026-12-14). It is how the client's own codes count: G9A is on that
+  lowest floor, 901A on the next, 903A on the top.
 - None of the decks gives a room's size, so no flat has rooms. The decks give
   no sale status either. The user set every flat to Blocked (2026-12-13) until
   the sales team says otherwise.
@@ -49,6 +53,17 @@ DECKS = {
 }
 FLOORS = {'BASEMENT': 'Basement', 'GROUND': 'Ground', 'FIRST': 'First', 'SECOND': 'Second', 'THIRD': 'Third', 'FOURTH': 'Fourth'}
 ROOT = os.path.join(os.path.dirname(__file__), '..')
+
+
+def from_the_ground(floors, units):
+    """A building with a basement, its floors named one up, so its lowest is Ground."""
+    if not any(floor['floor'] == 'Basement' for floor in floors):
+        return
+    order = list(FLOORS.values())
+    for floor in floors:
+        floor['floor'] = order[order.index(floor['floor']) + 1]
+    for unit in units:
+        unit['Floor'] = order[order.index(unit['Floor']) + 1]
 
 
 def shapes(xml):
@@ -159,6 +174,7 @@ def main():
             problems.append(f'{building}: {len(decks)} decks named "{mark}" in {folder}')
             continue
         deck, floors, units = read(os.path.join(folder, decks[0]), building, problems)
+        from_the_ground(floors, units)
         out = os.path.join(ROOT, '.capture', 'slides-delivery', building.upper())
         os.makedirs(os.path.join(out, 'Floors'), exist_ok=True)
         os.makedirs(os.path.join(out, 'Units'), exist_ok=True)

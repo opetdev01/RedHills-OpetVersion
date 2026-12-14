@@ -483,9 +483,9 @@
   ],
   "b09": [
     {
-      "key": "plans.floor.basement",
-      "level": "B",
-      "outlines": "Basement-B09",
+      "key": "plans.floor.ground",
+      "level": "G",
+      "outlines": "Ground-B09",
       "codes": {
         "1": "B09-G0-9E",
         "2": "B09-G0-9D",
@@ -495,9 +495,9 @@
       }
     },
     {
-      "key": "plans.floor.ground",
-      "level": "G",
-      "outlines": "Ground-B09",
+      "key": "plans.floor.first",
+      "level": "1",
+      "outlines": "First-B09",
       "codes": {
         "1": "B09-09-901G",
         "2": "B09-09-901H",
@@ -514,9 +514,9 @@
       }
     },
     {
-      "key": "plans.floor.first",
-      "level": "1",
-      "outlines": "First-B09",
+      "key": "plans.floor.second",
+      "level": "2",
+      "outlines": "Second-B09",
       "codes": {
         "1": "B09-09-902G",
         "2": "B09-09-902H",
@@ -533,9 +533,9 @@
       }
     },
     {
-      "key": "plans.floor.second",
-      "level": "2",
-      "outlines": "Second-B09",
+      "key": "plans.floor.third",
+      "level": "3",
+      "outlines": "Third-B09",
       "codes": {
         "1": "B09-09-903G",
         "2": "B09-09-903H",
@@ -554,9 +554,9 @@
   ],
   "b10": [
     {
-      "key": "plans.floor.basement",
-      "level": "B",
-      "outlines": "Basement-B10",
+      "key": "plans.floor.ground",
+      "level": "G",
+      "outlines": "Ground-B10",
       "codes": {
         "1": "B10-G0-10E",
         "2": "B10-G0-10D",
@@ -566,9 +566,9 @@
       }
     },
     {
-      "key": "plans.floor.ground",
-      "level": "G",
-      "outlines": "Ground-B10",
+      "key": "plans.floor.first",
+      "level": "1",
+      "outlines": "First-B10",
       "codes": {
         "1": "B10-10-1001G",
         "2": "B10-10-1001H",
@@ -585,9 +585,9 @@
       }
     },
     {
-      "key": "plans.floor.first",
-      "level": "1",
-      "outlines": "First-B10",
+      "key": "plans.floor.second",
+      "level": "2",
+      "outlines": "Second-B10",
       "codes": {
         "1": "B10-10-1002G",
         "2": "B10-10-1002H",
@@ -604,9 +604,9 @@
       }
     },
     {
-      "key": "plans.floor.second",
-      "level": "2",
-      "outlines": "Second-B10",
+      "key": "plans.floor.third",
+      "level": "3",
+      "outlines": "Third-B10",
       "codes": {
         "1": "B10-10-1003G",
         "2": "B10-10-1003H",
