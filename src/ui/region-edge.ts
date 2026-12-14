@@ -43,7 +43,11 @@ export function startRegionEdge() {
       own.east = map.getBounds().getEast()
       hold(map)
     }
-    for (const type of ['pointerdown', 'touchstart', 'wheel'] as const)
-      map.getContainer().addEventListener(type, first, { capture: true, passive: true })
+    const box = map.getContainer()
+    for (const type of ['pointerdown', 'touchstart', 'wheel'] as const) box.addEventListener(type, first, { capture: true, passive: true })
+    // The next view's map is drawn in the same box: a map taken away stops listening there.
+    map.on('unload', () => {
+      for (const type of ['pointerdown', 'touchstart', 'wheel'] as const) box.removeEventListener(type, first, { capture: true })
+    })
   })
 }

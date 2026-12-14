@@ -45,7 +45,17 @@ function inline(art: string, tag: string): string {
 
 let art: HTMLElement | undefined
 function artFor(host: HTMLElement): HTMLElement {
-  if (art && art.parentElement === host) return art
+  if (art && art.parentElement === host) {
+    /*
+     * Coming back to Location, the engine draws a new map in the same host, after this
+     * layer. The two stand at the same height (z-index 400), where the later one covers
+     * the other, so the drawings went missing under the map (the user, 2026-12-14): they
+     * step over the new map again.
+     */
+    const map = host.querySelector(':scope > .leaflet-map-pane')
+    if (map && art.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING) host.append(art)
+    return art
+  }
   art?.remove()
   art = document.createElement('div')
   art.className = ART
