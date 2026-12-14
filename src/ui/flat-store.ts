@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react'
 import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
-import { statusOfCode } from './sales-now.ts'
 
 /**
  * The flats a visitor keeps (Nour, 2026-11-26): favourites and those to compare, as
@@ -12,8 +11,7 @@ import { statusOfCode } from './sales-now.ts'
  * and the comparison for the visit, as { building, floor, flat } (map-engine's
  * FloorPlansScreen). While the plans are open the engine holds them and writes
  * them back as they change; this reads them as they stand. Nothing is typed: a
- * flat's code, kind, area and view are the project's floor plans', its status the
- * client's unit sheets'.
+ * flat's code, kind, area and view are the project's floor plans'.
  */
 export interface FlatRef {
   readonly building: string
@@ -127,23 +125,16 @@ export interface FlatFacts {
   readonly type?: string | undefined
   readonly area?: number | undefined
   readonly view?: string | undefined
-  readonly status?: string | undefined
   readonly floorKey: string
 }
 
 type Plans = Record<string, { floors: { nameKey: string; apartments: Record<string, { number: number; code?: string; type?: string; area?: number; view?: string; facts?: { type?: string; view?: string } }> }[] }>
-/*
- * A flat's status is the sales data's now (src/ui/sales-now.ts), as the floor plans'
- * own card reads it (the review, 2026-12-06: Compare said Blocked where the card said
- * Reserved, for B01-G0-1C and many more): it read the client's unit sheets of
- * November, which still say Blocked, while the map follows the live sales sheet.
- */
 
 export function factsOf(ref: FlatRef): FlatFacts | undefined {
   const floor = (floorPlans as unknown as Plans)[ref.building]?.floors[ref.floor]
   const flat = floor && Object.values(floor.apartments).find((each) => each.number === ref.flat)
   if (!floor || !flat?.code) return undefined
-  return { code: flat.code, type: flat.type ?? flat.facts?.type, area: flat.area, view: flat.view ?? flat.facts?.view, status: statusOfCode(flat.code), floorKey: floor.nameKey }
+  return { code: flat.code, type: flat.type ?? flat.facts?.type, area: flat.area, view: flat.view ?? flat.facts?.view, floorKey: floor.nameKey }
 }
 
 /** The kept flats as they stand now, for code outside React (src/ui/plan-layout.ts). */

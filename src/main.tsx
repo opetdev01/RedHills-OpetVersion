@@ -1,19 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App, applyDocumentLocale, createLanguageChoice, loadLanguage, readPublished, visitBroker } from 'map-engine'
-import { blobSnapshotStore } from 'map-engine/adapters/blob-snapshot-store'
 import { beaconAnalytics, browserBeacon } from 'map-engine/adapters/beacon-analytics'
-import type { AvailabilitySnapshot } from 'map-engine/core'
 import './index.css'
 import { compose, project } from './composition.ts'
 import { stopZoomBounce } from './ui/no-bounce.ts'
 // Before any map is made: a pinch stops at the zoom floor (2026-12-03).
 stopZoomBounce()
 import { startRegionEdge } from './ui/region-edge.ts'
-import { setSalesNow, startBlocked } from './ui/sales-now.ts'
 // Before any map is made: on a phone, the region stops at its opening view's right edge (2026-12-03).
 startRegionEdge()
-import inventory from '@project/inventory-snapshot.json' with { type: 'json' }
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
 import './ui/motion.css'
@@ -42,7 +38,7 @@ import { startInteriorMap } from './ui/interior-map.ts'
 import { startMinimapTip } from './ui/minimap-tip.ts'
 import { startPlanFade } from './ui/plan-fade.ts'
 import { startPlanLabelSpot } from './ui/plan-label-spot.ts'
-import { startPlanStatusWord } from './ui/plan-status-word.ts'
+import { startPlanFlatNames } from './ui/plan-flat-names.ts'
 import { startPlansTourButton } from './ui/plans-tour-button.ts'
 import { startSiteHit } from './ui/site-hit.ts'
 import { startSiteArt } from './ui/site-art.ts'
@@ -101,8 +97,8 @@ startMinimapTip()
 startPlanFade()
 // Each flat's name in a fairly empty spot of its flat, off the plan's lines (Nour, 2026-12-01).
 startPlanLabelSpot()
-// A flat's status in its name while the pointer is on it (Nour, 2026-12-01).
-startPlanStatusWord()
+// Each flat's name on the plans where the engine drew its number alone (Nour, 2026-12-01).
+startPlanFlatNames()
 // A button from the floor plans to the building's 3D tour (Nour, 2026-12-01).
 startPlansTourButton()
 // On Location the site takes the pointer on its shape and the wordmark only (Nour, 2026-12-01).
@@ -174,24 +170,13 @@ const visitsUrl = import.meta.env['VITE_VISITS_URL']
 const analytics = visitsUrl ? beaconAnalytics({ url: visitsUrl, broker: visitBroker() }, browserBeacon()) : undefined
 
 /*
- * Until the sales sheet is live (2026-11-24, the user: "put the data now"):
- * each flat's status from the client's inventory of 22 November, matched to
- * the plans by the engine's own refresh job (scripts/write-inventory-snapshot.mjs).
- * Shown as of now, because it is the newest word there is — and only while the
- * sheet has published nothing: the sheet's first snapshot replaces it. Delete
- * this, and the file, once the sheet is live.
+ * No `availability` is handed to the map, nor asked for (the client, 2026-12-14): the
+ * links go to clients and brokers, who must not see what is for sale.
  */
-const fromInventory = (): AvailabilitySnapshot => ({ ...(inventory as AvailabilitySnapshot), generatedAt: new Date().toISOString() })
-
-/* The latest snapshot, kept so a change of language redraws with it. */
-let shown: AvailabilitySnapshot | undefined = project.presentation.availability ? fromInventory() : undefined
-
-const draw = (availability: AvailabilitySnapshot | undefined = shown) => {
-  shown = availability
-  setSalesNow(availability)
+const draw = () => {
   root.render(
     <StrictMode>
-      <App {...composition} availability={availability} analytics={analytics} language={language} />
+      <App {...composition} analytics={analytics} language={language} />
     </StrictMode>,
   )
 }
@@ -214,52 +199,4 @@ language.subscribe(() => {
   )
 })
 
-/*
- * Draw immediately, and again if availability arrives.
- *
- * Never awaited before the first render: what is for sale is an extra the map
- * can do without, and a visitor should not wait on the sales desk's snapshot to
- * see the place. If it never arrives, or arrives too old to believe, the map is
- * simply a map.
- */
 draw()
-
-/*
- * What is still for sale, from this project's own server (2026-10-14):
- * `api/availability` reads the snapshot from the store with the store's key,
- * so the store stays private, and hands the map only that. Asked for only when
- * the presentation shows availability at all.
- */
-if (offered.project.presentation.availability) {
-  /*
-   * The browser's fetch, bound to the page: the store calls it as its own
-   * method, and a browser refuses a fetch called on anything but the window
-   * ("Illegal invocation"), so the snapshot was never read (2026-11-24).
-   */
-  const store = blobSnapshotStore({ url: '/api/availability', key: 'availability.json' }, { fetch: fetch.bind(globalThis) })
-  let shown: string | undefined
-  // `read` validates what it finds and answers with nothing when there is
-  // none or it is malformed, so there is no failure path to handle here.
-  const ask = () =>
-    void store.read().then((snapshot) => {
-      if (snapshot && snapshot.generatedAt !== shown) {
-        shown = snapshot.generatedAt
-        draw(snapshot)
-      }
-    })
-  ask()
-  // And which flats the sheet marks Blocked, which the snapshot calls Reserved (src/ui/sales-now.ts).
-  startBlocked()
-  /*
-   * Asked again every minute while the page is in sight, and as soon as it
-   * comes back into sight (2026-11-19): a home sold in the sales sheet shows
-   * on a map already open, without a reload. The server answers from the
-   * edge's copy, so this costs the store nothing per visitor.
-   */
-  setInterval(() => {
-    if (document.visibilityState === 'visible') ask()
-  }, 60_000)
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') ask()
-  })
-}

@@ -186,3 +186,22 @@ export const interiors = {
     ],
   },
 } as const
+
+/**
+ * The studios the toured studio is not lent to (the user, 2026-12-14: "any studio of this
+ * shape, take the 360 tour off it", on B04-G0-4B): one straight room with the kitchen along
+ * its wall and the bathroom at its end. The toured studio (B01-01-103E) is the other shape,
+ * its bathroom in the middle and its kitchen in the passage beside the stairs, so its tour
+ * showed these as they are not. Told apart by their drawings, every studio laid side by side;
+ * buildings 9 and 10 have none of this shape.
+ */
+export const straightStudios: ReadonlySet<string> = new Set([
+  'B01-G0-1B', 'B01-G0-1G', 'B01-01-101B', 'B01-01-101G', 'B01-01-102B', 'B01-01-102G', 'B01-01-103B', 'B01-01-103G',
+  'B02-G0-2G', 'B02-02-201B', 'B02-02-201G', 'B02-02-202B', 'B02-02-202G', 'B02-02-203B', 'B02-02-203G',
+  'B03-03-301B', 'B03-03-302B', 'B03-03-303B',
+  'B04-G0-4B', 'B04-04-402B', 'B04-04-403B',
+  'B05-G0-5B', 'B05-G0-5G', 'B05-05-501B', 'B05-05-501G', 'B05-05-502B', 'B05-05-502G', 'B05-05-502J', 'B05-05-502N',
+  'B05-05-503B', 'B05-05-503G', 'B05-05-503J', 'B05-05-503O', 'B05-05-504B', 'B05-05-504G', 'B05-05-504J', 'B05-05-504O',
+  'B07-G0-7B', 'B07-G0-7G', 'B07-07-701B', 'B07-07-701G', 'B07-07-702B', 'B07-07-702G', 'B07-07-703B', 'B07-07-703G',
+  'B08-08-801N', 'B08-08-802G/',
+])

@@ -1,6 +1,6 @@
 /**
  * The floor plans' left column on a wide screen (Nour, 2026-11-26, layout A): the
- * filter card (type, size, Available only), under it the chosen flat's card with
+ * filter card (type, size), under it the chosen flat's card with
  * its ♡ and Add to compare, and Favourites and Compare at the top beside the close.
  *
  * The engine draws these as one toolbar and a card of their own (map-engine's
@@ -16,7 +16,6 @@ import { redHillsMapPresentation } from '@project/presentation.ts'
 import floorPlans from '@project/data/floor-plans.json' with { type: 'json' }
 import { currentLabel, onLabel } from './words.ts'
 import { factsOf, keptNow } from './flat-store.ts'
-import { UNIT_STATUSES } from '@project/placeholder-units.ts'
 import { onPage } from './page-watch.ts'
 
 const PLANS = '.floor-plans'
@@ -38,6 +37,9 @@ function measure(plans: HTMLElement) {
   // From the screen's end the close stands at: its far edge in the reading direction.
   set('--rh-close-end', c ? (getComputedStyle(plans).direction === 'rtl' ? c.right : innerWidth - c.left) : undefined)
   set('--rh-compare-w', compare?.offsetWidth)
+  // The floors may take two rows where their names are long (German): the plan ends above them.
+  set('--rh-floors-h', plans.querySelector<HTMLElement>('.floor-plans__floors')?.offsetHeight)
+  set('--rh-tour-w', plans.querySelector<HTMLElement>('.rh-plans-tour')?.offsetWidth)
   span(plans)
   compareToggle(plans)
   // The trail's own height and where it stands: the close, the column and the buttons line up with it.
@@ -80,7 +82,6 @@ const WORDS = [
   ['--rh-w-heading', 'unit.filters.heading'],
   ['--rh-w-type', 'unit.filters.type'],
   ['--rh-w-area', 'unit.filters.area'],
-  ['--rh-w-availability', 'unit.filters.availability'],
 ] as const
 
 /*
@@ -285,44 +286,27 @@ function flatKinds(plans: HTMLElement) {
 }
 
 /*
- * Availability as the masterplan filter's (Nour, 2026-11-29): Available, Reserved, Sold,
- * Blocked, one at a time, in place of the engine's Available only. The engine filters
- * by available alone, but marks every flat with its status (data-status): the choice
- * is set on the plans as data-rh-status, and the stylesheet sets the other flats back.
+ * The place of the chosen flat's card, kept while none is chosen (the client, 2026-12-14:
+ * "the unit's card sometimes shows and sometimes not"): a card saying to choose a unit.
+ * The stylesheet shows it on a wide screen, while the engine draws no card of its own.
  */
-const STATUS = 'rh-status'
+const HINT = 'rh-flat-hint'
 
-function statusFilter(plans: HTMLElement) {
+function flatHint(plans: HTMLElement) {
   const label = currentLabel()
-  let group = plans.querySelector<HTMLElement>(`.${STATUS}`)
-  if (!group) {
-    group = document.createElement('div')
-    group.className = STATUS
-    group.setAttribute('role', 'group')
-    for (const status of UNIT_STATUSES) {
-      const choice = document.createElement('button')
-      choice.type = 'button'
-      choice.className = `${STATUS}__item`
-      choice.dataset['status'] = status
-      choice.setAttribute('aria-pressed', 'false')
-      choice.addEventListener('click', () => {
-        const on = plans.dataset['rhStatus'] === status
-        if (on) delete plans.dataset['rhStatus']
-        else plans.dataset['rhStatus'] = status
-        for (const each of group!.querySelectorAll<HTMLElement>(`.${STATUS}__item`))
-          each.setAttribute('aria-pressed', String(!on && each.dataset['status'] === status))
-      })
-      group.append(choice)
-    }
-    plans.append(group)
+  if (!label) return
+  let hint = plans.querySelector<HTMLElement>(`:scope > .${HINT}`)
+  if (!hint) {
+    hint = document.createElement('div')
+    hint.className = HINT
+    hint.setAttribute('data-rh-own', '')
+    hint.append(document.createElement('p'), document.createElement('p'))
+    plans.append(hint)
   }
-  const heading = label?.('unit.filters.availability')
-  if (heading && heading !== 'unit.filters.availability') group.setAttribute('aria-label', heading)
-  for (const choice of group.querySelectorAll<HTMLElement>(`.${STATUS}__item`)) {
-    const key = `unit.status.${choice.dataset['status']}`
-    const words = label?.(key)
-    if (words && words !== key && choice.textContent !== words) choice.textContent = words
-  }
+  ;['plans.hint.title', 'plans.hint.text'].forEach((key, i) => {
+    const words = label(key)
+    if (hint.children[i]!.textContent !== words) hint.children[i]!.textContent = words
+  })
 }
 
 /** Favourites (n), Compare (n): the count, for the phone's round icons to wear. */
@@ -339,9 +323,9 @@ let words: MutationObserver | undefined
 function watch(plans: HTMLElement) {
   sizes?.disconnect()
   sizes = new ResizeObserver(() => measure(plans))
-  for (const part of plans.querySelectorAll('.plan-tools, .scene-floor-plan__card, .floor-plans__close, .plan-tools > button')) sizes.observe(part)
+  for (const part of plans.querySelectorAll('.plan-tools, .scene-floor-plan__card, .floor-plans__close, .floor-plans__floors, .plan-tools > button')) sizes.observe(part)
   filterButton(plans)
-  statusFilter(plans)
+  flatHint(plans)
   counts(plans)
   words?.disconnect()
   const tools = plans.querySelector('.plan-tools')
@@ -349,7 +333,6 @@ function watch(plans: HTMLElement) {
   words = new MutationObserver(() => {
     // The engine's words changed with the language: the project's own follow.
     filterButton(plans)
-    statusFilter(plans)
     counts(plans)
     kinds(plans)
     compareToggle(plans)
@@ -370,7 +353,7 @@ export function startPlanLayout() {
       const plans = watched as HTMLElement | undefined
       if (!plans?.isConnected) return
       filterButton(plans)
-      statusFilter(plans)
+      flatHint(plans)
       kinds(plans)
     }),
   )

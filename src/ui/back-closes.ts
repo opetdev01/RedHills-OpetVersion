@@ -17,9 +17,14 @@ import { useEffect, useRef } from 'react'
  */
 const MARK = 'rhPanel'
 
-/** An entry the engine pushed over a panel's carries the panel's mark and one of its own. */
-const newer = (state: unknown) =>
-  typeof state === 'object' && state !== null && Object.keys(state).some((key) => key !== MARK && key !== 'mapDepth')
+/**
+ * Whether the entry now is one the engine pushed over a panel's: it carries the panel's
+ * mark and something the panel's own entry did not (`held`). What the entry under the
+ * panel already held is the panel's own too: a tour opened over the floor plans holds the
+ * plans' mark, and is not an entry over itself.
+ */
+const newer = (state: unknown, held: ReadonlySet<string>) =>
+  typeof state === 'object' && state !== null && Object.keys(state).some((key) => !held.has(key))
 
 const marked = (state: unknown) => (typeof state === 'object' && state !== null ? (state as Record<string, unknown>)[MARK] : undefined)
 
@@ -48,6 +53,7 @@ export function useBackCloses(close: () => void) {
   const id = useRef('')
   if (!id.current) id.current = `${Date.now()}-${++made}`
   const alive = useRef(false)
+  const held = useRef<ReadonlySet<string>>(new Set())
 
   useEffect(() => {
     alive.current = true
@@ -58,7 +64,9 @@ export function useBackCloses(close: () => void) {
     // Once only, though a development render mounts it twice.
     if (marked(history.state) !== mine) {
       const state = history.state
-      history.pushState({ ...(typeof state === 'object' && state !== null ? state : {}), [MARK]: mine }, '', null)
+      const entry = { ...(typeof state === 'object' && state !== null ? state : {}), [MARK]: mine }
+      held.current = new Set([...Object.keys(entry), 'mapDepth'])
+      history.pushState(entry, '', null)
     }
     const depth = history.length
     const onPop = (event: PopStateEvent) => {
@@ -75,7 +83,7 @@ export function useBackCloses(close: () => void) {
         if (alive.current) return
         live.delete(mine)
         // Only while its entry is still the newest: one pushed over it (the floor plans) is left as it is.
-        if (!gone && marked(history.state) === mine && history.length === depth && !newer(history.state)) history.back()
+        if (!gone && marked(history.state) === mine && history.length === depth && !newer(history.state, held.current)) history.back()
       })
     }
   }, [])

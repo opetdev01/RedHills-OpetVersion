@@ -41,7 +41,7 @@ type State = { drop: number; stop: Stop; grip: HTMLElement; close?: HTMLElement 
 
 /*
  * Clear filters on the plans' filter (Nour, 2026-11-30), as the masterplan filter has:
- * every kind let go, the area back to the whole span, the availability let go. Each
+ * every kind let go, the area back to the whole span. Each
  * is done as the visitor would do it, one at a time, a frame apart, so the plan hears
  * each change in turn. It shows only while something is chosen.
  */
@@ -54,8 +54,7 @@ function planChoices() {
   const ranges = plans ? [...plans.querySelectorAll<HTMLInputElement>('.plan-tools__size input[type=range]')] : []
   const [low, high] = ranges
   const narrowed = low !== undefined && high !== undefined && (Number(low.value) > Number(low.min) || Number(high.value) < Number(high.max))
-  const status = plans?.querySelector<HTMLElement>('.rh-status__item[aria-pressed="true"]') ?? null
-  return { kinds, low, high, narrowed, status }
+  return { kinds, low, high, narrowed }
 }
 
 function setRange(input: HTMLInputElement, value: string) {
@@ -65,11 +64,10 @@ function setRange(input: HTMLInputElement, value: string) {
 
 async function clearPlanFilter() {
   for (let guard = 0; guard < 12; guard += 1) {
-    const { kinds, low, high, narrowed, status } = planChoices()
+    const { kinds, low, high, narrowed } = planChoices()
     if (kinds[0]) kinds[0].click()
     else if (narrowed && low && Number(low.value) > Number(low.min)) setRange(low, low.min)
     else if (narrowed && high) setRange(high, high.max)
-    else if (status) status.click()
     else break
     await frame()
   }
@@ -102,8 +100,8 @@ function ensureClear() {
 function refreshClear() {
   const clear = document.querySelector<HTMLElement>('.rh-sheet-clear')
   if (!clear) return
-  const { kinds, narrowed, status } = planChoices()
-  const hide = kinds.length === 0 && !narrowed && status === null
+  const { kinds, narrowed } = planChoices()
+  const hide = kinds.length === 0 && !narrowed
   if (clear.hidden !== hide) clear.hidden = hide
   const words = currentLabel()?.(CLEAR_KEY) ?? ''
   if (clear.textContent !== words) clear.textContent = words

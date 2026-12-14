@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { factsOf, letGo, useKeptFlats, type FlatRef } from './flat-store.ts'
-import { useHomesNow } from './sales-now.ts'
 import { usePlansFloor } from './plans-floor.ts'
 import './FlatLists.css'
 
@@ -118,8 +117,6 @@ function usePlace(plansOpen: boolean, showing: boolean) {
 
 export function FlatLists({ label, masterplan }: { label: Label; masterplan: boolean }) {
   const { favourites, compared } = useKeptFlats()
-  // Drawn again when the sales data changes: each flat's status is read from it (src/ui/sales-now.ts).
-  useHomesNow()
   const screen = usePlansFloor().open
   const plansOpen = screen === 'plans'
   const showing = screen !== 'tour' && (plansOpen || masterplan)
@@ -240,7 +237,6 @@ export function FlatLists({ label, masterplan }: { label: Label; masterplan: boo
                   [word('plans.row.area'), areaWords(facts.area), largest],
                   [word('plans.row.view'), facts.view ?? ''],
                   // Available in green too (Nour, 2026-11-29): the flat that can still be had.
-                  [word('plans.row.status'), facts.status ? word(`unit.status.${facts.status}`) : '', facts.status === 'available'],
                 ]
                 return (
                   <article key={`${ref.building}/${ref.floor}/${ref.flat}`} className="flat-lists__flat">

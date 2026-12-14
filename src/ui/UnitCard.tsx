@@ -8,11 +8,9 @@ import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
-import { statusCounts, useHomesNow } from './sales-now.ts'
 import { BackCloses } from './back-closes.ts'
 import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
 import { tourModelOf } from '@project/tour.ts'
-import { UNIT_STATUSES } from '@project/placeholder-units.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
@@ -52,9 +50,8 @@ const tourFiles = () => import('../tour-files.ts').then((file) => file.tourFile)
  * The unit card (2026-11-19), in the engine's `Selection` slot: opened by
  * choosing a building on the masterplan. As Nour's picture (2026-11-23): the
  * building's picture across the top, the close cross on it; the name; the
- * code, area and type in three columns; then the three ways in. No status on
- * a building, on the card or its page (the user, 2026-11-29: "gowa 2ay cart
- * bta3 2ay bulding msh 3ayz yeban eza kan avaialble aw haga tanya shelha").
+ * code, area and type in three columns; then the three ways in. What is for sale is
+ * shown nowhere, on the card or its page (the client, 2026-12-14).
  * Bottom right on a wide screen, along the bottom on a phone.
  *
  * Every figure comes from the building's record or the catalogue — the area
@@ -72,7 +69,6 @@ function kindCounts(homes: readonly { readonly type?: string | undefined }[]): [
 }
 
 export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
-  const homesNow = useHomesNow()
   const label = useLabel()
   const [touring, setTouring] = useState(false)
   const closeTour = useCallback(() => setTouring(false), [])
@@ -144,33 +140,11 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
    */
   const kinds = flats ? kindCounts(flats.homes).map(([kind, count]) => ({ word: KIND_KEYS[kind] ? label(KIND_KEYS[kind]) : kind, count: count.toLocaleString(locale) })) : []
   if (kinds.length === 0 && type) rows.push([label('unit.card.type'), label(type.nameKey)])
-  /*
-   * How many of its flats are in each status (the user, 2026-12-03: "number of units in
-   * the building: available, sold, reserved, blocked"), from the sales snapshot the engine
-   * hands the card; in place of 2026-11-29's "no status on a building". Each status the
-   * sales data knows, in the filter's order; a building the snapshot does not cover shows
-   * none. Zero is a true count here: none left.
-   */
-  /*
-   * Counted a flat once (src/ui/sales-now.ts; the review, 2026-12-06: building 8 said 41
-   * flats against 43 by status, its two duplexes counted on both their floors), so they
-   * add up to its flats and agree with the masterplan's filter and Compare.
-   */
-  const counts = statusCounts(homesNow, id) as Readonly<Record<string, number>> | undefined
-  const statuses = counts
-    ? UNIT_STATUSES.filter((status) => status in counts).map((status) => ({
-        status,
-        word: label(`unit.status.${status}`),
-        count: (counts[status] ?? 0).toLocaleString(locale),
-      }))
-    : []
-  /* The popup lists them in one line; the card shows them as small capsules below the figures. */
   /* Each figure and each kind kept whole (no-break spaces): the popup's line breaks only between them. */
   const whole = (words: string) => words.replace(/ /g, ' ')
   const pageRows: [string, string][] = [
     ...rows.map(([term, value]): [string, string] => [term, whole(value)]),
     ...(kinds.length > 0 ? [[label('unit.card.types'), kinds.map((k) => whole(`${k.word} ${k.count}`)).join(' · ')] as [string, string]] : []),
-    ...(statuses.length > 0 ? [[label('unit.filters.availability'), statuses.map((k) => whole(`${k.word} ${k.count}`)).join(' · ')] as [string, string]] : []),
   ]
 
   return (
@@ -201,7 +175,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
               {name}
             </h2>
           </div>
-          {rows.length > 0 || statuses.length > 0 ? (
+          {rows.length > 0 ? (
             <dl className="unit-card__rows">
               {rows.map(([term, value]) => (
                 /* The type's row wears a dot in the type's colour (Nour, 2026-11-25). */
@@ -221,18 +195,6 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
                     {kinds.map((kind) => (
                       <span className="unit-card__kind" key={kind.word}>
                         {kind.word} <b>{kind.count}</b>
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ) : null}
-              {statuses.length > 0 ? (
-                <div className="unit-card__row unit-card__row--kinds unit-card__row--sales">
-                  <dt>{label('unit.filters.availability')}</dt>
-                  <dd>
-                    {statuses.map((each) => (
-                      <span className="unit-card__kind unit-card__count" data-status={each.status} key={each.status}>
-                        {each.word} <b>{each.count}</b>
                       </span>
                     ))}
                   </dd>
@@ -302,7 +264,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         <TourFloorPlan
           floorName={(floor) => label((tour.buildings[tourKey]?.floorKeys ?? tour.floorKeys)[floor] ?? '')}
           onOpen={(floorName) => {
-            onPlans()
+            // Opened from the plans, they are still open under the tour (src/ui/plans-tour-button.ts): only their floor changes.
+            if (!document.querySelector('.floor-plans')) onPlans()
             pickPlanFloor(floorName, closeTour)
           }}
         />

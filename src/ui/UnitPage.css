@@ -2,7 +2,7 @@
  * A unit's own page (Nour, 2026-11-23, layout C, "split"; 2026-11-24 a popup over the
  * masterplan, the map dimmed round it, a cross in its corner):
  * its pictures on the leading half, white words on the other — the name and
- * its status, its figures in a pale panel, the ways further in. On a phone the
+ * its figures in a pale panel, the ways further in. On a phone the
  * picture stands above, the words scroll below it. It rises in like the cards
  * (the Tide, src/ui/motion.css).
  */
@@ -283,7 +283,7 @@
 /*
  * Layout A (Nour, 2026-11-24, "the page is for the pictures"): the picture
  * fills the whole popup; over its foot, on a band of deep blue fading up into
- * the picture, one line — the name, then its figures, small, and its status —
+ * the picture, one line — the name, then its figures, small —
  * and under it the two ways in, small, white. On every screen.
  */
 .unit-page__box {
@@ -313,12 +313,12 @@
   pointer-events: auto;
 }
 
-/* One line: the name, its figures after it, the status at the end. */
+/* One line: the name, its figures after it. */
 .unit-page__info {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    'name figures status'
+    'name figures figures'
     'ways ways ways';
   align-items: center;
   column-gap: 0.9em;
@@ -333,10 +333,6 @@
   font-size: var(--wg-type-title);
   color: #ffffff;
   white-space: nowrap;
-}
-
-.unit-page__head .unit-card__status {
-  grid-area: status;
 }
 
 .unit-page__section {
@@ -409,7 +405,7 @@
   inset-block: var(--wg-edge) auto;
 }
 
-/* A phone: the line wraps — the name and status first, the figures under them. */
+/* A phone: the line wraps — the name first, the figures under them. */
 @media (max-width: 40rem) {
   .unit-page__box {
     grid-template-rows: none;
@@ -422,7 +418,7 @@
   .unit-page__info {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      'name status'
+      'name name'
       'figures figures'
       'ways ways';
     padding: 4rem 1rem 1rem;

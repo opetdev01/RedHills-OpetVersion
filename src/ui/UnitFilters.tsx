@@ -1,30 +1,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { BuildingIndexProps } from 'map-engine/core'
-import { PLACEHOLDER_UNITS, UNIT_STATUSES, type UnitStatus } from '@project/placeholder-units.ts'
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { useAltitude } from './zoom-steps.ts'
 import { useKeptFlats } from './flat-store.ts'
 import { AREA_SPAN, AreaRange, type Span } from './AreaRange.tsx'
 import { FLAT_FIGURES } from './flat-figures.ts'
-import { useHomesNow, type HomeNow } from './sales-now.ts'
+import { HOMES, type Home } from './homes.ts'
 import './UnitFilters.css'
 
 /**
- * The unit filters and the status badges (2026-11-19), in the engine's
+ * The unit filters and the badges (2026-11-19), in the engine's
  * `Index` slot — the one handed the buildings, the highlight and the badges.
  *
  * On the masterplan only, under the ladder: one button, Filter units, opening
  * a white panel as Nour's picture (2026-11-23): Find your unit; the unit
- * types as capsules; the availabilities as ticked boxes, each with its
- * status's colour; then Show N units. A choice lights what matches at once
- * (Nour, 2026-11-23); Show N units, counting them, only closes the panel. Choices in one row widen the set (Type
- * A or Type B); the two rows narrow it (Type A and available). The lit units
+ * types as capsules and the area; then Show N units. A choice lights what matches at once
+ * (Nour, 2026-11-23); Show N units, counting them, only closes the panel. Types widen the set;
+ * the area narrows it. The lit units
  * are brought into view by the engine's highlight and the rest recede.
  * Nothing chosen, nothing lit. The button is filled deep blue while a filter
  * is on; Clear beside it puts it away.
  *
- * Each building wears its status as a badge. The statuses are placeholders
- * (`project/placeholder-units.ts`) until the sales system is connected.
+ * What is for sale is neither filtered by nor shown (the client, 2026-12-14): a badge only
+ * counts the flats that pass.
  */
 const ALTITUDE = 'masterplan'
 
@@ -51,45 +49,35 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
   const showing = useAltitude() === ALTITUDE
   // What is lit on the map.
   const [types, setTypes] = useState<ReadonlySet<string>>(new Set())
-  const [statuses, setStatuses] = useState<ReadonlySet<UnitStatus>>(new Set())
   const [open, setOpen] = useState(false)
   /* The area wanted (the user, 2026-11-25): undefined while the whole span is let through. */
   const [area, setArea] = useState<Span | undefined>(undefined)
 
-  // Each building's status as its badge, in the visitor's language.
-  const statusWords = useMemo(() => Object.fromEntries(UNIT_STATUSES.map((s) => [s, label(`unit.status.${s}`)])), [label])
-
   /*
-   * Every flat once, with its kind, area and status (src/ui/sales-now.ts), so the
-   * filter counts flats, not buildings (the review, 2026-12-06: "the counter counts
-   * buildings, not units"), and the counts agree with the building's card and
-   * Compare. A flat passes when it is of a chosen kind, in the chosen area and in
-   * the chosen status (each left open when nothing is chosen in it); a building is
-   * lit when one of its flats passes. Blocked is the sheet's own (api/blocked.ts): the
-   * engine's sales data counts a blocked flat as reserved.
+   * Every flat once, with its kind and area (src/ui/homes.ts), so the filter counts
+   * flats, not buildings (the review, 2026-12-06: "the counter counts buildings, not
+   * units"). A flat passes when it is of a chosen kind and in the chosen area (each left
+   * open when nothing is chosen in it); a building is lit when one of its flats passes.
    */
-  const homes = useHomesNow()
-  const passes = (home: HomeNow, byKind: ReadonlySet<string>, byStatus: ReadonlySet<UnitStatus>, byArea: Span | undefined) =>
+  const passes = (home: Home, byKind: ReadonlySet<string>, byArea: Span | undefined) =>
     (byKind.size === 0 || (home.type !== undefined && byKind.has(home.type))) &&
-    (byStatus.size === 0 || (home.status !== undefined && byStatus.has(home.status))) &&
     (byArea === undefined || (home.area !== undefined && home.area >= byArea[0] && home.area <= byArea[1]))
 
-  const filtering = types.size > 0 || statuses.size > 0 || area !== undefined
+  const filtering = types.size > 0 || area !== undefined
   /* How many flats pass in each building. */
   const passing = useMemo(() => {
     const out = new Map<string, number>()
-    for (const home of homes) if (passes(home, types, statuses, area)) out.set(home.building, (out.get(home.building) ?? 0) + 1)
+    for (const home of HOMES) if (passes(home, types, area)) out.set(home.building, (out.get(home.building) ?? 0) + 1)
     return out
-  }, [homes, types, statuses, area]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [types, area]) // eslint-disable-line react-hooks/exhaustive-deps
   const matches = useMemo(() => entries.map((entry) => entry.id).filter((id) => (passing.get(id) ?? 0) > 0), [entries, passing])
   const matchKey = matches.join(' ')
   const unitsMatching = matches.reduce((sum, id) => sum + (passing.get(id) ?? 0), 0)
-  const unitsAll = useMemo(() => homes.filter((home) => entries.some((entry) => entry.id === home.building)).length, [homes, entries])
+  const unitsAll = useMemo(() => HOMES.filter((home) => entries.some((entry) => entry.id === home.building)).length, [entries])
 
   /*
    * Each lit building's badge says how many of its flats pass (the user, 2026-12-03:
-   * "above each building, exactly how many are available"): "Available · 12", "Studio · 4",
-   * "Available · Studio · 3", or "Apartments · 10" with only an area or several kinds.
+   * "above each building, exactly how many"): "Studio · 4", or "Apartments · 10" with only an area or several kinds.
    * With nothing chosen the masterplan wears no counts.
    */
   const { favourites } = useKeptFlats()
@@ -98,11 +86,9 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     const badges: Record<string, string> = {}
     if (showing && filtering) {
       const locale = document.documentElement.lang || undefined
-      const onlyStatus = statuses.size === 1 ? statusWords[[...statuses][0]!] : undefined
       const onlyKind = types.size === 1 ? [...types][0]! : undefined
       const kindWord = onlyKind ? (KIND_KEYS[onlyKind] ? label(KIND_KEYS[onlyKind]) : onlyKind) : undefined
-      const what = [onlyStatus, kindWord].filter(Boolean)
-      const head = what.length > 0 ? what.join(' · ') : label('unit.card.flats')
+      const head = kindWord ?? label('unit.card.flats')
       for (const id of matches) badges[id] = `${head} · ${(passing.get(id) ?? 0).toLocaleString(locale)}`
     }
     /*
@@ -114,7 +100,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
     onBadges(badges)
     return () => onBadges({})
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `matches` is `matchKey`
-  }, [onBadges, statusWords, showing, filtering, statuses, types, matchKey, passing, label, lovedBuildings])
+  }, [onBadges, showing, filtering, types, matchKey, passing, label, lovedBuildings])
 
   // Light what matches; put the light away when nothing is chosen, nothing matches, or the masterplan is left.
   useEffect(() => {
@@ -187,7 +173,6 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
             className="unit-filters__clear"
             onClick={() => {
               setTypes(new Set())
-              setStatuses(new Set())
               setArea(undefined)
             }}
           >
@@ -209,7 +194,6 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
                 className="unit-filters__clear-all"
                 onClick={() => {
                   setTypes(new Set())
-                  setStatuses(new Set())
                   setArea(undefined)
                 }}
               >
@@ -244,30 +228,6 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
             </div>
           </fieldset>
 
-          <fieldset className="unit-filters__group">
-            <legend>{label('unit.filters.availability')}</legend>
-            <div className="unit-filters__checks">
-              {UNIT_STATUSES.map((status) => (
-                <button
-                  key={status}
-                  type="button"
-                  className="unit-filters__item"
-                  data-status={status}
-                  aria-pressed={statuses.has(status)}
-                  /* One status at a time (the user, 2026-11-26): pressing one lets the others go; pressing it again lets it go. */
-                  onClick={() => setStatuses((was) => (was.has(status) ? new Set() : new Set([status])))}
-                >
-                  <span className="unit-filters__tick" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="m5.5 12.5 4 4 9-9" />
-                    </svg>
-                  </span>
-                  {label(`unit.status.${status}`)}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
           {AREA_SPAN ? (
             <fieldset className="unit-filters__group">
               <legend>{label('unit.filters.area')}</legend>
@@ -283,16 +243,9 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
         </section>
       ) : null}
 
-      {/* The badges are drawn by the engine with only the building's id on them; this colours each by its status. */}
       <style>
-        {/* With a status chosen, every badge counts homes in it, so wears its colour. */}
-        {entries
-          .map((entry) => [entry.id, statuses.size > 0 ? [...statuses][0] : PLACEHOLDER_UNITS[entry.id]?.status] as const)
-          .filter(([, status]) => status)
-          .map(([id, status]) => `.map-badge[data-badge='${id}']{--badge-status:var(--unit-${status})}`)
-          .join('')}
-        {/* A badge that only counts flats, with no status chosen, wears no status dot (the user, 2026-11-25). */}
-        {statuses.size === 0 ? '.map-badge::before{display:none}' : ''}
+        {/* A badge only counts flats: no status dot (the user, 2026-11-25; the client, 2026-12-14). */}
+        {'.map-badge::before{display:none}'}
         {/*
          * A heart alone (a building holding a favourite, with no words beside it) is drawn
          * larger in its round badge (Nour, 2026-12-02: "the heart is very small for the
@@ -300,7 +253,7 @@ export function UnitFilters({ entries, highlighted, onHighlight, onClearHighligh
          */}
         {lovedBuildings
           .split(' ')
-          .filter((id) => id && (!(statuses.size > 0 || types.size > 0 || area !== undefined) || !matchKey.split(' ').includes(id)))
+          .filter((id) => id && (!filtering || !matchKey.split(' ').includes(id)))
           .map(
             (id) =>
               `.map-badge[data-badge='${id}']{font-size:0;color:transparent;inline-size:var(--bh);padding:0;gap:0}` +

@@ -63,10 +63,11 @@ export function Ladder({ ladder, current, phase, label, onGoTo, title, building 
     words: index === 0 ? label(FIRST_RUNG_KEY) : label(rung.labelKey),
     go: () => {
       const over = plans.open !== undefined
-      closePlans()
-      if (rung.id === current && over) return
-      closeBuilding()
-      if (rung.id !== current) onGoTo(rung.id)
+      closePlans(() => {
+        if (rung.id === current && over) return
+        closeBuilding()
+        if (rung.id !== current) onGoTo(rung.id)
+      })
     },
   }))
   if (building && reached === ladder.length - 1) {

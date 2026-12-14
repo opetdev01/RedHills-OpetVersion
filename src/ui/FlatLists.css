@@ -363,7 +363,7 @@ html body .floor-plans .plan-tools__panel {
 
 /* Compare: the largest flat's size in green (Nour, 2026-11-29). */
 .flat-lists__fact dd[data-best] {
-  color: var(--unit-available, #2f8a50);
+  color: #2f8a50;
 }
 
 /*

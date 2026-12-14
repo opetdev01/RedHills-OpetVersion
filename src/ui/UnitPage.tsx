@@ -7,7 +7,7 @@ import './UnitPage.css'
  * A unit's own page (Nour, 2026-11-23, layout C, "split"; 2026-11-24: a popup over the
  * masterplan, not the whole screen, closed by its cross): opened by the unit
  * card's Discover it. Half the screen its pictures, turned with arrows and
- * dots; the other half what is known of it — its name and status, then its
+ * dots; the other half what is known of it — its name, then its
  * figures — and the ways further in (floors, the virtual tour). The cross,
  * a press on the dimmed map around it, or Escape closes it. On a phone the picture stands above the words.
  *
@@ -24,7 +24,6 @@ import './UnitPage.css'
  */
 export interface UnitPageProps {
   name: string
-  status?: { key: string; words: string } | undefined
   rows: readonly (readonly [string, string])[]
   pictures: readonly string[]
   label: (key: string) => string
@@ -35,7 +34,7 @@ export interface UnitPageProps {
   from?: HTMLElement | null | undefined
 }
 
-export function UnitPage({ name, status, rows, pictures, label, onClose, onPlans, onTour, from }: UnitPageProps) {
+export function UnitPage({ name, rows, pictures, label, onClose, onPlans, onTour, from }: UnitPageProps) {
   const [shown, setShown] = useState(0)
   const back = useRef<HTMLButtonElement>(null)
   const count = pictures.length
@@ -168,11 +167,6 @@ export function UnitPage({ name, status, rows, pictures, label, onClose, onPlans
             {/* The name comes in with one wave as the page opens (Nour, 2026-11-24). */}
             <ShimmerWave text={name} mode="once" />
           </h2>
-          {status ? (
-            <span className="unit-card__status" data-status={status.key}>
-              {status.words}
-            </span>
-          ) : null}
         </header>
 
         {rows.length > 0 ? (

@@ -8,7 +8,7 @@ import { onPage } from './page-watch.ts'
  * On a touch screen the engine already gives every button an unseen touch area of at
  * least 44 x 44 px, centred on it (its ::after, map-engine fit.css). Where buttons stand
  * closer than that — the gallery's dots, the view thumbnails, the filter's chips and
- * choices, the plans' chips, floors and statuses, the card's buttons — those areas
+ * choices, the plans' chips and floors, the card's buttons — those areas
  * overlapped, and a finger near the edge of one could press its neighbour. So each of
  * these buttons is measured against the others of its row or grid, and its touch area
  * reaches at most halfway to the nearest on each side (--rh-room-*, used in
@@ -21,7 +21,6 @@ const FAMILIES = [
   '.unit-filters__chip',
   '.unit-filters__item',
   '.plan-tools__chip',
-  '.rh-status__item',
   '.floor-plans__floor',
   '.unit-card__action',
 ]

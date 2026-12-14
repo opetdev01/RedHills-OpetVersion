@@ -1,4 +1,4 @@
-import { interiors } from './interiors.ts'
+import { interiors, straightStudios } from './interiors.ts'
 import floorPlans from './data/floor-plans.json' with { type: 'json' }
 /**
  * What the product looks like: which altitudes exist, and the words its ids wear.
@@ -15,7 +15,8 @@ type Toured = keyof typeof interiors
 
 /**
  * Which toured flat lends its tour to which other flat: each flat whose type, as the
- * unit sheets give it (project/data/floor-plans.json), is a toured flat's type.
+ * unit sheets give it (project/data/floor-plans.json), is a toured flat's type,
+ * but not a studio of another shape than the toured one (project/interiors.ts, straightStudios).
  */
 const lent: ReadonlyMap<string, Toured> = (() => {
   const typeOf = new Map<string, string>()
@@ -33,7 +34,7 @@ const lent: ReadonlyMap<string, Toured> = (() => {
   const pairs = new Map<string, Toured>()
   for (const [code, type] of typeOf) {
     const from = byType.get(type)
-    if (from && !(code in interiors)) pairs.set(code, from)
+    if (from && !(code in interiors) && !straightStudios.has(code)) pairs.set(code, from)
   }
   return pairs
 })()
@@ -220,6 +221,7 @@ export const redHillsMapPresentation = {
         typeKey: 'plans.row.type',
         areaKey: 'plans.row.area',
         viewKey: 'plans.row.view',
+        /* The engine asks for a name for it; with no sales data handed to the map the row is not drawn. */
         statusKey: 'plans.row.status',
       },
     },
@@ -259,16 +261,11 @@ export const redHillsMapPresentation = {
       })),
     ],
   },
-  /**
-   * Each flat's sale status on the floor plans (2026-11-24), from the sales
-   * sheet the refresh job reads hourly (api/refresh-availability.ts). A
-   * snapshot older than six hours is not shown: a few failed runs ride it
-   * out, a broken job stops showing old news. The colours are the unit card's.
+  /*
+   * No `availability` here (the client, 2026-12-14): the links go to clients and brokers,
+   * who must not see what is available, reserved, sold or blocked. The sales sheet, its
+   * refresh job and the dashboard behind its password still keep it for the team.
    */
-  availability: {
-    staleAfterMinutes: 360,
-    colours: { available: '#1d6b3a', reserved: '#8a5a00', sold: '#8c2b1f' },
-  },
   /**
    * The masterplan's views stay put at their opening zoom (the user,
    * 2026-11-24): square renders on a wide screen, so a drag slid them up and

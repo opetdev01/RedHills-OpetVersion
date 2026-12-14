@@ -206,21 +206,18 @@ For each: **what** it does · **when** it acts · **numbers** and where they cam
   furniture and walls.
 - **Setting:** label placement aware of the drawing, or a per-flat label point.
 
-### `plan-status-word.ts`: every flat's name, and its status over it
-- **What:** gives a label the engine drew as a number alone (`data-fit="dot"`) its name,
-  and adds the status chip (Available, Reserved, Sold, Blocked) shown on hover.
+### `plan-flat-names.ts`: every flat's name
+- **What:** gives a label the engine drew as a number alone (`data-fit="dot"`) its name.
 - **When:** the plans, every size.
-- **Without it:** some flats show only their number; no status on hover.
-- **Setting:** "always show the name where it fits", a status chip on the label.
+- **Without it:** some flats show only their number.
+- **Setting:** "always show the name where it fits".
 
 ### `plan-fade.ts` and the plans' filter styles: only the filter's flats
 - **What:** a white veil (60 %) over the whole plan with holes over the flats the filter
-  keeps; the kept flats outlined; flats left out (type, area, or the project's
-  availability filter) take no hover or press.
+  keeps; the kept flats outlined; flats left out (type or area) take no hover or press.
 - **When:** the plans, every size, while a filter leaves any flat out.
 - **Without it:** stairs and corridors stay bright; left-out flats still light on hover.
-- **Setting:** a filter look (dim the rest, including the drawing), an availability
-  filter in the plans' toolbar, and left-out flats taking no pointer.
+- **Setting:** a filter look (dim the rest, including the drawing), and left-out flats taking no pointer.
 
 ### `plan-still.ts`: the plans' zoom by the wheel only, on a wide screen
 - **What:** catches the + − 0 keys and a two-finger pinch on the plan on a wide screen.

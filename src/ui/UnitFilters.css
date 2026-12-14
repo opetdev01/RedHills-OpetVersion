@@ -2,16 +2,11 @@
  * The unit filters (Nour, 2026-11-23, from her picture): under the ladder, top
  * left, a white Filter units capsule — filled deep blue while a filter is on,
  * Clear beside it — opening a white card: Find your unit; the unit types as
- * capsules, filled deep blue when chosen; the availabilities as ticked boxes
- * with their status's colour; a thin line; then Show N units, deep blue with
+ * capsules, filled deep blue when chosen; the area; a thin line; then Show N units, deep blue with
  * white words and an arrow.
  */
 
 :root {
-  --unit-available: #2f8a50;
-  --unit-reserved: #c58a14;
-  --unit-sold: #b23a2b;
-  --unit-blocked: #6b7c88;
 
   /* Each unit type its own colour from the palette, on its lit buildings and its button (Nour, 2026-11-23). */
   --unit-type-a: #e96100;
@@ -165,8 +160,7 @@
   color: var(--wg-text-2);
 }
 
-.unit-filters__chips,
-.unit-filters__checks {
+.unit-filters__chips {
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--wg-gap) * 0.5) calc(var(--wg-gap) * 0.6);
@@ -192,78 +186,6 @@
 .unit-filters__chip[data-type='type-b'] { --unit-type: var(--unit-type-b); }
 .unit-filters__chip[data-type='type-c'] { --unit-type: var(--unit-type-c); }
 .unit-filters__chip[data-type='hotel'] { --unit-type: var(--unit-hotel); }
-
-/* The availabilities two by two. */
-.unit-filters__checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-/* An availability: a box, ticked deep blue when chosen, its status's colour, its name. */
-.unit-filters__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  min-block-size: max(32px, calc(52 * var(--wg-u)));
-  padding: 0 0.3em;
-  cursor: pointer;
-
-  font: inherit;
-  font-size: var(--wg-type-secondary);
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--wg-ink);
-  background: transparent;
-  border: none;
-  border-radius: var(--wg-radius-pill);
-}
-
-.unit-filters__tick {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: 1.25em;
-  block-size: 1.25em;
-  border: 1.5px solid var(--wg-hairline-strong);
-  border-radius: 50%;
-}
-
-.unit-filters__tick svg {
-  inline-size: 85%;
-  block-size: 85%;
-  fill: none;
-  stroke: transparent;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.unit-filters__item[aria-pressed='true'] .unit-filters__tick {
-  background: var(--wg-accent-gradient);
-  border-color: var(--wg-accent-gradient);
-}
-
-.unit-filters__item[aria-pressed='true'] .unit-filters__tick svg {
-  stroke: var(--wg-on-accent);
-}
-
-.unit-filters__item[data-status]::before {
-  content: '';
-  flex: none;
-  inline-size: 0.6em;
-  block-size: 0.6em;
-  border-radius: 50%;
-  background: var(--unit-status);
-}
-
-.unit-filters__item[data-status] .unit-filters__tick {
-  order: -1;
-}
-
-.unit-filters__item[data-status='available'] { --unit-status: var(--unit-available); }
-.unit-filters__item[data-status='reserved'] { --unit-status: var(--unit-reserved); }
-.unit-filters__item[data-status='sold'] { --unit-status: var(--unit-sold); }
-.unit-filters__item[data-status='blocked'] { --unit-status: var(--unit-blocked); }
 
 /* Show N units: under a thin line, deep blue, white words, an arrow at its end. */
 .unit-filters__show {
@@ -345,11 +267,6 @@
     font-size: var(--wg-type-micro);
   }
 
-  .unit-filters__item {
-    min-block-size: max(28px, calc(44 * var(--wg-u)));
-    font-size: var(--wg-type-micro);
-  }
-
   .unit-filters__panel .unit-filters__group:last-of-type {
     padding-block-end: 0.8em;
   }
@@ -360,22 +277,15 @@
   }
 }
 
-/* A phone: the card the screen's width, the types and availabilities a little tighter. */
+/* A phone: the card the screen's width, the types a little tighter. */
 @media (max-width: 40rem) {
   .unit-filters__panel {
     padding: 1rem;
   }
-
-  /* The availabilities two by two. */
-  .unit-filters__checks {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.35rem 0.6rem;
-  }
 }
 
 /*
- * The status badge on each building: white, its status's colour as a dot.
+ * The badge on each building: white.
  * One size for every badge on the screen at every zoom (Nour, 2026-11-23):
  * --badge-h tall (src/ui/badge-scale.ts gives --badge-k, screen pixels per
  * pixel of the badge's own picture), centred on the box the engine places it
@@ -425,23 +335,5 @@ foreignObject:has(.map-badge-room) {
   inline-size: calc(0.34 * var(--bh));
   block-size: calc(0.34 * var(--bh));
   border-radius: 50%;
-  background: var(--badge-status, var(--wg-gray));
-}
-
-/*
- * Availability as one empty ring (Nour, 2026-11-26): no tick and no separate dot;
- * chosen, a dot in the status's own colour fills its middle (green available,
- * red sold and so on) and the ring takes that colour too.
- */
-.unit-filters__item[data-status]::before {
-  content: none;
-}
-
-.unit-filters__item[data-status] .unit-filters__tick svg {
-  display: none;
-}
-
-.unit-filters__item[data-status][aria-pressed='true'] .unit-filters__tick {
-  background: radial-gradient(circle, var(--unit-status) 0 44%, transparent 48%);
-  border-color: var(--unit-status);
+  background: var(--wg-gray);
 }

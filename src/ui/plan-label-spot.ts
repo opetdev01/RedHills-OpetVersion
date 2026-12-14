@@ -44,7 +44,7 @@ const lastSpot = new Map<string, Spot>()
 let movedAt = 0
 const QUIET_MS = 200
 const moved = new WeakMap<HTMLElement, { x: number; y: number }>()
-/** A label given its name (plan-status-word.ts): its size with the name, in screen pixels. */
+/** A label given its name (plan-flat-names.ts): its size with the name, in screen pixels. */
 const named = new WeakMap<HTMLElement, { width: number; height: number }>()
 
 function inkOf(src: string): Ink | undefined {
@@ -178,7 +178,6 @@ function place() {
       const cy = box.top + box.height / 2 - was.y
       const inverse = matrix.inverse()
       const engine = new DOMPoint(cx, cy).matrixTransform(inverse)
-      // The status shown under the pointer (plan-status-word.ts) stands apart from the name and adds nothing.
       const extra = 0
       const find = (width: number, height: number) => {
         const w = (width + 2 * ROOM) / scale

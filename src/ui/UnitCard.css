@@ -2,7 +2,7 @@
  * The unit card, in the reference's look (Nour, 2026-11-23): a white card with
  * generous corners and a soft shadow, bottom right beside the map's buttons.
  * The building's picture across the top (a placeholder for now), the close
- * cross a white disc on its corner; the name and the status in its colour; the code, area and type in three columns on a
+ * cross a white disc on its corner; the name; the code, area and type in three columns on a
  * pale panel, each named; then Discover it — deep blue, white words, an arrow —
  * and the floors and the tour, each a white capsule with its glyph. On a phone
  * it runs along the bottom, above the view switch.
@@ -81,36 +81,6 @@
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.unit-card__status {
-  flex: none;
-  padding: 0.3em 0.9em;
-  font-size: var(--wg-type-micro);
-  font-weight: 600;
-  border-radius: 999px;
-  color: var(--status-ink);
-  background: var(--status-fill);
-}
-
-.unit-card__status[data-status='available'] {
-  --status-ink: #1d6b3a;
-  --status-fill: #d9f2e1;
-}
-
-.unit-card__status[data-status='reserved'] {
-  --status-ink: #8a5a00;
-  --status-fill: #f6e8c8;
-}
-
-.unit-card__status[data-status='sold'] {
-  --status-ink: #8c2b1f;
-  --status-fill: #f3dcd8;
-}
-
-.unit-card__status[data-status='blocked'] {
-  --status-ink: #44525c;
-  --status-fill: #e4e9ec;
 }
 
 /* The close cross, a white disc on the picture's corner. */
@@ -432,26 +402,3 @@
 .unit-card .unit-card__rows:has(> .unit-card__row--kinds) > .unit-card__row:not(.unit-card__row--kinds) dd {
   white-space: nowrap;
 }
-
-/*
- * How many of a building's flats are in each status (2026-12-03): capsules as its kinds
- * are, each with a dot in its status's colour, the floor plans' own (UnitFilters.css).
- */
-.unit-card__count {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-}
-
-.unit-card__count::before {
-  content: '';
-  inline-size: 0.55em;
-  block-size: 0.55em;
-  border-radius: 50%;
-  background: var(--rh-count, var(--wg-ink));
-}
-
-.unit-card__count[data-status='available'] { --rh-count: var(--unit-available, #2f8a50); }
-.unit-card__count[data-status='reserved'] { --rh-count: var(--unit-reserved, #c58a14); }
-.unit-card__count[data-status='sold'] { --rh-count: var(--unit-sold, #b23a2b); }
-.unit-card__count[data-status='blocked'] { --rh-count: var(--unit-blocked, #6b7c88); }

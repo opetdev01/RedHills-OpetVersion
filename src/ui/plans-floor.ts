@@ -50,9 +50,34 @@ export function usePlansFloor(): PlansState {
   return useSyncExternalStore(subscribe, read)
 }
 
-/** Close the tour and the floor plans, as their own close buttons do. */
-export function closePlans() {
-  for (const screen of ['tour', 'plans'] as const) document.querySelector<HTMLButtonElement>(SCREENS[screen].close)?.click()
+const closerOf = (screen: keyof typeof SCREENS) => document.querySelector<HTMLButtonElement>(SCREENS[screen].close)
+/** How long the tour's step back is waited for before the plans under it are closed anyway. */
+const BACK_MS = 500
+
+/**
+ * Close the tour and the floor plans, as their own close buttons do, then call `then`.
+ * Each closes by going a step back, so with the tour open over the plans the plans wait
+ * until the tour's step is taken: pressed together, both took the tour's.
+ */
+export function closePlans(then: () => void = () => {}) {
+  const tour = closerOf('tour')
+  const plans = closerOf('plans')
+  tour?.click()
+  if (!tour || !plans) {
+    plans?.click()
+    then()
+    return
+  }
+  let done = false
+  const next = () => {
+    if (done) return
+    done = true
+    window.removeEventListener('popstate', next)
+    closerOf('plans')?.click()
+    then()
+  }
+  window.addEventListener('popstate', next)
+  window.setTimeout(next, BACK_MS)
 }
 
 /** Open the chosen building's 3D tour, as its card's Virtual tour button does. */

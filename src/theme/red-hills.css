@@ -447,8 +447,7 @@ html {
 #root .chat-panel__send,
 #root .chat-panel__close,
 .unit-card__action,
-.unit-card__close,
-.unit-card__status {
+.unit-card__close {
   border-radius: var(--rh-radius);
 }
 
@@ -686,40 +685,6 @@ html {
   box-shadow: var(--wg-shadow-soft);
 }
 
-/* Available only: a white capsule with a round tick. */
-.scene-floor-plan__filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  padding: 0.55em 1.1em;
-  font-family: var(--wg-font);
-  font-size: var(--wg-type-secondary);
-  font-weight: 500;
-  color: var(--rh-navy);
-  background: #ffffff;
-  border: 1px solid var(--wg-hairline);
-  border-radius: 999px;
-  box-shadow: var(--wg-shadow-soft);
-  cursor: pointer;
-}
-
-.scene-floor-plan__filter input {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  inline-size: 1.15em;
-  block-size: 1.15em;
-  margin: 0;
-  border: 1.5px solid var(--wg-hairline-strong);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.scene-floor-plan__filter input:checked {
-  background: var(--rh-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-8.5'/%3E%3C/svg%3E") center / 75% no-repeat;
-  border-color: var(--rh-navy);
-}
-
 /* The floors: one white capsule, the floor shown filled deep blue. */
 .floor-plans__floors {
   display: inline-flex;
@@ -908,12 +873,6 @@ html {
   border-radius: 999px;
 }
 
-.floor-plans .scene-floor-plan__mark {
-  inline-size: 0.6em;
-  block-size: 0.6em;
-  border-radius: 50%;
-}
-
 /* The rooms: a pale panel, a line each, the size at the end. */
 .floor-plans .scene-floor-plan__measures {
   display: grid;
@@ -988,7 +947,7 @@ html {
   box-shadow: 0 0 0 3px var(--rh-navy);
 }
 
-/* The numbers white on their status colour, so they read on the dark ones. */
+/* The numbers white on their colour, so they read on the dark ones. */
 .floor-plans .scene-floor-plan__dot {
   color: #ffffff;
 }
@@ -1236,14 +1195,10 @@ html .floor-plans .scene-floor-plan__card .scene-floor-plan__actions {
   box-shadow: var(--wg-shadow);
 }
 
-/* A wide screen: the plan ends above Available only and the toolbar's two rows. */
+/* A wide screen: the plan ends above the toolbar's two rows. */
 @media (min-width: 40.0625rem) {
   .floor-plans__plan .scene-floor-plan__stage {
     inset-block-end: 17rem;
-  }
-
-  .floor-plans .scene-floor-plan__filter {
-    inset-block-end: 12.5rem;
   }
 
   /* The favourites and compare sheets end above the toolbar's two rows too. */
@@ -1501,7 +1456,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
 
 /*
  * ---- The floor plans in two columns, on a wide screen (Nour, 2026-11-26, layout A) ----
- * Left: the filter card (the kinds, the size, Available only), and under it the chosen
+ * Left: the filter card (the kinds, the size), and under it the chosen
  * flat's card with its ♡ and Add to compare at its foot. Top right, beside the close:
  * Favourites and Compare, which open their lists under them. The plan takes the rest.
  * The engine's toolbar is moved apart here; src/ui/plan-layout.ts measures what CSS
@@ -1514,8 +1469,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     --rh-edge: max(1.5rem, 2vw);
     --rh-top: 4.5rem;
     --rh-gap: 0.75rem;
-    /* The row Available only takes at the filter card's foot, and the ♡ / compare row at the flat card's. */
-    --rh-avail: 2.5rem;
+    /* The ♡ / compare row at the flat card's foot. */
     --rh-actions: 3.4rem;
   }
 
@@ -1533,7 +1487,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     align-items: stretch;
     justify-content: flex-start;
     gap: 0.75rem;
-    padding: 1rem 1rem calc(var(--rh-avail) + 0.75rem);
+    padding: 1rem;
     overflow: visible;
     white-space: normal;
     border-radius: 1.25rem;
@@ -1566,19 +1520,6 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
   html .floor-plans .plan-tools .plan-tools__size input {
     flex: 1 1 100%;
     order: 2;
-  }
-
-  /* Available only, at the filter card's foot. */
-  html .floor-plans .scene-floor-plan__filter {
-    position: fixed;
-    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 0.5rem) auto;
-    inset-inline: calc(var(--rh-edge) + 0.75rem) auto;
-    margin: 0;
-    z-index: 3;
-    padding-inline: 0.25rem;
-    background: transparent;
-    border: none;
-    box-shadow: none;
   }
 
   /* The chosen flat's card, under the filter. */
@@ -1679,14 +1620,13 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
 /*
  * ---- The floor plans' left column in the project's look (Nour, 2026-11-26) ----
  * The filter card as the masterplan's "Find your unit" card: its title, its headings
- * (Unit type, Area, Availability, in the visitor's language from src/ui/plan-layout.ts),
+ * (Unit type, Area, in the visitor's language from src/ui/plan-layout.ts),
  * outlined chips filled deep blue when chosen, the slider and ring of that card.
  * The heart and compare as two round icons beside the flat's name; Favourites and
  * Compare at the top in the language button's look.
  */
 @media (min-width: 40.0625rem) {
   .floor-plans {
-    --rh-avail: 3.6rem;
     --rh-icon: 2.1rem;
     --rh-card-pad: 1.25rem;
     --rh-heart-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z'/%3E%3C/svg%3E");
@@ -1697,7 +1637,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
   /* The card. */
   html .floor-plans .plan-tools {
     gap: 1rem;
-    padding: calc(22 * var(--wg-u) + 10px) calc(22 * var(--wg-u) + 10px) calc(var(--rh-avail) + 1.1rem);
+    padding: calc(22 * var(--wg-u) + 10px) calc(22 * var(--wg-u) + 10px) calc(22 * var(--wg-u) + 10px);
     color: var(--wg-ink);
     background: #ffffff;
     border-radius: var(--wg-radius-group);
@@ -1804,45 +1744,6 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     inline-size: 14px;
     block-size: 14px;
     border-width: 2px;
-  }
-
-  /* Availability: its heading, then Available only as the masterplan's ring. */
-  html .floor-plans .scene-floor-plan__filter {
-    inset-block-start: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 0.9rem);
-    inset-inline-start: calc(var(--rh-edge) + 22 * var(--wg-u) + 10px);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 0.5em;
-    row-gap: 0.55rem;
-    padding: 0;
-    font-size: var(--wg-type-secondary);
-    font-weight: 500;
-    color: var(--wg-ink);
-    cursor: pointer;
-  }
-
-  html .floor-plans .scene-floor-plan__filter::before {
-    content: var(--rh-w-availability, none);
-    grid-column: 1 / -1;
-    font-weight: 500;
-    color: var(--wg-text-2);
-  }
-
-  html .floor-plans .scene-floor-plan__filter input {
-    appearance: none;
-    inline-size: 1.25em;
-    block-size: 1.25em;
-    margin: 0;
-    border: 1.5px solid var(--wg-hairline-strong);
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-  }
-
-  html .floor-plans .scene-floor-plan__filter input:checked {
-    background: radial-gradient(circle, var(--unit-available) 0 44%, transparent 48%);
-    border-color: var(--unit-available);
   }
 
   /* The flat's card: no room kept at its foot now; its name leaves room for the two icons. */
@@ -1985,16 +1886,6 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
   }
 }
 
-/* Availability given room below the slider, as the masterplan card's groups. */
-@media (min-width: 40.0625rem) {
-  html .floor-plans .plan-tools {
-    padding-block-end: calc(var(--rh-avail) + 1.9rem);
-  }
-
-  html .floor-plans .scene-floor-plan__filter {
-    inset-block-start: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 1.1rem);
-  }
-}
 
 /*
  * ---- The floor plans on a phone, in the project's look (Nour, 2026-11-26) ----
@@ -2012,7 +1903,6 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
   .floor-plans {
     --rh-edge: 0.75rem;
     --rh-top: calc(var(--rh-close-top, 10px) + var(--rh-close-h, 44px) + 0.6rem);
-    --rh-avail: 3.4rem;
     --rh-icon: 2.1rem;
     --rh-card-pad: 1.1rem;
     --rh-round: var(--rh-close-h, 2.75rem);
@@ -2070,8 +1960,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     pointer-events: none;
   }
 
-  html .floor-plans .plan-tools > :is(.plan-tools__group, .plan-tools__size),
-  html .floor-plans .scene-floor-plan__filter {
+  html .floor-plans .plan-tools > :is(.plan-tools__group, .plan-tools__size) {
     display: none;
   }
 
@@ -2089,7 +1978,7 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     align-items: stretch;
     gap: 0.9rem;
     max-block-size: calc(100vh - var(--rh-top) - 3rem - var(--rh-card-foot));
-    padding: 1.1rem 1.1rem calc(var(--rh-avail) + 1.6rem);
+    padding: 1.1rem;
     overflow: hidden auto;
     white-space: normal;
     color: var(--wg-ink);
@@ -2179,48 +2068,6 @@ html:has(.building-tour) #root :is(.breadcrumb-bar, .breadcrumb-bar *) {
     grid-column: 1;
     grid-row: 3;
     inline-size: 100%;
-  }
-
-  /* Availability at the card's foot, as the masterplan's ring. */
-  html .floor-plans[data-rh-filter='open'] .scene-floor-plan__filter {
-    position: fixed;
-    z-index: 6;
-    inset-block: calc(var(--rh-top) + 2.9rem + var(--rh-tools-h, 0px) - var(--rh-avail) - 1rem) auto;
-    inset-inline: calc(var(--rh-edge) + 1.1rem) auto;
-    margin: 0;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 0.5em;
-    row-gap: 0.5rem;
-    padding: 0;
-    font-size: var(--wg-type-secondary);
-    font-weight: 500;
-    color: var(--wg-ink);
-    background: transparent;
-    border: none;
-    box-shadow: none;
-  }
-
-  html .floor-plans[data-rh-filter='open'] .scene-floor-plan__filter::before {
-    content: var(--rh-w-availability, none);
-    grid-column: 1 / -1;
-    color: var(--wg-text-2);
-  }
-
-  html .floor-plans .scene-floor-plan__filter input {
-    appearance: none;
-    inline-size: 1.25em;
-    block-size: 1.25em;
-    margin: 0;
-    border: 1.5px solid var(--wg-hairline-strong);
-    border-radius: 50%;
-    background: transparent;
-  }
-
-  html .floor-plans .scene-floor-plan__filter input:checked {
-    background: radial-gradient(circle, var(--unit-available) 0 44%, transparent 48%);
-    border-color: var(--unit-available);
   }
 
   /* The flat's card along the bottom: its name leaves room for the two icons. */
@@ -2578,7 +2425,7 @@ html .floor-plans .plan-tools > button:is(:nth-of-type(1), :nth-of-type(3))::bef
 /*
  * ---- The floor plans in one sand, the numbers by kind (Nour, 2026-11-26, A) ----
  * Every flat the palette's sand, outlined in its taupe; only the dot on its number is
- * coloured, by the flat's kind (data-rh-kind, src/ui/plan-layout.ts), not its status.
+ * coloured, by the flat's kind (data-rh-kind, src/ui/plan-layout.ts).
  * The chosen flat keeps its navy outline; a favourite its heart's outline.
  */
 html .floor-plans .scene-floor-plan__flat {
@@ -2610,16 +2457,11 @@ html .floor-plans .scene-floor-plan__flat[data-away] {
 }
 
 /*
- * A flat the plans' filter leaves out — by type, area (data-away, the engine's) or
- * availability (data-rh-status, the project's) — takes no pointer: no outline on hover,
- * no status over it, no press (the user, 2026-12-02: "mynf3sh teb2a selected"). The
+ * A flat the plans' filter leaves out — by type, area (data-away, the engine's) — takes no pointer:
+ * no outline on hover, no press (the user, 2026-12-02: "mynf3sh teb2a selected"). The
  * chosen flat stays pressable, to be let go.
  */
-html .floor-plans .scene-floor-plan__flat[data-away],
-.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-rh-st='available'], [data-chosen='true']),
-.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-rh-st='reserved'], [data-chosen='true']),
-.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-rh-st='sold'], [data-chosen='true']),
-.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-rh-st='blocked'], [data-chosen='true']) {
+html .floor-plans .scene-floor-plan__flat[data-away] {
   pointer-events: none;
 }
 
@@ -2681,7 +2523,7 @@ html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='2'] { --rh-chip-ki
 html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='3'] { --rh-chip-kind: var(--rh-kind-3); }
 html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind='4'] { --rh-chip-kind: var(--rh-kind-4); }
 
-/* The kinds two by two, Villa across the row (Nour, 2026-11-26), a size smaller to fit with their dots. */
+/* The kinds two by two, Villa across the row (Nour, 2026-11-26), a size smaller to fit with their dots; a wide screen's wrap as their names need, at this file's end. */
 html .floor-plans .plan-tools .plan-tools__group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2870,116 +2712,16 @@ html body .floor-plans[data-rh-compare='full'] .plan-tools > button:nth-of-type(
   translate: 0 0;
 }
 
-/*
- * ---- Availability in the plans' filter: all four statuses (Nour, 2026-11-29) ----
- * The engine's Available only gives way to the project's four rings (src/ui/plan-layout.ts,
- * .rh-status), two by two under the card's Availability heading, as the masterplan's: an
- * empty ring, filled with its status's colour when chosen, one at a time. The flats of the
- * other statuses step back on the plan.
- */
-html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter {
-  display: none;
-}
-
-.floor-plans .rh-status {
-  position: fixed;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem 0.75rem;
-  font-family: var(--wg-font);
-}
-
-.floor-plans .rh-status::before {
-  content: var(--rh-w-availability, none);
-  grid-column: 1 / -1;
-  font-size: var(--wg-type-secondary);
-  font-weight: 500;
-  color: var(--wg-text-2);
-}
-
-.floor-plans .rh-status__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  min-inline-size: 0;
-  padding: 0.15rem 0;
-  font: inherit;
-  font-size: var(--wg-type-secondary);
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--wg-ink);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: start;
-}
-
-.floor-plans .rh-status__item::before {
-  content: '';
-  flex: none;
-  inline-size: 1.15em;
-  block-size: 1.15em;
-  box-sizing: border-box;
-  border: 1.5px solid var(--wg-hairline-strong);
-  border-radius: 50%;
-}
-
-.floor-plans .rh-status__item[data-status='available'] { --rh-st: var(--unit-available); }
-.floor-plans .rh-status__item[data-status='reserved'] { --rh-st: var(--unit-reserved); }
-.floor-plans .rh-status__item[data-status='sold'] { --rh-st: var(--unit-sold); }
-.floor-plans .rh-status__item[data-status='blocked'] { --rh-st: var(--unit-blocked); }
-
-.floor-plans .rh-status__item[aria-pressed='true']::before {
-  background: radial-gradient(circle, var(--rh-st) 0 44%, transparent 48%);
-  border-color: var(--rh-st);
-}
-
 /* A wide screen: at the filter card's foot, the card's room for it two rows tall. */
 @media (min-width: 40.0625rem) {
   .floor-plans {
-    --rh-avail: 5.4rem;
-  }
-
-  .floor-plans .rh-status {
-    inset-block-start: calc(var(--rh-top) + var(--rh-tools-h, 0px) - var(--rh-avail) - 1.1rem);
-    inset-inline-start: calc(var(--rh-edge) + 22 * var(--wg-u) + 10px);
-    inline-size: calc(var(--rh-col) - 2 * (22 * var(--wg-u) + 10px));
   }
 }
 
 /* A phone: inside the filter card when it is open, at its foot; out of sight while it is folded. */
 @media (max-width: 40rem) {
   .floor-plans {
-    --rh-avail: 5.2rem;
   }
-
-  .floor-plans .rh-status {
-    display: none;
-  }
-
-  .floor-plans[data-rh-filter='open'] .rh-status {
-    display: grid;
-    z-index: 6;
-    inset-block-start: calc(var(--rh-top) + 2.9rem + var(--rh-tools-h, 0px) - var(--rh-avail) - 1rem);
-    inset-inline: calc(var(--rh-edge) + 1.1rem) calc(var(--rh-close-end, 3.5rem) + 0.5rem + 1.1rem);
-  }
-}
-
-/* The flats of the other statuses step back; the chosen flat stays whole. */
-.floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-rh-st='available'], [data-chosen='true']),
-.floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-rh-st='reserved'], [data-chosen='true']),
-.floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-rh-st='sold'], [data-chosen='true']),
-.floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-rh-st='blocked'], [data-chosen='true']) {
-  fill-opacity: 0.04;
-  stroke-opacity: 0.15;
-}
-
-.floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-rh-st='available'], [data-chosen='true']),
-.floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-rh-st='reserved'], [data-chosen='true']),
-.floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-rh-st='sold'], [data-chosen='true']),
-.floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-rh-st='blocked'], [data-chosen='true']) {
-  opacity: 0.3;
 }
 
 /*
@@ -3289,7 +3031,7 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
     display: none;
   }
 
-  /* The close at the sheet's top corner, with room kept for it beside the name and status. */
+  /* The close at the sheet's top corner, with room kept for it beside the name. */
   #root .unit-card[data-rh-full='false'] .unit-card__close {
     inset-block-start: 1.35rem;
     inset-inline-end: 1rem;
@@ -3388,8 +3130,7 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
   }
 
   /* Bigger targets for a finger. */
-  #root .unit-filters__chip,
-  #root .unit-filters__item {
+  #root .unit-filters__chip {
     min-block-size: 40px;
   }
 
@@ -3519,7 +3260,7 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
     inset-block: auto 0;
     inset-inline: 0;
     max-block-size: calc(100vh - var(--rh-row-top) - var(--rh-row-h) - 1rem);
-    padding: 1.6rem 1rem calc(var(--rh-avail) + 1.6rem + env(safe-area-inset-bottom, 0px));
+    padding: 1.6rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
     border-radius: 22px 22px 0 0;
     box-shadow: 0 0 0 100vmax rgb(0 20 30 / 28%);
     animation: rh-sheet-in 0.35s var(--wg-ease, ease) backwards;
@@ -3527,11 +3268,6 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
 
   html .floor-plans[data-rh-filter='open'] .plan-tools .plan-tools__chip {
     min-block-size: 40px;
-  }
-
-  html .floor-plans[data-rh-filter='open'] .rh-status {
-    inset-block: auto calc(1.1rem + env(safe-area-inset-bottom, 0px));
-    inset-inline: 1rem;
   }
 
   /* While the filter is up, the round buttons and the flat's sheet wait under it. */
@@ -3768,7 +3504,7 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
     padding-inline-end: 3rem;
   }
 
-  #root .unit-card :is(.unit-card__status, .unit-card__row dt, .unit-card__row dd, .unit-card__kind) {
+  #root .unit-card :is(.unit-card__row dt, .unit-card__row dd, .unit-card__kind) {
     font-size: 0.8125rem;
   }
 
@@ -3781,14 +3517,6 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
     font-size: max(0.75rem, 1em);
   }
 
-  /* The plans' filter: each availability a finger's height. */
-  html .floor-plans {
-    --rh-avail: 7rem;
-  }
-
-  .floor-plans .rh-status__item {
-    min-block-size: 40px;
-  }
 
   /*
    * Discover it: on a phone the whole screen, the picture full-bleed with the words
@@ -3912,11 +3640,6 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
   #root .unit-filters__panel[data-rh-lowered],
   html .floor-plans[data-rh-filter='open'] .plan-tools[data-rh-lowered] {
     box-shadow: 0 -6px 24px rgb(0 40 60 / 14%);
-  }
-
-  /* The plans' availability rings ride with their sheet. */
-  html .floor-plans[data-rh-filter='open']:has(.plan-tools[data-rh-lowered]) .rh-status {
-    visibility: hidden;
   }
 
   /* The flat's sheet lowered: the floors and its two buttons follow it, and the plan takes the room. */
@@ -4565,25 +4288,16 @@ html body .floor-plans[class] .scene-floor-plan__filter.scene-floor-plan__filter
 
 /*
  * ---- Only the filter's flats show (Nour, 2026-12-01) ----
- * The flats the filter leaves out — by type or area (the engine marks them data-away)
- * or by availability (data-rh-status above) — lose their tint and their numbers fade; a
+ * The flats the filter leaves out — by type or area (the engine marks them data-away) — lose their tint and their numbers fade; a
  * white veil over the whole plan, stairs and corridors too, with holes over the flats
  * the filter chose, hides the rest (src/ui/plan-fade.ts). A chosen flat stays.
  */
-html .floor-plans .scene-floor-plan__flat[data-away='true']:not([data-chosen='true']),
-html .floor-plans[data-rh-status='available'] .scene-floor-plan__flat:not([data-rh-st='available'], [data-chosen='true']),
-html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__flat:not([data-rh-st='reserved'], [data-chosen='true']),
-html .floor-plans[data-rh-status='sold'] .scene-floor-plan__flat:not([data-rh-st='sold'], [data-chosen='true']),
-html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__flat:not([data-rh-st='blocked'], [data-chosen='true']) {
+html .floor-plans .scene-floor-plan__flat[data-away='true']:not([data-chosen='true']) {
   fill-opacity: 0;
   stroke-opacity: 0;
 }
 
-html .floor-plans .scene-floor-plan__label[data-away='true']:not([data-chosen='true']),
-html .floor-plans[data-rh-status='available'] .scene-floor-plan__label:not([data-rh-st='available'], [data-chosen='true']),
-html .floor-plans[data-rh-status='reserved'] .scene-floor-plan__label:not([data-rh-st='reserved'], [data-chosen='true']),
-html .floor-plans[data-rh-status='sold'] .scene-floor-plan__label:not([data-rh-st='sold'], [data-chosen='true']),
-html .floor-plans[data-rh-status='blocked'] .scene-floor-plan__label:not([data-rh-st='blocked'], [data-chosen='true']) {
+html .floor-plans .scene-floor-plan__label[data-away='true']:not([data-chosen='true']) {
   opacity: 0.15;
 }
 
@@ -4679,63 +4393,8 @@ html .floor-plans .scene-floor-plan__label:is([data-fit='whole'], [data-rh-whole
 }
 
 /*
- * ---- A flat's status over its name, under the pointer (Nour, 2026-12-01, B) ----
- * Over the lit flat's name, a small white chip: a dot in the status's colour and its word
- * in that colour (src/ui/plan-status-word.ts). It stands apart from the name, so the
- * name neither grows nor moves.
- */
-html .floor-plans .scene-floor-plan__label .rh-label-status {
-  position: absolute;
-  inset-block-end: calc(100% + 5px);
-  inset-inline-start: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.3em 0.7em;
-  font-size: 0.92em;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--rh-status-colour);
-  background: #ffffff;
-  border: 1px solid color-mix(in srgb, var(--rh-status-colour) 30%, #ffffff);
-  border-radius: 999px;
-  box-shadow: 0 2px 8px rgb(0 40 60 / 14%);
-  translate: -50% 0;
-  pointer-events: none;
-  animation: wg-fade var(--wg-fast, 0.2s) var(--wg-ease, ease);
-}
-
-:root[dir='rtl'] .floor-plans .scene-floor-plan__label .rh-label-status {
-  translate: 50% 0;
-}
-
-/* Shown under the pointer; a phone has none, so there it shows over the flat pressed (Nour, 2026-12-01). */
-html .floor-plans .scene-floor-plan__label:not([data-lit='true']) .rh-label-status {
-  display: none;
-}
-
-@media (max-width: 40rem) {
-  html .floor-plans .scene-floor-plan__label[data-chosen='true'] .rh-label-status {
-    display: inline-flex;
-  }
-}
-
-html .floor-plans .rh-label-status__dot {
-  inline-size: 0.6em;
-  block-size: 0.6em;
-  border-radius: 50%;
-  background: var(--rh-status-colour);
-}
-
-html .floor-plans .rh-label-status[data-status='available'] { --rh-status-colour: var(--unit-available); }
-html .floor-plans .rh-label-status[data-status='reserved'] { --rh-status-colour: var(--unit-reserved); }
-html .floor-plans .rh-label-status[data-status='sold'] { --rh-status-colour: var(--unit-sold); }
-html .floor-plans .rh-label-status[data-status='blocked'] { --rh-status-colour: var(--unit-blocked); }
-
-/*
  * A label the engine drew as its number alone, given its name on a wide screen
- * (data-rh-whole, src/ui/plan-status-word.ts): drawn as a whole one, the engine's room
+ * (data-rh-whole, src/ui/plan-flat-names.ts): drawn as a whole one, the engine's room
  * round its words and no ring round its number.
  */
 html .floor-plans .scene-floor-plan__label[data-fit='dot'][data-rh-whole]:not([data-rh-crowded]) {
@@ -5269,7 +4928,7 @@ html:has(.unit-page) .flat-lists {
 /*
  * The filter on a short screen (a phone held sideways, 932x430 and 640x360; 2026-12-03):
  * the panel ran past the screen's foot, "Show N units" out of sight, or slid over the
- * last choices (Sold, Blocked). Up to 500 px tall only, the panel ends above the screen's
+ * last choices. Up to 500 px tall only, the panel ends above the screen's
  * foot; its choices (one box, src/ui/UnitFilters.tsx) scroll inside it, and Show N units
  * stands under them, never over them. Measured on the visible screen (dvh), so a phone's
  * browser bar does not hide the foot. Elsewhere the box is no box (display: contents),
@@ -5375,7 +5034,7 @@ html:has(.unit-page) .flat-lists {
  * screens only; nothing seen changes. Discover it is left out: its ::after is its arrow.
  */
 @media (pointer: coarse) {
-  :where([data-map-touch]) :is(.unit-page__dot, .view-picker__option, .unit-filters__chip, .unit-filters__item, .plan-tools__chip, .rh-status__item, .floor-plans__floor, .unit-card__action:not(.unit-card__action--primary))::after {
+  :where([data-map-touch]) :is(.unit-page__dot, .view-picker__option, .unit-filters__chip, .plan-tools__chip, .floor-plans__floor, .unit-card__action:not(.unit-card__action--primary))::after {
     inset-block-start: max(min(0px, (100% - var(--map-touch-target)) / 2), -1 * var(--rh-room-top, 100vmax));
     inset-block-end: max(min(0px, (100% - var(--map-touch-target)) / 2), -1 * var(--rh-room-bottom, 100vmax));
     /* Left and right as the screen has them, not start and end: touch-room.ts measures the gaps as seen, the same in Arabic. */
@@ -5589,29 +5248,6 @@ html:has(.unit-page) .flat-lists {
   background: var(--rh-wait-white) center / 3.75rem no-repeat;
 }
 
-
-/*
- * A Blocked flat's card on the plans (src/ui/plan-status-word.ts): the engine's mark and
- * word (Reserved, as its sales data has it) set aside, this project's Blocked shown in
- * their place, in Blocked's colour.
- */
-.floor-plans .scene-floor-plan__sale .rh-sale-blocked {
-  display: none;
-}
-
-.floor-plans .scene-floor-plan__sale[data-rh-blocked] > .scene-floor-plan__mark,
-.floor-plans .scene-floor-plan__sale[data-rh-blocked] > .scene-floor-plan__status {
-  display: none;
-}
-
-.floor-plans .scene-floor-plan__sale[data-rh-blocked] > .rh-sale-blocked {
-  display: contents;
-}
-
-.floor-plans .rh-sale-blocked__mark {
-  background: var(--unit-blocked);
-}
-
 /*
  * The filter's Show N units on a phone only (Nour, 2026-12-06: "keep this button on the
  * phone only, not on the web"). On the web a choice already lights what matches, and
@@ -5622,4 +5258,262 @@ html:has(.unit-page) .flat-lists {
   #root .unit-filters__show {
     display: none;
   }
+}
+
+/*
+ * ---- The plans on a wide screen: the unit's card bigger and always there (the client, 2026-12-14) ----
+ * "The unit's card on the left is very small, and shows or not by the screen's size." The
+ * column is wider and its card's words larger; the card keeps the room under the filter, to
+ * the screen's foot, and while no unit is chosen a card in its place says to choose one
+ * (src/ui/plan-layout.ts). On a short screen the filter is tighter and leaves out the kinds
+ * the building has none of; on a very short one (a phone held sideways) the chosen unit's
+ * card takes the column, and the filter comes back when the unit is let go.
+ *
+ * German's long words no longer run into each other: a kind's name is as wide as it needs
+ * and takes a row of its own where two do not fit; the floors stand between the column and
+ * Virtual tour, in two rows where one is too long.
+ */
+.rh-flat-hint {
+  display: none;
+}
+
+@media (min-width: 40.0625rem) {
+  html .floor-plans {
+    --rh-col: clamp(17.5rem, 27vw, 25rem);
+    --rh-foot: calc(var(--rh-bar-y, 1rem));
+    --rh-plan-start: calc(var(--rh-edge) + var(--rh-col) + 1rem);
+  }
+
+  html .floor-plans .scene-floor-plan__card,
+  html .floor-plans .rh-flat-hint {
+    box-sizing: border-box;
+    max-block-size: calc(100dvh - var(--rh-top) - var(--rh-tools-h, 0px) - var(--rh-gap) - var(--rh-foot));
+    font-size: calc(1.12 * var(--wg-type-secondary));
+    scrollbar-width: thin;
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__code {
+    font-size: calc(1.2 * var(--wg-type-title));
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__kind {
+    font-size: calc(1.12 * var(--wg-type-secondary));
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__facts > span {
+    font-size: var(--wg-type-secondary);
+  }
+
+  html .floor-plans:not(:has(.scene-floor-plan__card)) .rh-flat-hint {
+    position: fixed;
+    z-index: 2;
+    display: grid;
+    gap: 0.5em;
+    inset-block: calc(var(--rh-top) + var(--rh-tools-h, 0px) + var(--rh-gap)) auto;
+    inset-inline: var(--rh-edge) auto;
+    inline-size: var(--rh-col);
+    padding: 1.35rem;
+    overflow-y: auto;
+    font-family: var(--wg-font);
+    line-height: 1.5;
+    color: var(--wg-text-2);
+    background: #ffffff;
+    border-radius: var(--wg-radius-group);
+    box-shadow: var(--wg-shadow);
+  }
+
+  .floor-plans .rh-flat-hint > p {
+    margin: 0;
+  }
+
+  .floor-plans .rh-flat-hint > p:first-child {
+    font-size: var(--wg-type-title);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--wg-ink);
+  }
+
+  /* The kinds: two to a row where their names fit, else a row each. */
+  html .floor-plans .plan-tools .plan-tools__group {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__group::before {
+    flex: 1 0 100%;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind] {
+    flex: 1 0 calc(50% - 0.35rem);
+    inline-size: auto;
+    min-inline-size: max-content;
+    max-inline-size: 100%;
+    white-space: nowrap;
+  }
+
+  /* The floors between the column and Virtual tour; the plan above them. */
+  html .floor-plans .floor-plans__floors {
+    inset-block-end: 12px;
+    inset-inline: var(--rh-plan-start) calc(var(--rh-edge) + var(--rh-tour-w, 0px) + 0.75rem);
+    flex-wrap: wrap;
+    justify-content: center;
+    max-inline-size: none;
+    margin-inline: auto;
+    overflow: visible;
+    border-radius: 1.4rem;
+  }
+
+  html .floor-plans .floor-plans__floor {
+    white-space: nowrap;
+  }
+
+  html .floor-plans .scene-floor-plan .scene-floor-plan__stage {
+    inset-block-end: calc(var(--rh-floors-h, 2.75rem) + 24px);
+    inset-inline-start: var(--rh-plan-start);
+  }
+}
+
+/* Room on both sides: the floors centred on the screen (Nour, 2026-11-26), clear of the column and the tour alike. */
+@media (min-width: 88rem) {
+  html .floor-plans .floor-plans__floors {
+    inset-inline-end: var(--rh-plan-start);
+  }
+}
+
+/* A narrow column: the kinds' names keep two to a row. */
+@media (min-width: 40.0625rem) and (max-width: 75rem) {
+  html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind] {
+    padding-inline: 0.35rem;
+  }
+}
+
+/*
+ * A narrower window: Virtual tour on the plan's own corner, so the floors have the whole
+ * row; Favourites and Compare their icons alone, clear of the trail's longest words.
+ */
+@media (min-width: 40.0625rem) and (max-width: 56rem) {
+  html .flat-lists__words {
+    display: none;
+  }
+
+  /* The trail is a finger tall on a tablet: the masterplan's filter stands under that. */
+  #root .unit-filters {
+    inset-block-start: calc(var(--wg-edge) + max(var(--wg-control), 2.75rem) + var(--wg-gap) + var(--map-safe-top, 0px));
+  }
+
+  html .floor-plans .rh-plans-tour {
+    inset-block: calc(var(--rh-top) + 0.6rem) auto;
+    inset-inline-end: calc(var(--rh-edge) + 0.6rem);
+  }
+
+  html .floor-plans .floor-plans__floors {
+    inset-inline-end: var(--rh-edge);
+  }
+}
+
+@media (min-width: 40.0625rem) and (max-height: 56rem) {
+  html .floor-plans {
+    --rh-card-pad: 1rem;
+  }
+
+  html .floor-plans .plan-tools {
+    gap: 0.65rem;
+    padding: 1rem 1.1rem;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__chip[data-rh-kind] {
+    min-block-size: 1.85rem;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__chip.rh-kind-missing {
+    display: none;
+  }
+
+  html .floor-plans .plan-tools .plan-tools__size {
+    row-gap: 0.3rem;
+  }
+
+  html .floor-plans .plan-tools .rh-sheet-clear:not([hidden]) {
+    inset-block-start: 1rem;
+    inset-inline-end: 1.1rem;
+  }
+
+  html .floor-plans .scene-floor-plan__card {
+    padding: var(--rh-card-pad) 1.1rem;
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__actions {
+    margin-inline: -1.1rem;
+    padding-inline: 1.1rem;
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__name {
+    margin-block-end: 0.6em;
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__facts {
+    margin-block-end: 0.7em;
+  }
+
+  html .floor-plans .scene-floor-plan__card .scene-floor-plan__measure {
+    padding-block: 0.38em;
+  }
+}
+
+@media (min-width: 40.0625rem) and (max-height: 35rem) {
+  html .floor-plans:has(.scene-floor-plan__card) .plan-tools {
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html .floor-plans:has(.scene-floor-plan__card) .plan-tools::before,
+  html .floor-plans:has(.scene-floor-plan__card) .plan-tools > :is(.plan-tools__group, .plan-tools__size, .rh-sheet-clear) {
+    display: none !important;
+  }
+
+  html .floor-plans {
+    --rh-gap: 0.5rem;
+  }
+
+  html .floor-plans:has(.scene-floor-plan__card) {
+    --rh-gap: 0px;
+  }
+}
+
+/* A phone: the ways in side by side where their words fit, else a row each (German's ran off the edge). */
+@media (max-width: 40rem) {
+  #root .unit-card .unit-card__actions,
+  html .unit-page .unit-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #root .unit-card .unit-card__actions .unit-card__action,
+  html .unit-page .unit-page__actions .unit-card__action {
+    flex: 1 0 calc(50% - 0.5rem);
+    min-inline-size: max-content;
+    padding-inline: 0.7em;
+  }
+
+  #root .unit-card .unit-card__actions .unit-card__action--primary {
+    flex-basis: 100%;
+  }
+}
+
+/* Discover's first figure says what it counts: it stood as a bare number. */
+html .unit-page .unit-page__row:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+html .unit-page .unit-page__row:first-child dt {
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  clip-path: none;
+  font-size: var(--wg-type-secondary);
+  color: rgb(255 255 255 / 85%);
 }
