@@ -186,7 +186,7 @@ export const redHillsMapPresentation = {
     /*
      * Each flat's facts (2026-11-24, assets/floor-plans/facts.json, from the
      * client's sheets): a room's two lengths, and the client's types in every
-     * language. Views and room names are shown as the client wrote them: the
+     * language. Views are shown as the client wrote them: the
      * sheets spell them many ways ("POOL View", "Pool View"), so no viewKey.
      */
     sizeKey: 'plans.room.size',
@@ -199,6 +199,34 @@ export const redHillsMapPresentation = {
       // B09 and B10's duplexes (their slides, 2026-12-13).
       '2 BR Duplex': 'plans.type.two-bed-duplex',
       Duplex: 'plans.type.duplex',
+      // The rooms, as the sheets spell them (a German visitor read them in English; the user, 2026-12-14).
+      Bedroom: 'plans.room.bedroom',
+      Kitchen: 'plans.room.kitchen',
+      Bathroom: 'plans.room.bathroom',
+      Corridor: 'plans.room.corridor',
+      Dining: 'plans.room.dining-area',
+      Dinnig: 'plans.room.dining-area',
+      'Kitchen & Dining': 'plans.room.kitchen-dining',
+      'Kitchen &Dining': 'plans.room.kitchen-dining',
+      'Terrace 1': 'plans.room.terrace-1',
+      'Terrace 2': 'plans.room.terrace-2',
+      'Bedroom (1)': 'plans.room.bedroom-1',
+      'Bedroom (2)': 'plans.room.bedroom-2',
+      'Bedroom (3)': 'plans.room.bedroom-3',
+      'Bedroom (4)': 'plans.room.bedroom-4',
+      'Bathroom (1)': 'plans.room.bathroom-1',
+      'Bathroom (2)': 'plans.room.bathroom-2',
+      'Bathroom (3)': 'plans.room.bathroom-3',
+      'Master Bathroom': 'plans.room.master-bathroom',
+      'Corridor (1)': 'plans.room.corridor-1',
+      'Corridor (2)': 'plans.room.corridor-2',
+      Dressing: 'plans.room.dressing',
+      Reception: 'plans.room.reception',
+      'Stair (1)': 'plans.room.stair-1',
+      'Stair (2)': 'plans.room.stair-2',
+      Terrace: 'plans.room.terrace',
+      'Terrace (1)': 'plans.room.terrace-1',
+      'Terrace (2)': 'plans.room.terrace-2',
     },
     /*
      * The toolbar at the plans' foot (engine 0433bbb, the user, 2026-11-26): type
