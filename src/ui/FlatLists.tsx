@@ -235,8 +235,7 @@ export function FlatLists({ label, masterplan }: { label: Label; masterplan: boo
                   [word('plans.row.floor'), word(facts.floorKey)],
                   [word('plans.row.type'), kindWords(facts.type)],
                   [word('plans.row.area'), areaWords(facts.area), largest],
-                  [word('plans.row.view'), facts.view ?? ''],
-                  // Available in green too (Nour, 2026-11-29): the flat that can still be had.
+                  [word('plans.row.view'), kindWords(facts.view) || (facts.view ?? '')],
                 ]
                 return (
                   <article key={`${ref.building}/${ref.floor}/${ref.flat}`} className="flat-lists__flat">

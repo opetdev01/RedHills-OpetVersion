@@ -185,9 +185,8 @@ export const redHillsMapPresentation = {
     areaKey: 'plans.screen.area',
     /*
      * Each flat's facts (2026-11-24, assets/floor-plans/facts.json, from the
-     * client's sheets): a room's two lengths, and the client's types in every
-     * language. Views are shown as the client wrote them: the
-     * sheets spell them many ways ("POOL View", "Pool View"), so no viewKey.
+     * client's sheets): a room's two lengths, and the client's types, rooms and
+     * views in every language, by the words the sheets use (wordKeys).
      */
     sizeKey: 'plans.room.size',
     wordKeys: {
@@ -227,6 +226,22 @@ export const redHillsMapPresentation = {
       Terrace: 'plans.room.terrace',
       'Terrace (1)': 'plans.room.terrace-1',
       'Terrace (2)': 'plans.room.terrace-2',
+      // The views, spelt many ways in the sheets, each said one way (the user, 2026-12-14).
+      POOL: 'plans.view.pool',
+      'POOL View': 'plans.view.pool',
+      'Pool View': 'plans.view.pool',
+      'POOL & GARDEN': 'plans.view.pool-garden',
+      'POOL & Seaview': 'plans.view.pool-sea',
+      'POOL&SEA VIEW': 'plans.view.pool-sea',
+      'POOL&SEA View': 'plans.view.pool-sea',
+      'SEA View': 'plans.view.sea',
+      'Sea View': 'plans.view.sea',
+      'sea view': 'plans.view.sea',
+      'PARTIAL SEA': 'plans.view.partial-sea',
+      'PARTIAL POOL': 'plans.view.partial-pool',
+      LANDSCAPE: 'plans.view.landscape',
+      'LANDSCAPE/street side': 'plans.view.landscape-street',
+      'Street view': 'plans.view.street',
     },
     /*
      * The toolbar at the plans' foot (engine 0433bbb, the user, 2026-11-26): type

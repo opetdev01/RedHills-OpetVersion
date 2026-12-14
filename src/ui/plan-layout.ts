@@ -123,7 +123,8 @@ function filterButton(plans: HTMLElement) {
  * stands in its place, greyed and not to be pressed. The kinds' words are the
  * catalogue's, as the engine shows them.
  */
-const KIND_KEYS = Object.values(redHillsMapPresentation.floorPlans.wordKeys)
+// The flats' kinds alone: the same list also names the rooms and the views, which are no filter (2026-12-14).
+const KIND_KEYS = Object.values(redHillsMapPresentation.floorPlans.wordKeys).filter((key) => key.startsWith('plans.type.'))
 const MISSING = 'rh-kind-missing'
 
 function kinds(plans: HTMLElement) {
