@@ -6,6 +6,7 @@ import placeholder1 from '../../assets/units/placeholder-1.webp'
 import placeholder2 from '../../assets/units/placeholder-2.webp'
 import placeholder3 from '../../assets/units/placeholder-3.webp'
 import placeholder4 from '../../assets/units/placeholder-4.webp'
+import { plansReady, savingData } from './plans-first.ts'
 import { useLabel } from './words.ts'
 import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
 import { BackCloses } from './back-closes.ts'
@@ -98,9 +99,17 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const model = tourModelOf[id] ?? type?.id
   const tourKey = !bare && !dimmed && model && tourOffered(tour, model) ? model : undefined
   // The card's tour made ready while it shows, as the tour's `preload` says (project/tour.ts).
+  // After the building's floor plans, which the model held back (src/ui/plans-first.ts), and not at all if the card has closed by then.
   useEffect(() => {
-    if (tourKey) prepareTour(tour, 'card', tourFiles, tourKey)
-  }, [tourKey])
+    if (!tourKey || savingData()) return undefined
+    let here = true
+    void plansReady(id).then(() => {
+      if (here) prepareTour(tour, 'card', tourFiles, tourKey)
+    })
+    return () => {
+      here = false
+    }
+  }, [id, tourKey])
   // The building chosen: a very slight zoom about it (src/ui/choose-nudge.ts).
   useEffect(() => {
     nudgeTo(id)
