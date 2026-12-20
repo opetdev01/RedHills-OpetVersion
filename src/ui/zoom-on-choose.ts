@@ -1,9 +1,10 @@
 import { toDeepest } from './zoom-steps.ts'
 
 /**
- * Choosing one of the four places round the site's logo zooms the map all the
+ * Choosing one of the places round the site's logo zooms the map all the
  * way in on it (Nour, 2026-11-18; the user, 2026-11-29: "el icons el 7awlen
- * redhills bas homa el lma ados 3alehom el map tb2a zoomed to the max").
+ * redhills bas homa el lma ados 3alehom el map tb2a zoomed to the max";
+ * Banque Misr and the bus station with them, the user, 2026-12-20).
  *
  * The engine flies to a chosen building (`selection.zoomTo`) but not to a
  * chosen place, so this does it from outside: when one of these place marks is
@@ -16,7 +17,7 @@ import { toDeepest } from './zoom-steps.ts'
  * zooming round the point under a wheel, and is the first thing to remove then.
  */
 
-const ZOOMS = new Set(['pharaonic-gate', 'old-town', 'arrival-piazza', 'new-marina'])
+const ZOOMS = new Set(['pharaonic-gate', 'old-town', 'arrival-piazza', 'new-marina', 'banque-misr', 'bus-station'])
 
 function zoomIn(mark: HTMLElement) {
   const dot = mark.querySelector('.place-mark__dot')?.getBoundingClientRect()
