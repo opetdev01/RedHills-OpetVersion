@@ -19,6 +19,10 @@ where a flat is not a rectangle. The flat's slide also gives its type and area.
 
 - A flat's code is the client's: "G5A" on the ground floor is B05-G0-5A, as in
   B08, and "501A" is B05-05-501A, as in B01.
+- B05's later deck ("NEW CODES", 2026-12-20) names its floors by the codes: G0,
+  G1, 501, 502, 503. Its flats are the same, each code one floor down: "G1-5A" is
+  B05-G1-5A, and "501A" is now on our First floor, as in B01. A later deck is
+  read instead of the earlier one when both are in the folder.
 - A picture used by more than one floor (B07's second and third) is a
   "Typical" one, like the first five's.
 - A duplex (B09 and B10) is drawn on the floor of its slide, which is its
@@ -52,7 +56,20 @@ DECKS = {
     'b10': 'B.10',
 }
 FLOORS = {'BASEMENT': 'Basement', 'GROUND': 'Ground', 'FIRST': 'First', 'SECOND': 'Second', 'THIRD': 'Third', 'FOURTH': 'Fourth'}
+# B05's later deck: a floor by its number, G0 and G1, then 501, 502, 503.
+NUMBERED = {'G0': 'Ground', 'G1': 'G1', '01': 'First', '02': 'Second', '03': 'Third'}
+LATER = 'NEW CODES'
 ROOT = os.path.join(os.path.dirname(__file__), '..')
+
+
+def floor_in(words):
+    """Our name for the floor a slide's words say, by its word or its number."""
+    words = words.upper()
+    word = next((word for word in FLOORS if re.search(rf'\b{word}\b', words)), None)
+    if word:
+        return FLOORS[word]
+    number = re.search(r'\b(G\d|\d{3,4})\s+FLOOR\b', words)
+    return NUMBERED.get(number.group(1)[-2:]) if number else None
 
 
 def from_the_ground(floors, units):
@@ -99,6 +116,8 @@ def code_of(building, label):
     """The client's code from the deck's label: G5A is B05-G0-5A, 501A is B05-05-501A."""
     number = building[1:]
     name = building.upper()
+    if re.match(r'G\d-', label):
+        return f'{name}-{label}'
     if label.startswith('G'):
         return f'{name}-G0-{label[1:]}'
     return f'{name}-{number}-{label}'
@@ -116,12 +135,12 @@ def read(deck_path, building, problems):
         found = shapes(xml)
         overview = [shape for shape in found if re.fullmatch(r'B\d+ Plan', shape['name'])]
         words = ' '.join(run for shape in found for run in shape['runs']).upper()
-        floor_word = next((word for word in FLOORS if re.search(rf'\b{word}\b', words)), None)
+        floor = floor_in(words)
         if overview:
-            if not floor_word:
+            if not floor:
                 problems.append(f'{building} slide {number}: a floor plan with no floor named')
                 continue
-            floors.append({'floor': FLOORS[floor_word], 'media': links[overview[0]['link']], 'slide': number})
+            floors.append({'floor': floor, 'media': links[overview[0]['link']], 'slide': number})
             continue
         info = next((shape for shape in found if shape['name'] == 'Unit Info'), None)
         key = next((shape for shape in found if shape['name'] == 'Key Plan'), None)
@@ -133,11 +152,11 @@ def read(deck_path, building, problems):
             continue
         runs = info['runs']
         # The flat's own floor is in its card: a duplex's slide also names its lower level.
-        floor_word = next((word for word in FLOORS if re.search(rf'\b{word}\b', ' '.join(runs).upper())), None)
-        label = next((run for run in runs if re.fullmatch(r'G?\d+[A-Z]', run)), None)
+        floor = floor_in(' '.join(runs))
+        label = next((run for run in runs if re.fullmatch(r'(?:G\d-|G)?\d+[A-Z]', run)), None)
         area = next((float(found.group(1)) for found in (re.fullmatch(r'(\d+(?:\.\d+)?)(\s+AREA.*)?', run, re.S) for run in runs) if found), None)
         typed = next((kind(run) for run in runs if kind(run)), None)
-        if not label or not floor_word:
+        if not label or not floor:
             problems.append(f'{building} slide {number}: no code or floor in {runs}')
             continue
         kx, ky, kw, kh = key['box']
@@ -148,7 +167,7 @@ def read(deck_path, building, problems):
         units.append({
             'label': label,
             'Code': code_of(building, label),
-            'Floor': FLOORS[floor_word],
+            'Floor': floor,
             'Type': typed,
             'Gross area (m²)': area,
             'Availability': 'Blocked',
@@ -170,6 +189,7 @@ def main():
         sheets = json.load(file)
     for building, mark in DECKS.items():
         decks = [name for name in os.listdir(folder) if name.lower().endswith('.pptx') and f' {mark}' in name]
+        decks = [name for name in decks if LATER in name.upper()] or decks
         if len(decks) != 1:
             problems.append(f'{building}: {len(decks)} decks named "{mark}" in {folder}')
             continue

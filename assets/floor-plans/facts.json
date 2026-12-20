@@ -8711,6 +8711,38 @@
     "type": "2 BR",
     "area": 88
   },
+  "B05-G1-5A": {
+    "type": "2 BR",
+    "area": 88
+  },
+  "B05-G1-5B": {
+    "type": "Studio",
+    "area": 42
+  },
+  "B05-G1-5C": {
+    "type": "1 BR",
+    "area": 60
+  },
+  "B05-G1-5D": {
+    "type": "Studio",
+    "area": 44
+  },
+  "B05-G1-5E": {
+    "type": "Studio",
+    "area": 44
+  },
+  "B05-G1-5F": {
+    "type": "1 BR",
+    "area": 60
+  },
+  "B05-G1-5G": {
+    "type": "Studio",
+    "area": 42
+  },
+  "B05-G1-5H": {
+    "type": "2 BR",
+    "area": 88
+  },
   "B05-05-501A": {
     "type": "2 BR",
     "area": 88
@@ -8740,6 +8772,34 @@
     "area": 42
   },
   "B05-05-501H": {
+    "type": "2 BR",
+    "area": 88
+  },
+  "B05-05-501I": {
+    "type": "2 BR",
+    "area": 88
+  },
+  "B05-05-501J": {
+    "type": "Studio",
+    "area": 42
+  },
+  "B05-05-501K": {
+    "type": "1 BR",
+    "area": 60
+  },
+  "B05-05-501L": {
+    "type": "Studio",
+    "area": 44
+  },
+  "B05-05-501M": {
+    "type": "1 BR",
+    "area": 60
+  },
+  "B05-05-501N": {
+    "type": "Studio",
+    "area": 42
+  },
+  "B05-05-501O": {
     "type": "2 BR",
     "area": 88
   },
@@ -8789,17 +8849,21 @@
   },
   "B05-05-502L": {
     "type": "Studio",
-    "area": 44
+    "area": 48
   },
   "B05-05-502M": {
+    "type": "Studio",
+    "area": 44
+  },
+  "B05-05-502N": {
     "type": "1 BR",
     "area": 60
   },
-  "B05-05-502N": {
+  "B05-05-502O": {
     "type": "Studio",
     "area": 42
   },
-  "B05-05-502O": {
+  "B05-05-502P": {
     "type": "2 BR",
     "area": 88
   },
@@ -8864,70 +8928,6 @@
     "area": 42
   },
   "B05-05-503P": {
-    "type": "2 BR",
-    "area": 88
-  },
-  "B05-05-504A": {
-    "type": "2 BR",
-    "area": 88
-  },
-  "B05-05-504B": {
-    "type": "Studio",
-    "area": 42
-  },
-  "B05-05-504C": {
-    "type": "1 BR",
-    "area": 60
-  },
-  "B05-05-504D": {
-    "type": "Studio",
-    "area": 44
-  },
-  "B05-05-504E": {
-    "type": "Studio",
-    "area": 44
-  },
-  "B05-05-504F": {
-    "type": "1 BR",
-    "area": 60
-  },
-  "B05-05-504G": {
-    "type": "Studio",
-    "area": 42
-  },
-  "B05-05-504H": {
-    "type": "2 BR",
-    "area": 88
-  },
-  "B05-05-504I": {
-    "type": "2 BR",
-    "area": 88
-  },
-  "B05-05-504J": {
-    "type": "Studio",
-    "area": 42
-  },
-  "B05-05-504K": {
-    "type": "1 BR",
-    "area": 60
-  },
-  "B05-05-504L": {
-    "type": "Studio",
-    "area": 48
-  },
-  "B05-05-504M": {
-    "type": "Studio",
-    "area": 44
-  },
-  "B05-05-504N": {
-    "type": "1 BR",
-    "area": 60
-  },
-  "B05-05-504O": {
-    "type": "Studio",
-    "area": 42
-  },
-  "B05-05-504P": {
     "type": "2 BR",
     "area": 88
   },

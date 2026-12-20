@@ -18,7 +18,7 @@
  * out which number is which code from the engine's own reading order.
  *
  * - A floor is a picture. Its level is the picture's: Ground "G", First "1",
- *   Second "2", Third "3". In B08 a few flats sit on a picture whose name is
+ *   Second "2", Third "3"; B05's second is its "G1", as its codes say. In B08 a few flats sit on a picture whose name is
  *   not their inventory floor (the handoff says so); they are shown where
  *   they are drawn.
  * - A "Typical" picture serves several floors: its shapes are drawn once, from
@@ -46,7 +46,7 @@ const sheets = JSON.parse(readFileSync(path.join(root, 'assets', 'floor-plans', 
 const out = path.join(root, 'assets', 'floor-plans')
 
 /** A picture's floor, by the first word of its name. */
-const LEVELS = { Ground: { level: 'G', key: 'plans.floor.ground' }, First: { level: '1', key: 'plans.floor.first' }, Second: { level: '2', key: 'plans.floor.second' }, Third: { level: '3', key: 'plans.floor.third' }, Fourth: { level: '4', key: 'plans.floor.fourth' } }
+const LEVELS = { Ground: { level: 'G', key: 'plans.floor.ground' }, G1: { level: 'G1', key: 'plans.floor.g1' }, First: { level: '1', key: 'plans.floor.first' }, Second: { level: '2', key: 'plans.floor.second' }, Third: { level: '3', key: 'plans.floor.third' }, Fourth: { level: '4', key: 'plans.floor.fourth' } }
 
 /** A flat's outline in its own file: its one path, and where its corners' middle is. */
 function flatOf(file) {
@@ -61,7 +61,7 @@ function flatOf(file) {
 }
 
 /** Floors from the ground up. */
-const ORDER = ['G', '1', '2', '3', '4']
+const ORDER = ['G', 'G1', '1', '2', '3', '4']
 const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const problems = []
 const plans = {}
@@ -83,7 +83,7 @@ for (const [building, sheet] of Object.entries(sheets)) {
     // The floors this picture serves: its own, or, for a Typical one, each flat's inventory floor.
     const serves = word === 'Typical' ? [...new Set(here.map(({ unit }) => unit.Floor))].sort((a, b) => LEVELS[a].level.localeCompare(LEVELS[b].level)) : [word]
     if (serves.some((floor) => !LEVELS[floor])) {
-      problems.push(`${building} ${picture}: a floor that is not Ground, First, Second, Third or Fourth (${serves.join(', ')})`)
+      problems.push(`${building} ${picture}: a floor that is not Ground, G1, First, Second, Third or Fourth (${serves.join(', ')})`)
       continue
     }
     const drawn = word === 'Typical' ? here.filter(({ unit }) => unit.Floor === serves[0]) : here

@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4501 1686">
-<path id="B05-05-501A-outline" d="M 116 18 L 831 18 L 831 1234 L 116 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501B-outline" d="M 831 18 L 1157 18 L 1157 1234 L 831 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501C-outline" d="M 1157 18 L 1818 18 L 1818 1234 L 1157 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501D-outline" d="M 1818 18 L 2250 18 L 2250 1234 L 1818 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501E-outline" d="M 2250 18 L 2678 18 L 2678 1234 L 2250 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501F-outline" d="M 2678 18 L 3336 18 L 3336 1234 L 2678 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501G-outline" d="M 3336 18 L 3654 18 L 3654 1234 L 3336 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
-<path id="B05-05-501H-outline" d="M 3654 18 L 4383 18 L 4383 1234 L 3654 1234 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4501 2711">
+<path id="B05-05-501A-outline" d="M 106 26 L 821 26 L 821 1243 L 106 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501B-outline" d="M 821 26 L 1147 26 L 1147 1243 L 821 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501C-outline" d="M 1147 26 L 1808 26 L 1808 1243 L 1147 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501D-outline" d="M 1808 26 L 2241 26 L 2241 1243 L 1808 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501E-outline" d="M 2241 26 L 2668 26 L 2668 1243 L 2241 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501F-outline" d="M 2668 26 L 3327 26 L 3327 1243 L 2668 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501G-outline" d="M 3327 26 L 3644 26 L 3644 1243 L 3327 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501H-outline" d="M 3644 26 L 4374 26 L 4374 1243 L 3644 1243 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501I-outline" d="M 3644 1349 L 4374 1349 L 4374 2569 L 3644 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501J-outline" d="M 3327 1349 L 3644 1349 L 3644 2569 L 3327 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501K-outline" d="M 2668 1349 L 3327 1349 L 3327 2569 L 2668 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501L-outline" d="M 1808 1349 L 2241 1349 L 2241 2569 L 1808 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501M-outline" d="M 1147 1349 L 1808 1349 L 1808 2569 L 1147 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501N-outline" d="M 821 1349 L 1147 1349 L 1147 2569 L 821 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
+<path id="B05-05-501O-outline" d="M 106 1349 L 821 1349 L 821 2569 L 106 2569 Z" fill="#007c83" fill-opacity=".45" stroke="#006c73" stroke-width="3" stroke-linejoin="round"/>
 </svg>
