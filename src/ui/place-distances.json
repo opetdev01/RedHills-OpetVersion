@@ -7,6 +7,14 @@
     "metres": 640,
     "minutes": 2
   },
+  "banque-misr": {
+    "metres": 1420,
+    "minutes": 3
+  },
+  "bus-station": {
+    "metres": 870,
+    "minutes": 2
+  },
   "kite-camp": {
     "metres": 5120,
     "minutes": 7
@@ -16,7 +24,7 @@
     "minutes": 4
   },
   "new-marina": {
-    "metres": 1770,
+    "metres": 1860,
     "minutes": 4
   },
   "old-town": {

@@ -23,19 +23,19 @@
  * narrower than her narrowest. A card to the left of its pin keeps its right
  * edge where she drew it.
  *
- * Size (Nour, 2026-11-23): zoomed out, a mark is the size she drew it on the
- * map; zooming in, it grows until its card is --place-card-h tall on the
- * screen (as the airport's card is), and keeps that size from there. Its pin
- * and line keep the size she drew them beside its card. The whole
- * mark is scaled from its dot (--mark-fit and --mark-dot, src/ui/mark-scale.ts),
- * so the pin's tip stays on its place while the map zooms under it.
+ * Size (Nour, 2026-12-20): a mark keeps one size on the screen at every zoom, its card
+ * --mark-card-h tall: the size she chose on screen, a step out from the closest views. The
+ * whole mark is scaled from its dot (--mark-fit and --mark-dot, src/ui/mark-scale.ts), so
+ * the dot stays on its place while the map zooms under it.
  */
 :root {
+  --mark-card-h: 53px;
   --place-card-h: 52px;
 }
 
 @media (max-width: 40rem) {
   :root {
+    --mark-card-h: 44px;
     --place-card-h: 40px;
   }
 }

@@ -4581,18 +4581,6 @@ html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-f
 }
 
 /*
- * ---- The place's card grows a little as the map zooms out (Nour, 2026-12-02) ----
- * --pill-boost and --pill-origin from src/ui/mark-scale.ts; on a wide screen, where the
- * card stands beside its pin (a phone shows the place as a sheet at the foot).
- */
-@media (min-width: 40.0625rem) {
-  #root .place-mark .place-mark__pill {
-    scale: var(--pill-boost, 1);
-    transform-origin: var(--pill-origin, left center);
-  }
-}
-
-/*
  * ---- One loading look: the ripple (Nour, 2026-12-02; src/ui/ripple.ts) ----
  * Two rings spreading from the middle, in the page's blue, wherever the map waits. The
  * engine's own words stay for screen readers; its bars and the card round them go.

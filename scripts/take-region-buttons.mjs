@@ -33,6 +33,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
+const WORDS = ['nameTop', 'tripTop', 'tripBottom', 'carGap']
 const SAME = 0.5 // canvas px: every card is drawn alike, give or take rounding
 
 const root = path.join(import.meta.dirname, '..')
@@ -177,7 +178,10 @@ const look = at(first)
 for (const card of cards) {
   if (Math.abs(card.rect.height - H) > SAME) throw new Error(`the card at ${card.rect.x}, ${card.rect.y} is another height`)
   for (const [key, v] of Object.entries(at(card))) {
-    if (Math.abs(v - look[key]) > SAME) throw new Error(`the card at ${card.rect.x}, ${card.rect.y} differs in ${key}`)
+    if (Math.abs(v - look[key]) <= SAME) continue
+    // Where her sample words' letters start is not taken from any card but the first (the map writes the words), so a few pixels there are only told (2026-12-20).
+    if (WORDS.includes(key)) console.log(`  the card at ${card.rect.x}, ${card.rect.y}: its sample words sit ${f(v - look[key])} px off the first card's (${key}); not used`)
+    else throw new Error(`the card at ${card.rect.x}, ${card.rect.y} differs in ${key}`)
   }
 }
 // The space after the words: the least any card leaves, and the narrowest card (a short name keeps that width).

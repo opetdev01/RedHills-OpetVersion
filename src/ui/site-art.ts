@@ -1,5 +1,6 @@
 import wordArt from './site-logo-word.svg?raw'
 import baseArt from './site-logo-base.svg?raw'
+import { steadyScale } from './mark-scale.ts'
 import { busyFor, onMap, onPage } from './page-watch.ts'
 
 /**
@@ -21,6 +22,10 @@ import { busyFor, onMap, onPage } from './page-watch.ts'
  * is measured here but where the button is. The button stays, unseen, for the pointer
  * (site-hit.ts) and for what reads its place (mark-scale.ts, open-closer.ts).
  * Drawn by src/ui/SiteLogo.css.
+ *
+ * The wordmark and its line keep one size on the screen at every zoom, as the
+ * places' circles do (Nour, 2026-12-20); the site's shape is land, and zooms with the map.
+ * Both are resized about the line's foot, on the site, so they stay tied to it.
  */
 const SITE = ".layer-way[data-layer='L1.1-site-outline']"
 const ART = 'rh-site-art'
@@ -43,6 +48,29 @@ function inline(art: string, tag: string): string {
   return text
 }
 
+/** The line to the wordmark, in the site's drawing: the path that only has a stroke. */
+const lineOf = (root: ParentNode) => root.querySelector<SVGPathElement>('svg > path[stroke]:not([fill]), svg > path[stroke][fill="none"]')
+
+/** The line's foot (its lowest point), in the picture's own units, and in parts of the wordmark's box. */
+function footOf(line: SVGPathElement) {
+  const n = (line.getAttribute('d')?.match(/-?\d*\.?\d+/g) ?? []).map(Number)
+  let foot = { x: n[0] ?? 0, y: n[1] ?? 0 }
+  for (let i = 2; i + 1 < n.length; i += 2) if (n[i + 1]! > foot.y) foot = { x: n[i]!, y: n[i + 1]! }
+  const [left = 0, top = 0, width = 1, height = 1] = (wordArt.match(/viewBox="([^"]*)"/)?.[1] ?? '').split(/\s+/).map(Number)
+  return { ...foot, across: (foot.x - left) / width, down: (foot.y - top) / height }
+}
+
+/** Her line drawn unbroken (Nour, 2026-12-20): one stroke from the first of its dashes to the last, at her weight. */
+function unbroken(line: SVGPathElement) {
+  const n = (line.getAttribute('d')?.match(/-?\d*\.?\d+/g) ?? []).map(Number)
+  const points: [number, number][] = []
+  for (let i = 0; i + 1 < n.length; i += 2) points.push([n[i]!, n[i + 1]!])
+  if (points.length < 2) return
+  points.sort((a, b) => a[1] - b[1])
+  line.setAttribute('d', `M${points[0]!.join(' ')}L${points[points.length - 1]!.join(' ')}`)
+}
+
+let keep = 1
 let art: HTMLElement | undefined
 function artFor(host: HTMLElement): HTMLElement {
   if (art && art.parentElement === host) {
@@ -64,6 +92,8 @@ function artFor(host: HTMLElement): HTMLElement {
   art.innerHTML =
     `<span class="${ART}__site">${inline(baseArt, `${ART}-site`)}</span>` +
     `<span class="${ART}__word">${inline(wordArt, `${ART}-word`)}</span>`
+  const line = lineOf(art)
+  if (line) unbroken(line)
   host.append(art)
   return art
 }
@@ -97,6 +127,7 @@ function follow() {
   if (opacity < 1) setTimeout(() => again?.(), 150)
   const hovered = site.matches(':hover')
   const look = getComputedStyle(site)
+  keep = steadyScale() ?? keep
   const boxes = BOXES.map((name) => [name, look.getPropertyValue(name).trim()] as const)
   return () => {
     const node = artFor(host)
@@ -107,6 +138,16 @@ function follow() {
       site.addEventListener('pointerout', () => art?.removeAttribute('data-hover'))
     }
     for (const [name, value] of boxes) if (value && node.style.getPropertyValue(name) !== value) node.style.setProperty(name, value)
+    const line = lineOf(node)
+    if (line) {
+      const foot = footOf(line)
+      line.setAttribute('transform', `translate(${foot.x} ${foot.y}) scale(${keep.toFixed(4)}) translate(${-foot.x} ${-foot.y})`)
+      // On the document, as the unseen shape the pointer meets takes the same size (site-hit.ts).
+      const root = document.documentElement.style
+      root.setProperty('--logo-foot-x', foot.across.toFixed(5))
+      root.setProperty('--logo-foot-y', foot.down.toFixed(5))
+      root.setProperty('--logo-keep', keep.toFixed(4))
+    }
     node.style.display = box.width > 0 && opacity > 0 ? '' : 'none'
     node.style.left = `${box.left - room.left}px`
     node.style.top = `${box.top - room.top}px`

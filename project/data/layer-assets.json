@@ -133,12 +133,12 @@
     "layer": "L1.3-connections",
     "part": "new-marina",
     "kind": "vector",
-    "path": "layers/L1.3-connections-new-marina-566ddac0.svg",
+    "path": "layers/L1.3-connections-new-marina-0e374b83.svg",
     "target": {
       "x": 7570.43,
       "y": 3819.47,
       "width": 658.79,
-      "height": 532.95
+      "height": 601.94
     },
     "reveal": {
       "from": {
@@ -148,27 +148,27 @@
       "radii": [
         57.9,
         77.5,
-        96.1,
-        153,
-        213.5,
-        270.4,
-        316.5,
-        322.6,
-        329.4,
-        354,
-        400,
-        460.6,
-        514.6,
-        572,
-        623.4,
-        683.2,
-        696,
-        734.2,
-        794.2,
+        104.9,
+        163.7,
+        224.8,
+        287,
+        319.2,
+        325.4,
+        335,
+        373.5,
+        433.4,
+        494.2,
+        549.6,
+        607.9,
+        665,
+        693.6,
+        721,
+        787,
         833.8,
-        857.6
+        857.2,
+        904.8
       ],
-      "ink": 14448
+      "ink": 15162
     },
     "trace": {
       "from": {
@@ -233,12 +233,12 @@
           4102.8
         ],
         [
-          8098.2,
-          4110.2
+          8116.5,
+          4113.8
         ],
         [
-          8153.1,
-          4128.5
+          8138.5,
+          4121.2
         ],
         [
           8160.5,
@@ -265,15 +265,19 @@
           4300.6
         ],
         [
-          8204.4,
-          4333.5
+          8197.1,
+          4344.5
         ],
         [
-          8175.1,
-          4355.5
+          8186.1,
+          4417.7
+        ],
+        [
+          8178.8,
+          4425.1
         ]
       ],
-      "length": 1120.9,
+      "length": 1181.8,
       "width": 53.5
     }
   },
@@ -3445,24 +3449,274 @@
       "width": 51.1
     }
   },
+  "L1.3-connections-banque-misr": {
+    "frame": "region",
+    "layer": "L1.3-connections",
+    "part": "banque-misr",
+    "kind": "vector",
+    "path": "layers/L1.3-connections-banque-misr-4bc075e9.svg",
+    "target": {
+      "x": 7570.43,
+      "y": 3819.47,
+      "width": 653.85,
+      "height": 318.83
+    },
+    "reveal": {
+      "from": {
+        "x": 7587.325000000001,
+        "y": 3761.82
+      },
+      "radii": [
+        57.9,
+        76.7,
+        87.9,
+        124.1,
+        173,
+        222.6,
+        268.5,
+        313.7,
+        320.9,
+        325.6,
+        332.4,
+        355,
+        393.2,
+        440.4,
+        487.1,
+        535,
+        579.6,
+        623.4,
+        672.8,
+        696.5,
+        734.3
+      ],
+      "ink": 11856
+    },
+    "trace": {
+      "from": {
+        "x": 7587.325000000001,
+        "y": 3761.82
+      },
+      "line": [
+        [
+          7578.2,
+          3820.9
+        ],
+        [
+          7585.6,
+          3835.5
+        ],
+        [
+          7589.2,
+          3883.1
+        ],
+        [
+          7644.1,
+          3982
+        ],
+        [
+          7640.5,
+          4077.2
+        ],
+        [
+          7647.8,
+          4084.5
+        ],
+        [
+          7680.8,
+          4073.6
+        ],
+        [
+          7757.7,
+          4036.9
+        ],
+        [
+          7801.6,
+          4033.3
+        ],
+        [
+          7805.3,
+          4029.6
+        ],
+        [
+          7841.9,
+          4029.6
+        ],
+        [
+          7871.2,
+          4036.9
+        ],
+        [
+          7966.4,
+          4084.5
+        ],
+        [
+          8021.3,
+          4102.8
+        ],
+        [
+          8116.5,
+          4113.8
+        ],
+        [
+          8138.5,
+          4121.2
+        ],
+        [
+          8160.5,
+          4135.8
+        ],
+        [
+          8167.8,
+          4135.8
+        ],
+        [
+          8200.7,
+          4102.8
+        ],
+        [
+          8230,
+          4102.8
+        ]
+      ],
+      "length": 911.8,
+      "width": 53.5
+    }
+  },
+  "L1.3-connections-bus-station": {
+    "frame": "region",
+    "layer": "L1.3-connections",
+    "part": "bus-station",
+    "kind": "vector",
+    "path": "layers/L1.3-connections-bus-station-cf66fca5.svg",
+    "target": {
+      "x": 7570.43,
+      "y": 3819.47,
+      "width": 263.86,
+      "height": 329.68
+    },
+    "reveal": {
+      "from": {
+        "x": 7587.325000000001,
+        "y": 3761.82
+      },
+      "radii": [
+        57.9,
+        68.2,
+        77.5,
+        86.8,
+        105.4,
+        142.7,
+        173,
+        204.3,
+        233.9,
+        261.2,
+        296.3,
+        313.7,
+        319.2,
+        322.4,
+        327.3,
+        350.1,
+        379.4,
+        413,
+        426,
+        433.9,
+        454.1
+      ],
+      "ink": 7731
+    },
+    "trace": {
+      "from": {
+        "x": 7587.325000000001,
+        "y": 3761.82
+      },
+      "line": [
+        [
+          7578.2,
+          3820.9
+        ],
+        [
+          7589.2,
+          3835.5
+        ],
+        [
+          7589.2,
+          3857.5
+        ],
+        [
+          7600.2,
+          3897.8
+        ],
+        [
+          7644.1,
+          3971
+        ],
+        [
+          7647.8,
+          3985.7
+        ],
+        [
+          7647.8,
+          4015
+        ],
+        [
+          7640.5,
+          4040.6
+        ],
+        [
+          7644.1,
+          4073.6
+        ],
+        [
+          7647.8,
+          4077.2
+        ],
+        [
+          7662.5,
+          4077.2
+        ],
+        [
+          7724.7,
+          4047.9
+        ],
+        [
+          7739.4,
+          4047.9
+        ],
+        [
+          7783.3,
+          4146.8
+        ],
+        [
+          7805.3,
+          4139.5
+        ],
+        [
+          7838.2,
+          4099.2
+        ]
+      ],
+      "length": 558.3,
+      "width": 46.6
+    }
+  },
   "L1.2-destinations-old-town": {
     "frame": "region",
     "layer": "L1.2-destinations",
     "part": "old-town",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-old-town-40a6dc63.svg",
+    "path": "layers/L1.2-destinations-old-town-a4e3c000.svg",
     "target": {
-      "x": 7816.96,
-      "y": 3749.75,
-      "width": 1202.74,
-      "height": 370.01
+      "x": 7753.6,
+      "y": 3709,
+      "width": 1244.1,
+      "height": 469.61
     },
     "mark": {
       "pin": {
-        "x": 7900.03,
-        "y": 3843.3,
-        "width": 229.57,
-        "height": 122.28
+        "x": 7753.6,
+        "y": 3767.87,
+        "width": 394.73,
+        "height": 410.73
       },
       "dot": {
         "x": 7834.32,
@@ -3470,9 +3724,9 @@
         "r": 17.36
       },
       "pill": {
-        "x": 8104.46,
-        "y": 3749.75,
-        "width": 915.24,
+        "x": 8068.46,
+        "y": 3709,
+        "width": 929.24,
         "height": 277.5
       }
     }
@@ -3482,28 +3736,28 @@
     "layer": "L1.2-destinations",
     "part": "new-marina",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-new-marina-d5cb6ca7.svg",
+    "path": "layers/L1.2-destinations-new-marina-c7b35489.svg",
     "target": {
-      "x": 8160.96,
-      "y": 4257.81,
-      "width": 1381.9,
-      "height": 331.4
+      "x": 8103.58,
+      "y": 4371.83,
+      "width": 1557.28,
+      "height": 433.61
     },
     "mark": {
       "pin": {
-        "x": 8219.51,
-        "y": 4257.81,
-        "width": 202.84,
-        "height": 183.96
+        "x": 8103.58,
+        "y": 4371.83,
+        "width": 492.73,
+        "height": 374.73
       },
       "dot": {
-        "x": 8178.32,
-        "y": 4352.4,
+        "x": 8183.32,
+        "y": 4421.4,
         "r": 17.36
       },
       "pill": {
-        "x": 8398.44,
-        "y": 4311.71,
+        "x": 8516.43,
+        "y": 4527.94,
         "width": 1144.42,
         "height": 277.5
       }
@@ -3514,19 +3768,19 @@
     "layer": "L1.2-destinations",
     "part": "medical-center",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-medical-center-0092c442.svg",
+    "path": "layers/L1.2-destinations-medical-center-c00c160e.svg",
     "target": {
-      "x": 5425.64,
-      "y": 4859.57,
-      "width": 1610.04,
-      "height": 332.6
+      "x": 5434.64,
+      "y": 4825.42,
+      "width": 1648.27,
+      "height": 277.5
     },
     "mark": {
       "pin": {
-        "x": 6737.44,
-        "y": 4859.57,
-        "width": 257.48,
-        "height": 175.71
+        "x": 6677.18,
+        "y": 4884.3,
+        "width": 405.73,
+        "height": 159.75
       },
       "dot": {
         "x": 7018.32,
@@ -3534,8 +3788,8 @@
         "r": 17.36
       },
       "pill": {
-        "x": 5425.64,
-        "y": 4914.67,
+        "x": 5434.64,
+        "y": 4825.42,
         "width": 1322.41,
         "height": 277.5
       }
@@ -3546,19 +3800,19 @@
     "layer": "L1.2-destinations",
     "part": "arrival-piazza",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-arrival-piazza-1c949200.svg",
+    "path": "layers/L1.2-destinations-arrival-piazza-2272713e.svg",
     "target": {
-      "x": 6470.57,
-      "y": 4094.73,
-      "width": 1201.11,
+      "x": 6476.77,
+      "y": 4068.47,
+      "width": 1232.1,
       "height": 277.5
     },
     "mark": {
       "pin": {
-        "x": 7346.83,
-        "y": 4098.05,
-        "width": 260.16,
-        "height": 118.17
+        "x": 7312.13,
+        "y": 4127.35,
+        "width": 396.73,
+        "height": 159.75
       },
       "dot": {
         "x": 7654.32,
@@ -3566,8 +3820,8 @@
         "r": 17.36
       },
       "pill": {
-        "x": 6470.57,
-        "y": 4094.73,
+        "x": 6476.77,
+        "y": 4068.47,
         "width": 915.24,
         "height": 277.5
       }
@@ -3578,19 +3832,19 @@
     "layer": "L1.2-destinations",
     "part": "pharaonic-gate",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-pharaonic-gate-4fad0044.svg",
+    "path": "layers/L1.2-destinations-pharaonic-gate-00cfd2fc.svg",
     "target": {
-      "x": 5962.6,
-      "y": 3236.78,
-      "width": 1287.08,
-      "height": 375.98
+      "x": 6022.6,
+      "y": 3458.51,
+      "width": 1267.29,
+      "height": 277.5
     },
     "mark": {
       "pin": {
-        "x": 6909.84,
-        "y": 3336.18,
-        "width": 264.28,
-        "height": 125.89
+        "x": 6918.16,
+        "y": 3517.39,
+        "width": 371.73,
+        "height": 159.75
       },
       "dot": {
         "x": 7232.32,
@@ -3598,8 +3852,8 @@
         "r": 17.36
       },
       "pill": {
-        "x": 5962.6,
-        "y": 3236.78,
+        "x": 6022.6,
+        "y": 3458.51,
         "width": 975.43,
         "height": 277.5
       }
@@ -3610,19 +3864,19 @@
     "layer": "L1.2-destinations",
     "part": "kite-camp",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-kite-camp-38be800b.svg",
+    "path": "layers/L1.2-destinations-kite-camp-e1e0ad84.svg",
     "target": {
-      "x": 7371.96,
-      "y": 5266.65,
-      "width": 1351.96,
+      "x": 7321.13,
+      "y": 5245.39,
+      "width": 1388.29,
       "height": 277.5
     },
     "mark": {
       "pin": {
-        "x": 7420.75,
-        "y": 5289.64,
-        "width": 347.75,
-        "height": 126.24
+        "x": 7321.13,
+        "y": 5304.27,
+        "width": 438.73,
+        "height": 159.75
       },
       "dot": {
         "x": 7389.32,
@@ -3630,8 +3884,8 @@
         "r": 17.36
       },
       "pill": {
-        "x": 7694.49,
-        "y": 5266.65,
+        "x": 7679.99,
+        "y": 5245.39,
         "width": 1029.43,
         "height": 277.5
       }
@@ -3642,19 +3896,19 @@
     "layer": "L1.2-destinations",
     "part": "sahl-hasheesh-medical",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-sahl-hasheesh-medical-95633828.svg",
+    "path": "layers/L1.2-destinations-sahl-hasheesh-medical-c4d691c5.svg",
     "target": {
-      "x": 7755.96,
-      "y": 6020.6,
-      "width": 1898.9,
+      "x": 7721.11,
+      "y": 6047.34,
+      "width": 1919.25,
       "height": 277.5
     },
     "mark": {
       "pin": {
-        "x": 7831.72,
-        "y": 6045.59,
-        "width": 347.75,
-        "height": 126.24
+        "x": 7721.11,
+        "y": 6106.21,
+        "width": 473.73,
+        "height": 159.75
       },
       "dot": {
         "x": 7773.32,
@@ -3662,8 +3916,8 @@
         "r": 17.36
       },
       "pill": {
-        "x": 8129.46,
-        "y": 6020.6,
+        "x": 8114.96,
+        "y": 6047.34,
         "width": 1525.4,
         "height": 277.5
       }
@@ -3706,19 +3960,19 @@
     "layer": "L1.2-destinations",
     "part": "sand-city",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-sand-city-60e285a4.svg",
+    "path": "layers/L1.2-destinations-sand-city-9be67425.svg",
     "target": {
-      "x": 3257.96,
-      "y": 194.05,
-      "width": 1430.23,
-      "height": 290.43
+      "x": 3194.91,
+      "y": 259.1,
+      "width": 1470.28,
+      "height": 339.61
     },
     "mark": {
       "pin": {
-        "x": 3325.25,
-        "y": 194.05,
-        "width": 229.45,
-        "height": 193.39
+        "x": 3194.91,
+        "y": 259.1,
+        "width": 400.73,
+        "height": 280.74
       },
       "dot": {
         "x": 3275.32,
@@ -3726,8 +3980,8 @@
         "r": 17.36
       },
       "pill": {
-        "x": 3538.76,
-        "y": 206.99,
+        "x": 3515.77,
+        "y": 321.22,
         "width": 1149.42,
         "height": 277.5
       }
@@ -3738,19 +3992,19 @@
     "layer": "L1.2-destinations",
     "part": "senzo-mall",
     "kind": "vector",
-    "path": "layers/L1.2-destinations-senzo-mall-ba543b63.svg",
+    "path": "layers/L1.2-destinations-senzo-mall-d1e18e45.svg",
     "target": {
-      "x": 3170.96,
-      "y": 554.03,
-      "width": 1441.23,
-      "height": 369.43
+      "x": 3107.91,
+      "y": 526.09,
+      "width": 1500.28,
+      "height": 364.61
     },
     "mark": {
       "pin": {
-        "x": 3221.26,
-        "y": 554.03,
-        "width": 229.45,
-        "height": 193.4
+        "x": 3107.91,
+        "y": 526.09,
+        "width": 400.73,
+        "height": 305.74
       },
       "dot": {
         "x": 3188.32,
@@ -3758,9 +4012,73 @@
         "r": 17.36
       },
       "pill": {
-        "x": 3432.77,
-        "y": 645.96,
+        "x": 3428.77,
+        "y": 613.2,
         "width": 1179.42,
+        "height": 277.5
+      }
+    }
+  },
+  "L1.2-destinations-banque-misr": {
+    "frame": "region",
+    "layer": "L1.2-destinations",
+    "part": "banque-misr",
+    "kind": "vector",
+    "path": "layers/L1.2-destinations-banque-misr-9b6a41d7.svg",
+    "target": {
+      "x": 8135.08,
+      "y": 3965.48,
+      "width": 1231.1,
+      "height": 277.5
+    },
+    "mark": {
+      "pin": {
+        "x": 8135.08,
+        "y": 4024.35,
+        "width": 420.73,
+        "height": 159.75
+      },
+      "dot": {
+        "x": 8224.31,
+        "y": 4102.4,
+        "r": 17.36
+      },
+      "pill": {
+        "x": 8475.94,
+        "y": 3965.48,
+        "width": 890.24,
+        "height": 277.5
+      }
+    }
+  },
+  "L1.2-destinations-bus-station": {
+    "frame": "region",
+    "layer": "L1.2-destinations",
+    "part": "bus-station",
+    "kind": "vector",
+    "path": "layers/L1.2-destinations-bus-station-299aa8a3.svg",
+    "target": {
+      "x": 7758.6,
+      "y": 4025.85,
+      "width": 974.69,
+      "height": 656.35
+    },
+    "mark": {
+      "pin": {
+        "x": 7758.6,
+        "y": 4025.85,
+        "width": 271.74,
+        "height": 458.73
+      },
+      "dot": {
+        "x": 7834.32,
+        "y": 4102.4,
+        "r": 17.36
+      },
+      "pill": {
+        "x": 7804.05,
+        "y": 4404.71,
+        "width": 929.24,
         "height": 277.5
       }
     }

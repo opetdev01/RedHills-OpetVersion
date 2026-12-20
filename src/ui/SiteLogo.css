@@ -93,10 +93,10 @@
 }
 
 .rh-site-hit__word {
-  left: var(--logo-left);
-  top: var(--logo-top);
-  inline-size: var(--logo-width);
-  block-size: var(--logo-height);
+  left: calc(var(--logo-left) + var(--logo-width) * var(--logo-foot-x, 0) * (1 - var(--logo-keep, 1)));
+  top: calc(var(--logo-top) + var(--logo-height) * var(--logo-foot-y, 0) * (1 - var(--logo-keep, 1)));
+  inline-size: calc(var(--logo-width) * var(--logo-keep, 1));
+  block-size: calc(var(--logo-height) * var(--logo-keep, 1));
 }
 
 .rh-site-hit__site {
@@ -170,11 +170,15 @@
   block-size: var(--base-height);
 }
 
+/*
+ * The wordmark, one size at every zoom (Nour, 2026-12-20): its box resized by --logo-keep
+ * about the foot of its line, on the site (src/ui/site-art.ts).
+ */
 .rh-site-art__word {
-  left: var(--logo-left);
-  top: var(--logo-top);
-  inline-size: var(--logo-width);
-  block-size: var(--logo-height);
+  left: calc(var(--logo-left) + var(--logo-width) * var(--logo-foot-x, 0) * (1 - var(--logo-keep, 1)));
+  top: calc(var(--logo-top) + var(--logo-height) * var(--logo-foot-y, 0) * (1 - var(--logo-keep, 1)));
+  inline-size: calc(var(--logo-width) * var(--logo-keep, 1));
+  block-size: calc(var(--logo-height) * var(--logo-keep, 1));
   transition: translate var(--wg-medium) var(--wg-ease);
 }
 

@@ -21,7 +21,7 @@
   --btn-car-h: 0.1869;
   --btn-car-gap: 0.1225;
   --btn-after: 0.1585;
-  --btn-min-w: 3.2982;
+  --btn-min-w: 3.2081;
   --btn-car: url('./buttons/car.svg');
 }
 
@@ -58,28 +58,6 @@
   --btn-order: 2;
 }
 
-:is(.place-mark, .place-card)[data-member='new-marina'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228220.06%204258.09%20202.85%20183.97%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8415.41%204434.56L8407.58%204427.52M8227.56%204265.59L8235.39%204272.63M8391.93%204413.44L8376.27%204399.36M8360.62%204385.28L8344.97%204371.2M8329.31%204357.12L8313.66%204343.04M8298%204328.96L8282.35%204314.87M8266.7%204300.79L8251.04%204286.71%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%2300D9E4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
-}
-
-:is(.place-mark, .place-card)[data-member='new-marina'] {
-  --btn-icon: url('./buttons/new-marina.svg');
-  --btn-w: 4.1241;
-  --btn-keep-right: 0;
-  --btn-order: 3;
-}
-
-:is(.place-mark, .place-card)[data-member='old-town'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227900.56%203843.56%20229.59%20122.29%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8122.65%203851.06L8111.92%203856.43M7908.06%203958.35L7918.79%203952.99M8090.46%203867.16L8069%203877.89M8047.54%203888.61L8026.08%203899.34M8004.62%203910.07L7983.17%203920.8M7961.71%203931.53L7940.25%203942.26%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%2300D9E4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
-}
-
-:is(.place-mark, .place-card)[data-member='old-town'] {
-  --btn-icon: url('./buttons/old-town.svg');
-  --btn-w: 3.2982;
-  --btn-keep-right: 0;
-  --btn-order: 4;
-}
-
 :is(.place-mark, .place-card)[data-member='arrival-piazza'] {
   --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227347.32%204098.32%20260.18%20118.18%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7600%204105.82L7589.78%204110.12M7354.82%204209L7365.04%204204.7M7569.35%204118.72L7548.92%204127.32M7528.49%204135.92L7508.06%204144.52M7487.62%204153.11L7467.19%204161.71M7446.76%204170.31L7426.33%204178.91M7405.9%204187.51L7385.47%204196.11%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%2300D9E4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
 }
@@ -88,7 +66,7 @@
   --btn-icon: url('./buttons/arrival-piazza.svg');
   --btn-w: 3.2982;
   --btn-keep-right: 1;
-  --btn-order: 5;
+  --btn-order: 3;
 }
 
 :is(.place-mark, .place-card)[data-member='pharaonic-gate'] {
@@ -99,7 +77,7 @@
   --btn-icon: url('./buttons/pharaonic-gate.svg');
   --btn-w: 3.5151;
   --btn-keep-right: 1;
-  --btn-order: 6;
+  --btn-order: 4;
 }
 
 :is(.place-mark, .place-card)[data-member='sand-city'] {
@@ -110,7 +88,7 @@
   --btn-icon: url('./buttons/sand-city.svg');
   --btn-w: 4.1421;
   --btn-keep-right: 0;
-  --btn-order: 7;
+  --btn-order: 5;
 }
 
 :is(.place-mark, .place-card)[data-member='senzo-mall'] {
@@ -121,17 +99,61 @@
   --btn-icon: url('./buttons/senzo-mall.svg');
   --btn-w: 4.2502;
   --btn-keep-right: 0;
-  --btn-order: 8;
+  --btn-order: 6;
 }
 
 :is(.place-mark, .place-card)[data-member='airport'] {
   --btn-icon: url('./buttons/airport.svg');
   --btn-w: 4.1895;
   --btn-keep-right: 1;
-  --btn-order: 9;
+  --btn-order: 7;
   --btn-arrow: url('./buttons/arrow.svg');
   --btn-arrow-w: 0.2421;
   --btn-arrow-h: 0.588;
   --btn-arrow-gap: 0.1834;
   --btn-arrow-end: 0.1512;
+}
+
+:is(.place-mark, .place-card)[data-member='new-marina'] {
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228222.28%204304.41%20249.31%20119.87%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8464.09%204416.78L8454.33%204412.41M8229.78%204311.91L8239.54%204316.28M8434.8%204403.67L8415.28%204394.93M8395.75%204386.19L8376.22%204377.45M8356.7%204368.72L8337.17%204359.98M8317.65%204351.24L8298.12%204342.5M8278.6%204333.76L8259.07%204325.02%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23E56001%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+}
+
+:is(.place-mark, .place-card)[data-member='new-marina'] {
+  --btn-icon: url('./buttons/new-marina.svg');
+  --btn-w: 4.1241;
+  --btn-keep-right: 0;
+  --btn-order: 8;
+}
+
+:is(.place-mark, .place-card)[data-member='banque-misr'] {
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228261%203971%20213%2015%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8466.5%203978.5H8456.6M8268.5%203978.5H8278.4M8436.8%203978.5H8417M8397.2%203978.5H8377.4M8357.6%203978.5H8337.8M8318%203978.5H8298.2%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23E56001%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+}
+
+:is(.place-mark, .place-card)[data-member='banque-misr'] {
+  --btn-icon: url('./buttons/banque-misr.svg');
+  --btn-w: 3.2081;
+  --btn-keep-right: 0;
+  --btn-order: 9;
+}
+
+:is(.place-mark, .place-card)[data-member='bus-station'] {
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227846.4%204107.7%20148.9%2089.7%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7987.8%204189.9L7976.64%204183.67M7853.9%204115.2L7865.05%204121.43M7954.32%204171.22L7932%204158.77M7909.69%204146.33L7887.37%204133.88%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23E56001%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+}
+
+:is(.place-mark, .place-card)[data-member='bus-station'] {
+  --btn-icon: url('./buttons/bus-station.svg');
+  --btn-w: 3.3487;
+  --btn-keep-right: 0;
+  --btn-order: 10;
+}
+
+:is(.place-mark, .place-card)[data-member='old-town'] {
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227867.1%203814.1%20120.84%20129.96%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7980.44%203821.6L7973.82%203828.78M7874.6%203936.56L7881.21%203929.38M7960.59%203843.15L7947.36%203857.52M7934.13%203871.89L7920.9%203886.27M7907.67%203900.64L7894.44%203915.01%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23E56001%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+}
+
+:is(.place-mark, .place-card)[data-member='old-town'] {
+  --btn-icon: url('./buttons/old-town.svg');
+  --btn-w: 3.3487;
+  --btn-keep-right: 0;
+  --btn-order: 11;
 }

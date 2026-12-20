@@ -22,6 +22,7 @@
  * rounded up to a whole minute.
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import path from 'node:path'
 
 const TOWN_KM = 3
@@ -52,11 +53,26 @@ function groupTransform(svg) {
   return { k, tx, ty }
 }
 
+/*
+ * The overlays have since been redrawn on today's canvas (the UI team's web and phone
+ * update), so none carries the move any more: it is read from the site outline as
+ * scripts/fit-region-overlays.mjs moved it, in the commit that took the places in
+ * (2026-12-20).
+ */
+function movedOnce() {
+  try {
+    const t = groupTransform(execSync('git show 3af56a5:assets/layers/L1.1-site-outline.svg', { cwd: root }).toString())
+    return t.tx !== 0 || t.ty !== 0 ? t : undefined
+  } catch {
+    return undefined
+  }
+}
+
 // Where the earlier picture lies in today's: from an overlay drawn on it and moved, untouched, into a group.
 const moved = readdirSync(layers)
   .map((f) => readFileSync(path.join(layers, f), 'utf8'))
   .map(groupTransform)
-  .find((t) => t.tx !== 0 || t.ty !== 0)
+  .find((t) => t.tx !== 0 || t.ty !== 0) ?? movedOnce()
 if (!moved) throw new Error('no overlay carries the move from the earlier picture (scripts/fit-region-overlays.mjs)')
 
 /** Today's picture pixel → [lon, lat]. */
@@ -132,7 +148,8 @@ for (const file of readdirSync(layers).filter((f) => /^L1\.3-connections-.+\.svg
   console.log(`${id.padEnd(22)} ${(m / 1000).toFixed(2)} km drawn${onward ? ` + ${(onward / 1000).toFixed(2)} km beyond the picture` : ''} → ${(total / 1000).toFixed(1)} km, ~${result[id].minutes} min`)
 }
 
+const sorted = Object.fromEntries(Object.entries(result).sort(([a], [b]) => a.localeCompare(b)))
 writeFileSync(
   path.join(root, 'src', 'ui', 'place-distances.json'),
-  `${JSON.stringify(result, null, 2)}\n`,
+  `${JSON.stringify(sorted, null, 2)}\n`,
 )

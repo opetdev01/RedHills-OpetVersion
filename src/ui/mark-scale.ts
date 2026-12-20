@@ -22,9 +22,6 @@ const { layerAssets } = redHillsMap
 const SITE = 'img.layerstack__layer[src*="L1.1-site-outline"]'
 /** Each place mark's measured artwork, by member: its dot's radius on the picture. */
 const MARKS = 'L1.2-destinations-'
-/** How much of its shrink a card is given back as the map zooms out, and the most it grows (a share and a ratio, not sizes). */
-const PILL_BOOST_SHARE = 0.6
-const PILL_BOOST_MAX = 1.6
 type Assets = Record<string, { mark?: { dot: { r: number } } } | undefined>
 
 const px = (style: CSSStyleDeclaration, name: string) => Number.parseFloat(style.getPropertyValue(name))
@@ -58,27 +55,22 @@ function measure() {
     for (const [el, name, value] of sets) if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value)
   }
   /*
-   * Location pins and cards (Nour, 2026-11-22) are the size she drew them on
-   * the map while the map is zoomed out, and stop growing once a card is
-   * --place-card-h tall on the screen (PlaceMarks.css), keeping that size as
-   * the map zooms in further (2026-11-23: "the same size even with the zoom",
-   * then "shrink when zoomed out", so the pins at the map's top edge fit).
-   * --mark-fit enlarges the engine's mark (drawn at one fixed size) to that;
-   * as drawn, it is the map's own scale, read from a dot's drawn width against
-   * its radius on the picture. --mark-dot, on each mark, is where its dot is,
-   * to scale from, so the pin stays on its place. --pin-fit turns a length on
-   * the picture into one on the engine's dot, so the pin keeps the size she
-   * drew it beside its card: as drawn, a dot of radius r is 2r long.
+   * Location's circles, cards, lines and dots keep one size on the screen at every zoom
+   * (Nour, 2026-12-20): --mark-fit enlarges the engine's mark, itself drawn at one fixed
+   * size, until a card is --mark-card-h tall (PlaceMarks.css). --mark-grow is that height
+   * against --place-card-h, for parts sized beside the card (place-lines.css). --mark-dot,
+   * on each mark, is where its dot is, to scale from, so it stays on its place. --pin-fit
+   * turns a length on the picture into one on the engine's dot: as drawn, a dot of radius
+   * r is 2r long.
    */
+  const steady = px(look, '--mark-card-h')
   const card = px(look, '--place-card-h')
-  if (!(card > 0)) return apply
-  let fit = card / engine
+  if (!(steady > 0 && card > 0)) return apply
   for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
     const dot = mark.querySelector<HTMLElement>('.place-mark__dot')
     const r = (layerAssets as Assets)[`${MARKS}${mark.dataset['member']}`]?.mark?.dot.r
     const dotPx = Number.parseFloat(dot?.style.width ?? '')
     if (!dot || !r || !(dotPx > 0)) continue
-    fit = Math.min(fit, drawn / (dotPx / (2 * r)))
     const x = Number.parseFloat(dot.style.left) + dotPx / 2
     const y = Number.parseFloat(dot.style.top) + Number.parseFloat(dot.style.height) / 2
     sets.push([mark, '--mark-dot', `${x.toFixed(2)}px ${y.toFixed(2)}px`])
@@ -86,22 +78,29 @@ function measure() {
     sets.push([mark, '--rh-dot-w', `${dotPx.toFixed(3)}px`])
     sets.push([root, '--pin-fit', (1 / (2 * r)).toFixed(5)])
   }
-  sets.push([root, '--mark-fit', fit.toFixed(4)])
-  /*
-   * The chosen place's card grows back a little as the map zooms out (Nour, 2026-12-02:
-   * "a bit, not much, so it shows"): it shrinks with the map as the pins do, and is
-   * given back part of that shrink (--pill-boost, red-hills.css), never past its cap.
-   * Each card grows from its end that meets its line, so it stays on it (--pill-origin).
-   */
-  const shrunk = card / engine / fit
-  sets.push([root, '--pill-boost', shrunk > 1 ? Math.min(PILL_BOOST_MAX, shrunk ** PILL_BOOST_SHARE).toFixed(3) : '1'])
-  for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
-    const dot = mark.querySelector<HTMLElement>('.place-mark__dot')?.getBoundingClientRect()
-    const pill = mark.querySelector<HTMLElement>('.place-mark__pill')?.getBoundingClientRect()
-    if (!dot || !pill || pill.width === 0) continue
-    sets.push([mark, '--pill-origin', pill.left + pill.width / 2 < dot.left + dot.width / 2 ? 'right center' : 'left center'])
-  }
+  sets.push([root, '--mark-fit', (steady / engine).toFixed(4)], [root, '--mark-grow', (steady / card).toFixed(4)])
   return apply
+}
+
+/**
+ * How much to resize what she drew on the picture so it stands beside the marks at their
+ * one size: 1 at the zoom where the picture itself draws them that size, less when zoomed
+ * in, more when zoomed out. For the Red Hills wordmark (src/ui/site-art.ts), which keeps
+ * one size too. Undefined while the marks are not on the page.
+ */
+export function steadyScale(): number | undefined {
+  const site = document.querySelector<HTMLImageElement>(SITE)
+  const steady = px(getComputedStyle(document.documentElement), '--mark-card-h')
+  for (const mark of document.querySelectorAll<HTMLElement>('.place-mark')) {
+    const r = (layerAssets as Assets)[`${MARKS}${mark.dataset['member']}`]?.mark?.dot.r
+    const dotPx = Number.parseFloat(mark.querySelector<HTMLElement>('.place-mark__dot')?.style.width ?? '')
+    const engine = Number.parseFloat(mark.querySelector<HTMLElement>('.place-mark__pill')?.style.getPropertyValue('--place-mark-pill-height') ?? '')
+    if (!site?.naturalWidth || !r || !(dotPx > 0 && engine > 0 && steady > 0)) continue
+    const drawn = site.getBoundingClientRect().width / site.naturalWidth
+    if (!(drawn > 0)) return
+    return ((steady / engine) * (dotPx / (2 * r))) / drawn
+  }
+  return
 }
 
 /** Keep `--mark-scale` current: when the Region's marks come, and while its map moves or zooms. */

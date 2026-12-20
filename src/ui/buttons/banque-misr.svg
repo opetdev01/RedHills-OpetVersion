@@ -1,0 +1,24 @@
+<svg width="226.251" height="226.251" viewBox="8487.3 3935.64 226.251 226.251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Location Buttons.svg (Nour, 2026-11-22): banque-misr's kind; written by scripts/take-region-buttons.mjs -->
+<g filter="url(#filter1_d_2273_1263_n1220)">
+<rect x="8496.72" y="3945.06" width="201.388" height="201.388" rx="100.694" fill="#FBF4EF" shape-rendering="crispEdges"/>
+<path d="M8587.79 4074.62V4040.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8593.17 3998.63C8594.49 3997.98 8595.94 3997.64 8597.41 3997.64C8598.88 3997.64 8600.33 3997.98 8601.65 3998.63L8639.37 4017.13C8639.86 4017.37 8640.25 4017.77 8640.48 4018.26C8640.72 4018.75 8640.78 4019.31 8640.65 4019.84C8640.53 4020.37 8640.23 4020.84 8639.8 4021.18C8639.38 4021.51 8638.85 4021.7 8638.3 4021.7H8556.51C8555.97 4021.7 8555.44 4021.51 8555.02 4021.17C8554.59 4020.84 8554.29 4020.36 8554.17 4019.83C8554.05 4019.3 8554.11 4018.75 8554.34 4018.26C8554.57 4017.77 8554.97 4017.37 8555.45 4017.13L8593.17 3998.63Z" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8607.03 4074.62V4040.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8626.28 4074.62V4040.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8554.11 4093.88H8640.71" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+<path d="M8568.54 4074.62V4040.94" stroke-width="8.03792" stroke-linecap="round" stroke-linejoin="round" stroke="#00527C"/>
+</g>
+<defs>
+<filter id="filter1_d_2273_1263_n1220" x="8487.3" y="3935.64" width="226.251" height="226.251" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3.00968" dy="3.00968"/>
+<feGaussianBlur stdDeviation="6.21568"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2273_1263"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2273_1263" result="shape"/>
+</filter>
+</defs>
+</svg>

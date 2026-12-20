@@ -75,6 +75,30 @@
   --pin-order: 5;
 }
 
+.place-mark[data-member='kite-camp'] {
+  --pin-head: url('./pins/kite-camp.svg');
+  --pin-canvas: 54.2138;
+  --pin-core: 0.6981;
+  --pin-x: -2.0756;
+  --pin-y: -4.4452;
+  --pin-w: 4.2132;
+  --pin-h: 4.6876;
+  --pin-tip: 0.8994;
+  --pin-order: 6;
+}
+
+.place-mark[data-member='bus-station'] {
+  --pin-head: url('./pins/bus-station.svg');
+  --pin-canvas: 54.2138;
+  --pin-core: 0.6981;
+  --pin-x: -2.0756;
+  --pin-y: -4.4451;
+  --pin-w: 4.2132;
+  --pin-h: 4.6876;
+  --pin-tip: 0.8994;
+  --pin-order: 7;
+}
+
 .place-mark[data-member='old-town'] {
   --pin-head: url('./pins/old-town.svg');
   --pin-canvas: 54.2138;
@@ -84,7 +108,7 @@
   --pin-w: 4.2132;
   --pin-h: 4.6876;
   --pin-tip: 0.8994;
-  --pin-order: 6;
+  --pin-order: 8;
 }
 
 .place-mark[data-member='new-marina'] {
@@ -96,11 +120,11 @@
   --pin-w: 4.2132;
   --pin-h: 4.6876;
   --pin-tip: 0.8994;
-  --pin-order: 7;
+  --pin-order: 9;
 }
 
-.place-mark[data-member='kite-camp'] {
-  --pin-head: url('./pins/kite-camp.svg');
+.place-mark[data-member='banque-misr'] {
+  --pin-head: url('./pins/banque-misr.svg');
   --pin-canvas: 54.2138;
   --pin-core: 0.6981;
   --pin-x: -2.0756;
@@ -108,5 +132,5 @@
   --pin-w: 4.2132;
   --pin-h: 4.6876;
   --pin-tip: 0.8994;
-  --pin-order: 8;
+  --pin-order: 10;
 }

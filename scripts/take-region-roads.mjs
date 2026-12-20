@@ -26,7 +26,7 @@
  * files, the canvas from the Region picture's measured size, the marks' shape
  * from the marks already delivered. Then run `npm run layers` to emit them.
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 /**
@@ -53,6 +53,9 @@ const PLACES = [
   { file: 'Hurghada International Airport road.svg', id: 'airport', side: 'right', beyond: true, line: 4.6, room: 3 },
   { file: 'Sand City Hurghada road.svg', id: 'sand-city', side: 'right' },
   { file: 'Senzo Mall hurghada road.svg', id: 'senzo-mall', side: 'right' },
+  // Nour, 2026-12-20: the bus station stands on Old Town's spot (one pin for both), so its road is Old Town's, copied.
+  { file: 'Bus station road.svg', id: 'bus-station', side: 'right' },
+  { file: 'Banque Misr road.svg', id: 'banque-misr', side: 'right' },
 ]
 
 const root = path.join(import.meta.dirname, '..')
@@ -232,10 +235,46 @@ function fitOnPicture(line, side, room) {
 }
 
 const f = (v) => +v.toFixed(2)
+
+/**
+ * With --roads-only, a pinned place's dot alone is put on its pin (Nour, 2026-12-20: the
+ * marina moved, and the bus station and Banque Misr are new): the rest of its mark is
+ * written by scripts/take-region-buttons.mjs, which keeps this dot. The dot is drawn as
+ * the places' dots already are (Old Town's, read).
+ */
+function placeDot(place, at, where) {
+  const file = path.join(layers, `L1.2-destinations-${place.id}.svg`)
+  const model = readFileSync(path.join(layers, 'L1.2-destinations-old-town.svg'), 'utf8').match(/<circle[^>]*>/)[0]
+  const dot = `<!-- the place (${place.id}): ${where} -->\n${model.replace(/\scx="[^"]*"/, ` cx="${f(at[0])}"`).replace(/\scy="[^"]*"/, ` cy="${f(at[1])}"`)}`
+  const text = existsSync(file) ? readFileSync(file, 'utf8') : `${head}\n</svg>\n`
+  const was = /<!-- the place[^\n]*\n<circle[^>]*>/
+  writeFileSync(file, was.test(text) ? text.replace(was, dot) : text.replace(/<\/svg>\n?$/, `${dot}\n</svg>\n`))
+}
+
+/** Writes a place's mark: its dot at `at`, the dashed line, then where its name starts. */
+function writeMark(place, at, where) {
+  // The mark: dot on the road's end, dashed line, then where the name starts.
+  const s = place.side === 'left' ? -1 : 1
+  const longer = ((place.line ?? 1) - 1) * (MARK.lineTo - MARK.lineFrom)
+  const x1 = at[0] + s * MARK.lineFrom, x2 = at[0] + s * (MARK.lineTo + longer)
+  const nameX = s > 0 ? at[0] + MARK.nameX + longer : at[0] - MARK.nameX - MARK.nameW - longer
+  const mark = `${head}
+<!-- the place (${place.id}): ${where} -->
+<circle cx="${f(at[0])}" cy="${f(at[1])}" r="${f(MARK.dotR)}" fill="${MARK.colour}"/>
+<!-- the dashed line to its name (measured as the mark's pin) -->
+<path d="M${f(Math.min(x1, x2))} ${f(at[1] + MARK.lineTop)}H${f(Math.max(x1, x2))}V${f(at[1] + MARK.lineBottom)}H${f(Math.min(x1, x2))}Z" fill="${MARK.colour}"/>
+<!-- where the name starts (it runs ${place.side}); the map sizes it to the words -->
+<rect x="${f(nameX)}" y="${f(at[1] + MARK.nameY)}" width="${f(MARK.nameW)}" height="${f(MARK.nameH)}" rx="${f(MARK.nameRx)}" fill="${MARK.colour}"/>
+</svg>
+`
+  writeFileSync(path.join(layers, `L1.2-destinations-${place.id}.svg`), mark)
+  console.log(`${place.id.padEnd(22)} at ${f(at[0])}, ${f(at[1])}  name ${place.side}`)
+}
 let LOOK // Nour's roads' look, read from the first of her files
 const head = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg">`
 
-for (const place of PLACES) {
+const reached = []
+for (const place of PLACES.filter((p) => p.road !== false)) {
   const svg = readFileSync(path.join(source, place.file), 'utf8')
   const sw = Number(svg.match(/<svg[^>]*\swidth="([\d.]+)"/)[1])
   const sh = Number(svg.match(/<svg[^>]*\sheight="([\d.]+)"/)[1])
@@ -256,6 +295,7 @@ for (const place of PLACES) {
     .map((q) => ({ q, gap: Math.hypot(q[0] - line[0][0], q[1] - line[0][1]) }))
     .sort((a, b) => a.gap - b.gap)[0]
   const pinned = pin && pin.gap <= PIN_REACH ? pin.q : null
+  if (pinned) reached.push(pinned)
   if (pinned && !ROADS_ONLY && !fits(pinned, place.side, place.room)) throw new Error(`${place.id}: its pin leaves no room for its name on the picture`)
   const at = pinned ?? (ROADS_ONLY ? line[0] : fitOnPicture(line, place.side, place.room))
   if (pinned) console.log(`  ${place.id}: on its pin, ${f(pin.gap)} px from its road's drawn end; the road runs on to it`)
@@ -317,6 +357,7 @@ ${c}
     dotR: num(c, 'r'), dotFill: attr(c, 'fill'), dotStroke: attr(c, 'stroke'), dotStrokeWidth: num(c, 'stroke-width'),
   }
   if (ROADS_ONLY) {
+    if (pinned) placeDot(place, pinned, `its pin's dot in ${path.basename(pinsFile)}`)
     console.log(`${place.id.padEnd(22)} road taken`)
     continue
   }
@@ -325,22 +366,15 @@ ${c}
     continue
   }
 
-  // The mark: dot on the road's end, dashed line, then where the name starts.
-  const s = place.side === 'left' ? -1 : 1
-  const longer = ((place.line ?? 1) - 1) * (MARK.lineTo - MARK.lineFrom)
-  const x1 = at[0] + s * MARK.lineFrom, x2 = at[0] + s * (MARK.lineTo + longer)
-  const nameX = s > 0 ? at[0] + MARK.nameX + longer : at[0] - MARK.nameX - MARK.nameW - longer
-  const mark = `${head}
-<!-- the place (${place.id}): ${pinned ? `its pin's dot in ${path.basename(pinsFile)}` : `the far end of its road in ${place.file}`} -->
-<circle cx="${f(at[0])}" cy="${f(at[1])}" r="${f(MARK.dotR)}" fill="${MARK.colour}"/>
-<!-- the dashed line to its name (measured as the mark's pin) -->
-<path d="M${f(Math.min(x1, x2))} ${f(at[1] + MARK.lineTop)}H${f(Math.max(x1, x2))}V${f(at[1] + MARK.lineBottom)}H${f(Math.min(x1, x2))}Z" fill="${MARK.colour}"/>
-<!-- where the name starts (it runs ${place.side}); the map sizes it to the words -->
-<rect x="${f(nameX)}" y="${f(at[1] + MARK.nameY)}" width="${f(MARK.nameW)}" height="${f(MARK.nameH)}" rx="${f(MARK.nameRx)}" fill="${MARK.colour}"/>
-</svg>
-`
-  writeFileSync(path.join(layers, `L1.2-destinations-${place.id}.svg`), mark)
-  console.log(`${place.id.padEnd(22)} at ${f(at[0])}, ${f(at[1])}  name ${place.side}`)
+  writeMark(place, at, pinned ? `its pin's dot in ${path.basename(pinsFile)}` : `the far end of its road in ${place.file}`)
+}
+
+// A place with no road yet stands on a pin no road reaches, one each, in the order PLACES lists them.
+const unreached = pinDots.filter((q) => !reached.some((r) => r === q))
+const roadless = PLACES.filter((p) => p.road === false)
+if (roadless.length) {
+  if (unreached.length !== roadless.length) throw new Error(`${roadless.length} places without a road, ${unreached.length} pins no road reaches`)
+  roadless.forEach((place, i) => (ROADS_ONLY ? placeDot : writeMark)(place, unreached[i], `its pin's dot in ${path.basename(pinsFile)}; no road yet`))
 }
 
 // Any other road on the Region (one Nour sent no file for) keeps its line and

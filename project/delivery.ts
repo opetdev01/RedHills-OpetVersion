@@ -113,6 +113,8 @@ const PLACES = [
   'old-town', 'new-marina', 'medical-center',
   'arrival-piazza', 'pharaonic-gate', 'kite-camp', 'sahl-hasheesh-medical',
   'airport', 'sand-city', 'senzo-mall',
+  // Nour, 2026-12-20: Banque Misr (its own road) and the bus station (on Old Town's spot, its road Old Town's).
+  'banque-misr', 'bus-station',
 ] as const
 
 /** How heavy, in megabytes, each served copy of a masterplan turn may be, and the 1280-wide copy phones take. */

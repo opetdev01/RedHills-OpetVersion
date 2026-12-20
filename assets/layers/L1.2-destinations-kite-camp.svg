@@ -1,8 +1,8 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- the place (kite-camp): its pin's dot in Location Pins.svg -->
 <circle cx="7389.32" cy="5384.4" r="17.36" fill="#1B87B5"/>
-<!-- her connector from the place to its card (measured as the mark's pin) -->
-<path d="M7420.7453 5289.6373H7768.4921V5415.8789H7420.7453Z" fill="#1B87B5"/>
-<!-- its card, where Location Buttons.svg draws it (it keeps its left edge); the map fits its width to the words -->
-<rect x="7694.487" y="5266.6489" width="1029.4314" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
+<path d="M7321.1331 5304.2676H7759.8614V5464.0145H7321.1331Z" fill="#1B87B5"/>
+<!-- its card, its round end where her line ends (it keeps its left edge); the map fits its width to the words -->
+<rect x="7679.988" y="5245.3928" width="1029.4314" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

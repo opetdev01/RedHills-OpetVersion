@@ -113,6 +113,8 @@ export const redHillsMapPresentation = {
     airport: 'analysis.part.airport',
     'sand-city': 'analysis.part.sand-city',
     'senzo-mall': 'analysis.part.senzo-mall',
+    'banque-misr': 'analysis.part.banque-misr',
+    'bus-station': 'analysis.part.bus-station',
   },
   /** The site and the places are the view, so they open drawn; a road shows once its place is chosen. */
   defaultLayers: [
@@ -127,6 +129,8 @@ export const redHillsMapPresentation = {
     'L1.2-destinations-airport',
     'L1.2-destinations-sand-city',
     'L1.2-destinations-senzo-mall',
+    'L1.2-destinations-banque-misr',
+    'L1.2-destinations-bus-station',
   ],
   /** The site outline is a way down to the masterplan. */
   layerWays: [{ layer: 'L1.1-site-outline', to: 'masterplan', labelKey: 'region.view-masterplan.label' }],
@@ -143,6 +147,9 @@ export const redHillsMapPresentation = {
       { id: 'airport', labelKey: 'analysis.part.airport', targetLayer: 'L1.2-destinations-airport', layers: ['L1.3-connections-airport'] },
       { id: 'sand-city', labelKey: 'analysis.part.sand-city', targetLayer: 'L1.2-destinations-sand-city', layers: ['L1.3-connections-sand-city'] },
       { id: 'senzo-mall', labelKey: 'analysis.part.senzo-mall', targetLayer: 'L1.2-destinations-senzo-mall', layers: ['L1.3-connections-senzo-mall'] },
+      // Nour, 2026-12-20.
+      { id: 'banque-misr', labelKey: 'analysis.part.banque-misr', targetLayer: 'L1.2-destinations-banque-misr', layers: ['L1.3-connections-banque-misr'] },
+      { id: 'bus-station', labelKey: 'analysis.part.bus-station', targetLayer: 'L1.2-destinations-bus-station', layers: ['L1.3-connections-bus-station'] },
     ],
   },
   /** Each place's pin, dot and name drawn live where its mark puts them, in the visitor's language. */
@@ -165,6 +172,8 @@ export const redHillsMapPresentation = {
       'L1.3-connections-airport',
       'L1.3-connections-sand-city',
       'L1.3-connections-senzo-mall',
+      'L1.3-connections-banque-misr',
+      'L1.3-connections-bus-station',
     ],
   },
   /** The longest road takes this long to draw; the rest keep its pace (Nour, 2026-11-23: slower, twice the 1.8 s it was). */

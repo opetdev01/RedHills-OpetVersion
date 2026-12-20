@@ -3542,7 +3542,6 @@
         "html .floor-plans svg.scene-floor-plan__outlines:not(:has(.rh-plan-veil)) .scene-floor-plan__flat.scene-floor-plan__flat:not([data-chosen='true'])",
         "html .floor-plans svg.scene-floor-plan__outlines:not(:has(.rh-plan-veil)) .scene-floor-plan__flat.scene-floor-plan__flat:not([data-chosen='true']):is(:hover",
         "html .floor-plans svg.scene-floor-plan__outlines .scene-floor-plan__flat.scene-floor-plan__flat[data-rh-kept]:not([data-chosen='true']):is(:hover",
-        "#root .place-mark .place-mark__pill",
         ".building-tour .building-tour__status:has(.building-tour__bar)",
         ".building-tour .building-tour__status:has(.building-tour__bar) :is(p",
         ".building-tour__bar)",

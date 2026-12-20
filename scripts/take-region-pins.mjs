@@ -94,8 +94,10 @@ for (const body of pins) {
   const ring = Number(attr(dotTag, 'stroke-width') ?? 0)
   const outer = dot.d + ring // the dot as seen: its fill and the outer half of its white ring
 
-  const mark = marks.find((m) => Math.hypot(m.x - dot.cx, m.y - dot.cy) <= REACH)
-  if (!mark) throw new Error(`the pin at ${dot.cx.toFixed(0)}, ${dot.cy.toFixed(0)} stands on no place's mark: run scripts/take-region-roads.mjs with the pins first`)
+  // Places on one spot share its pin (Nour, 2026-12-20: Old Town and the bus station, one pin for both).
+  const here = marks.filter((m) => Math.hypot(m.x - dot.cx, m.y - dot.cy) <= REACH)
+  if (!here.length) throw new Error(`the pin at ${dot.cx.toFixed(0)}, ${dot.cy.toFixed(0)} stands on no place's mark: run scripts/take-region-roads.mjs with the pins first`)
+  for (const mark of here) {
   if (taken.has(mark.id)) throw new Error(`two pins on ${mark.id}`)
   taken.add(mark.id)
 
@@ -130,6 +132,7 @@ ${headFilter}
   --pin-order: ${rules.length};
 }`)
   console.log(`${mark.id.padEnd(22)} pin taken`)
+  }
 }
 
 writeFileSync(

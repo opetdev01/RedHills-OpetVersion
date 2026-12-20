@@ -1,0 +1,215 @@
+/*
+ * Location's places (Nour, 2026-12-20, chosen over the pins): each place is its orange
+ * dot, a line always drawn from it, and at the line's end, where the card stands, a
+ * circle with the place's kind. Pressed, the circle opens into the place's card; on a phone,
+ * the sheet at the foot (src/ui/place-sheet.ts). The lines are src/ui/place-links.css;
+ * what is measured, src/ui/place-lines.ts.
+ * These rules stand over the older pins' (PlaceMarks.css, place-pins.css).
+ */
+
+/*
+ * The dot keeps one size on the screen at every zoom, as its circle does: drawn by a picture of its own, so it stays round however small the engine's dot is.
+ */
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__dot {
+  --dot: calc(11 * var(--mark-grow, 1));
+
+  scale: none;
+  box-shadow: none;
+  background: none;
+}
+
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__dot::after {
+  display: block;
+  /* Drawn large and brought down to size, so rounding to whole pixels never squashes it. */
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  inline-size: 130px;
+  block-size: 130px;
+  margin: -65px;
+  border: 0;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='%23e96100' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 1;
+  pointer-events: auto;
+  scale: calc(var(--dot) / 130 / var(--mark-fit, 1));
+  transform-origin: center;
+  translate: none;
+  transform: none;
+  animation: none;
+}
+
+/*
+ * The pulse, spreading from each dot as it did from the pins (Nour, 2026-12-20): the ring
+ * of red-hills.css (rh-pulse), white for the sea, edged in the dots' orange for the sand.
+ */
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__dot::before {
+  box-sizing: border-box;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  inline-size: 130px;
+  block-size: 130px;
+  margin: -65px;
+  border: 14px solid #fff;
+  box-shadow: 0 0 0 10px #e96100;
+  scale: calc(1.35 * var(--dot) / 130 / var(--mark-fit, 1));
+  transform-origin: center;
+}
+
+/*
+ * The line, always drawn: hers, from the dot to the circle (place-links.css, in the
+ * cards' orange as red-hills.css draws it).
+ */
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__pin {
+  visibility: visible;
+  animation: none;
+}
+
+/* The card shut: only its circle. */
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__pill {
+  visibility: visible;
+  animation: none;
+}
+
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill {
+  color: transparent;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill::after {
+  visibility: hidden;
+}
+
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__pill::before {
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: scale var(--wg-medium) var(--wg-ease);
+}
+
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill::before {
+  box-shadow:
+    0 0 0 calc(0.06 * var(--h)) #fff,
+    0 calc(0.06 * var(--h)) calc(0.2 * var(--h)) calc(0.06 * var(--h)) rgb(0 82 124 / 30%);
+}
+
+@media (hover: hover) {
+  :root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']):is(:hover, :focus-visible) .place-mark__pill::before {
+    scale: 1.12;
+  }
+}
+
+/*
+ * A little smaller than the card she drew (Nour, 2026-12-20), held where the line ends so
+ * the two still meet; pressed, it grows to the card's full size, its words easy to read.
+ */
+:root:root #root .place-mark:not([data-member='airport']) .place-mark__pill {
+  transform-origin: var(--btn-meet, left center);
+  transition: scale var(--wg-medium) var(--wg-ease);
+}
+
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill {
+  scale: 0.8;
+}
+
+/*
+ * A card left of its dot opens leftwards: its circle stands at the end that meets the
+ * line, and the rule and the words run from there, so the circle never jumps.
+ */
+:root:root #root .place-mark[data-look-side='left'] .place-mark__pill {
+  padding-left: calc((var(--btn-end) + var(--rh-card-end)) * var(--h));
+  padding-right: calc(var(--btn-text-x) * var(--h));
+  background-position:
+    right calc(var(--btn-rule-x) * var(--h)) top calc(var(--btn-rule-y) * var(--h)),
+    left center;
+}
+
+:root:root #root .place-mark[data-look-side='left'] .place-mark__pill::before {
+  left: auto;
+  right: calc(var(--btn-icon-x) * var(--h));
+}
+
+/* And one right of its dot has it at its left end, in Arabic too. */
+:root:root #root .place-mark[data-look-side='right']:not([data-member='airport']) .place-mark__pill {
+  padding-left: calc(var(--btn-text-x) * var(--h));
+  padding-right: calc((var(--btn-end) + var(--rh-card-end)) * var(--h));
+  background-position:
+    left calc(var(--btn-rule-x) * var(--h)) top calc(var(--btn-rule-y) * var(--h)),
+    right center;
+}
+
+:root:root #root .place-mark[data-look-side='right']:not([data-member='airport']) .place-mark__pill::before {
+  left: calc(var(--btn-icon-x) * var(--h));
+  right: auto;
+}
+
+/* Pressed: the card opens out of its circle, over its neighbours. */
+:root:root #root .place-mark[aria-pressed='true'] {
+  z-index: 2;
+}
+
+/*
+ * Each place stands in a map marker of its own, so it is the marker that goes over the
+ * others (Nour, 2026-12-20: the marina's line and circle lay over the bus station's card).
+ * The map writes each marker's height inline, hence !important.
+ */
+:root:root #root .mapview__pin:has(.place-mark[aria-pressed='true']) {
+  z-index: 100000 !important;
+}
+
+@media (min-width: 40.0625rem) {
+  :root:root #root .place-mark[aria-pressed='true']:not([data-member='airport']) .place-mark__pill {
+    animation: look-open-right 0.45s var(--wg-ease);
+  }
+
+  :root:root #root .place-mark[aria-pressed='true'][data-look-side='left'] .place-mark__pill {
+    animation-name: look-open-left;
+  }
+}
+
+@keyframes look-open-right {
+  from {
+    clip-path: inset(0 calc(100% - (2 * var(--btn-icon-x) + var(--btn-icon-size)) * var(--h)) 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+@keyframes look-open-left {
+  from {
+    clip-path: inset(0 0 0 calc(100% - (2 * var(--btn-icon-x) + var(--btn-icon-size)) * var(--h)) round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+/* On a phone the chosen place's card is the sheet at the foot; its circle stays, in orange. */
+@media (max-width: 40rem) {
+  :root:root #root .place-mark[aria-pressed='true']:not([data-member='airport']) .place-mark__pill {
+    scale: 0.8;
+    color: transparent;
+    background: none;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  :root:root #root .place-mark[aria-pressed='true']:not([data-member='airport']) .place-mark__pill::after {
+    visibility: hidden;
+  }
+
+  :root:root #root .place-mark[aria-pressed='true']:not([data-member='airport']) .place-mark__pill::before {
+    box-shadow: 0 0 0 calc(0.08 * var(--h)) #e96100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root #root .place-mark .place-mark__pill {
+    animation: none !important;
+  }
+}

@@ -1,8 +1,8 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- the place (medical-center): its pin's dot in Location Pins.svg -->
 <circle cx="7018.32" cy="4958.4" r="17.36" fill="#1B87B5"/>
-<!-- her connector from the place to its card (measured as the mark's pin) -->
-<path d="M6737.4408 4859.566H6994.9236V5035.2743H6737.4408Z" fill="#1B87B5"/>
-<!-- its card, where Location Buttons.svg draws it (it keeps its right edge); the map fits its width to the words -->
-<rect x="5425.6383" y="4914.6723" width="1322.4118" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
+<path d="M6677.1761 4884.2956H7082.9065V5044.0425H6677.1761Z" fill="#1B87B5"/>
+<!-- its card, its round end where her line ends (it keeps its right edge); the map fits its width to the words -->
+<rect x="5434.6377" y="4825.4208" width="1322.4118" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

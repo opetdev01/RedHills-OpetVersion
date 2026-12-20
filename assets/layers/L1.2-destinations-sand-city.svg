@@ -1,8 +1,8 @@
 <svg width="14999" height="7499" viewBox="0 0 14999 7499" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- the place (sand-city): its pin's dot in Location Pins.svg -->
 <circle cx="3275.32" cy="313.4" r="17.36" fill="#1B87B5"/>
-<!-- her connector from the place to its card (measured as the mark's pin) -->
-<path d="M3325.2483 194.0491H3554.703V387.4432H3325.2483Z" fill="#1B87B5"/>
-<!-- its card, where Location Buttons.svg draws it (it keeps its left edge); the map fits its width to the words -->
-<rect x="3538.7641" y="206.9862" width="1149.4234" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
+<path d="M3194.9082 259.104H3595.639V539.8428H3194.9082Z" fill="#1B87B5"/>
+<!-- its card, its round end where her line ends (it keeps its left edge); the map fits its width to the words -->
+<rect x="3515.7656" y="321.2211" width="1149.4234" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

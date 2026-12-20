@@ -6,6 +6,14 @@
   --pin-head-chosen: url('./pins/chosen/arrival-piazza.svg');
 }
 
+.place-mark[data-member='banque-misr'] {
+  --pin-head-chosen: url('./pins/chosen/banque-misr.svg');
+}
+
+.place-mark[data-member='bus-station'] {
+  --pin-head-chosen: url('./pins/chosen/bus-station.svg');
+}
+
 .place-mark[data-member='kite-camp'] {
   --pin-head-chosen: url('./pins/chosen/kite-camp.svg');
 }
