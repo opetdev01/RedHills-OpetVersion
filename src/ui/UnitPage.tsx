@@ -13,8 +13,7 @@ import './UnitPage.css'
  *
  * Every word comes through `label`; every figure is handed in by the card,
  * which leaves out what it does not have. The pictures are what the card hands
- * in: for now the one placeholder (`assets/units/placeholder.webp`) until the
- * renders of each unit type are delivered.
+ * in: the building's own, a phone's smaller ones on a phone.
  *
  * It grows out of the unit card (Nour, 2026-11-24, after the "MorphingDialog"
  * she sent): opening, the popup starts where the card stands, the card's size

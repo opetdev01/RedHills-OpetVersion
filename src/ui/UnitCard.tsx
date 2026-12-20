@@ -19,23 +19,34 @@ import './UnitCard.css'
 
 /**
  * PLACEHOLDER pictures for the unit's page (Nour, 2026-11-24): pieces of the masterplan
- * renders, the same for every unit, until the renders of each unit type are delivered.
+ * renders, for a building with no pictures of its own.
  */
 const PLACEHOLDER_PICTURES = [placeholderPicture, placeholder1, placeholder2, placeholder3, placeholder4]
 
 /*
- * Each unit type's own pictures (Nour, 2026-11-25), taken by scripts/take-unit-gallery.mjs
- * into assets/units/<type>/, in the delivery's order: every building of a type shows them.
- * The hotel's (Building 11) is assets/units/hotel/ (the user, 2026-12-02). A type with
- * none of its own keeps the placeholders.
+ * Each building's own pictures (the user, 2026-12-20), taken by
+ * scripts/take-building-gallery.mjs into assets/units/<the map's own id>/, the card's first,
+ * with a smaller copy of each for a phone in its phone/ folder. The hotel's
+ * (Building 11) is assets/units/hotel/ (the user, 2026-12-02), by its type. A
+ * building with none of its own keeps the placeholders.
  */
-const TYPE_PICTURES: Record<string, string[]> = {}
+const PICTURES: Record<string, string[]> = {}
 for (const [file, url] of Object.entries(
-  import.meta.glob<string>('../../assets/units/*/*.webp', { eager: true, query: '?url', import: 'default' }),
+  import.meta.glob<string>(['../../assets/units/*/*.webp', '../../assets/units/*/phone/*.webp'], {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }),
 ).sort(([a], [b]) => a.localeCompare(b))) {
-  const type = file.split('/').at(-2)!
-  ;(TYPE_PICTURES[type] ??= []).push(url)
+  const whose = file.split('/units/')[1]!.split('/').slice(0, -1).join('/')
+  ;(PICTURES[whose] ??= []).push(url)
 }
+
+const PHONE = window.matchMedia('(max-width: 40rem)')
+
+/** The pictures of a building or a type, a phone's own smaller ones on a phone. */
+const picturesOf = (whose: string | undefined): readonly string[] | undefined =>
+  whose === undefined ? undefined : ((PHONE.matches ? PICTURES[`${whose}/phone`] : undefined) ?? PICTURES[whose])
 
 /** The client's kinds of flat ("Studio", "1 BR"…), in the order the floor plans name them, each with its word. */
 const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
@@ -115,7 +126,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const dim = (press: () => void) =>
     dimmed ? { 'aria-disabled': true, 'data-rh-tip': label('unit.card.no-data'), onClick: showTip } : { onClick: press }
 
-  const pictures = (type && TYPE_PICTURES[type.id]) || PLACEHOLDER_PICTURES
+  const pictures = picturesOf(id) ?? picturesOf(type?.id) ?? PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
   const locale = document.documentElement.lang || undefined
 
@@ -163,9 +174,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
       />
       )}
       {/*
-       * The building's picture (Nour, 2026-11-23). A PLACEHOLDER for every
-       * building — a piece of the masterplan render (assets/units/placeholder.webp)
-       * — until the buildings' own pictures are delivered.
+       * The building's picture (Nour, 2026-11-23): the first of its own.
        */}
       <img className="unit-card__picture" src={pictures[0]} alt="" />
       <header className="unit-card__head">
