@@ -29,8 +29,8 @@ const TOP = path.join(root, 'assets', 'panorama-key', 'TopView.jpg')
 const OUT = path.join(root, 'src', 'ui', 'panorama-key.json')
 const MINI = path.join(root, 'src', 'ui', 'panorama-minimap.webp')
 
-/** The discs' numbers, left to right on the key, as read by eye (2026-12-02). */
-const LEFT_TO_RIGHT = ['07', '06', '05', '02', '01', '03', '04']
+/** The discs' numbers, left to right on the key, as read by eye (2026-12-21, the render team's 21-12Renders/Panoramas). */
+const LEFT_TO_RIGHT = ['04', '03', '05', '06', '02', '01']
 /** Read at half size: plenty to find a disc's middle. */
 const STEP = 2
 /** How far a pixel of the key must differ from the top view to be part of a disc. */

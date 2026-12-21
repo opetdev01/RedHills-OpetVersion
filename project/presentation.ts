@@ -327,10 +327,10 @@ export const redHillsMapPresentation = {
   pan: { 'masterplan-1': 'locked', 'masterplan-2': 'locked', 'masterplan-3': 'locked' },
   /**
    * The render team's 360° panoramas on the masterplan views (2026-11-24; seven new
-   * ones, 2026-12-02, PanoramasUpdate02-12): a mark where each was taken
-   * (panorama-spots-mp0N, project/delivery.ts); a tap opens it full screen. Numbered as
-   * the render team's key numbers them (their files 5 and 7 are the key's 07 and 05).
-   * The names are placeholders, from where each stands on the top view.
+   * ones, 2026-12-02; six final ones, 2026-12-21, 21-12Renders/Panoramas, renumbered):
+   * a mark where each was taken (panorama-spots-mp0N, project/delivery.ts); a tap opens
+   * it full screen. Numbered as the render team's key numbers them; each file's picture
+   * matches its key number. The names are placeholders, from what each picture shows.
    */
   panoramas: {
     spots: { 'masterplan-1': 'panorama-spots-mp01', 'masterplan-2': 'panorama-spots-mp02', 'masterplan-3': 'panorama-spots-mp03' },
@@ -341,7 +341,6 @@ export const redHillsMapPresentation = {
       '04panorama': 'panorama.name.04',
       '05panorama': 'panorama.name.05',
       '06panorama': 'panorama.name.06',
-      '07panorama': 'panorama.name.07',
     },
     openKey: 'panorama.open.label',
     closeKey: 'panorama.close.label',

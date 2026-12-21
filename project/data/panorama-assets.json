@@ -1,92 +1,79 @@
 {
   "01panorama": {
-    "path": "panoramas/01panorama-aac84e2586b7/8192.webp",
+    "path": "panoramas/01panorama-4314cf390175/8192.webp",
     "widths": [
       {
         "width": 4096,
-        "path": "panoramas/01panorama-0b5b5109c49e/4096.webp"
+        "path": "panoramas/01panorama-439b43ff9821/4096.webp"
       },
       {
         "width": 8192,
-        "path": "panoramas/01panorama-aac84e2586b7/8192.webp"
+        "path": "panoramas/01panorama-4314cf390175/8192.webp"
       }
     ]
   },
   "02panorama": {
-    "path": "panoramas/02panorama-b6ca5c522e84/8192.webp",
+    "path": "panoramas/02panorama-800b46a99ced/8192.webp",
     "widths": [
       {
         "width": 4096,
-        "path": "panoramas/02panorama-c3f09405c647/4096.webp"
+        "path": "panoramas/02panorama-c52bfa6f73f8/4096.webp"
       },
       {
         "width": 8192,
-        "path": "panoramas/02panorama-b6ca5c522e84/8192.webp"
+        "path": "panoramas/02panorama-800b46a99ced/8192.webp"
       }
     ]
   },
   "03panorama": {
-    "path": "panoramas/03panorama-5e639301ddba/8192.webp",
+    "path": "panoramas/03panorama-b7fa5057ea9d/8192.webp",
     "widths": [
       {
         "width": 4096,
-        "path": "panoramas/03panorama-ff2aeafb6620/4096.webp"
+        "path": "panoramas/03panorama-0f2ab3459d22/4096.webp"
       },
       {
         "width": 8192,
-        "path": "panoramas/03panorama-5e639301ddba/8192.webp"
+        "path": "panoramas/03panorama-b7fa5057ea9d/8192.webp"
       }
     ]
   },
   "04panorama": {
-    "path": "panoramas/04panorama-1fedf38feac1/8192.webp",
+    "path": "panoramas/04panorama-52acb812bc28/8192.webp",
     "widths": [
       {
         "width": 4096,
-        "path": "panoramas/04panorama-0eda506e38c9/4096.webp"
+        "path": "panoramas/04panorama-dc3f38ce6b35/4096.webp"
       },
       {
         "width": 8192,
-        "path": "panoramas/04panorama-1fedf38feac1/8192.webp"
+        "path": "panoramas/04panorama-52acb812bc28/8192.webp"
       }
     ]
   },
   "05panorama": {
-    "path": "panoramas/05panorama-a4a7b31d7f4d/8192.webp",
+    "path": "panoramas/05panorama-a9991dc5a2ff/8192.webp",
     "widths": [
       {
         "width": 4096,
-        "path": "panoramas/05panorama-c48fe4fd439d/4096.webp"
+        "path": "panoramas/05panorama-5a8e4f2deade/4096.webp"
       },
       {
         "width": 8192,
-        "path": "panoramas/05panorama-a4a7b31d7f4d/8192.webp"
+        "path": "panoramas/05panorama-a9991dc5a2ff/8192.webp"
       }
     ]
   },
   "06panorama": {
-    "path": "panoramas/06panorama-6d8d1f0fdb6e/8192.webp",
+    "path": "panoramas/06panorama-58da88ce693a/8192.webp",
     "widths": [
       {
         "width": 4096,
-        "path": "panoramas/06panorama-6908c21a0b59/4096.webp"
+        "path": "panoramas/06panorama-276c914326b5/4096.webp"
       },
       {
         "width": 8192,
-        "path": "panoramas/06panorama-6d8d1f0fdb6e/8192.webp"
-      }
-    ]
-  },
-  "07panorama": {
-    "path": "panoramas/07panorama-421ad907b796/8192.webp",
-    "widths": [
-      {
-        "width": 4096,
-        "path": "panoramas/07panorama-4052607758ad/4096.webp"
-      },
-      {
-        "width": 8192,
-        "path": "panoramas/07panorama-421ad907b796/8192.webp"
+        "path": "panoramas/06panorama-58da88ce693a/8192.webp"
       }
     ]
   },

@@ -12,6 +12,7 @@ import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
 import { BackCloses } from './back-closes.ts'
 import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
 import { tourModelOf } from '@project/tour.ts'
+import { sharedGalleries } from '@project/galleries.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
@@ -48,6 +49,18 @@ const PHONE = window.matchMedia('(max-width: 40rem)')
 /** The pictures of a building or a type, a phone's own smaller ones on a phone. */
 const picturesOf = (whose: string | undefined): readonly string[] | undefined =>
   whose === undefined ? undefined : ((PHONE.matches ? PICTURES[`${whose}/phone`] : undefined) ?? PICTURES[whose])
+
+/**
+ * A building's pictures: its own first, the card's (the user, 2026-12-20), then the
+ * gallery it shares with its neighbours in place of the rest of its own (2026-12-21,
+ * project/galleries.ts). A building with no shared gallery keeps all its own.
+ */
+const buildingPictures = (id: string): readonly string[] | undefined => {
+  const own = picturesOf(id)
+  const shared = picturesOf((sharedGalleries as Readonly<Record<string, string>>)[id])
+  if (!shared) return own
+  return own?.[0] === undefined ? shared : [own[0], ...shared]
+}
 
 /** The client's kinds of flat ("Studio", "1 BR"…), in the order the floor plans name them, each with its word. */
 const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
@@ -135,7 +148,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const dim = (press: () => void) =>
     dimmed ? { 'aria-disabled': true, 'data-rh-tip': label('unit.card.no-data'), onClick: showTip } : { onClick: press }
 
-  const pictures = picturesOf(id) ?? picturesOf(type?.id) ?? PLACEHOLDER_PICTURES
+  const pictures = buildingPictures(id) ?? picturesOf(type?.id) ?? PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
   const locale = document.documentElement.lang || undefined
 

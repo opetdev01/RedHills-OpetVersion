@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5760 5760">
-  <!-- Where each 360° panorama stands (2026-12-02, the render team's PanoramasUpdate02-12): each new panorama stands within a few metres of an old one, whose circle,
-       placed by eye from the old key (2026-11-24), it keeps: 01 the old 06, 02 the old 02, 03 the old 07, 04 the old 08, 06 the old 03, 07 the old 04 (matched by
-       laying the old key over the new, .capture/pano2). 05, by the parking loop, is new: placed by eye against the top view. Until the render team draws them. -->
-  <circle id="01panorama" cx="2608" cy="2872" r="29" fill="#7a2fd0"/>
-  <circle id="02panorama" cx="2478" cy="2946" r="29" fill="#7a2fd0"/>
-  <circle id="03panorama" cx="3422" cy="2595" r="29" fill="#7a2fd0"/>
-  <circle id="04panorama" cx="3949" cy="2595" r="29" fill="#7a2fd0"/>
-  <circle id="05panorama" cx="2550" cy="2375" r="29" fill="#7a2fd0"/>
-  <circle id="06panorama" cx="2210" cy="2836" r="29" fill="#7a2fd0"/>
-  <circle id="07panorama" cx="1840" cy="2456" r="29" fill="#7a2fd0"/>
+  <!-- Where each 360° panorama stands (2026-12-21, the render team's 21-12Renders/Panoramas: six, renumbered). Measured, not typed: each disc on the new key, laid over the old key
+       (.capture/mp1221/align.mjs), carried onto this view by the old circles nearest it (.capture/mp1221/place.mjs). The old circles were placed by eye, so these are as good as they were. Until the render team draws them. -->
+  <circle id="01panorama" cx="3735" cy="2669" r="29" fill="#7a2fd0"/>
+  <circle id="02panorama" cx="3293" cy="2616" r="29" fill="#7a2fd0"/>
+  <circle id="03panorama" cx="2615" cy="2334" r="29" fill="#7a2fd0"/>
+  <circle id="04panorama" cx="1642" cy="2462" r="29" fill="#7a2fd0"/>
+  <circle id="05panorama" cx="2324" cy="2824" r="29" fill="#7a2fd0"/>
+  <circle id="06panorama" cx="2457" cy="3079" r="29" fill="#7a2fd0"/>
 </svg>
