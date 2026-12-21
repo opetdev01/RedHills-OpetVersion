@@ -2,7 +2,7 @@
 <!-- the place (banque-misr): its pin's dot in Location Pins.svg; no road yet -->
 <circle cx="8224.31" cy="4102.4" r="17.36" fill="#1B87B5"/>
 <!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
-<path d="M8135.0789 4024.3529H8555.8083V4184.0998H8135.0789Z" fill="#1B87B5"/>
+<path d="M8135.0789 4024.3529H8637.8029V4184.0998H8135.0789Z" fill="#1B87B5"/>
 <!-- its card, its round end where her line ends (it keeps its left edge); the map fits its width to the words -->
-<rect x="8475.9349" y="3965.4781" width="890.2426" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<rect x="8557.9294" y="3965.4781" width="890.2426" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

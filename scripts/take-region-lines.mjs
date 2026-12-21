@@ -73,8 +73,8 @@ const taken = new Map()
 for (const [tag] of svg.matchAll(/<path[^>]*>/g)) {
   const pts = points(attr(tag, 'd'))
   const reach = marks.map((m) => ({ m, near: Math.min(...pts.map((p) => far(p, m.dot))) })).sort((a, b) => a.near - b.near)[0]
-  // A dot and its ring: a line that starts further off than that serves no place.
-  if (reach.near > 2 * reach.m.r) {
+  // Past a dot, its ring and a little room (the marina's starts there): the line serves no place.
+  if (reach.near > 4 * reach.m.r) {
     console.log(`a line at ${pts[0].join(', ')} starts on no place (${Math.round(reach.near)} px from ${reach.m.id}): left out`)
     continue
   }
@@ -110,8 +110,16 @@ for (const { m, line, end } of pairs.sort((a, b) => a.m.id.localeCompare(b.m.id)
   const width = Number(attr(tag, 'stroke-width')) * HEAVIER
   const pad = width / 2
   // The route: from the dot's end, round the one corner it may turn, to the circle.
-  const start = pts.reduce((a, p) => (far(p, m.dot) < far(a, m.dot) ? p : a))
-  const straight = Math.abs(start[0] - end[0]) < 1 || Math.abs(start[1] - end[1]) < 1
+  let start = pts.reduce((a, p) => (far(p, m.dot) < far(a, m.dot) ? p : a))
+  // Drawn to begin off its dot, with a gap: taken back to the dot's edge, along its own way.
+  if (far(start, m.dot) > 2 * m.r) {
+    const upright = Math.abs(start[0] - m.dot[0]) < Math.abs(start[1] - m.dot[1])
+    start = upright ? [start[0], m.dot[1] + Math.sign(start[1] - m.dot[1]) * m.r] : [m.dot[0] + Math.sign(start[0] - m.dot[0]) * m.r, start[1]]
+    pts.push(start)
+  }
+  // Straight: level, upright, or slanting with every dash on the one line from dot to end.
+  const off = (p) => Math.abs((end[0] - start[0]) * (start[1] - p[1]) - (start[0] - p[0]) * (end[1] - start[1])) / far(start, end)
+  const straight = Math.abs(start[0] - end[0]) < 1 || Math.abs(start[1] - end[1]) < 1 || pts.every((p) => off(p) < 1.5)
   const corner = straight ? undefined : [[start[0], end[1]], [end[0], start[1]]].find((c) => pts.some((p) => far(p, c) < 1))
   if (!straight && !corner) throw new Error(`${m.id}: its line turns more than once`)
   const route = corner ? [start, corner, end] : [start, end]
@@ -121,10 +129,11 @@ for (const { m, line, end } of pairs.sort((a, b) => a.m.id.localeCompare(b.m.id)
   const gap = (length - steps * DASH * width) / (steps - 1)
   // A round end adds half a width at each side of a dash.
   const drawn = `<path d="M${route.map((p) => p.map(f).join(' ')).join('L')}" stroke="${attr(tag, 'stroke')}" stroke-width="${f(width)}" stroke-linecap="round" stroke-linejoin="round"${DASHED ? ` stroke-dasharray="${f((DASH - 1) * width)} ${f(gap + width)}" stroke-dashoffset="${f(-width / 2)}"` : ''} fill="none"/>`
-  // Which way the last stretch runs: the dash that ends the line.
-  const last = pts.filter((p) => p !== end).reduce((a, p) => (far(p, end) < far(a, end) ? p : a))
+  // Which way the last stretch runs: from the corner, or all the way from the dot.
+  const last = corner ?? start
   const down = Math.abs(end[0] - last[0]) < Math.abs(end[1] - last[1])
-  const left = end[0] < m.dot[0]
+  // A line straight up or down leans to neither side: its card opens right.
+  const left = end[0] < m.dot[0] - m.r
   const round = ROUND * card.h
   const y = down ? (end[1] > last[1] ? end[1] : end[1] - card.h) : end[1] - card.h / 2
   const near = down ? (left ? end[0] + round : end[0] - round) : end[0]

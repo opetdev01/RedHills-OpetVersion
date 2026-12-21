@@ -43,6 +43,7 @@ import { startPlansTourButton } from './ui/plans-tour-button.ts'
 import { startSiteHit } from './ui/site-hit.ts'
 import { startSiteArt } from './ui/site-art.ts'
 import { startPlaceLines } from './ui/place-lines.ts'
+import { startBeachName } from './ui/beach-name.ts'
 import { startIntroFade } from './ui/intro-fade.ts'
 import { startPlanFlatZoom } from './ui/plan-flat-zoom.ts'
 import { startRoadThicken } from './ui/road-thicken.ts'
@@ -108,6 +109,8 @@ startSiteHit()
 startSiteArt()
 // Location's places: a dot, a dashed line and a circle that opens into the card (Nour, 2026-12-20).
 startPlaceLines()
+// The beach's name along the shore on Location (Nour, 2026-12-20).
+startBeachName()
 // A light passage from the intro to Location (Nour, 2026-12-01).
 startIntroFade()
 // A flat pressed on the plans: a little closer to it, or the plan glides to it when zoomed in (stopgap, the user, 2026-12-02).

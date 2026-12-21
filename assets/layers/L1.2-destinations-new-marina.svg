@@ -2,7 +2,7 @@
 <!-- the place (new-marina): its pin's dot in Location Pins.svg -->
 <circle cx="8183.32" cy="4421.4" r="17.36" fill="#1B87B5"/>
 <!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
-<path d="M8103.581 4371.8298H8596.3056V4746.5623H8103.581Z" fill="#1B87B5"/>
+<path d="M8103.581 4358.8866H8467.3142V4551.5753H8103.581Z" fill="#1B87B5"/>
 <!-- its card, its round end where her line ends (it keeps its left edge); the map fits its width to the words -->
-<rect x="8516.4322" y="4527.9406" width="1144.4237" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<rect x="8387.4408" y="4332.9536" width="1144.4237" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

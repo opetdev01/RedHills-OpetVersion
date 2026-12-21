@@ -1,0 +1,92 @@
+/*
+ * The beach's name along the shore on Location (Nour, 2026-12-20; src/ui/beach-name.ts):
+ * white on an orange brush stroke, as she drew it ("Sand Beach 1 (1)"); shown only when
+ * zoomed in (data-near), and animated.
+ */
+.rh-beach-name {
+  position: absolute;
+  z-index: 400;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  font-family: var(--wg-font);
+  font-weight: 600;
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+.rh-beach-name[data-near] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* The brush stroke, laid from where the words begin; gone with them. */
+.rh-beach-name__sweep {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s 0.3s;
+}
+
+.rh-beach-name[data-near] .rh-beach-name__sweep {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.15s;
+}
+
+.rh-beach-name > g[mask] {
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.rh-beach-name[data-near] > g[mask] {
+  opacity: 1;
+  transition-duration: 0s;
+}
+
+/* Letter by letter from the sea up onto the sand; gone together, quicker. Lengths are the picture's own units. */
+.rh-beach-name__letter {
+  opacity: 0;
+  translate: calc(var(--x) * -34px) calc(var(--y) * -34px);
+  transition: opacity 0.25s ease-out, translate 0.25s ease-out;
+}
+
+.rh-beach-name[data-near] .rh-beach-name__letter {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.5s ease-out, translate 0.8s var(--wg-ease);
+  transition-delay: calc(0.4s + var(--i) * 0.07s);
+}
+
+/* Then a small wave runs along the letters, over and over, with a rest between. */
+.rh-beach-name[data-near] .rh-beach-name__wave {
+  animation: rh-beach-wave 4s ease-in-out calc(1.6s + var(--i) * 0.12s) infinite;
+}
+
+@keyframes rh-beach-wave {
+  0%, 45%, 100% {
+    translate: 0 0;
+  }
+  18% {
+    translate: calc(var(--x) * 6px) calc(var(--y) * 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-beach-name[data-near] .rh-beach-name__sweep {
+    transition: none;
+  }
+
+  .rh-beach-name__letter,
+  .rh-beach-name[data-near] .rh-beach-name__letter {
+    translate: 0 0;
+    transition: none;
+  }
+
+  .rh-beach-name[data-near] .rh-beach-name__wave {
+    animation: none;
+  }
+}
+
+/* Not drawn over the intro, as the wordmark. */
+#root:has([data-intro]) .rh-beach-name {
+  display: none;
+}

@@ -1,7 +1,8 @@
 /*
  * Location's places (Nour, 2026-12-20, chosen over the pins): each place is its orange
  * dot, a line always drawn from it, and at the line's end, where the card stands, a
- * circle with the place's kind. Pressed, the circle opens into the place's card; on a phone,
+ * circle with the place's kind. Pressed, or under the mouse (data-hover, Nour 2026-12-21),
+ * the circle opens into the place's card; on a phone, pressed only,
  * the sheet at the foot (src/ui/place-sheet.ts). The lines are src/ui/place-links.css;
  * what is measured, src/ui/place-lines.ts.
  * These rules stand over the older pins' (PlaceMarks.css, place-pins.css).
@@ -72,14 +73,14 @@
   animation: none;
 }
 
-:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill {
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true'], [data-hover]) .place-mark__pill {
   color: transparent;
   background: none;
   box-shadow: none;
   pointer-events: none;
 }
 
-:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill::after {
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true'], [data-hover]) .place-mark__pill::after {
   visibility: hidden;
 }
 
@@ -91,14 +92,14 @@
   transition: scale var(--wg-medium) var(--wg-ease);
 }
 
-:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill::before {
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true'], [data-hover]) .place-mark__pill::before {
   box-shadow:
     0 0 0 calc(0.06 * var(--h)) #fff,
     0 calc(0.06 * var(--h)) calc(0.2 * var(--h)) calc(0.06 * var(--h)) rgb(0 82 124 / 30%);
 }
 
 @media (hover: hover) {
-  :root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']):is(:hover, :focus-visible) .place-mark__pill::before {
+  :root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true'], [data-hover]):is(:hover, :focus-visible) .place-mark__pill::before {
     scale: 1.12;
   }
 }
@@ -112,7 +113,7 @@
   transition: scale var(--wg-medium) var(--wg-ease);
 }
 
-:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true']) .place-mark__pill {
+:root:root #root .place-mark:not([data-member='airport'], [aria-pressed='true'], [data-hover]) .place-mark__pill {
   scale: 0.8;
 }
 
@@ -147,8 +148,8 @@
   right: auto;
 }
 
-/* Pressed: the card opens out of its circle, over its neighbours. */
-:root:root #root .place-mark[aria-pressed='true'] {
+/* Pressed or under the mouse: the card opens out of its circle, over its neighbours. */
+:root:root #root .place-mark:is([aria-pressed='true'], [data-hover]) {
   z-index: 2;
 }
 
@@ -157,16 +158,16 @@
  * others (Nour, 2026-12-20: the marina's line and circle lay over the bus station's card).
  * The map writes each marker's height inline, hence !important.
  */
-:root:root #root .mapview__pin:has(.place-mark[aria-pressed='true']) {
+:root:root #root .mapview__pin:has(.place-mark:is([aria-pressed='true'], [data-hover])) {
   z-index: 100000 !important;
 }
 
 @media (min-width: 40.0625rem) {
-  :root:root #root .place-mark[aria-pressed='true']:not([data-member='airport']) .place-mark__pill {
+  :root:root #root .place-mark:is([aria-pressed='true'], [data-hover]):not([data-member='airport']) .place-mark__pill {
     animation: look-open-right 0.45s var(--wg-ease);
   }
 
-  :root:root #root .place-mark[aria-pressed='true'][data-look-side='left'] .place-mark__pill {
+  :root:root #root .place-mark:is([aria-pressed='true'], [data-hover])[data-look-side='left'] .place-mark__pill {
     animation-name: look-open-left;
   }
 }

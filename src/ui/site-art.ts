@@ -99,7 +99,7 @@ function artFor(host: HTMLElement): HTMLElement {
 }
 
 /** How much of the button shows: its own fade and its layer's (a view coming or going). */
-function shown(site: HTMLElement): number {
+export function shown(site: HTMLElement): number {
   let opacity = 1
   for (let at: HTMLElement | null = site; at && !at.classList.contains('leaflet-container'); at = at.parentElement) {
     const look = getComputedStyle(at)

@@ -2,7 +2,7 @@
 <!-- the place (sand-city): its pin's dot in Location Pins.svg -->
 <circle cx="3275.32" cy="313.4" r="17.36" fill="#1B87B5"/>
 <!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
-<path d="M3194.9082 259.104H3595.639V539.8428H3194.9082Z" fill="#1B87B5"/>
+<path d="M3194.9082 258.104H3646.6356V418.8508H3194.9082Z" fill="#1B87B5"/>
 <!-- its card, its round end where her line ends (it keeps its left edge); the map fits its width to the words -->
-<rect x="3515.7656" y="321.2211" width="1149.4234" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<rect x="3566.7622" y="200.2291" width="1149.4234" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

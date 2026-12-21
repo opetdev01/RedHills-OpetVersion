@@ -201,6 +201,12 @@ export function atOpening(): boolean {
   return !!here && here.now >= openingStop(here.stops) - ON_STOP
 }
 
+/** Whether the altitude showing is zoomed in from its opening stop: past half of the next step, as a phone's pinch stops anywhere (src/ui/beach-name.ts). */
+export function pastOpening(): boolean {
+  const here = where()
+  return !!here && here.now > openingStop(here.stops) + STEP / 2
+}
+
 /* ------------------------------------------------------------------------ */
 /* Catching the map's own ways of zooming, while the stepped altitude shows. */
 

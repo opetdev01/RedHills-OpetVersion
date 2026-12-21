@@ -2,7 +2,7 @@
 <!-- the place (bus-station): its pin's dot in Location Pins.svg -->
 <circle cx="7834.32" cy="4102.4" r="17.36" fill="#1B87B5"/>
 <!-- her line from the place to its circle, Location Lines.svg (measured as the mark's pin) -->
-<path d="M7758.604 4025.8528H8030.3434V4484.5798H7758.604Z" fill="#1B87B5"/>
-<!-- its card, its round end where her line ends (it keeps its left edge); the map fits its width to the words -->
-<rect x="7804.0489" y="4404.7063" width="929.24" height="277.4965" rx="53.9964" fill="#1B87B5"/>
+<path d="M7487.0221 4036.2521H7911.4513V4594.4724H7487.0221Z" fill="#1B87B5"/>
+<!-- its card, its round end where her line ends (it keeps its right edge); the map fits its width to the words -->
+<rect x="6784.0765" y="4514.599" width="929.24" height="277.4965" rx="53.9964" fill="#1B87B5"/>
 </svg>

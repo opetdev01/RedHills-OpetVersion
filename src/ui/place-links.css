@@ -13,7 +13,7 @@
 }
 
 .place-mark.place-mark[data-member='banque-misr'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228135.6212%204024.6212%20420.7575%20159.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8226.38%204104.5L8476.5%204104.5%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2038.905%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228135.6212%204024.6212%20502.7575%20159.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8226.22%204104.5L8558.5%204104.5%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2034.73%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
   --btn-keep-right: 0;
 }
 
@@ -22,12 +22,12 @@
 }
 
 .place-mark.place-mark[data-member='bus-station'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227759.1212%204026.1212%20271.7575%20458.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7839%204106L7951%204106L7951%204405%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2038.9143%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
-  --btn-keep-right: 0;
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227487.5212%204036.5212%20424.4575%20558.2575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7832.1%204116.4L7567.4%204514.9%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2040.6377%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --btn-keep-right: 1;
 }
 
 .place-mark.place-mark[data-member='bus-station'] .place-mark__pill {
-  --btn-meet: calc(0.5276 * var(--h)) 0%;
+  --btn-meet: calc(100% - 0.5276 * var(--h)) 0%;
 }
 
 .place-mark.place-mark[data-member='kite-camp'] {
@@ -49,7 +49,7 @@
 }
 
 .place-mark.place-mark[data-member='new-marina'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228104.1212%204372.1212%20492.7575%20374.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8184%204452L8184%204667L8517%204667%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2036.53%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%228104.1212%204359.1772%20363.7575%20192.7016%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M8184%204439.0559L8184%204472L8388%204472%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2035.611%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
   --btn-keep-right: 0;
 }
 
@@ -58,12 +58,12 @@
 }
 
 .place-mark.place-mark[data-member='old-town'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227754.1212%203768.1212%20394.7575%20410.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7834%204099L7834%203848L8069%203848%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2035.3333%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%227752.6212%203835.6212%20159.7575%20342.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M7832.5%204098.5L7832.5%203915.5%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2034.4%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
   --btn-keep-right: 0;
 }
 
 .place-mark.place-mark[data-member='old-town'] .place-mark__pill {
-  --btn-meet: calc(0px) 50%;
+  --btn-meet: calc(0.5276 * var(--h)) 100%;
 }
 
 .place-mark.place-mark[data-member='pharaonic-gate'] {
@@ -85,7 +85,7 @@
 }
 
 .place-mark.place-mark[data-member='sand-city'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%223195.1212%20259.1212%20400.7575%20280.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3275%20339L3275%20460L3516%20460%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2039.6833%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%223195.1212%20258.1212%20451.7575%20160.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3275%20338L3567%20339%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2036.5603%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
   --btn-keep-right: 0;
 }
 
@@ -94,10 +94,10 @@
 }
 
 .place-mark.place-mark[data-member='senzo-mall'] {
-  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%223108.1212%20526.1212%20400.7575%20305.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3188%20618.167L3188%20752L3429%20752%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2041.8222%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
-  --btn-keep-right: 0;
+  --btn-link: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222759.1212%20526.1212%20508.7575%20159.7575%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3188%20606L2839%20606%22%20stroke%3D%22%23E56001%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%2214.7%2037.5167%22%20stroke-dashoffset%3D%22-10.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+  --btn-keep-right: 1;
 }
 
 .place-mark.place-mark[data-member='senzo-mall'] .place-mark__pill {
-  --btn-meet: calc(0px) 50%;
+  --btn-meet: calc(100% - 0px) 50%;
 }
