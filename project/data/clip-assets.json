@@ -44,17 +44,17 @@
     "masterplan-1-to-2": {
       "sources": [
         {
-          "path": "clips/masterplan-1-to-2-960w-53ea227f.mp4",
+          "path": "clips/masterplan-1-to-2-960w-85c3e743.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-1-to-2-1920w-c7f809e5.mp4",
+          "path": "clips/masterplan-1-to-2-1920w-0bd0386e.mp4",
           "width": 1920,
           "height": 1920
         },
         {
-          "path": "clips/masterplan-1-to-2-extra-1280w-48bb695f.mp4",
+          "path": "clips/masterplan-1-to-2-extra-1280w-e3d17af1.mp4",
           "width": 1280,
           "height": 1280,
           "ceiling": 2621440
@@ -72,17 +72,17 @@
     "masterplan-2-to-3": {
       "sources": [
         {
-          "path": "clips/masterplan-2-to-3-960w-9e62fd57.mp4",
+          "path": "clips/masterplan-2-to-3-960w-3558b867.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-2-to-3-1920w-3d75a1f0.mp4",
+          "path": "clips/masterplan-2-to-3-1920w-3e797307.mp4",
           "width": 1920,
           "height": 1920
         },
         {
-          "path": "clips/masterplan-2-to-3-extra-1280w-bcdbc508.mp4",
+          "path": "clips/masterplan-2-to-3-extra-1280w-f20d1c6e.mp4",
           "width": 1280,
           "height": 1280,
           "ceiling": 2621440
@@ -100,17 +100,17 @@
     "masterplan-3-to-1": {
       "sources": [
         {
-          "path": "clips/masterplan-3-to-1-960w-9263165f.mp4",
+          "path": "clips/masterplan-3-to-1-960w-12e62fc2.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-3-to-1-1920w-e2c2fc92.mp4",
+          "path": "clips/masterplan-3-to-1-1920w-085fcad0.mp4",
           "width": 1920,
           "height": 1920
         },
         {
-          "path": "clips/masterplan-3-to-1-extra-1280w-170248ce.mp4",
+          "path": "clips/masterplan-3-to-1-extra-1280w-de8ec0de.mp4",
           "width": 1280,
           "height": 1280,
           "ceiling": 2621440
@@ -128,17 +128,17 @@
     "masterplan-2-to-1": {
       "sources": [
         {
-          "path": "clips/masterplan-1-to-2-960w-53ea227f.mp4",
+          "path": "clips/masterplan-1-to-2-960w-85c3e743.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-1-to-2-1920w-c7f809e5.mp4",
+          "path": "clips/masterplan-1-to-2-1920w-0bd0386e.mp4",
           "width": 1920,
           "height": 1920
         },
         {
-          "path": "clips/masterplan-1-to-2-extra-1280w-48bb695f.mp4",
+          "path": "clips/masterplan-1-to-2-extra-1280w-e3d17af1.mp4",
           "width": 1280,
           "height": 1280,
           "ceiling": 2621440
@@ -157,17 +157,17 @@
     "masterplan-3-to-2": {
       "sources": [
         {
-          "path": "clips/masterplan-2-to-3-960w-9e62fd57.mp4",
+          "path": "clips/masterplan-2-to-3-960w-3558b867.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-2-to-3-1920w-3d75a1f0.mp4",
+          "path": "clips/masterplan-2-to-3-1920w-3e797307.mp4",
           "width": 1920,
           "height": 1920
         },
         {
-          "path": "clips/masterplan-2-to-3-extra-1280w-bcdbc508.mp4",
+          "path": "clips/masterplan-2-to-3-extra-1280w-f20d1c6e.mp4",
           "width": 1280,
           "height": 1280,
           "ceiling": 2621440
@@ -186,17 +186,17 @@
     "masterplan-1-to-3": {
       "sources": [
         {
-          "path": "clips/masterplan-3-to-1-960w-9263165f.mp4",
+          "path": "clips/masterplan-3-to-1-960w-12e62fc2.mp4",
           "width": 960,
           "height": 960
         },
         {
-          "path": "clips/masterplan-3-to-1-1920w-e2c2fc92.mp4",
+          "path": "clips/masterplan-3-to-1-1920w-085fcad0.mp4",
           "width": 1920,
           "height": 1920
         },
         {
-          "path": "clips/masterplan-3-to-1-extra-1280w-170248ce.mp4",
+          "path": "clips/masterplan-3-to-1-extra-1280w-de8ec0de.mp4",
           "width": 1280,
           "height": 1280,
           "ceiling": 2621440
