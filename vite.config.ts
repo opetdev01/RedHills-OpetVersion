@@ -57,6 +57,32 @@ function shareCard(): Plugin {
   }
 }
 
+/**
+ * The floor plans' screen fetched ahead, once the page has nothing else to do (the user,
+ * 2026-12-20): its code is small (about 22 KB), but asked for only at the tap it waited
+ * behind whatever was downloading, up to ten seconds on a slow phone. The engine loads it
+ * by `import()` and offers no way to ask sooner, so the page names the built files with
+ * `rel="prefetch"`, the browser's lowest priority. Not found by name, nothing is added.
+ */
+function plansAhead(): Plugin {
+  return {
+    name: 'red-hills:plans-ahead',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, context) => {
+        if (!context.bundle || !/(^|[\\/])index\.html$/.test(context.filename)) return html
+        const chunks = Object.values(context.bundle).filter((file) => file.type === 'chunk')
+        const screen = chunks.find((chunk) => chunk.name === 'FloorPlansScreen')
+        if (!screen) return html
+        const own = [screen, ...chunks.filter((chunk) => chunk.name === 'FloorPlanView' && screen.imports.includes(chunk.fileName))]
+        const files = own.flatMap((chunk) => [chunk.fileName, ...(chunk.viteMetadata?.importedCss ?? [])])
+        const links = files.map((file) => `<link rel="prefetch" as="${file.endsWith('.css') ? 'style' : 'script'}" crossorigin href="/${file}" />`)
+        return html.replace('</head>', `  ${links.join('\n    ')}\n  </head>`)
+      },
+    },
+  }
+}
+
 export default defineConfig(({ command }) => {
   const useEngineSource = command === 'serve' && existsSync(engineSource) && !process.env.VERCEL
 
@@ -82,6 +108,7 @@ export default defineConfig(({ command }) => {
       // server too: Vite would otherwise serve them as scripts the browser refuses.
       jsonImportsInDev(),
       shareCard(),
+      plansAhead(),
     ],
     resolve: {
       alias: [

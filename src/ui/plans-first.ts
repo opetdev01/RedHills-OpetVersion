@@ -28,7 +28,9 @@ export function plansReady(building: string): Promise<void> {
   if (before) return before
   const copy = window.matchMedia(PHONE).matches ? 'phone' : 'desktop'
   const paths = ((floorPlans as unknown as Plans)[building]?.floors ?? []).flatMap(({ plan }) => (plan ? [plan[copy].path] : []))
-  const all = Promise.all([...new Set(paths)].map(fetched)).then(() => undefined)
+  // The floor the plans open on, the lowest, before the rest: together they shared the line and each came late.
+  const [first, ...rest] = [...new Set(paths)]
+  const all = (first === undefined ? Promise.resolve() : fetched(first)).then(() => Promise.all(rest.map(fetched))).then(() => undefined)
   asked.set(building, all)
   return all
 }
