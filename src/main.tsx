@@ -2,6 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App, applyDocumentLocale, createLanguageChoice, loadLanguage, readPublished, visitBroker } from 'map-engine'
 import { beaconAnalytics, browserBeacon } from 'map-engine/adapters/beacon-analytics'
+import { qaDoor } from 'map-engine/qa'
+import { tour } from './tour.ts'
+import { openQaTour } from './ui/qa-tour.tsx'
 import './index.css'
 import { compose, project } from './composition.ts'
 import { stopZoomBounce } from './ui/no-bounce.ts'
@@ -176,13 +179,31 @@ const visitsUrl = import.meta.env['VITE_VISITS_URL']
 const analytics = visitsUrl ? beaconAnalytics({ url: visitsUrl, broker: visitBroker() }, browserBeacon()) : undefined
 
 /*
+ * Opet QA's test sessions on real phones (2026-12-22, as West Gate's): a tester
+ * scans a QR code from a Run, and Opet QA's Probe walks this map on the phone.
+ * For every visitor the door only looks for `#qa=` in the address and stops:
+ * nothing is loaded and nothing is sent. The key is Opet QA's public key (it can
+ * check a code and cannot make one), so it is safe to publish.
+ * The 3D tour is handed to it by model, as the tour's settings key it
+ * (project/tour.ts); src/ui/qa-tour.tsx opens one, only when the Probe asks.
+ */
+const qa = qaDoor({
+  origin: 'https://opet-qa.vercel.app',
+  publicKey: { kty: 'EC', crv: 'P-256', x: 'Ub9ZwCu7wf6-wAGSZW1H9KoNI6iRJk-A65zdXWU9gr8', y: 'BzdFSJhuh4U_HyTLdHmD4xxlofziGDUD_aQO-BkSJOU' },
+  tour: {
+    buildings: Object.keys(tour.buildings),
+    open: openQaTour,
+  },
+})
+
+/*
  * No `availability` is handed to the map, nor asked for (the client, 2026-12-14): the
  * links go to clients and brokers, who must not see what is for sale.
  */
 const draw = () => {
   root.render(
     <StrictMode>
-      <App {...composition} analytics={analytics} language={language} />
+      <App {...composition} analytics={analytics} language={language} qa={qa} />
     </StrictMode>,
   )
 }
