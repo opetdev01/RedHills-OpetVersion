@@ -14,10 +14,18 @@ import { useEffect, useRef } from 'react'
  * list — closes the tour and opens the building's floor plans at that floor.
  * The tour and the plans name their floors with the same words
  * (project/tour.ts takes the plans' keys), so the plan's tab is found by its
- * name. The tour stays up until the plans are open at that floor, and only
- * then closes, so the masterplan under it never shows between the two (the
- * user, 2026-11-29: a glitch of the masterplan for under a second). The first
- * thing to remove once the engine links a tour's floor to the floor plans.
+ * name. The first thing to remove once the engine links a tour's floor to the
+ * floor plans.
+ *
+ * The order matters (2026-12-22). Since the engine's tour holds an entry of its
+ * own in the browser's history (its tour-history, 2026-12-20), the plans can no
+ * longer open over the tour: their entry carries the tour's, so closing the tour
+ * then went back over the plans too, and the visitor landed on the masterplan
+ * with no plan and no building. So the tour closes first, the history is left to
+ * settle (`afterTourCloses`), and only then do the plans open at that floor. A
+ * cover in the tour's own colour (`coverTheSwitch`) stays over the map meanwhile,
+ * so the masterplan under it never shows between the two (the user, 2026-11-29:
+ * a glitch of the masterplan for under a second).
  */
 const FLOOR = '.building-tour__floor'
 /** How often the tour is looked at for its picked floor, and how long the plans are waited for. */
@@ -30,6 +38,56 @@ const STAGE = '.building-tour__stage'
 /** A tap, not a turn: a finger that moved less than this, for less than this long. */
 const TAP_MOVE = 10
 const TAP_MS = 500
+/** How long the history must stay still after the tour has gone, and the longest to wait for it. */
+const SETTLE_MS = 250
+const SETTLE_MOST_MS = 2000
+const COVER = 'rh-tour-switch'
+
+/**
+ * A cover over the whole screen in the tour's own colour, put up before the tour
+ * closes and taken away once the plans show the floor. Returns what takes it away.
+ */
+export function coverTheSwitch(): () => void {
+  const tour = document.querySelector('.building-tour')
+  const cover = document.createElement('div')
+  cover.className = COVER
+  cover.setAttribute('data-rh-own', '')
+  if (tour) cover.style.setProperty('--rh-switch-paint', getComputedStyle(tour).backgroundColor)
+  document.body.append(cover)
+  return () => cover.remove()
+}
+
+/**
+ * `then`, once the tour has left the page and the browser's history has stopped
+ * moving: the engine takes the tour's entry away, and the panels under it may
+ * take theirs (src/ui/back-closes.ts), each a step back of its own.
+ */
+export function afterTourCloses(then: () => void) {
+  const started = performance.now()
+  let timer = 0
+  let finished = false
+  const finish = () => {
+    if (finished) return
+    finished = true
+    window.clearTimeout(timer)
+    window.removeEventListener('popstate', still)
+    then()
+  }
+  function still() {
+    window.clearTimeout(timer)
+    const left = SETTLE_MOST_MS - (performance.now() - started)
+    timer = window.setTimeout(finish, Math.max(0, Math.min(SETTLE_MS, left)))
+  }
+  const look = () => {
+    if (document.querySelector('.building-tour') && performance.now() - started < SETTLE_MOST_MS) {
+      window.setTimeout(look, LOOK_MS / 4)
+      return
+    }
+    window.addEventListener('popstate', still)
+    still()
+  }
+  look()
+}
 
 /** Whether a point on the screen is on the building: inside one of its floors' shapes as the tour draws them. */
 function onBuilding(x: number, y: number) {

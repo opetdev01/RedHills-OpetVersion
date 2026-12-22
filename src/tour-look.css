@@ -66,3 +66,16 @@
     transition: none;
   }
 }
+
+/*
+ * Over the map while a floor picked in the tour closes the tour and opens that
+ * floor's plan (src/ui/TourFloorPlan.tsx, coverTheSwitch): the tour's own
+ * colour, at the tour's own layer, so the masterplan never shows between the two.
+ */
+.rh-tour-switch {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--rh-switch-paint, #fff);
+  pointer-events: none;
+}

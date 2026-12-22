@@ -29,12 +29,12 @@
     "buildings": "map-buildings"
   },
   "dependencies": {
-    "@vercel/functions": "3.9.11",
+    "@vercel/functions": "3.13.0",
     "leaflet": "1.9.4",
     "map-engine": "github:Opet-Studios/map-engine",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "4.4.3",
+    "zod": "4.6.7",
     "zustand": "5.0.15"
   },
   "devDependencies": {
@@ -43,9 +43,9 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
     "@vitejs/plugin-react": "6.1.0",
-    "sharp": "0.35.4",
-    "svgo": "4.0.2",
+    "sharp": "0.35.6",
+    "svgo": "4.1.0",
     "typescript": "6.0.3",
-    "vite": "8.2.2"
+    "vite": "8.2.6"
   }
 }

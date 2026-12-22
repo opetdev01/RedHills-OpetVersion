@@ -15,7 +15,7 @@ import { tourModelOf } from '@project/tour.ts'
 import { sharedGalleries } from '@project/galleries.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
-import { TourFloorPlan, pickPlanFloor } from './TourFloorPlan.tsx'
+import { TourFloorPlan, afterTourCloses, coverTheSwitch, pickPlanFloor } from './TourFloorPlan.tsx'
 import { nudgeTo } from './choose-nudge.ts'
 import './UnitCard.css'
 
@@ -185,7 +185,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
       {/* Back closes the card, then its page or tour over it, before it leaves the masterplan (src/ui/back-closes.ts). */}
       <BackCloses onClose={onDismiss} />
       {discovering ? <BackCloses onClose={closePage} /> : null}
-      {touring ? <BackCloses onClose={closeTour} /> : null}
+      {/* The tour's own back is the engine's since its tour-history (2026-12-20): a second entry here made one close go back twice, taking the card with it. */}
       {bare ? null : (
       <button
         type="button"
@@ -295,9 +295,14 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
         <TourFloorPlan
           floorName={(floor) => label((tour.buildings[tourKey]?.floorKeys ?? tour.floorKeys)[floor] ?? '')}
           onOpen={(floorName) => {
-            // Opened from the plans, they are still open under the tour (src/ui/plans-tour-button.ts): only their floor changes.
-            if (!document.querySelector('.floor-plans')) onPlans()
-            pickPlanFloor(floorName, closeTour)
+            // The tour closes first and the plans open once the history is still (src/ui/TourFloorPlan.tsx, "The order matters").
+            const uncover = coverTheSwitch()
+            closeTour()
+            afterTourCloses(() => {
+              // Opened from the plans, they are still open under the tour (src/ui/plans-tour-button.ts): only their floor changes.
+              if (!document.querySelector('.floor-plans')) onPlans()
+              pickPlanFloor(floorName, uncover)
+            })
           }}
         />
       ) : null}
