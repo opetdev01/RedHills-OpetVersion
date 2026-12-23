@@ -351,5 +351,22 @@
   "manage.map.label": "معاينة الخريطة",
   "manage.map.note": "تظهر تغييراتك هنا أثناء الكتابة. يراها الزوار بعد النشر.",
   "manage.live.open": "افتح الخريطة المنشورة",
-  "manage.live.check": "راجع الخريطة المنشورة"
+  "manage.live.check": "راجع الخريطة المنشورة",
+  "manage.nav.galleries": "معارض الصور",
+  "manage.nav.panoramas": "مشاهد 360°",
+  "manage.section.galleries": "الصور في بطاقة كل مبنى. استبدل صورة وافتح بطاقة المبنى على الخريطة لتراها.",
+  "manage.section.panoramas": "مشاهد 360° على المخطط العام. استبدل مشهدًا وافتح علامته على الخريطة لتتجول فيه.",
+  "manage.overview.pictures": "{count} صورة",
+  "manage.picture.replace": "استبدال",
+  "manage.picture.preparing": "جارٍ التجهيز…",
+  "manage.picture.cover": "صورة البطاقة",
+  "manage.picture.note": "تُقصّ الصورة الجديدة بنفس شكل الصورة التي تستبدلها. اختر صورة بنفس الحجم على الأقل.",
+  "manage.panorama.note": "يجب أن يكون مشهد 360° صورة بانورامية كاملة، عرضها ضعف ارتفاعها، وبحجم المشهد الذي تستبدله على الأقل.",
+  "manage.picture.small": "هذه الصورة صغيرة جدًا. اختر صورة لا تقل عن {width} × {height} بكسل.",
+  "manage.picture.unreadable": "تعذّرت قراءة هذا الملف كصورة.",
+  "manage.picture.heavy": "هذه الصورة ثقيلة جدًا للإرسال حتى بعد تخفيفها. جرّب صورة أصغر.",
+  "manage.picture.shared-title": "مشتركة بين {names}",
+  "manage.picture.shared-note": "تظهر هذه الصور في بطاقة كل مبنى من هذه المباني، بعد صورة بطاقته.",
+  "manage.picture.cards-title": "صور البطاقات",
+  "manage.picture.cards-note": "الصورة الأولى في بطاقة كل مبنى."
 }

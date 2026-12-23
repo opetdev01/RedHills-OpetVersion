@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { App, loadLanguage, type ContentLayer } from 'map-engine'
 import type { ProjectData } from 'map-engine/core'
 import logo from '../../assets/intro/intro-logo.webp'
@@ -9,7 +9,12 @@ import { mapMoves, watchMapMoves } from '../ui/map-steer.ts'
 import { watchAltitude } from '../ui/zoom-steps.ts'
 import { LIVE_MAP_ADDRESS } from './live-map.ts'
 import { editableList, kindKey, sectionOf, SECTIONS, type EditableText, type Section } from './sections.ts'
-import { publish, readPublished, restore, type Layer, type Published } from './server.ts'
+import { publish, readPublished, replacePicture, restore, type Layer, type Published } from './server.ts'
+import { GALLERY_KEY, PANORAMA_KEY, isSitePicture, sitePicturesOf, withSwappedPanoramas, type SwappedPicture, type Swaps } from '../site-pictures.ts'
+import { setGallerySwaps } from '../ui/galleries.ts'
+import { GalleriesPage, PanoramasPage, galleryKeys, panoramaKeys, type PictureItem } from './PicturePages.tsx'
+import { prepare, sizeOf } from './picture-upload.ts'
+import { showLit } from './show-lit.ts'
 import './manage.css'
 
 /**
@@ -19,6 +24,9 @@ import './manage.css'
  * of the map it changes; one Publish puts the changes live, and every published
  * version is kept.
  *
+ * The pictures too (2026-12-23): each building's card gallery and the
+ * masterplan's 360° views, a new one shown on the map before it is published.
+ *
  * Every word on it is the project's catalogue's (`manage.*`); every name it
  * offers is one the engine lets a client change (`sections.ts`), and the
  * server checks each again before it publishes.
@@ -26,13 +34,18 @@ import './manage.css'
 
 type Words = Readonly<Record<string, string>>
 type Texts = Record<string, Record<string, string>>
-type Page = 'overview' | Section | 'versions'
+type PicturePage = 'galleries' | 'panoramas'
+type Page = 'overview' | Section | PicturePage | 'versions'
+/** What the pointer is on in the map beside the list: a building, by its id or its name, or a place. */
+type Hover = { building: string } | { buildingNamed: string } | { place: string } | undefined
 type Say = (key: string, values?: Readonly<Record<string, string | number>>) => string
 
-const PAGES: readonly Page[] = ['overview', ...SECTIONS, 'versions']
+const PICTURE_PAGES: readonly PicturePage[] = ['galleries', 'panoramas']
+const PAGES: readonly Page[] = ['overview', ...SECTIONS, ...PICTURE_PAGES, 'versions']
+const pictureKind = (key: string): PicturePage | undefined => (GALLERY_KEY.test(key) ? 'galleries' : PANORAMA_KEY.test(key) ? 'panoramas' : undefined)
 
 /** Which part of the map each page opens: the buildings' level for the buildings, the first level for the rest. */
-const OPENS: Readonly<Record<Page, 'first' | 'last'>> = { overview: 'first', buildings: 'last', places: 'first', versions: 'first' }
+const OPENS: Readonly<Record<Page, 'first' | 'last'>> = { overview: 'first', buildings: 'last', places: 'first', galleries: 'last', panoramas: 'last', versions: 'first' }
 
 /** A word from the catalogue, its `{name}` places filled. */
 function sayer(words: Words): Say {
@@ -50,6 +63,8 @@ const ICONS: Readonly<Record<Page | 'live' | 'out', ReactNode>> = {
   overview: <path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" />,
   buildings: <path d="M4 20V6l7-3v17M11 20V9l9 3v8M2 20h20M7 9h1M7 13h1M7 17h1M15 14h1M15 17h1" />,
   places: <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
+  galleries: <path d="M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9.5h.01" />,
+  panoramas: <path d="M12 4c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8zM4 12h16M12 4c2.2 2.2 3.2 5 3.2 8s-1 5.8-3.2 8c-2.2-2.2-3.2-5-3.2-8s1-5.8 3.2-8z" />,
   versions: <path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2" />,
   live: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   out: <path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10" />,
@@ -162,6 +177,13 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   const [search, setSearch] = useState('')
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<{ tone: 'good' | 'bad'; text: string; live?: true } | null>(null)
+  /* The pictures replaced this round, by key: a new one, or null for back to the delivered one. */
+  const [pictureDraft, setPictureDraft] = useState<Record<string, SwappedPicture | null>>({})
+  const [making, setMaking] = useState<string | null>(null)
+  const [pictureProblem, setPictureProblem] = useState<{ key: string; text: string } | null>(null)
+  const [hover, setHover] = useState<Hover>(undefined)
+  // The same thing pointed at again changes nothing.
+  const pointAt = useCallback((next: Hover) => setHover((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next)), [])
 
   // A page of its own: the last page's message stays behind.
   const open = (next: Page) => {
@@ -192,6 +214,23 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   const changed = list.filter((entry) => differs(entry.key, original))
   const empty = list.filter((entry) => languages.some((tag) => value(entry.key, tag).trim() === ''))
 
+  // This project's own pictures as they are live, and with this round's over them.
+  const livePictures = useMemo(() => sitePicturesOf(layer?.pictures as Swaps | undefined), [layer])
+  const pictures = useMemo<Swaps>(() => {
+    const now: Record<string, SwappedPicture> = { ...livePictures }
+    for (const [key, picture] of Object.entries(pictureDraft)) {
+      if (picture) now[key] = picture
+      else delete now[key]
+    }
+    return now
+  }, [livePictures, pictureDraft])
+  const picturesPending = Object.keys(pictureDraft)
+  const waiting = pending.length + picturesPending.length
+  // The card on the map beside the list shows the pictures as they would be published.
+  useEffect(() => setGallerySwaps(pictures), [pictures])
+  // The pictures the engine itself replaces, kept as they are: none of this project's.
+  const enginePictures = useMemo(() => Object.fromEntries(Object.entries(layer?.pictures ?? {}).filter(([key]) => !isSitePicture(key))), [layer])
+
   // The whole set of changes from the original: what is live, with this round's changes over it.
   const changes = (): Texts => {
     const texts: Texts = {}
@@ -203,17 +242,17 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
 
   // What the map beside the names shows: everything typed so far, published or not.
   const preview = useMemo<ContentLayer>(
-    () => ({ v: 1, publishedAt: layer?.publishedAt ?? new Date(0).toISOString(), texts: changes(), ...(layer?.pictures ? { pictures: layer.pictures } : {}) }) as ContentLayer,
-    [draft, layer, base, list], // eslint-disable-line react-hooks/exhaustive-deps
+    () => ({ v: 1, publishedAt: layer?.publishedAt ?? new Date(0).toISOString(), texts: changes(), ...(Object.keys(enginePictures).length > 0 ? { pictures: enginePictures } : {}) }) as ContentLayer,
+    [draft, layer, base, list, enginePictures], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
   // Leaving with changes not published asks first.
   useEffect(() => {
-    if (pending.length === 0) return
+    if (waiting === 0) return
     const stay = (event: BeforeUnloadEvent) => event.preventDefault()
     window.addEventListener('beforeunload', stay)
     return () => window.removeEventListener('beforeunload', stay)
-  }, [pending.length])
+  }, [waiting])
 
   const write = (key: string, tag: string, text: string) =>
     setDraft((now) => {
@@ -231,6 +270,43 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
       return next
     })
 
+  /* A new picture: cut to the shape of the one it replaces here, made by the server, shown on the map until it is published. */
+  const pickPicture = async (item: PictureItem, file: File) => {
+    if (making) return
+    setMaking(item.key)
+    setPictureProblem(null)
+    const fail = (text: string) => setPictureProblem({ key: item.key, text })
+    try {
+      const least = await sizeOf(item.original)
+      if (!least) return fail(say('manage.picture.unreadable'))
+      const ready = await prepare(file, least, { width: item.widest ?? least.width, height: least.height })
+      if (!ready.ok) {
+        return fail(
+          'needed' in ready
+            ? say('manage.picture.small', { width: ready.needed.width, height: ready.needed.height })
+            : 'heavy' in ready
+              ? say('manage.picture.heavy')
+              : say('manage.picture.unreadable'),
+        )
+      }
+      const answer = await replacePicture(password, item.key, ready.image, item.paths)
+      if (!answer.ok) return fail(problemText(answer))
+      setPictureDraft((now) => ({ ...now, [item.key]: answer.body.picture }))
+    } finally {
+      setMaking(null)
+    }
+  }
+
+  const resetPicture = (key: string) => {
+    setPictureProblem(null)
+    setPictureDraft((now) => {
+      const next = { ...now }
+      if (livePictures[key]) next[key] = null
+      else delete next[key]
+      return next
+    })
+  }
+
   const reload = async () => {
     const answer = await readPublished(password)
     if (answer.ok) setPublished(answer.body)
@@ -244,17 +320,19 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
         : say('manage.problem.server', { problem: answer.problem ?? '' })
 
   const doPublish = async () => {
-    if (busy || pending.length === 0) return
+    if (busy || waiting === 0) return
     if (empty.length > 0) return setNotice({ tone: 'bad', text: say('manage.bar.fix') })
     setBusy(true)
     setNotice(null)
     const texts = changes()
     // Machine-translated marks only for the names this round left alone.
     const translated = Object.fromEntries(Object.entries(layer?.translated ?? {}).filter(([key]) => texts[key] && !draft[key]))
-    const answer = await publish(password, { texts, translated, ...(layer?.pictures ? { pictures: layer.pictures } : {}) } satisfies Pick<Layer, 'texts' | 'translated' | 'pictures'>)
+    const sent = { ...enginePictures, ...pictures }
+    const answer = await publish(password, { texts, translated, ...(Object.keys(sent).length > 0 ? { pictures: sent } : {}) } satisfies Pick<Layer, 'texts' | 'translated' | 'pictures'>)
     if (answer.ok) {
       await reload()
       setDraft({})
+      setPictureDraft({})
       setNotice({ tone: 'good', text: say('manage.bar.published'), live: true })
     } else {
       setNotice({ tone: 'bad', text: problemText(answer) })
@@ -263,8 +341,10 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   }
 
   const doDiscard = () => {
-    if (pending.length > 0 && window.confirm(say('manage.bar.discard-confirm'))) {
+    if (waiting > 0 && window.confirm(say('manage.bar.discard-confirm'))) {
       setDraft({})
+      setPictureDraft({})
+      setPictureProblem(null)
       setNotice(null)
     }
   }
@@ -277,6 +357,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
     if (answer.ok) {
       await reload()
       setDraft({})
+      setPictureDraft({})
       setNotice({ tone: 'good', text: say('manage.versions.restored'), live: true })
     } else {
       setNotice({ tone: 'bad', text: problemText(answer) })
@@ -287,6 +368,24 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   const date = (iso: string) => new Intl.DateTimeFormat(own, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))
   const navName = (each: Page) => say(`manage.nav.${each}`)
   const inSection = (section: Section) => list.filter((entry) => sectionOf(entry.kind) === section)
+  const own_ = base?.[own] ?? {}
+  const hoveredBuildings = useMemo(() => {
+    if (!hover) return new Set<string>()
+    if ('building' in hover) return new Set([hover.building])
+    if ('buildingNamed' in hover) return new Set(list.filter((entry) => entry.kind === 'building' && value(entry.key, own) === hover.buildingNamed).map((entry) => entry.owner))
+    return new Set<string>()
+  }, [hover, list, draft, base]) // eslint-disable-line react-hooks/exhaustive-deps
+  const lit = useMemo(
+    () =>
+      new Set(
+        list
+          .filter((entry) => (entry.kind === 'building' && hoveredBuildings.has(entry.owner)) || (entry.kind === 'place' && hover !== undefined && 'place' in hover && entry.owner === hover.place))
+          .map((entry) => entry.key),
+      ),
+    [list, hover, hoveredBuildings],
+  )
+  const pictureCount = (kind: PicturePage) => picturesPending.filter((key) => pictureKind(key) === kind).length
+  const pictureTotal = (kind: PicturePage) => (kind === 'galleries' ? galleryKeys() : panoramaKeys()).size
   const liveVersion = published.versions.find((each) => each.id === published.current)
   const lead = page === 'overview' ? say('manage.overview.intro') : page === 'versions' ? say('manage.versions.intro') : say(`manage.section.${page}`)
 
@@ -300,7 +399,12 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
         <nav className="rhd-nav" aria-label={say('manage.nav.label')}>
           <ul className="rhd-nav__list">
             {PAGES.map((each) => {
-              const count = each === 'overview' || each === 'versions' ? 0 : inSection(each).filter((entry) => pending.includes(entry)).length
+              const count =
+                each === 'overview' || each === 'versions'
+                  ? 0
+                  : each === 'galleries' || each === 'panoramas'
+                    ? pictureCount(each)
+                    : inSection(each).filter((entry) => pending.includes(entry)).length
               return (
                 <li key={each}>
                   <button type="button" className="rhd-nav__item" aria-current={page === each ? 'page' : undefined} onClick={() => open(each)}>
@@ -336,15 +440,15 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
             <p className="rhd-muted">{lead}</p>
           </div>
           <div className="rhd-head__actions">
-            <span className={`rhd-pill ${pending.length > 0 ? 'rhd-pill--pending' : 'rhd-pill--clean'}`} aria-live="polite">
-              {pending.length > 0 ? say('manage.bar.pending', { count: pending.length }) : say('manage.bar.clean')}
+            <span className={`rhd-pill ${waiting > 0 ? 'rhd-pill--pending' : 'rhd-pill--clean'}`} aria-live="polite">
+              {waiting > 0 ? say('manage.bar.pending', { count: waiting }) : say('manage.bar.clean')}
             </span>
-            {pending.length > 0 ? (
+            {waiting > 0 ? (
               <button className="rhd-button" type="button" onClick={doDiscard} disabled={busy}>
                 {say('manage.bar.discard')}
               </button>
             ) : null}
-            <button className="rhd-button rhd-button--primary" type="button" onClick={doPublish} disabled={busy || pending.length === 0}>
+            <button className="rhd-button rhd-button--primary" type="button" onClick={doPublish} disabled={busy || making !== null || waiting === 0}>
               {busy ? say('manage.bar.publishing') : say('manage.bar.publish')}
             </button>
           </div>
@@ -372,11 +476,11 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                   </div>
                   <div className="rhd-stat">
                     <span className="rhd-stat__label">{say('manage.overview.pending')}</span>
-                    <span className="rhd-stat__value">{pending.length}</span>
+                    <span className="rhd-stat__value">{waiting}</span>
                   </div>
                   <div className="rhd-stat">
                     <span className="rhd-stat__label">{say('manage.overview.changed')}</span>
-                    <span className="rhd-stat__value">{changed.length}</span>
+                    <span className="rhd-stat__value">{changed.length + Object.keys(pictures).length}</span>
                   </div>
                 </div>
                 <div className="rhd-cards">
@@ -395,8 +499,47 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                       </span>
                     </button>
                   ))}
+                  {PICTURE_PAGES.map((kind) => (
+                    <button key={kind} type="button" className="rhd-card" onClick={() => open(kind)}>
+                      <span className="rhd-card__icon">
+                        <Icon name={kind} />
+                      </span>
+                      <span className="rhd-card__text">
+                        <span className="rhd-card__title">{navName(kind)}</span>
+                        <span className="rhd-muted">{say(`manage.section.${kind}`)}</span>
+                      </span>
+                      <span className="rhd-card__foot">
+                        <span>{say('manage.overview.pictures', { count: pictureTotal(kind) })}</span>
+                        <span className="rhd-card__open">{say('manage.overview.open')}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </>
+            ) : page === 'galleries' ? (
+              <GalleriesPage
+                say={say}
+                current={pictures}
+                isPending={(key) => key in pictureDraft}
+                busy={making}
+                problem={pictureProblem}
+                onPick={pickPicture}
+                onReset={resetPicture}
+                name={(key) => value(key, own)}
+                code={(id) => own_[`building.${id}.code`] ?? ''}
+                lit={hoveredBuildings}
+              />
+            ) : page === 'panoramas' ? (
+              <PanoramasPage
+                say={say}
+                current={pictures}
+                isPending={(key) => key in pictureDraft}
+                busy={making}
+                problem={pictureProblem}
+                onPick={pickPicture}
+                onReset={resetPicture}
+                name={(key) => own_[key] ?? key}
+              />
             ) : page === 'versions' ? (
               published.versions.length === 0 ? (
                 <p className="rhd-empty">{say('manage.versions.none')}</p>
@@ -436,12 +579,13 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                 isChanged={(key) => changed.some((entry) => entry.key === key)}
                 onWrite={write}
                 onOriginal={toOriginal}
-                words={base?.[own] ?? {}}
+                words={own_}
+                lit={lit}
               />
             )}
           </main>
 
-          <MapPreview project={project} content={preview} opens={OPENS[page]} say={say} />
+          <MapPreview project={project} content={preview} panoramas={pictures} opens={OPENS[page]} say={say} onHover={pointAt} />
         </div>
       </div>
     </div>
@@ -453,8 +597,53 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
  * starts by itself and goes to the part of the map the page changes; after
  * that the client can move around it as a visitor does.
  */
-function MapPreview({ project, content, opens, say }: { project: ProjectData; content: ContentLayer; opens: 'first' | 'last'; say: Say }) {
-  const composition = useMemo(() => compose(project.defaultLocale, { ...project, content }), [project, content])
+interface MapPreviewProps {
+  project: ProjectData
+  content: ContentLayer
+  /** The pictures as they would be published: the 360° views among them are swapped in here. */
+  panoramas: Swaps
+  opens: 'first' | 'last'
+  say: Say
+  onHover: (hover: Hover) => void
+}
+
+function MapPreview({ project, content, panoramas, opens, say, onHover }: MapPreviewProps) {
+  const composition = useMemo(
+    () =>
+      compose(project.defaultLocale, {
+        ...project,
+        content,
+        ...(project.panoramaAssets ? { panoramaAssets: withSwappedPanoramas(project.panoramaAssets, panoramas) } : {}),
+      }),
+    [project, content, panoramas],
+  )
+  const frame = useRef<HTMLDivElement>(null)
+
+  /*
+   * What the pointer is on (2026-12-23), so the list lights the row it means: a
+   * building's outline names it, its number and label carry its id, a place's pin
+   * its id.
+   */
+  useEffect(() => {
+    const element = frame.current
+    if (!element) return
+    const over = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      const target = event.target instanceof Element ? event.target : null
+      const building = target?.closest('[data-building]')?.getAttribute('data-building')
+      // The masterplan's outlines (the map view's) and a still view's, each named by the building's name.
+      const outline = target?.closest('.mapview__hotspot[aria-label], .stillview__hotspots polygon[aria-label]')?.getAttribute('aria-label')
+      const place = target?.closest('.place-mark[data-member]')?.getAttribute('data-member')
+      onHover(building ? { building } : outline ? { buildingNamed: outline } : place ? { place } : undefined)
+    }
+    const out = () => onHover(undefined)
+    element.addEventListener('pointerover', over)
+    element.addEventListener('pointerleave', out)
+    return () => {
+      element.removeEventListener('pointerover', over)
+      element.removeEventListener('pointerleave', out)
+    }
+  }, [onHover])
   const rungs = composition.ladder
   const target = opens === 'last' ? rungs[rungs.length - 1]?.id : rungs[0]?.id
   const showing = useRef<string | undefined>(undefined)
@@ -488,7 +677,7 @@ function MapPreview({ project, content, opens, say }: { project: ProjectData; co
   return (
     <section className="rhd-preview" aria-label={say('manage.map.label')}>
       <p className="rhd-preview__note">{say('manage.map.note')}</p>
-      <div className="rhd-map">
+      <div className="rhd-map" ref={frame}>
         {/* The visitors' map's look is written for #root (src/theme/red-hills.css). */}
         <div id="root" className="rhd-map__root">
           <App {...composition} />
@@ -511,9 +700,13 @@ interface SectionPageProps {
   onWrite: (key: string, tag: string, text: string) => void
   onOriginal: (key: string) => void
   words: Words
+  /** The rows the pointer is on in the map. */
+  lit: ReadonlySet<string>
 }
 
-function SectionPage({ entries, languages, say, search, onSearch, value, original, isPending, isChanged, onWrite, onOriginal, words }: SectionPageProps) {
+function SectionPage({ entries, languages, say, search, onSearch, value, original, isPending, isChanged, onWrite, onOriginal, words, lit }: SectionPageProps) {
+  const listRef = useRef<HTMLUListElement>(null)
+  useEffect(() => showLit(listRef.current?.querySelector('.rhd-row--lit') ?? null), [lit])
   const needle = search.trim().toLocaleLowerCase()
   const shown = needle
     ? entries.filter((entry) => languages.some((tag) => value(entry.key, tag).toLocaleLowerCase().includes(needle) || original(entry.key, tag).toLocaleLowerCase().includes(needle)))
@@ -532,13 +725,13 @@ function SectionPage({ entries, languages, say, search, onSearch, value, origina
 
       {shown.length === 0 ? <p className="rhd-empty">{say('manage.search.none')}</p> : null}
 
-      <ul className="rhd-list">
+      <ul className="rhd-list" ref={listRef}>
         {shown.map((entry) => {
           const code = entry.kind === 'building' ? words[`building.${entry.owner}.code`] : undefined
           const pending = isPending(entry.key)
           const changed = isChanged(entry.key)
           return (
-            <li key={entry.key} className={`rhd-row${pending ? ' rhd-row--pending' : ''}`}>
+            <li key={entry.key} className={`rhd-row${pending ? ' rhd-row--pending' : ''}${lit.has(entry.key) ? ' rhd-row--lit' : ''}`}>
               <div className="rhd-row__head">
                 <span className="rhd-tag">{say(kindKey(entry.kind))}</span>
                 {code ? <span className="rhd-code">{code}</span> : null}

@@ -1,0 +1,172 @@
+/* The content dashboard's pictures: each building's card gallery and the 360° views (2026-12-23). Its colours are manage.css's. */
+
+.rhd-pics__note {
+  display: block;
+  margin: 0 0 18px;
+}
+
+.rhd-pics {
+  margin: 0 0 22px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--rhd-navy-line);
+  border-radius: var(--rhd-radius);
+  background: var(--rhd-raised);
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+/* The building the pointer is on in the map. */
+.rhd-pics--lit {
+  background: linear-gradient(var(--rhd-navy-soft), var(--rhd-navy-soft)), var(--rhd-raised);
+  box-shadow: inset 3px 0 0 var(--rhd-navy);
+}
+
+.rhd-pics__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--rhd-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rhd-pics__lead {
+  display: block;
+  margin: -6px 0 14px;
+}
+
+.rhd-pics__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rhd-pics__grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.rhd-pic {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rhd-navy-line);
+  border-radius: var(--rhd-radius-small);
+  background: var(--rhd-raised);
+  overflow: hidden;
+}
+
+.rhd-pic--pending {
+  border-color: var(--rhd-accent);
+  box-shadow: 0 0 0 3px var(--rhd-accent-soft);
+}
+
+/* The building the pointer is on in the map, in the card pictures' block. */
+.rhd-pic--lit {
+  border-color: var(--rhd-navy);
+  box-shadow: 0 0 0 3px var(--rhd-navy-line);
+}
+
+.rhd-pic__owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--rhd-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rhd-pic__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--rhd-navy-soft);
+}
+
+.rhd-pic--wide .rhd-pic__frame {
+  aspect-ratio: 2 / 1;
+}
+
+.rhd-pic__frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.rhd-pic__busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgb(0 58 89 / 55%);
+}
+
+.rhd-pic__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.rhd-pic__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 20px;
+}
+
+.rhd-pic__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rhd-pic__actions .rhd-button {
+  cursor: pointer;
+}
+
+/* The file picker itself is the button's label; the input stays reachable by keyboard. */
+.rhd-pic__file {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rhd-pic__file:focus-visible + * ,
+.rhd-pic__actions:has(.rhd-pic__file:focus-visible) .rhd-button {
+  outline: 2px solid var(--rhd-navy);
+  outline-offset: 2px;
+}
+
+.rhd-button--busy {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.rhd-pic .rhd-problem {
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .rhd-pics {
+    padding: 14px 12px;
+  }
+
+  .rhd-pics__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .rhd-pics__grid--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

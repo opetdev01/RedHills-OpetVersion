@@ -60,3 +60,11 @@ export const publish = (password: string, layer: Pick<Layer, 'texts' | 'translat
   })
 
 export const restore = (password: string, version: string) => ask<{ version: string; layer: Layer }>(password, { action: 'restore', version })
+
+/**
+ * A replacement for one of this project's own pictures (src/site-pictures.ts),
+ * made and kept by the server; nothing changes for visitors until a publish
+ * carries it. A gallery picture names the copies it replaces.
+ */
+export const replacePicture = (password: string, key: string, image: string, paths?: { desktop: string; phone?: string }) =>
+  ask<{ picture: import('../site-pictures.ts').SwappedPicture }>(password, { action: 'site-picture', key, image, ...(paths ? { paths } : {}) })

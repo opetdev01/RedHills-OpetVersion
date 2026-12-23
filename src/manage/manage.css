@@ -662,6 +662,12 @@
   box-shadow: inset 3px 0 0 var(--rhd-accent);
 }
 
+/* The row the pointer is on in the map beside the list (2026-12-23). */
+.rhd-row--lit {
+  background: var(--rhd-navy-soft);
+  box-shadow: inset 3px 0 0 var(--rhd-navy);
+}
+
 .rhd-row__head {
   display: flex;
   flex-wrap: wrap;
@@ -860,3 +866,4 @@
 body > :is(.rh-onward, .rh-place-sheet) {
   display: none !important;
 }
+

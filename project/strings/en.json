@@ -342,5 +342,22 @@
   "manage.map.label": "Map preview",
   "manage.map.note": "Your changes show here as you type. Visitors see them once you publish.",
   "manage.live.open": "Open the live map",
-  "manage.live.check": "Check the live map"
+  "manage.live.check": "Check the live map",
+  "manage.nav.galleries": "Galleries",
+  "manage.nav.panoramas": "360° views",
+  "manage.section.galleries": "The pictures in each building’s card. Replace one and open that building’s card on the map to see it.",
+  "manage.section.panoramas": "The 360° views on the masterplan. Replace one and open its mark on the map to look around it.",
+  "manage.overview.pictures": "{count} pictures",
+  "manage.picture.replace": "Replace",
+  "manage.picture.preparing": "Preparing…",
+  "manage.picture.cover": "Card picture",
+  "manage.picture.note": "A new picture is cut to the same shape as the one it replaces. Pick one at least as large.",
+  "manage.panorama.note": "A 360° view must be a full panorama, twice as wide as it is tall, and at least as large as the one it replaces.",
+  "manage.picture.small": "This picture is too small. Pick one at least {width} × {height} pixels.",
+  "manage.picture.unreadable": "This file could not be read as a picture.",
+  "manage.picture.heavy": "This picture is too heavy to send, even made lighter. Try a smaller one.",
+  "manage.picture.shared-title": "Shared by {names}",
+  "manage.picture.shared-note": "These pictures show on every one of these buildings’ cards, after its own card picture.",
+  "manage.picture.cards-title": "Card pictures",
+  "manage.picture.cards-note": "The first picture on each building’s card."
 }

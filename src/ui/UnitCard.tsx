@@ -12,11 +12,11 @@ import { FLAT_FIGURES, areaRange } from './flat-figures.ts'
 import { BackCloses } from './back-closes.ts'
 import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@project/presentation.ts'
 import { tourModelOf } from '@project/tour.ts'
-import { sharedGalleries } from '@project/galleries.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
 import { TourFloorPlan, afterTourCloses, coverTheSwitch, pickPlanFloor } from './TourFloorPlan.tsx'
 import { nudgeTo } from './choose-nudge.ts'
+import { cardGallery, pictureAddress, useGallerySwaps } from './galleries.ts'
 import './UnitCard.css'
 
 /**
@@ -24,43 +24,6 @@ import './UnitCard.css'
  * renders, for a building with no pictures of its own.
  */
 const PLACEHOLDER_PICTURES = [placeholderPicture, placeholder1, placeholder2, placeholder3, placeholder4]
-
-/*
- * Each building's own pictures (the user, 2026-12-20), taken by
- * scripts/take-building-gallery.mjs into assets/units/<the map's own id>/, the card's first,
- * with a smaller copy of each for a phone in its phone/ folder. The hotel's
- * (Building 11) is assets/units/hotel/ (the user, 2026-12-02), by its type. A
- * building with none of its own keeps the placeholders.
- */
-const PICTURES: Record<string, string[]> = {}
-for (const [file, url] of Object.entries(
-  import.meta.glob<string>(['../../assets/units/*/*.webp', '../../assets/units/*/phone/*.webp'], {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  }),
-).sort(([a], [b]) => a.localeCompare(b))) {
-  const whose = file.split('/units/')[1]!.split('/').slice(0, -1).join('/')
-  ;(PICTURES[whose] ??= []).push(url)
-}
-
-const PHONE = window.matchMedia('(max-width: 40rem)')
-
-/** The pictures of a building or a type, a phone's own smaller ones on a phone. */
-const picturesOf = (whose: string | undefined): readonly string[] | undefined =>
-  whose === undefined ? undefined : ((PHONE.matches ? PICTURES[`${whose}/phone`] : undefined) ?? PICTURES[whose])
-
-/**
- * A building's pictures: its own first, the card's (the user, 2026-12-20), then the
- * gallery it shares with its neighbours in place of the rest of its own (2026-12-21,
- * project/galleries.ts). A building with no shared gallery keeps all its own.
- */
-const buildingPictures = (id: string): readonly string[] | undefined => {
-  const own = picturesOf(id)
-  const shared = picturesOf((sharedGalleries as Readonly<Record<string, string>>)[id])
-  if (!shared) return own
-  return own?.[0] === undefined ? shared : [own[0], ...shared]
-}
 
 /** The client's kinds of flat ("Studio", "1 BR"…), in the order the floor plans name them, each with its word. */
 const KIND_KEYS: Readonly<Record<string, string>> = redHillsMapPresentation.floorPlans?.wordKeys ?? {}
@@ -101,6 +64,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const [discovering, setDiscovering] = useState(false)
   const closePage = useCallback(() => setDiscovering(false), [])
   const card = useRef<HTMLElement>(null)
+  // Its gallery's pictures as published from the content dashboard, any replaced one swapped in (src/ui/galleries.ts).
+  const swaps = useGallerySwaps()
   // On a phone the card is a sheet from the bottom, short until its handle is pressed (Nour, 2026-11-29, direction A).
   const [full, setFull] = useState(false)
   /* The tour is keyed by model: a building's own where project/tour.ts names one, else its unit type's. */
@@ -148,7 +113,8 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
   const dim = (press: () => void) =>
     dimmed ? { 'aria-disabled': true, 'data-rh-tip': label('unit.card.no-data'), onClick: showTip } : { onClick: press }
 
-  const pictures = buildingPictures(id) ?? picturesOf(type?.id) ?? PLACEHOLDER_PICTURES
+  const gallery = cardGallery(id, type?.id)
+  const pictures = gallery ? gallery.map((picture) => pictureAddress(picture, swaps)) : PLACEHOLDER_PICTURES
   const area = building.areas?.buaAchieved
   const locale = document.documentElement.lang || undefined
 

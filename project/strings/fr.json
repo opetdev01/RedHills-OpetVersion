@@ -344,5 +344,22 @@
   "manage.map.label": "Aperçu de la carte",
   "manage.map.note": "Vos modifications s’affichent ici pendant la saisie. Les visiteurs les voient après publication.",
   "manage.live.open": "Ouvrir la carte en ligne",
-  "manage.live.check": "Vérifier la carte en ligne"
+  "manage.live.check": "Vérifier la carte en ligne",
+  "manage.nav.galleries": "Galeries",
+  "manage.nav.panoramas": "Vues 360°",
+  "manage.section.galleries": "Les images de la fiche de chaque bâtiment. Remplacez-en une et ouvrez la fiche du bâtiment sur le plan pour la voir.",
+  "manage.section.panoramas": "Les vues 360° du plan général. Remplacez-en une et ouvrez son repère sur le plan pour regarder autour.",
+  "manage.overview.pictures": "{count} images",
+  "manage.picture.replace": "Remplacer",
+  "manage.picture.preparing": "Préparation…",
+  "manage.picture.cover": "Image de la fiche",
+  "manage.picture.note": "Une nouvelle image est recadrée à la forme de celle qu’elle remplace. Choisissez-en une au moins aussi grande.",
+  "manage.panorama.note": "Une vue 360° doit être un panorama complet, deux fois plus large que haut, et au moins aussi grand que celui qu’il remplace.",
+  "manage.picture.small": "Cette image est trop petite. Choisissez-en une d’au moins {width} × {height} pixels.",
+  "manage.picture.unreadable": "Ce fichier n’a pas pu être lu comme une image.",
+  "manage.picture.heavy": "Cette image est trop lourde à envoyer, même allégée. Essayez-en une plus petite.",
+  "manage.picture.shared-title": "Partagées par {names}",
+  "manage.picture.shared-note": "Ces images apparaissent dans la fiche de chacun de ces bâtiments, après sa propre image de fiche.",
+  "manage.picture.cards-title": "Images des fiches",
+  "manage.picture.cards-note": "La première image de la fiche de chaque bâtiment."
 }

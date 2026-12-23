@@ -8,6 +8,8 @@ import { openQaTour } from './ui/qa-tour.tsx'
 import './index.css'
 import { compose, project } from './composition.ts'
 import { startMapBehaviours } from './map-behaviours.ts'
+import { sitePicturesOf, withSwappedPanoramas } from './site-pictures.ts'
+import { setGallerySwaps } from './ui/galleries.ts'
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
 import './ui/motion.css'
@@ -43,7 +45,21 @@ const [first, published] = await Promise.all([
   }),
   readPublished('/api/content'),
 ])
-const withEdits = <T extends object>(data: T): T => (published ? { ...data, content: published } : data)
+/*
+ * And this project's own pictures published with it (src/site-pictures.ts): the
+ * cards' galleries replaced through the card, the masterplan's panoramas in the
+ * data the map is composed from.
+ */
+const swaps = sitePicturesOf(published?.pictures)
+setGallerySwaps(swaps)
+const withEdits = <T extends { panoramaAssets?: object }>(data: T): T =>
+  published
+    ? {
+        ...data,
+        content: published,
+        ...(data.panoramaAssets ? { panoramaAssets: withSwappedPanoramas(data.panoramaAssets as Parameters<typeof withSwappedPanoramas>[0], swaps) } : {}),
+      }
+    : data
 let composition = first ? compose(language.current, withEdits(first)) : compose()
 
 // The document's language, direction and title come from the catalogue, not
