@@ -20,8 +20,11 @@ test('the dashboard offers names to change', () => {
   assert.ok(list.length > 0)
 })
 
-test('every name the engine offers lands in a section', () => {
-  for (const entry of list) assert.ok(SECTIONS.includes(sectionOf(entry.kind)), entry.key)
+test('every name the dashboard lists lands in one of its sections', () => {
+  for (const entry of list) {
+    const section = sectionOf(entry.kind)
+    assert.ok(section !== undefined && SECTIONS.includes(section), entry.key)
+  }
 })
 
 test('the buildings come first, in the order of their codes', () => {

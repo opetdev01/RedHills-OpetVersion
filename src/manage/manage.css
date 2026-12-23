@@ -5,6 +5,11 @@
  * on the right.
  */
 
+/* The dashboard's own root fills the page, as the map's #root does (src/index.css). */
+#dashboard {
+  height: 100%;
+}
+
 .rhd,
 .rhd-signin {
   --rhd-navy: #00527c;
@@ -197,7 +202,7 @@
   display: none;
 }
 
-/* Signing in: the wordmark on the navy, the form on the cream. */
+/* Signing in: the wordmark on one of the project's renders, the form on the cream. */
 .rhd-signin {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -205,20 +210,47 @@
 }
 
 .rhd-signin__art {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 20px;
+  min-height: 100%;
   padding: 56px;
   color: #ffffff;
-  background:
-    radial-gradient(120% 80% at 0% 100%, rgb(3 124 175 / 55%), transparent 60%),
-    linear-gradient(160deg, var(--rhd-navy) 0%, var(--rhd-navy-deep) 100%);
+  background: var(--rhd-navy-deep);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rhd-signin__render,
+.rhd-signin__render img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The navy rising from the foot, so the wordmark reads on any render. */
+.rhd-signin__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 58 89 / 5%) 0%, rgb(0 58 89 / 25%) 45%, rgb(0 46 71 / 88%) 100%);
+}
+
+.rhd-signin__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .rhd-signin__logo {
-  width: min(100%, 26rem);
+  width: min(100%, 24rem);
   height: auto;
+  filter: drop-shadow(0 2px 12px rgb(0 0 0 / 25%));
 }
 
 .rhd-signin__tagline {
@@ -459,6 +491,11 @@
   box-shadow: var(--rhd-shadow), 0 0 0 1px var(--rhd-navy-line);
   transform: translateZ(0);
   isolation: isolate;
+}
+
+.rhd-map__root {
+  position: absolute;
+  inset: 0;
 }
 
 /* It stays in sight above the names however far down the list they are. */
@@ -800,7 +837,8 @@
   }
 
   .rhd-signin__art {
-    padding: 36px 24px 28px;
+    min-height: 15rem;
+    padding: 36px 24px 24px;
   }
 
   .rhd-signin__logo {
@@ -810,4 +848,15 @@
   .rhd-signin__tagline {
     font-size: 15px;
   }
+}
+
+/*
+ * The visitors' map's phone pieces that it puts on the page itself, not in the
+ * map — the masterplan button at the foot and the chosen place's sheet
+ * (src/ui/place-sheet.ts) — would stand over the names here, outside the map's
+ * frame. The map beside the names keeps its own ways to both.
+ */
+/* Over the theme's own showing of them, whatever its media and classes. */
+body > :is(.rh-onward, .rh-place-sheet) {
+  display: none !important;
 }

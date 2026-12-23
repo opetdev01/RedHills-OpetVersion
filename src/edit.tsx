@@ -5,7 +5,11 @@ import './index.css'
 import './theme/red-hills.css'
 import './ui/motion.css'
 import { project } from './composition.ts'
+import { startMapBehaviours } from './map-behaviours.ts'
 import { ContentDashboard } from './manage/ContentDashboard.tsx'
+
+// The map beside the names behaves as the visitors' map does.
+startMapBehaviours()
 
 /**
  * The client's content dashboard (2026-12-23), at the edit version's own
@@ -13,7 +17,12 @@ import { ContentDashboard } from './manage/ContentDashboard.tsx'
  * It replaces the engine's edit page there: the same server and the same
  * rules, in this project's own design (src/manage/).
  */
-const container = document.getElementById('root')
+/*
+ * Its own root, not the map's: the visitors' map's look is written for
+ * `#root`, and the map beside the names carries that id itself
+ * (src/manage/ContentDashboard.tsx), so the look reaches the map and nothing else.
+ */
+const container = document.getElementById('dashboard')
 
 if (!container) throw new Error('Root container is missing from the document')
 

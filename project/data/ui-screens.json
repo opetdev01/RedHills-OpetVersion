@@ -4615,6 +4615,7 @@
         "rhd-list",
         "rhd-main",
         "rhd-map",
+        "rhd-map__root",
         "rhd-muted",
         "rhd-nav",
         "rhd-nav__item",
@@ -4638,8 +4639,10 @@
         "rhd-side__sub",
         "rhd-signin",
         "rhd-signin__art",
+        "rhd-signin__brand",
         "rhd-signin__form",
         "rhd-signin__logo",
+        "rhd-signin__render",
         "rhd-signin__side",
         "rhd-signin__tagline",
         "rhd-signin__title",
@@ -4657,6 +4660,7 @@
         "rhd-version__text"
       ],
       "selectors": [
+        "#dashboard",
         ".rhd",
         ".rhd-signin",
         ":is(.rhd",
@@ -4690,6 +4694,10 @@
         ".rhd-problem",
         ".rhd-problem:empty",
         ".rhd-signin__art",
+        ".rhd-signin__render",
+        ".rhd-signin__render img",
+        ".rhd-signin__art::after",
+        ".rhd-signin__brand",
         ".rhd-signin__logo",
         ".rhd-signin__tagline",
         ".rhd-signin__side",
@@ -4724,6 +4732,7 @@
         ".rhd-preview",
         ".rhd-preview__note",
         ".rhd-map",
+        ".rhd-map__root",
         ".rhd-notice",
         ".rhd-notice--good",
         ".rhd-notice--bad",
@@ -4763,7 +4772,9 @@
         ".rhd-version__date",
         ".rhd-nav__item .rhd-icon",
         ".rhd-head__titles .rhd-muted",
-        ".rhd-head__actions .rhd-button--primary"
+        ".rhd-head__actions .rhd-button--primary",
+        "body > :is(.rh-onward",
+        ".rh-place-sheet)"
       ]
     },
     {

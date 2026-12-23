@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { App, loadLanguage, type ContentLayer } from 'map-engine'
 import type { ProjectData } from 'map-engine/core'
 import logo from '../../assets/intro/intro-logo.webp'
+import render from '../../assets/units/gallery-02/01.webp'
+import renderPhone from '../../assets/units/gallery-02/phone/01.webp'
 import { compose } from '../composition.ts'
 import { mapMoves, watchMapMoves } from '../ui/map-steer.ts'
 import { watchAltitude } from '../ui/zoom-steps.ts'
@@ -30,7 +32,7 @@ type Say = (key: string, values?: Readonly<Record<string, string | number>>) => 
 const PAGES: readonly Page[] = ['overview', ...SECTIONS, 'versions']
 
 /** Which part of the map each page opens: the buildings' level for the buildings, the first level for the rest. */
-const OPENS: Readonly<Record<Page, 'first' | 'last'>> = { overview: 'first', buildings: 'last', places: 'first', map: 'first', versions: 'first' }
+const OPENS: Readonly<Record<Page, 'first' | 'last'>> = { overview: 'first', buildings: 'last', places: 'first', versions: 'first' }
 
 /** A word from the catalogue, its `{name}` places filled. */
 function sayer(words: Words): Say {
@@ -48,7 +50,6 @@ const ICONS: Readonly<Record<Page | 'live' | 'out', ReactNode>> = {
   overview: <path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" />,
   buildings: <path d="M4 20V6l7-3v17M11 20V9l9 3v8M2 20h20M7 9h1M7 13h1M7 17h1M15 14h1M15 17h1" />,
   places: <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
-  map: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />,
   versions: <path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2" />,
   live: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   out: <path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10" />,
@@ -103,8 +104,15 @@ function SignIn({ say, onIn }: { say: Say; onIn: (password: string, published: P
   return (
     <main className="rhd-signin">
       <section className="rhd-signin__art">
-        <img className="rhd-signin__logo" src={logo} alt={say('app.shell.name')} />
-        <p className="rhd-signin__tagline">{say('manage.login.tagline')}</p>
+        {/* One of the project's own renders behind the wordmark; a phone loads its own smaller copy only. */}
+        <picture className="rhd-signin__render">
+          <source media="(max-width: 760px)" srcSet={renderPhone} />
+          <img src={render} alt="" />
+        </picture>
+        <div className="rhd-signin__brand">
+          <img className="rhd-signin__logo" src={logo} alt={say('app.shell.name')} />
+          <p className="rhd-signin__tagline">{say('manage.login.tagline')}</p>
+        </div>
       </section>
       <section className="rhd-signin__side">
         <form className="rhd-signin__form" onSubmit={submit}>
@@ -481,7 +489,10 @@ function MapPreview({ project, content, opens, say }: { project: ProjectData; co
     <section className="rhd-preview" aria-label={say('manage.map.label')}>
       <p className="rhd-preview__note">{say('manage.map.note')}</p>
       <div className="rhd-map">
-        <App {...composition} />
+        {/* The visitors' map's look is written for #root (src/theme/red-hills.css). */}
+        <div id="root" className="rhd-map__root">
+          <App {...composition} />
+        </div>
       </div>
     </section>
   )
