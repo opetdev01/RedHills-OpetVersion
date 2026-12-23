@@ -337,5 +337,10 @@
   "manage.versions.restore-confirm": "Make this version what visitors see? Changes you have not published are thrown away.",
   "manage.versions.count": "Names changed: {count}",
   "manage.versions.none": "No versions yet. The first one is made when you publish.",
-  "manage.versions.restored": "Done. This version is live."
+  "manage.versions.restored": "Done. This version is live.",
+  "manage.login.tagline": "The names on your map, kept up to date in every language.",
+  "manage.map.label": "Map preview",
+  "manage.map.note": "Your changes show here as you type. Visitors see them once you publish.",
+  "manage.live.open": "Open the live map",
+  "manage.live.check": "Check the live map"
 }

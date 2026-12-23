@@ -338,5 +338,10 @@
   "manage.versions.restore-confirm": "Diese Version für Besucher online stellen? Nicht veröffentlichte Änderungen gehen verloren.",
   "manage.versions.count": "Geänderte Namen: {count}",
   "manage.versions.none": "Noch keine Versionen. Die erste entsteht beim Veröffentlichen.",
-  "manage.versions.restored": "Erledigt. Diese Version ist online."
+  "manage.versions.restored": "Erledigt. Diese Version ist online.",
+  "manage.login.tagline": "Die Namen auf Ihrer Karte, aktuell in jeder Sprache.",
+  "manage.map.label": "Kartenvorschau",
+  "manage.map.note": "Ihre Änderungen erscheinen hier beim Tippen. Besucher sehen sie nach dem Veröffentlichen.",
+  "manage.live.open": "Live-Karte öffnen",
+  "manage.live.check": "Live-Karte prüfen"
 }

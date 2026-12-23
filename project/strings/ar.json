@@ -346,5 +346,10 @@
   "manage.versions.restore-confirm": "هل تجعل هذه النسخة هي ما يراه الزوار؟ ستُفقد التغييرات غير المنشورة.",
   "manage.versions.count": "أسماء مغيّرة: {count}",
   "manage.versions.none": "لا توجد نسخ بعد. تُنشأ الأولى عند النشر.",
-  "manage.versions.restored": "تم. هذه النسخة منشورة الآن."
+  "manage.versions.restored": "تم. هذه النسخة منشورة الآن.",
+  "manage.login.tagline": "أسماء خريطتك، محدّثة بكل اللغات.",
+  "manage.map.label": "معاينة الخريطة",
+  "manage.map.note": "تظهر تغييراتك هنا أثناء الكتابة. يراها الزوار بعد النشر.",
+  "manage.live.open": "افتح الخريطة المنشورة",
+  "manage.live.check": "راجع الخريطة المنشورة"
 }

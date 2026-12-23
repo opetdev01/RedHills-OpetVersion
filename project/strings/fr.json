@@ -339,5 +339,10 @@
   "manage.versions.restore-confirm": "Mettre cette version en ligne ? Les modifications non publiées seront perdues.",
   "manage.versions.count": "Noms modifiés : {count}",
   "manage.versions.none": "Aucune version. La première est créée à la publication.",
-  "manage.versions.restored": "C’est fait. Cette version est en ligne."
+  "manage.versions.restored": "C’est fait. Cette version est en ligne.",
+  "manage.login.tagline": "Les noms de votre carte, à jour dans chaque langue.",
+  "manage.map.label": "Aperçu de la carte",
+  "manage.map.note": "Vos modifications s’affichent ici pendant la saisie. Les visiteurs les voient après publication.",
+  "manage.live.open": "Ouvrir la carte en ligne",
+  "manage.live.check": "Vérifier la carte en ligne"
 }

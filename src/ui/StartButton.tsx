@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import type { IntroProps } from 'map-engine/core'
+import { publishStart } from './map-steer.ts'
 import { ShimmerWave } from './ShimmerWave.tsx'
 import './StartButton.css'
 
@@ -9,6 +11,11 @@ import './StartButton.css'
  * every few seconds (src/ui/ShimmerWave.tsx), to invite the press.
  */
 export function StartButton({ onStart, label, labelKey }: IntroProps) {
+  // The client's content dashboard starts the map it shows beside the names (src/ui/map-steer.ts).
+  useEffect(() => {
+    publishStart(onStart)
+    return () => publishStart(undefined)
+  }, [onStart])
   return (
     <div className="intro-start">
       <button type="button" className="intro-start__button" onClick={onStart} autoFocus>

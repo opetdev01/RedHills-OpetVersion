@@ -3,6 +3,7 @@ import type { AltitudeLadderProps } from 'map-engine/core'
 import logo from '../../assets/intro/intro-logo.webp'
 import { publishLabel } from './words.ts'
 import { publishAltitude } from './zoom-steps.ts'
+import { publishGoTo } from './map-steer.ts'
 import { closeBuilding, closePlans, usePlansFloor } from './plans-floor.ts'
 import { FlatLists } from './FlatLists.tsx'
 import './Breadcrumb.css'
@@ -32,6 +33,8 @@ type Step = { key: string; words: string; go: () => void }
 export function Ladder({ ladder, current, phase, label, onGoTo, title, building }: AltitudeLadderProps) {
   // The zoom steps (`zoom-steps.ts`) apply on some altitudes only, and this slot is the one told which is showing.
   useEffect(() => publishAltitude(current), [current])
+  // The client's content dashboard opens the part of the map each section changes (src/ui/map-steer.ts).
+  useEffect(() => publishGoTo(onGoTo), [onGoTo])
   // The unit card is handed no catalogue (`words.ts`); this slot is, so it passes it on.
   useEffect(() => publishLabel(label), [label])
   const plans = usePlansFloor()
