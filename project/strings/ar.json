@@ -365,8 +365,6 @@
   "manage.picture.small": "هذه الصورة صغيرة جدًا. اختر صورة لا تقل عن {width} × {height} بكسل.",
   "manage.picture.unreadable": "تعذّرت قراءة هذا الملف كصورة.",
   "manage.picture.heavy": "هذه الصورة ثقيلة جدًا للإرسال حتى بعد تخفيفها. جرّب صورة أصغر.",
-  "manage.picture.shared-title": "مشتركة بين {names}",
-  "manage.picture.shared-note": "تظهر هذه الصور في بطاقة كل مبنى من هذه المباني، بعد صورة بطاقته.",
-  "manage.picture.cards-title": "صور البطاقات",
-  "manage.picture.cards-note": "الصورة الأولى في بطاقة كل مبنى."
+  "manage.picture.choose": "اختر مبنى، أو اضغط عليه في الخريطة، لترى صور بطاقته.",
+  "manage.picture.also": "الصور بعد الأولى تظهر أيضًا في {names}: أي تغيير يظهر هناك أيضًا."
 }

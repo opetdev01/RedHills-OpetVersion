@@ -5,6 +5,53 @@
   margin: 0 0 18px;
 }
 
+/* The buildings, one button each: the one shown pressed, the one the pointer is on in the map lit. */
+.rhd-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.rhd-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--rhd-navy-line);
+  border-radius: 999px;
+  color: var(--rhd-ink);
+  background: var(--rhd-raised);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.rhd-pick:hover {
+  border-color: var(--rhd-navy);
+}
+
+.rhd-pick--lit {
+  border-color: var(--rhd-navy);
+  background: #dcebf3;
+  box-shadow: inset 0 0 0 1px var(--rhd-navy);
+}
+
+.rhd-pick[aria-pressed='true'] {
+  border-color: var(--rhd-navy);
+  color: #fff;
+  background: var(--rhd-navy);
+}
+
+.rhd-pick__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--rhd-accent);
+}
+
 .rhd-pics {
   margin: 0 0 22px;
   padding: 16px 18px 18px;
@@ -12,12 +59,6 @@
   border-radius: var(--rhd-radius);
   background: var(--rhd-raised);
   transition: background 140ms ease, box-shadow 140ms ease;
-}
-
-/* The building the pointer is on in the map. */
-.rhd-pics--lit {
-  background: linear-gradient(var(--rhd-navy-soft), var(--rhd-navy-soft)), var(--rhd-raised);
-  box-shadow: inset 3px 0 0 var(--rhd-navy);
 }
 
 .rhd-pics__title {
@@ -60,22 +101,6 @@
 .rhd-pic--pending {
   border-color: var(--rhd-accent);
   box-shadow: 0 0 0 3px var(--rhd-accent-soft);
-}
-
-/* The building the pointer is on in the map, in the card pictures' block. */
-.rhd-pic--lit {
-  border-color: var(--rhd-navy);
-  box-shadow: 0 0 0 3px var(--rhd-navy-line);
-}
-
-.rhd-pic__owner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--rhd-ink);
-  font-size: 14px;
-  font-weight: 600;
 }
 
 .rhd-pic__frame {

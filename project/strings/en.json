@@ -356,8 +356,6 @@
   "manage.picture.small": "This picture is too small. Pick one at least {width} × {height} pixels.",
   "manage.picture.unreadable": "This file could not be read as a picture.",
   "manage.picture.heavy": "This picture is too heavy to send, even made lighter. Try a smaller one.",
-  "manage.picture.shared-title": "Shared by {names}",
-  "manage.picture.shared-note": "These pictures show on every one of these buildings’ cards, after its own card picture.",
-  "manage.picture.cards-title": "Card pictures",
-  "manage.picture.cards-note": "The first picture on each building’s card."
+  "manage.picture.choose": "Pick a building, or tap it on the map, to see the pictures on its card.",
+  "manage.picture.also": "The pictures after the first also show on {names}: a change shows there too."
 }

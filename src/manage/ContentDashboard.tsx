@@ -182,6 +182,8 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   const [making, setMaking] = useState<string | null>(null)
   const [pictureProblem, setPictureProblem] = useState<{ key: string; text: string } | null>(null)
   const [hover, setHover] = useState<Hover>(undefined)
+  /* The building whose card pictures the Galleries page shows. */
+  const [galleryFor, setGalleryFor] = useState<string | undefined>(undefined)
   // The same thing pointed at again changes nothing.
   const pointAt = useCallback((next: Hover) => setHover((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next)), [])
 
@@ -384,6 +386,15 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
       ),
     [list, hover, hoveredBuildings],
   )
+  // A building tapped on the map: its card pictures on the Galleries page.
+  const chooseOnMap = useCallback(
+    (on: Hover) => {
+      if (!on || 'place' in on) return
+      const id = 'building' in on ? on.building : list.find((entry) => entry.kind === 'building' && value(entry.key, own) === on.buildingNamed)?.owner
+      if (id) setGalleryFor(id)
+    },
+    [list, draft, base], // eslint-disable-line react-hooks/exhaustive-deps
+  )
   const pictureCount = (kind: PicturePage) => picturesPending.filter((key) => pictureKind(key) === kind).length
   const pictureTotal = (kind: PicturePage) => (kind === 'galleries' ? galleryKeys() : panoramaKeys()).size
   const liveVersion = published.versions.find((each) => each.id === published.current)
@@ -528,6 +539,8 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                 name={(key) => value(key, own)}
                 code={(id) => own_[`building.${id}.code`] ?? ''}
                 lit={hoveredBuildings}
+                chosen={galleryFor}
+                onChoose={setGalleryFor}
               />
             ) : page === 'panoramas' ? (
               <PanoramasPage
@@ -585,7 +598,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
             )}
           </main>
 
-          <MapPreview project={project} content={preview} panoramas={pictures} opens={OPENS[page]} say={say} onHover={pointAt} />
+          <MapPreview project={project} content={preview} panoramas={pictures} opens={OPENS[page]} say={say} onHover={pointAt} onChoose={chooseOnMap} />
         </div>
       </div>
     </div>
@@ -605,9 +618,11 @@ interface MapPreviewProps {
   opens: 'first' | 'last'
   say: Say
   onHover: (hover: Hover) => void
+  /** A building or place tapped on the map. */
+  onChoose: (on: Hover) => void
 }
 
-function MapPreview({ project, content, panoramas, opens, say, onHover }: MapPreviewProps) {
+function MapPreview({ project, content, panoramas, opens, say, onHover, onChoose }: MapPreviewProps) {
   const composition = useMemo(
     () =>
       compose(project.defaultLocale, {
@@ -627,23 +642,29 @@ function MapPreview({ project, content, panoramas, opens, say, onHover }: MapPre
   useEffect(() => {
     const element = frame.current
     if (!element) return
-    const over = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return
+    const pointedAt = (event: Event): Hover => {
       const target = event.target instanceof Element ? event.target : null
       const building = target?.closest('[data-building]')?.getAttribute('data-building')
       // The masterplan's outlines (the map view's) and a still view's, each named by the building's name.
       const outline = target?.closest('.mapview__hotspot[aria-label], .stillview__hotspots polygon[aria-label]')?.getAttribute('aria-label')
       const place = target?.closest('.place-mark[data-member]')?.getAttribute('data-member')
-      onHover(building ? { building } : outline ? { buildingNamed: outline } : place ? { place } : undefined)
+      return building ? { building } : outline ? { buildingNamed: outline } : place ? { place } : undefined
+    }
+    const over = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') onHover(pointedAt(event))
     }
     const out = () => onHover(undefined)
+    // Seen before the map acts on it, so the map's own handling cannot hide it.
+    const tap = (event: MouseEvent) => onChoose(pointedAt(event))
     element.addEventListener('pointerover', over)
     element.addEventListener('pointerleave', out)
+    element.addEventListener('click', tap, true)
     return () => {
       element.removeEventListener('pointerover', over)
       element.removeEventListener('pointerleave', out)
+      element.removeEventListener('click', tap, true)
     }
-  }, [onHover])
+  }, [onHover, onChoose])
   const rungs = composition.ladder
   const target = opens === 'last' ? rungs[rungs.length - 1]?.id : rungs[0]?.id
   const showing = useRef<string | undefined>(undefined)

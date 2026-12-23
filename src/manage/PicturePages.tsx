@@ -3,8 +3,7 @@ import buildingsData from '@project/data/buildings.json' with { type: 'json' }
 import panoramaData from '@project/data/panorama-assets.json' with { type: 'json' }
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { fromRoot, panoramaKey, type SwappedPicture, type Swaps } from '../site-pictures.ts'
-import { cardGallery, galleryOf, sharedGalleryOf, type GalleryPicture } from '../ui/galleries.ts'
-import { showLit } from './show-lit.ts'
+import { cardGallery, sharedGalleryOf, type GalleryPicture } from '../ui/galleries.ts'
 import './PicturePages.css'
 
 /**
@@ -39,61 +38,14 @@ const galleryItem = (picture: GalleryPicture): PictureItem => ({
   paths: { desktop: servedPath(picture.desktop), ...(picture.phone ? { phone: servedPath(picture.phone) } : {}) },
 })
 
-type Owner = { building: string; name: string; code: string }
-type Block = {
-  id: string
-  title: string
-  code: string
-  pictures: readonly GalleryPicture[]
-  buildings: readonly string[]
-  shared: boolean
-  /** When the block gathers one picture from each of several buildings: whose each is. */
-  owners?: readonly Owner[]
+/** The buildings with a card gallery, by the code the client reads on them. */
+export function galleryBuildings(name: (key: string) => string, code: (id: string) => string) {
+  return BUILDINGS.flatMap((building) => {
+    const pictures = cardGallery(building.id, building.typeId)
+    return pictures ? [{ id: building.id, name: name(building.nameKey), code: code(building.id), pictures }] : []
+  }).sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }))
 }
 
-/**
- * The galleries, each picture once: every building's own (its card picture, and
- * the rest when it shares none), by the code the client reads on it; then each
- * gallery buildings share, named by the buildings that show it.
- */
-export function galleryBlocks(name: (key: string) => string, code: (id: string) => string, say: Say): Block[] {
-  const owned: Block[] = []
-  const sharers = new Map<string, Building[]>()
-  for (const building of BUILDINGS) {
-    const pictures = cardGallery(building.id, building.typeId)
-    if (!pictures) continue
-    const shared = sharedGalleryOf(building.id)
-    if (shared) sharers.set(shared, [...(sharers.get(shared) ?? []), building])
-    const own = pictures.filter((picture) => picture.folder !== shared)
-    if (own.length > 0) owned.push({ id: building.id, title: name(building.nameKey), code: code(building.id), pictures: own, buildings: [building.id], shared: false })
-  }
-  const byCode = (a: { code: string }, b: { code: string }) => a.code.localeCompare(b.code, undefined, { numeric: true })
-  const shared = [...sharers].map(([folder, buildings]) => {
-    const sorted = [...buildings].map((building) => ({ building, code: code(building.id) })).sort(byCode)
-    return {
-      id: folder,
-      title: say('manage.picture.shared-title', { names: sorted.map(({ building }) => name(building.nameKey)).join(', ') }),
-      code: sorted[0]?.code ?? '',
-      pictures: galleryOf(folder) ?? [],
-      buildings: sorted.map(({ building }) => building.id),
-      shared: true,
-    }
-  })
-  // The buildings with one picture of their own, their card's, gathered in one block, each named.
-  const singles = owned.filter((block) => block.pictures.length === 1)
-  if (singles.length < 2) return [...owned.sort(byCode), ...shared.sort(byCode)]
-  singles.sort(byCode)
-  const cards: Block = {
-    id: 'cards',
-    title: say('manage.picture.cards-title'),
-    code: '',
-    pictures: singles.map((block) => block.pictures[0]!),
-    buildings: singles.flatMap((block) => block.buildings),
-    shared: false,
-    owners: singles.map((block) => ({ building: block.id, name: block.title, code: block.code })),
-  }
-  return [cards, ...owned.filter((block) => block.pictures.length > 1).sort(byCode), ...shared.sort(byCode)]
-}
 
 type Panorama = { path: string; widths: readonly { width: number; path: string }[] }
 const PANORAMAS = panoramaData as Readonly<Record<string, Panorama>>
@@ -125,31 +77,21 @@ interface TileProps {
   busy: boolean
   problem: string | undefined
   wide?: boolean
-  /** The pointer is on its building in the map. */
-  lit?: boolean
-  /** Whose card picture it is, in a block gathering several buildings'. */
-  owner?: Owner | undefined
   tags?: readonly string[]
   onPick: (item: PictureItem, file: File) => void
   onReset: (key: string) => void
 }
 
-function Tile({ item, thumbnail, say, current, pending, busy, problem, wide, lit, owner, tags = [], onPick, onReset }: TileProps) {
+function Tile({ item, thumbnail, say, current, pending, busy, problem, wide, tags = [], onPick, onReset }: TileProps) {
   const id = useId()
   const swap = current[item.key]
   return (
-    <li className={`rhd-pic${pending ? ' rhd-pic--pending' : ''}${wide ? ' rhd-pic--wide' : ''}${lit ? ' rhd-pic--lit' : ''}`}>
+    <li className={`rhd-pic${pending ? ' rhd-pic--pending' : ''}${wide ? ' rhd-pic--wide' : ''}`}>
       <div className="rhd-pic__frame">
         <img src={swap ? smallestOf(swap) : thumbnail} alt="" loading="lazy" decoding="async" />
         {busy ? <span className="rhd-pic__busy">{say('manage.picture.preparing')}</span> : null}
       </div>
       <div className="rhd-pic__meta">
-        {owner ? (
-          <p className="rhd-pic__owner">
-            {owner.name}
-            {owner.code ? <span className="rhd-code">{owner.code}</span> : null}
-          </p>
-        ) : null}
         <div className="rhd-pic__tags">
           {tags.map((tag) => (
             <span key={tag} className="rhd-tag">
@@ -200,7 +142,10 @@ interface PagesProps {
   onReset: (key: string) => void
 }
 
-/** Each building's card pictures, in the order its card shows them. */
+/**
+ * One building's card pictures at a time (2026-12-23, the user: simple), in the
+ * order its card shows them: picked above, or by tapping the building on the map.
+ */
 export function GalleriesPage({
   say,
   current,
@@ -212,51 +157,72 @@ export function GalleriesPage({
   name,
   code,
   lit,
-}: PagesProps & { name: (key: string) => string; code: (id: string) => string; lit: ReadonlySet<string> }) {
-  const blocks = galleryBlocks(name, code, say)
-  const page = useRef<HTMLDivElement>(null)
-  // The building the pointer is on in the map, brought into view.
-  useEffect(() => showLit(page.current?.querySelector('.rhd-pics--lit, .rhd-pic--lit')), [lit])
+  chosen,
+  onChoose,
+}: PagesProps & {
+  name: (key: string) => string
+  code: (id: string) => string
+  lit: ReadonlySet<string>
+  chosen: string | undefined
+  onChoose: (id: string) => void
+}) {
+  const buildings = galleryBuildings(name, code)
+  const building = buildings.find((each) => each.id === chosen) ?? buildings[0]
+  const bar = useRef<HTMLDivElement>(null)
+  // The building the pointer is on in the map, its button brought into view.
+  useEffect(() => {
+    const button = bar.current?.querySelector('.rhd-pick--lit')
+    button?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+  }, [lit])
+  if (!building) return null
+  // The buildings that show the same pictures after their own first one.
+  const shared = sharedGalleryOf(building.id)
+  const alsoOn = shared ? buildings.filter((each) => each.id !== building.id && sharedGalleryOf(each.id) === shared).map((each) => each.name) : []
   return (
-    <div ref={page}>
-      <p className="rhd-hint rhd-pics__note">{say('manage.picture.note')}</p>
-      {blocks.map((block) => (
-        <section key={block.id} className={`rhd-pics${!block.owners && block.buildings.some((id) => lit.has(id)) ? ' rhd-pics--lit' : ''}`}>
-          <h2 className="rhd-pics__title">
-            {block.title}
-            {block.code && !block.shared ? <span className="rhd-code">{block.code}</span> : null}
-          </h2>
-          {block.shared ? (
-            <p className="rhd-hint rhd-pics__lead">{say('manage.picture.shared-note')}</p>
-          ) : block.owners ? (
-            <p className="rhd-hint rhd-pics__lead">{say('manage.picture.cards-note')}</p>
-          ) : null}
-          <ul className="rhd-pics__grid">
-            {block.pictures.map((picture, at) => {
-              const owner = block.owners?.[at]
-              const tags = !block.shared && !owner && at === 0 ? [say('manage.picture.cover')] : []
-              return (
-                <Tile
-                  key={picture.key}
-                  item={galleryItem(picture)}
-                  thumbnail={picture.phone ?? picture.desktop}
-                  say={say}
-                  current={current}
-                  pending={isPending(picture.key)}
-                  busy={busy === picture.key}
-                  problem={problem?.key === picture.key ? problem.text : undefined}
-                  tags={tags}
-                  owner={owner}
-                  lit={owner ? lit.has(owner.building) : false}
-                  onPick={onPick}
-                  onReset={onReset}
-                />
-              )
-            })}
-          </ul>
-        </section>
-      ))}
-    </div>
+    <>
+      <p className="rhd-hint rhd-pics__note">{say('manage.picture.choose')}</p>
+      <div className="rhd-picks" ref={bar} role="group" aria-label={say('manage.nav.galleries')}>
+        {buildings.map((each) => (
+          <button
+            key={each.id}
+            type="button"
+            className={`rhd-pick${lit.has(each.id) ? ' rhd-pick--lit' : ''}`}
+            aria-pressed={each.id === building.id}
+            onClick={() => onChoose(each.id)}
+          >
+            {each.name}
+            {each.pictures.some((picture) => isPending(picture.key)) ? <span className="rhd-pick__dot" aria-label={say('manage.field.pending')} /> : null}
+          </button>
+        ))}
+      </div>
+      <section className="rhd-pics">
+        <h2 className="rhd-pics__title">
+          {building.name}
+          {building.code ? <span className="rhd-code">{building.code}</span> : null}
+        </h2>
+        <p className="rhd-hint rhd-pics__lead">
+          {say('manage.picture.note')}
+          {alsoOn.length > 0 ? ` ${say('manage.picture.also', { names: alsoOn.join(', ') })}` : ''}
+        </p>
+        <ul className="rhd-pics__grid">
+          {building.pictures.map((picture, at) => (
+            <Tile
+              key={picture.key}
+              item={galleryItem(picture)}
+              thumbnail={picture.phone ?? picture.desktop}
+              say={say}
+              current={current}
+              pending={isPending(picture.key)}
+              busy={busy === picture.key}
+              problem={problem?.key === picture.key ? problem.text : undefined}
+              tags={at === 0 ? [say('manage.picture.cover')] : []}
+              onPick={onPick}
+              onReset={onReset}
+            />
+          ))}
+        </ul>
+      </section>
+    </>
   )
 }
 

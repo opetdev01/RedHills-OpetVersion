@@ -357,8 +357,6 @@
   "manage.picture.small": "Dieses Bild ist zu klein. Wählen Sie eines mit mindestens {width} × {height} Pixeln.",
   "manage.picture.unreadable": "Diese Datei konnte nicht als Bild gelesen werden.",
   "manage.picture.heavy": "Dieses Bild ist zu schwer zum Senden, auch verkleinert. Versuchen Sie ein kleineres.",
-  "manage.picture.shared-title": "Gemeinsam für {names}",
-  "manage.picture.shared-note": "Diese Bilder erscheinen in der Karte jedes dieser Gebäude, nach seinem eigenen Kartenbild.",
-  "manage.picture.cards-title": "Kartenbilder",
-  "manage.picture.cards-note": "Das erste Bild in der Karte jedes Gebäudes."
+  "manage.picture.choose": "Wählen Sie ein Gebäude oder tippen Sie es auf dem Plan an, um die Bilder seiner Karte zu sehen.",
+  "manage.picture.also": "Die Bilder nach dem ersten erscheinen auch bei {names}: eine Änderung zeigt sich auch dort."
 }

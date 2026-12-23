@@ -663,9 +663,24 @@
 }
 
 /* The row the pointer is on in the map beside the list (2026-12-23). */
+/*
+ * The whole box lit in the dashboard's navy, a clear tint the eye finds at once,
+ * its fields kept white so what is written in them stays easy to read.
+ */
 .rhd-row--lit {
-  background: var(--rhd-navy-soft);
-  box-shadow: inset 3px 0 0 var(--rhd-navy);
+  position: relative;
+  background: #dcebf3;
+  box-shadow: inset 0 0 0 2px var(--rhd-navy);
+}
+
+.rhd-row--lit .rhd-input {
+  border-color: rgb(0 82 124 / 28%);
+  background: #fff;
+}
+
+.rhd-row--lit .rhd-tag,
+.rhd-row--lit .rhd-label {
+  color: var(--rhd-navy-deep);
 }
 
 .rhd-row__head {
