@@ -55,3 +55,13 @@ test('only this project\u2019s own pictures are taken from a layer, and a panora
   const other = panoramaIds[1]!
   assert.deepEqual(swapped[other as keyof typeof swapped], (panoramaAssets as Record<string, unknown>)[other])
 })
+
+test("every 360° view's name is a text the published layer keeps and every language says", async () => {
+  const names = Object.values(redHillsMapPresentation.panoramas?.names ?? {})
+  assert.ok(names.length > 0)
+  const languages = ['en', 'de', 'ar', 'fr']
+  const catalogues = await Promise.all(languages.map(async (tag) => (await import(`../project/strings/${tag}.json`, { with: { type: 'json' } })).default as Record<string, string>))
+  for (const name of names) for (const [at, words] of catalogues.entries()) assert.ok(words[name]?.trim(), `${name} has no ${languages[at]}`)
+  const texts = Object.fromEntries(names.map((name) => [name, Object.fromEntries(languages.map((tag) => [tag, 'A new name']))]))
+  assert.ok(contentLayerSchema.safeParse({ v: 1, publishedAt: new Date().toISOString(), texts }).success)
+})

@@ -12,7 +12,7 @@ import { editableList, kindKey, sectionOf, SECTIONS, type EditableText, type Sec
 import { publish, readPublished, replacePicture, restore, type Layer, type Published } from './server.ts'
 import { GALLERY_KEY, PANORAMA_KEY, isSitePicture, sitePicturesOf, withSwappedPanoramas, type SwappedPicture, type Swaps } from '../site-pictures.ts'
 import { setGallerySwaps } from '../ui/galleries.ts'
-import { GalleriesPage, PanoramasPage, galleryKeys, panoramaKeys, type PictureItem } from './PicturePages.tsx'
+import { GalleriesPage, PanoramasPage, galleryKeys, panoramaItems, panoramaKeys, type PictureItem } from './PicturePages.tsx'
 import { prepare, sizeOf } from './picture-upload.ts'
 import { showLit } from './show-lit.ts'
 import './manage.css'
@@ -37,7 +37,7 @@ type Texts = Record<string, Record<string, string>>
 type PicturePage = 'galleries' | 'panoramas'
 type Page = 'overview' | Section | PicturePage | 'versions'
 /** What the pointer is on in the map beside the list: a building, by its id or its name, or a place. */
-type Hover = { building: string } | { buildingNamed: string } | { place: string } | undefined
+type Hover = { building: string } | { buildingNamed: string } | { place: string } | { panorama: string } | undefined
 type Say = (key: string, values?: Readonly<Record<string, string | number>>) => string
 
 const PICTURE_PAGES: readonly PicturePage[] = ['galleries', 'panoramas']
@@ -215,6 +215,11 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   const pending = list.filter((entry) => draft[entry.key] && differs(entry.key, live))
   const changed = list.filter((entry) => differs(entry.key, original))
   const empty = list.filter((entry) => languages.some((tag) => value(entry.key, tag).trim() === ''))
+  // The 360° views' names (2026-12-24): this project's own texts, which its server keeps beside the engine's.
+  const siteTexts = useMemo(() => (base ? panoramaItems().map((item) => item.nameKey) : []), [base])
+  const textsPending = siteTexts.filter((key) => draft[key] && differs(key, live))
+  const textsChanged = siteTexts.filter((key) => differs(key, original))
+  const textsEmpty = siteTexts.filter((key) => languages.some((tag) => value(key, tag).trim() === ''))
 
   // This project's own pictures as they are live, and with this round's over them.
   const livePictures = useMemo(() => sitePicturesOf(layer?.pictures as Swaps | undefined), [layer])
@@ -227,7 +232,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
     return now
   }, [livePictures, pictureDraft])
   const picturesPending = Object.keys(pictureDraft)
-  const waiting = pending.length + picturesPending.length
+  const waiting = pending.length + textsPending.length + picturesPending.length
   // The card on the map beside the list shows the pictures as they would be published.
   useEffect(() => setGallerySwaps(pictures), [pictures])
   // The pictures the engine itself replaces, kept as they are: none of this project's.
@@ -236,8 +241,8 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   // The whole set of changes from the original: what is live, with this round's changes over it.
   const changes = (): Texts => {
     const texts: Texts = {}
-    for (const entry of list) {
-      if (differs(entry.key, original)) texts[entry.key] = Object.fromEntries(languages.map((tag) => [tag, value(entry.key, tag).trim() || original(entry.key, tag)]))
+    for (const key of [...list.map((entry) => entry.key), ...siteTexts]) {
+      if (differs(key, original)) texts[key] = Object.fromEntries(languages.map((tag) => [tag, value(key, tag).trim() || original(key, tag)]))
     }
     return texts
   }
@@ -323,7 +328,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
 
   const doPublish = async () => {
     if (busy || waiting === 0) return
-    if (empty.length > 0) return setNotice({ tone: 'bad', text: say('manage.bar.fix') })
+    if (empty.length + textsEmpty.length > 0) return setNotice({ tone: 'bad', text: say('manage.bar.fix') })
     setBusy(true)
     setNotice(null)
     const texts = changes()
@@ -389,7 +394,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
   // A building tapped on the map: its card pictures on the Galleries page.
   const chooseOnMap = useCallback(
     (on: Hover) => {
-      if (!on || 'place' in on) return
+      if (!on || 'place' in on || 'panorama' in on) return
       const id = 'building' in on ? on.building : list.find((entry) => entry.kind === 'building' && value(entry.key, own) === on.buildingNamed)?.owner
       if (id) setGalleryFor(id)
     },
@@ -414,7 +419,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                 each === 'overview' || each === 'versions'
                   ? 0
                   : each === 'galleries' || each === 'panoramas'
-                    ? pictureCount(each)
+                    ? pictureCount(each) + (each === 'panoramas' ? textsPending.length : 0)
                     : inSection(each).filter((entry) => pending.includes(entry)).length
               return (
                 <li key={each}>
@@ -491,7 +496,7 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                   </div>
                   <div className="rhd-stat">
                     <span className="rhd-stat__label">{say('manage.overview.changed')}</span>
-                    <span className="rhd-stat__value">{changed.length + Object.keys(pictures).length}</span>
+                    <span className="rhd-stat__value">{changed.length + textsChanged.length + Object.keys(pictures).length}</span>
                   </div>
                 </div>
                 <div className="rhd-cards">
@@ -551,7 +556,15 @@ function Workspace({ project, say, password, first, onSignOut }: WorkspaceProps)
                 problem={pictureProblem}
                 onPick={pickPicture}
                 onReset={resetPicture}
-                name={(key) => own_[key] ?? key}
+                languages={languages}
+                languageName={languageName}
+                value={value}
+                original={original}
+                isTextPending={(key) => textsPending.includes(key)}
+                isTextChanged={(key) => textsChanged.includes(key)}
+                onWrite={write}
+                onOriginal={toOriginal}
+                lit={hover && 'panorama' in hover ? hover.panorama : undefined}
               />
             ) : page === 'versions' ? (
               published.versions.length === 0 ? (
@@ -648,7 +661,8 @@ function MapPreview({ project, content, panoramas, opens, say, onHover, onChoose
       // The masterplan's outlines (the map view's) and a still view's, each named by the building's name.
       const outline = target?.closest('.mapview__hotspot[aria-label], .stillview__hotspots polygon[aria-label]')?.getAttribute('aria-label')
       const place = target?.closest('.place-mark[data-member]')?.getAttribute('data-member')
-      return building ? { building } : outline ? { buildingNamed: outline } : place ? { place } : undefined
+      const panorama = target?.closest('[data-panorama]')?.getAttribute('data-panorama')
+      return panorama ? { panorama } : building ? { building } : outline ? { buildingNamed: outline } : place ? { place } : undefined
     }
     const over = (event: PointerEvent) => {
       if (event.pointerType === 'mouse') onHover(pointedAt(event))

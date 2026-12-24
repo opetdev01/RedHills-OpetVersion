@@ -90,6 +90,8 @@
 }
 
 .rhd-pic {
+  /* Holds its hidden file box, which would otherwise stretch the whole page (2026-12-24). */
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--rhd-navy-line);
@@ -101,6 +103,43 @@
 .rhd-pic--pending {
   border-color: var(--rhd-accent);
   box-shadow: 0 0 0 3px var(--rhd-accent-soft);
+}
+
+/* The pointer is on it in the map (2026-12-24): the whole tile, as a row is lit. */
+.rhd-pic--lit {
+  background: #dcebf3;
+  border-color: var(--rhd-navy);
+  box-shadow: inset 0 0 0 1px var(--rhd-navy);
+}
+
+.rhd-pic--lit .rhd-input {
+  border-color: rgb(0 82 124 / 28%);
+  background: #fff;
+}
+
+.rhd-pic--lit .rhd-label {
+  color: var(--rhd-navy-deep);
+}
+
+/* A 360° view's name, in every language, under its picture. */
+.rhd-pic__names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--rhd-navy-line);
+}
+
+.rhd-pic__names-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rhd-pic__names .rhd-problem {
+  grid-column: 1 / -1;
 }
 
 .rhd-pic__frame {
@@ -192,6 +231,12 @@
   }
 
   .rhd-pics__grid--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .rhd-pic__names {
     grid-template-columns: minmax(0, 1fr);
   }
 }

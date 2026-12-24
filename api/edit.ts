@@ -49,6 +49,8 @@ const project = asProjectData(redHillsMap)
 /** The masterplan's panoramas the client may replace: those it names on the masterplan's spots. */
 const PANORAMAS = panoramaAssets as Readonly<Record<string, { path: string; widths: readonly { width: number; path: string }[] }>>
 const OFFERED_PANORAMAS = new Set(Object.keys(redHillsMapPresentation.panoramas?.names ?? {}))
+/* The 360° views' names (2026-12-24): texts the engine's server does not offer, so this one checks and keeps them. */
+const SITE_TEXTS: ReadonlySet<string> = new Set(Object.values(redHillsMapPresentation.panoramas?.names ?? {}))
 /** A gallery picture as the site serves it: one of the bundle's own files. */
 const SERVED_ASSET = /^assets\/[A-Za-z0-9._-]+\.webp$/
 
@@ -142,25 +144,46 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   /*
-   * A publish: this project's own pictures are taken out of what the engine's
-   * server checks (it would refuse them) and laid back into the layer it writes,
-   * once they are checked as the map will read them.
+   * A publish: this project's own pictures and the 360° views' names are taken
+   * out of what the engine's server checks (it would refuse them) and laid back
+   * into the layer it writes, once they are checked as the map will read them.
    */
   let site: Record<string, unknown> = {}
-  if (asked['action'] === 'publish' && typeof asked['pictures'] === 'object' && asked['pictures'] !== null) {
-    const pictures = Object.entries(asked['pictures'] as Record<string, unknown>)
+  let siteTexts: Record<string, unknown> = {}
+  if (asked['action'] === 'publish') {
+    const others = Object.fromEntries(Object.entries(asked).filter(([name]) => name !== 'pictures' && name !== 'texts'))
+    const pictures = Object.entries(typeof asked['pictures'] === 'object' && asked['pictures'] !== null ? (asked['pictures'] as Record<string, unknown>) : {})
     site = Object.fromEntries(pictures.filter(([key]) => isSitePicture(key)))
     const rest = Object.fromEntries(pictures.filter(([key]) => !isSitePicture(key)))
     if (!contentLayerSchema.safeParse({ v: 1, publishedAt: new Date().toISOString(), texts: {}, pictures: site }).success) {
       return Response.json({ problem: 'a replaced picture is not one this server made' }, { status: 400, headers })
     }
-    const others = Object.fromEntries(Object.entries(asked).filter(([name]) => name !== 'pictures'))
-    body = Object.keys(rest).length > 0 ? { ...others, pictures: rest } : others
+    // A 360° view's name: in every language the project speaks, and in no other, none of them empty.
+    const texts = Object.entries(typeof asked['texts'] === 'object' && asked['texts'] !== null ? (asked['texts'] as Record<string, unknown>) : {})
+    siteTexts = Object.fromEntries(texts.filter(([key]) => SITE_TEXTS.has(key)))
+    const languages = Object.keys(project.catalogues)
+    const faults = Object.entries(siteTexts).filter(([, byLanguage]) => {
+      const given = typeof byLanguage === 'object' && byLanguage !== null ? Object.entries(byLanguage as Record<string, unknown>) : []
+      return given.length !== languages.length || given.some(([tag, text]) => !languages.includes(tag) || typeof text !== 'string' || text.trim() === '')
+    })
+    if (faults.length > 0 || !contentLayerSchema.safeParse({ v: 1, publishedAt: new Date().toISOString(), texts: siteTexts }).success) {
+      return Response.json({ problem: `a 360° view's name needs every language: ${faults.map(([key]) => key).join(', ')}` }, { status: 400, headers })
+    }
+    const restTexts = Object.fromEntries(texts.filter(([key]) => !SITE_TEXTS.has(key)))
+    body = { ...others, texts: restTexts, ...(Object.keys(rest).length > 0 ? { pictures: rest } : {}) }
   }
   type Layer = Parameters<typeof store.publish>[0]
   const writing =
-    Object.keys(site).length > 0
-      ? { ...store, publish: (layer: Layer) => store.publish({ ...layer, pictures: { ...(layer.pictures ?? {}), ...(site as NonNullable<Layer['pictures']>) } }) }
+    Object.keys(site).length > 0 || Object.keys(siteTexts).length > 0
+      ? {
+          ...store,
+          publish: (layer: Layer) =>
+            store.publish({
+              ...layer,
+              texts: { ...layer.texts, ...(siteTexts as Layer['texts']) },
+              ...(Object.keys(site).length > 0 ? { pictures: { ...(layer.pictures ?? {}), ...(site as NonNullable<Layer['pictures']>) } } : {}),
+            }),
+        }
       : store
 
   const translator = chatModelFromSettings(process.env)

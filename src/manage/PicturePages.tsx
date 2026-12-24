@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import buildingsData from '@project/data/buildings.json' with { type: 'json' }
 import panoramaData from '@project/data/panorama-assets.json' with { type: 'json' }
 import { redHillsMapPresentation } from '@project/presentation.ts'
 import { fromRoot, panoramaKey, type SwappedPicture, type Swaps } from '../site-pictures.ts'
 import { cardGallery, sharedGalleryOf, type GalleryPicture } from '../ui/galleries.ts'
+import { showLit } from './show-lit.ts'
 import './PicturePages.css'
 
 /**
@@ -78,15 +79,19 @@ interface TileProps {
   problem: string | undefined
   wide?: boolean
   tags?: readonly string[]
+  /** The pointer is on it in the map. */
+  lit?: boolean
+  /** More to change on it than its picture: a 360° view's name. */
+  children?: ReactNode
   onPick: (item: PictureItem, file: File) => void
   onReset: (key: string) => void
 }
 
-function Tile({ item, thumbnail, say, current, pending, busy, problem, wide, tags = [], onPick, onReset }: TileProps) {
+function Tile({ item, thumbnail, say, current, pending, busy, problem, wide, tags = [], lit, children, onPick, onReset }: TileProps) {
   const id = useId()
   const swap = current[item.key]
   return (
-    <li className={`rhd-pic${pending ? ' rhd-pic--pending' : ''}${wide ? ' rhd-pic--wide' : ''}`}>
+    <li className={`rhd-pic${pending ? ' rhd-pic--pending' : ''}${wide ? ' rhd-pic--wide' : ''}${lit ? ' rhd-pic--lit' : ''}`}>
       <div className="rhd-pic__frame">
         <img src={swap ? smallestOf(swap) : thumbnail} alt="" loading="lazy" decoding="async" />
         {busy ? <span className="rhd-pic__busy">{say('manage.picture.preparing')}</span> : null}
@@ -127,6 +132,7 @@ function Tile({ item, thumbnail, say, current, pending, busy, problem, wide, tag
           ) : null}
         </div>
         {problem ? <p className="rhd-problem">{problem}</p> : null}
+        {children}
       </div>
     </li>
   )
@@ -226,28 +232,80 @@ export function GalleriesPage({
   )
 }
 
-/** The masterplan's 360° views. */
-export function PanoramasPage({ say, current, isPending, busy, problem, onPick, onReset, name }: PagesProps & { name: (key: string) => string }) {
+interface PanoramasProps extends PagesProps {
+  languages: readonly string[]
+  languageName: (tag: string) => string
+  value: (key: string, tag: string) => string
+  original: (key: string, tag: string) => string
+  isTextPending: (key: string) => boolean
+  isTextChanged: (key: string) => boolean
+  onWrite: (key: string, tag: string, text: string) => void
+  onOriginal: (key: string) => void
+  /** The 360° view the pointer is on in the map, by its id. */
+  lit: string | undefined
+}
+
+/** The masterplan's 360° views: each one's picture and its name (2026-12-24). */
+export function PanoramasPage({ say, current, isPending, busy, problem, onPick, onReset, languages, languageName, value, original, isTextPending, isTextChanged, onWrite, onOriginal, lit }: PanoramasProps) {
+  const listRef = useRef<HTMLUListElement>(null)
+  useEffect(() => showLit(listRef.current?.querySelector('.rhd-pic--lit') ?? null), [lit])
   return (
     <>
       <p className="rhd-hint rhd-pics__note">{say('manage.panorama.note')}</p>
-      <ul className="rhd-pics__grid rhd-pics__grid--wide">
-        {panoramaItems().map((item) => (
-          <Tile
-            key={item.key}
-            item={item}
-            thumbnail={item.original}
-            say={say}
-            current={current}
-            pending={isPending(item.key)}
-            busy={busy === item.key}
-            problem={problem?.key === item.key ? problem.text : undefined}
-            wide
-            tags={[name(item.nameKey)]}
-            onPick={onPick}
-            onReset={onReset}
-          />
-        ))}
+      <ul className="rhd-pics__grid rhd-pics__grid--wide" ref={listRef}>
+        {panoramaItems().map((item) => {
+          const named = item.nameKey
+          const empty = languages.some((tag) => value(named, tag).trim() === '')
+          return (
+            <Tile
+              key={item.key}
+              item={item}
+              thumbnail={item.original}
+              say={say}
+              current={current}
+              pending={isPending(item.key) || isTextPending(named)}
+              busy={busy === item.key}
+              problem={problem?.key === item.key ? problem.text : undefined}
+              wide
+              lit={lit !== undefined && panoramaKey(lit) === item.key}
+              onPick={onPick}
+              onReset={onReset}
+            >
+              <div className="rhd-pic__names">
+                <div className="rhd-pic__names-head">
+                  <span className="rhd-label">{say('manage.panorama.name')}</span>
+                  {isTextChanged(named) ? (
+                    <button type="button" className="rhd-link" onClick={() => onOriginal(named)}>
+                      {say('manage.field.reset')}
+                    </button>
+                  ) : null}
+                </div>
+                {languages.map((tag) => {
+                  const id = `rhd-${named}-${tag}`
+                  const text = value(named, tag)
+                  return (
+                    <div key={tag} className="rhd-field">
+                      <label className="rhd-label" htmlFor={id}>
+                        {languageName(tag)}
+                      </label>
+                      <input
+                        id={id}
+                        className={`rhd-input${text.trim() === '' ? ' rhd-input--empty' : ''}`}
+                        lang={tag}
+                        dir="auto"
+                        value={text}
+                        onChange={(event) => onWrite(named, tag, event.target.value)}
+                        aria-invalid={text.trim() === '' || undefined}
+                      />
+                      {text !== original(named, tag) ? <span className="rhd-hint">{say('manage.field.original', { text: original(named, tag) })}</span> : null}
+                    </div>
+                  )
+                })}
+                {empty ? <p className="rhd-problem">{say('manage.field.empty')}</p> : null}
+              </div>
+            </Tile>
+          )
+        })}
       </ul>
     </>
   )
