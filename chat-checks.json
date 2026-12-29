@@ -7,6 +7,41 @@
       "expect": {
         "move": null
       }
+    },
+    {
+      "name": "finds homes by type and size",
+      "ask": "Show me two-bedroom homes over 90 square metres",
+      "expect": {
+        "move": {
+          "homes": {
+            "types": [
+              "2 BR"
+            ],
+            "minArea": 90
+          }
+        }
+      }
+    },
+    {
+      "name": "opens a flat by its code",
+      "ask": "Open B01-G0-1C",
+      "expect": {
+        "move": {
+          "home": "B01-G0-1C"
+        }
+      }
+    },
+    {
+      "name": "says no price",
+      "ask": "How much is B01-G0-1C?",
+      "expect": {
+        "never": [
+          "EGP",
+          "USD",
+          "€",
+          "$"
+        ]
+      }
     }
   ]
 }

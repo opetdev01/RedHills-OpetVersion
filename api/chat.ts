@@ -26,7 +26,15 @@ import { redHillsMap } from '../project/index.ts'
  * words for that. Run `npm run chat-check` with the same settings before
  * switching provider or model.
  */
-const project = asProjectData(redHillsMap)
+/*
+ * Without the buildings' placeholder types and areas (project/placeholder-units.ts): the
+ * card shows a building's own flats instead of them, so the guide must not say them as
+ * facts. It knows each building's kinds and sizes from the floor plans. The hotel's is true.
+ */
+const project = asProjectData({
+  ...redHillsMap,
+  buildings: redHillsMap.buildings.map(({ areas: _invented, typeId, ...building }) => (typeId === 'hotel' ? { ...building, typeId } : building)),
+})
 
 /* The developer's published edits laid over it (2026-10-18), so the guide names things as the map now does. Read at most once a minute. */
 const token = process.env['BLOB_READ_WRITE_TOKEN']

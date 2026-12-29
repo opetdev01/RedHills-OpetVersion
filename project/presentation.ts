@@ -319,6 +319,22 @@ export const redHillsMapPresentation = {
    * refresh job and the dashboard behind its password still keep it for the team.
    */
   /**
+   * The chat (2026-12-29): a visitor types what they look for, and the map finds, opens
+   * or compares the homes. Answered by api/chat.ts, with the AI account set on the
+   * deployment; until one is set it says it cannot answer. It never knows what is for
+   * sale: no availability is handed to it, as none is handed to the map.
+   */
+  chat: {
+    openKey: 'chat.panel.open',
+    closeKey: 'chat.panel.close',
+    placeholderKey: 'chat.panel.placeholder',
+    sendKey: 'chat.panel.send',
+    waitingKey: 'chat.status.waiting',
+    unavailableKey: 'chat.status.unavailable',
+    declinedKey: 'chat.status.declined',
+    greetingKey: 'chat.guide.greeting',
+  },
+  /**
    * The masterplan's views stay put at their opening zoom (the user,
    * 2026-11-24): square renders on a wide screen, so a drag slid them up and
    * down. Zoomed in, a visitor moves round the picture; the swipe between
