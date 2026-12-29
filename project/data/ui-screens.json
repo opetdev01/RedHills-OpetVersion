@@ -5647,6 +5647,8 @@
       "selectors": [
         "html",
         "body",
+        "html:has(.meeting-page)",
+        "html:has(.meeting-page) body",
         "#root",
         ":root",
         "#root .mapview__hotspot[data-group='residential']",
@@ -5765,6 +5767,8 @@
       "selectors": [
         "html",
         "body",
+        "html:has(.meeting-page)",
+        "html:has(.meeting-page) body",
         "#root",
         ":root",
         "#root .mapview__hotspot[data-group='residential']",
@@ -6468,6 +6472,8 @@
       "selectors": [
         "html",
         "body",
+        "html:has(.meeting-page)",
+        "html:has(.meeting-page) body",
         "#root",
         ":root",
         "#root .mapview__hotspot[data-group='residential']",
@@ -7451,6 +7457,8 @@
       "selectors": [
         "html",
         "body",
+        "html:has(.meeting-page)",
+        "html:has(.meeting-page) body",
         "#root",
         ":root",
         "#root .mapview__hotspot[data-group='residential']",
@@ -8151,6 +8159,8 @@
       "selectors": [
         "html",
         "body",
+        "html:has(.meeting-page)",
+        "html:has(.meeting-page) body",
         "#root",
         ":root",
         "#root .mapview__hotspot[data-group='residential']",
