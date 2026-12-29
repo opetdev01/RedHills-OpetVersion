@@ -283,9 +283,10 @@ export function startOriel(): void {
       x = left + width - about.right > size + 20 ? about.right + 8 : about.left - size - 8
       y = (about.top + about.bottom) / 2 - size / 2
     } else if (box) {
-      // Beside what it shows, or over or under it where it takes the whole width.
-      if (left + width - box.right > size + 28) x = box.right + 14
-      else if (box.left - left > size + 28) x = box.left - size - 14
+      // Beside what it shows, on the side with more room, or over or under it where it takes the whole width.
+      const [before, after] = [box.left - left, left + width - box.right]
+      if (after > size + 28 && after >= before) x = box.right + 14
+      else if (before > size + 28) x = box.left - size - 14
       else x = rtl ? left + width - size - PAD : left + PAD
       if (x > box.right || x + size < box.left) y = (box.top + box.bottom) / 2 - size / 2
       else y = box.top - top > size + 2 * PAD + 14 ? box.top - size - 14 : box.bottom + 14
