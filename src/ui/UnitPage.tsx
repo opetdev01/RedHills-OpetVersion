@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { MeetAction } from './MeetAction.tsx'
 import { ShimmerWave } from './ShimmerWave.tsx'
 import './UnitPage.css'
 
@@ -29,11 +30,14 @@ export interface UnitPageProps {
   onClose: () => void
   onPlans: () => void
   onTour: () => void
+  /** Book a meeting about this building, and the words for it, where the project takes meetings. */
+  onMeet?: () => void
+  meetLabel?: string
   /** The card it grows out of and shrinks back into. */
   from?: HTMLElement | null | undefined
 }
 
-export function UnitPage({ name, rows, pictures, label, onClose, onPlans, onTour, from }: UnitPageProps) {
+export function UnitPage({ name, rows, pictures, label, onClose, onPlans, onTour, onMeet, meetLabel, from }: UnitPageProps) {
   const [shown, setShown] = useState(0)
   const back = useRef<HTMLButtonElement>(null)
   const count = pictures.length
@@ -199,6 +203,7 @@ export function UnitPage({ name, rows, pictures, label, onClose, onPlans, onTour
             </svg>
             <span className="unit-card__action-words">{label('unit.card.tour')}</span>
           </button>
+          {onMeet && meetLabel ? <MeetAction label={meetLabel} onMeet={onMeet} /> : null}
         </div>
       </div>
       </div>

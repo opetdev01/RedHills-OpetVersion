@@ -871,3 +871,17 @@ html[data-rh-settling] #root .mapview .leaflet-map-pane {
   opacity: 0;
   transition: none;
 }
+
+/* The engine's meeting pages and booking window, in this project's navy. */
+:root {
+  --meeting-ink: #00537c;
+  --meeting-accent: #00537c;
+  --meeting-accent-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+  .meeting-page,
+  .meeting-room {
+    --meeting-main: #00537c;
+  }
+}

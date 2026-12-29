@@ -1,0 +1,89 @@
+/* "Book a meeting" (2026-12-29) in this project's look: on the building's card, on the flat's, and the booking window. */
+/* On a phone the card's two ways stand side by side: this has the row under them. */
+@media (max-width: 40rem) {
+  .unit-card__actions .unit-card__action--meet {
+    grid-column: 1 / -1;
+  }
+
+  /* The top corner's button is a round one there, the globe's size, and the trail leaves both their room. */
+  html #root .meeting-open {
+    inline-size: var(--rh-phone-h);
+    block-size: var(--rh-phone-h);
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  html:has(.meeting-open) #root .breadcrumb-bar {
+    max-inline-size: calc(100vw - var(--wg-edge, 0.625rem) - 2 * (var(--rh-phone-h) + 0.5rem) - 1.1rem);
+  }
+}
+
+/* The top corner's button: the language button's white capsule. */
+#root .meeting-open {
+  gap: 0.45em;
+  min-block-size: calc(85 * var(--chrome-u));
+  padding-inline: 1rem;
+  font-family: var(--wg-font);
+  font-size: var(--wg-type-secondary);
+  font-weight: 600;
+  color: var(--rh-navy);
+  background: #ffffff;
+  border: none;
+  box-shadow: var(--wg-shadow-soft);
+}
+
+@media (pointer: coarse) {
+  #root .meeting-open {
+    min-block-size: 44px;
+  }
+}
+
+#root .meeting-open:hover {
+  background: var(--wg-material-hover);
+}
+
+#root .meeting-open svg {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+
+/* The booking window: the card's white, corners and capsules. */
+.book-meeting {
+  font-family: var(--wg-font);
+  background: rgb(0 40 60 / 40%);
+}
+
+.book-meeting__panel {
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+}
+
+.book-meeting__button {
+  border-color: rgb(0 82 124 / 22%);
+  border-radius: 999px;
+}
+
+/*
+ * A chosen flat's card: "360° tour" the whole row, then the engine's own buttons under it,
+ * white. They come last, after the rooms' unseen ones (red-hills.css hides those). A call's map has none of them.
+ */
+html .floor-plans .scene-floor-plan__card .scene-floor-plan__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+html .floor-plans .scene-floor-plan__actions .scene-floor-plan__action {
+  flex: 1 1 100%;
+}
+
+html:not([data-call]) .floor-plans .scene-floor-plan__actions .scene-floor-plan__action:nth-last-child(-n + 1) {
+  display: block;
+  flex: 1 1 auto;
+  padding-inline: 0.8em;
+  font-size: var(--wg-type-micro);
+  color: var(--rh-navy);
+  background: #ffffff;
+  border: 1px solid rgb(0 82 124 / 22%);
+}

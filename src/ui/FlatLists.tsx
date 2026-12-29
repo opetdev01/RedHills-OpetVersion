@@ -92,13 +92,16 @@ async function openOnPlan(ref: FlatRef, label: Label) {
   flat?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
 }
 
-/** Where the capsules stand: left of the close over the plans, else left of the language button. */
+/** A phone, where the capsules stand in a column under the language button. */
+const phone = window.matchMedia('(max-width: 40rem)')
+
+/** Where the capsules stand: left of the close over the plans, else left of the top corner's first button. */
 function usePlace(plansOpen: boolean, showing: boolean) {
   const [place, setPlace] = useState<{ top: number; end: number; height: number; below: number } | undefined>()
   useLayoutEffect(() => {
     if (!showing) return
     const measure = () => {
-      const anchor = document.querySelector<HTMLElement>(plansOpen ? '.floor-plans__close' : '.language-switch')
+      const anchor = document.querySelector<HTMLElement>(plansOpen ? '.floor-plans__close' : phone.matches ? '.language-switch' : '.meeting-open, .language-switch')
       const r = anchor?.getBoundingClientRect()
       if (!r || r.width === 0) return
       const rtl = getComputedStyle(document.documentElement).direction === 'rtl'
