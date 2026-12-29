@@ -8,7 +8,7 @@
   --rh-found-line: rgb(0 82 124 / 10%);
 }
 
-#root .chat-panel {
+html:not([data-oriel]) #root .chat-panel {
   inline-size: var(--rh-chat-w);
 }
 
@@ -60,9 +60,9 @@ html .homes-found__best-mark {
   color: var(--rh-navy);
 }
 
-/* A building's card stands beside the open chat, not under it. */
+/* A building's card stands beside the open chat, not under it. ORIEL (Oriel.css) goes to the card instead. */
 @media (min-width: 40.0625rem) {
-  #root:has(.chat-panel) .unit-card {
+  html:not([data-oriel]) #root:has(.chat-panel) .unit-card {
     inset-inline-end: calc(var(--wg-edge) + var(--rh-chat-w) + var(--wg-gap) + var(--map-safe-inline, 0px));
   }
 }
@@ -98,7 +98,7 @@ html .homes-found__best-mark {
   }
 
   /* The top row and the two lists wait under the chat and the homes it found. */
-  html:has(.chat-panel, .homes-found) :is(.flat-lists, .rh-language-globe) {
+  html:is(:not([data-oriel]):has(.chat-panel), :has(.homes-found)) :is(.flat-lists, .rh-language-globe) {
     visibility: hidden;
   }
 }

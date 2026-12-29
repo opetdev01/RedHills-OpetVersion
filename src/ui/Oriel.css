@@ -1,0 +1,506 @@
+/*
+ * ORIEL, the chat's guide (2026-12-29, the user): the face, its expressions and the way
+ * it moves are the ones made for Zomra East (OPETShare/ORIEL-HandOFF), laid over the
+ * engine's own chat, which keeps the talking, the microphone and the reading aloud.
+ *
+ * src/ui/oriel.ts says where things stand and writes `data-oriel` on the page:
+ * rest, ask, thinking or guide. Without it (still loading, or failed) the chat is the
+ * plain one of Chat.css.
+ */
+html[data-oriel] {
+  --oriel-ink: #061315;
+  --oriel-cyan: #00f3ff;
+  --oriel-mint: #c6e8e6;
+  --oriel-size: 52px;
+}
+
+@media (max-width: 40rem) {
+  html[data-oriel] {
+    --oriel-size: 46px;
+  }
+}
+
+/* ---- The face ---- */
+.oriel-avatar { display: block; width: 100%; height: 100%; overflow: visible; color: #00f3ff; --look-x: 0px; --look-y: 0px; }
+.oriel-body { transform-origin: 100px 100px; animation: oriel-breathe 6s ease-in-out infinite; }
+.oriel-face { transform-origin: 100px 100px; transition: transform .5s cubic-bezier(.3,.7,.3,1); }
+.oriel-look { transform: translate(var(--look-x), var(--look-y)); transition: transform .45s cubic-bezier(.3,.7,.3,1); }
+.oriel-eyes { transform-origin: 100px 88px; animation: oriel-natural-blink 9.7s ease infinite; transition: opacity .2s; }
+.oriel-eye { transform-box: fill-box; transform-origin: center; transition: transform .3s ease; }
+.oriel-orbit { transform-origin: 100px 100px; opacity: .45; transition: opacity .4s; }
+
+/* Each expression is a cross-fade between prepared face parts, not a new drawing. */
+.oriel-happy-eyes, .oriel-brow, .oriel-mouths > * { opacity: 0; transition: opacity .25s ease, transform .35s ease; }
+.oriel-brow { transform-box: fill-box; transform-origin: center; }
+.oriel-mouth { opacity: 1; }
+.oriel-mouth-talk { transform-box: fill-box; transform-origin: center; transform: scaleY(.25); }
+
+/* Resting: calm smile, an occasional glance around the map. */
+.oriel-avatar[data-state="ready"] .oriel-look { animation: oriel-glance 14s ease-in-out infinite; }
+
+/* Listening: attentive, brows lifted, head tilted toward the visitor. */
+.oriel-avatar[data-state="listening"] .oriel-face { transform: rotate(-6deg); }
+.oriel-avatar[data-state="listening"] .oriel-brow { opacity: .85; transform: translateY(-3px); }
+.oriel-avatar[data-state="listening"] .oriel-eye { transform: scale(1.12); }
+
+/* Thinking: looks up and aside, one brow raised, mouth pressed flat. */
+.oriel-avatar[data-state="thinking"] .oriel-orbit { animation: oriel-orbit 5s linear infinite; opacity: .8; }
+.oriel-avatar[data-state="thinking"] .oriel-look { transform: translate(5px, -6px); }
+.oriel-avatar[data-state="thinking"] .oriel-face { transform: rotate(4deg); }
+.oriel-avatar[data-state="thinking"] .oriel-brow-r { opacity: .9; transform: translateY(-5px) rotate(-6deg); }
+.oriel-avatar[data-state="thinking"] .oriel-brow-l { opacity: .6; }
+.oriel-avatar[data-state="thinking"] .oriel-mouth { opacity: 0; }
+.oriel-avatar[data-state="thinking"] .oriel-mouth-flat { opacity: 1; }
+.oriel-thinking { opacity: 0; transition: opacity .3s; }
+.oriel-avatar[data-state="thinking"] .oriel-thinking { opacity: 1; }
+.oriel-thinking circle { animation: oriel-dot 1.2s ease-in-out infinite alternate; }
+
+/* Showing: bright and engaged; the eyes follow the control or place being shown. */
+.oriel-avatar[data-state="showing"] .oriel-mouth { opacity: 0; }
+.oriel-avatar[data-state="showing"] .oriel-mouth-grin { opacity: 1; }
+.oriel-avatar[data-state="showing"] .oriel-brow { opacity: .55; transform: translateY(-2px); }
+
+/* Speaking: the smile gives way to a moving mouth while the voice plays. */
+.oriel-avatar[data-speaking="true"] .oriel-mouth, .oriel-avatar[data-speaking="true"] .oriel-mouth-grin { opacity: 0; }
+.oriel-avatar[data-speaking="true"] .oriel-mouth-talk { opacity: 1; animation: oriel-talk .42s ease-in-out infinite alternate; }
+
+/* Error: concerned, not broken. */
+.oriel-avatar[data-state="error"] .oriel-mouth { opacity: 0; }
+.oriel-avatar[data-state="error"] .oriel-mouth-concern { opacity: 1; }
+.oriel-avatar[data-state="error"] .oriel-brow-l { opacity: .9; transform: translateY(-2px) rotate(12deg); }
+.oriel-avatar[data-state="error"] .oriel-brow-r { opacity: .9; transform: translateY(-2px) rotate(-12deg); }
+.oriel-avatar[data-state="error"] .oriel-face { transform: rotate(-3deg); }
+
+/* Short reactions layered on any state. */
+.oriel-avatar[data-emote="nod"] .oriel-face { animation: oriel-nod .5s ease-in-out; }
+.oriel-avatar[data-emote="happy"] .oriel-eyes { opacity: 0; }
+.oriel-avatar[data-emote="happy"] .oriel-happy-eyes { opacity: 1; }
+.oriel-avatar[data-emote="happy"] .oriel-body { animation: oriel-hop .6s cubic-bezier(.3,.7,.3,1); }
+
+.oriel-avatar[data-paused="true"] * { animation-play-state: paused !important; }
+@keyframes oriel-breathe { 50% { transform: translateY(-1.5px) scale(1.012); } }
+@keyframes oriel-natural-blink { 0%, 34%, 37%, 81%, 84%, 100% { transform: scaleY(1); } 35.5%, 82.5% { transform: scaleY(.12); } }
+@keyframes oriel-glance { 0%, 38%, 100% { transform: translate(0, 0); } 42%, 52% { transform: translate(-5px, 1px); } 56%, 64% { transform: translate(5px, -1px); } 68% { transform: translate(0, 0); } }
+@keyframes oriel-orbit { to { transform: rotate(360deg); } }
+@keyframes oriel-dot { to { opacity: .25; transform: translateY(-2px); } }
+@keyframes oriel-talk { 0% { transform: scaleY(.25) scaleX(1.1); } 60% { transform: scaleY(.85); } 100% { transform: scaleY(.45) scaleX(.95); } }
+@keyframes oriel-nod { 40% { transform: translateY(5px) rotate(0deg); } }
+@keyframes oriel-hop { 40% { transform: translateY(-6px) scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) { .oriel-avatar * { animation: none !important; transition: none !important; } }
+
+/* ---- At rest: the face is the chat's button ---- */
+html[data-oriel] #root .chat-panel__open {
+  inline-size: var(--oriel-size);
+  block-size: var(--oriel-size);
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  color: var(--oriel-cyan) !important;
+  background: var(--oriel-ink) !important;
+  border: 0;
+  border-radius: 50% !important;
+  outline: 1px solid rgb(102 150 155 / 53%);
+  outline-offset: 3px;
+  box-shadow: 0 4px 14px rgb(0 30 70 / 19%) !important;
+}
+
+html[data-oriel] #root .chat-panel__open > svg:not(.oriel-avatar) {
+  display: none;
+}
+
+html[data-oriel] #root .chat-panel__open > .oriel-avatar {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+html[data-oriel] #root .chat-panel__open:focus-visible {
+  outline: 3px solid var(--rh-navy);
+}
+
+/* Its corner: at the foot of the map, above "View masterplan" on a phone's first page. */
+html[data-oriel] #root .chat-panel__open,
+html[data-oriel] .oriel .oriel__dock {
+  position: fixed;
+  inset: auto;
+  inset-inline-end: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  inset-block-end: calc(var(--wg-edge) + var(--map-safe-bottom, 0px));
+}
+
+.oriel__dock {
+  inline-size: var(--oriel-size);
+  block-size: var(--oriel-size);
+  visibility: hidden;
+}
+
+/* On the floor plans too, over the "Virtual tour" button. */
+html[data-oriel]:has(.floor-plans) #root .chat-panel__open,
+html[data-oriel]:has(.floor-plans) .oriel .oriel__dock {
+  inset-block-end: calc(var(--wg-edge) + var(--wg-control) + var(--wg-gap) + var(--map-safe-bottom, 0px));
+}
+
+html[data-oriel]:has(.floor-plans) #root .chat-panel__open {
+  z-index: 45;
+}
+
+@media (max-width: 40rem), (max-height: 30rem) {
+  html[data-oriel] #root .chat-panel__open,
+  html[data-oriel] .oriel .oriel__dock {
+    inset-inline-end: calc(0.75rem + var(--map-safe-inline, 0px));
+    inset-block-end: calc(0.75rem + var(--map-safe-bottom, 0px));
+  }
+
+  html[data-oriel]:has(.rh-onward:not([hidden])) #root .chat-panel__open,
+  html[data-oriel]:has(.rh-onward:not([hidden])) .oriel .oriel__dock {
+    inset-block-end: calc(0.75rem + 3.25rem + 0.75rem + var(--map-safe-bottom, 0px));
+  }
+
+  /* On a phone's floor plans, at the top beside the filter: the foot is the floors' and the flat's card. */
+  html[data-oriel]:has(.floor-plans) #root .chat-panel__open,
+  html[data-oriel]:has(.floor-plans) .oriel .oriel__dock {
+    inset: calc(3.5rem + var(--map-safe-top, 0px)) auto auto auto;
+    inset-inline-start: calc(4rem + var(--map-safe-inline, 0px));
+    visibility: visible;
+  }
+
+  html[data-oriel]:has(.floor-plans) .oriel .oriel__dock {
+    visibility: hidden;
+  }
+
+  /* While it listens, what stands at the foot makes way for it. */
+  html[data-oriel='ask'] #root .unit-filters {
+    visibility: hidden;
+  }
+}
+
+html[data-oriel='ask'] #root :is(.view-orbit, .rh-onward) {
+  visibility: hidden;
+}
+
+/* The zoom buttons stand clear of it. */
+@media (min-width: 40.0625rem) {
+  html[data-oriel] #root .corner-column {
+    inset-inline-end: calc(var(--wg-edge) + var(--oriel-size) + 2 * var(--wg-gap) + var(--map-safe-inline, 0px));
+  }
+}
+
+/* While it is on its way back, the one that travels is seen, not the button. */
+html[data-oriel][data-oriel-flying] #root .chat-panel__open {
+  opacity: 0;
+}
+
+/* ---- On its way: the face that travels, over everything and in nobody's way ---- */
+.oriel {
+  position: fixed;
+  inset: 0;
+  z-index: 1155;
+  pointer-events: none;
+}
+
+.oriel__under {
+  z-index: 1149;
+}
+
+.oriel [hidden] {
+  display: none;
+}
+
+.oriel__actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  inline-size: var(--oriel-size);
+  block-size: var(--oriel-size);
+  background: var(--oriel-ink);
+  border-radius: 50%;
+  outline: 1px solid rgb(102 150 155 / 53%);
+  outline-offset: 3px;
+  box-shadow: 0 4px 14px rgb(0 30 70 / 19%);
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.3s;
+}
+
+.oriel__line {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.oriel__line path {
+  fill: none;
+  stroke: #31a2a8;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+
+/* The tap on what it opened. */
+.oriel__tap {
+  position: absolute;
+  inline-size: 34px;
+  block-size: 34px;
+  translate: -50% -50%;
+  background: rgb(115 255 250 / 19%);
+  border: 2px solid #00b6c5;
+  border-radius: 50%;
+  animation: oriel-tap 0.6s ease-out 2 both;
+}
+
+@keyframes oriel-tap {
+  from { opacity: 1; transform: scale(0.55); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+
+/* What it is showing, outlined. */
+[data-oriel-shown] {
+  outline: 2px solid #00bac6 !important;
+  outline-offset: 3px !important;
+}
+
+/* "ORIEL is thinking…", over its head. */
+.oriel__thought {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-family: var(--wg-font);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #e5f5f2;
+  background: rgb(6 29 32 / 96%);
+  border: 1px solid #538087;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 23 25 / 15%);
+}
+
+.oriel__dots {
+  display: flex;
+  gap: 3px;
+}
+
+.oriel__dots i {
+  inline-size: 4px;
+  block-size: 4px;
+  background: #a5dcdb;
+  border-radius: 50%;
+  animation: oriel-status-pulse 1s ease-in-out infinite;
+}
+
+.oriel__dots i:nth-child(2) { animation-delay: 0.16s; }
+.oriel__dots i:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes oriel-status-pulse {
+  0%, 70%, 100% { opacity: 0.35; }
+  35% { opacity: 1; }
+}
+
+/* ---- The chat itself, as ORIEL's words ---- */
+html[data-oriel] #root .chat-panel {
+  inset: auto;
+  left: var(--oriel-x, 0);
+  top: var(--oriel-y, 0);
+  inline-size: var(--oriel-w, 320px);
+  max-block-size: var(--oriel-h, 380px);
+  padding: 0;
+  overflow: visible;
+  font-size: 14px;
+  color: #d6e5e5;
+  background: rgb(6 19 21 / 96%);
+  border: 1px solid #60868a;
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgb(0 30 70 / 15%);
+  backdrop-filter: none;
+  animation: oriel-appear 0.25s ease-out;
+}
+
+@keyframes oriel-appear {
+  from { opacity: 0; }
+}
+
+/* Its words stay for a screen reader while it thinks; the bubble says it to the eye. */
+html[data-oriel='thinking'] #root .chat-panel {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-oriel] #root .chat-panel__title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+html[data-oriel] #root .chat-panel__head {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+}
+
+html[data-oriel] #root .chat-panel__close {
+  inline-size: 44px;
+  block-size: 44px;
+  color: #abc5c8;
+  background: none;
+}
+
+html[data-oriel] #root .chat-panel__close svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding: 0;
+  background: none;
+}
+
+/* Only the answer just given, beside what it shows. */
+html[data-oriel] #root .chat-panel__log {
+  padding: 16px 48px 12px 18px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+html[data-oriel]:dir(rtl) #root .chat-panel__log {
+  padding: 16px 18px 12px 48px;
+}
+
+html[data-oriel] #root .chat-panel__log > :not(:last-child) {
+  display: none;
+}
+
+html[data-oriel] #root .chat-panel__log > * {
+  max-inline-size: none;
+  padding: 0;
+  font-style: normal;
+  line-height: 1.6;
+  color: #d6e5e5;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  animation: none;
+}
+
+html[data-oriel] #root .chat-panel__ask {
+  align-items: center;
+  gap: 4px;
+  margin: 0 12px 12px;
+  padding: 4px;
+  padding-inline-start: 14px;
+  background: #153439;
+  border: 1.5px solid #91c9cd;
+  border-radius: 14px;
+}
+
+html[data-oriel] #root .chat-panel__ask:focus-within {
+  border-color: #d1faf5;
+  box-shadow: 0 0 0 3px rgb(165 231 229 / 18%);
+}
+
+/* 16 px on a phone, or it zooms the page when the box takes focus. */
+html[data-oriel] #root .chat-panel__input {
+  min-block-size: 40px;
+  padding: 0;
+  font-size: 16px;
+  color: #f3faf9;
+  caret-color: #bffff4;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-oriel] #root .chat-panel__input::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #d6e7e7;
+}
+
+/* A round mint button with an arrow; its word stays for a screen reader. */
+html[data-oriel] #root .chat-panel__send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  font-size: 0;
+  color: var(--oriel-ink);
+  background: var(--oriel-mint);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+html[data-oriel] #root .chat-panel__send::before {
+  content: '';
+  inline-size: 18px;
+  block-size: 18px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18 18 6M8 6h10v10' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html[data-oriel] #root :is(.chat-panel__send, .chat-panel__close):focus-visible {
+  outline: 2px solid var(--oriel-cyan);
+  outline-offset: 2px;
+}
+
+/* Asking: a single dark pill at the foot, the face over it, and a greeting between them the first time. */
+html[data-oriel='ask'] #root .chat-panel {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-oriel='ask'] #root .chat-panel__log {
+  flex: none;
+  align-self: center;
+  max-inline-size: 100%;
+  margin-block-end: 12px;
+  padding: 10px 18px;
+  overflow: visible;
+  text-align: center;
+  background: rgb(245 250 247 / 96%);
+  border-radius: 18px;
+  box-shadow: 0 3px 12px rgb(0 30 70 / 10%);
+}
+
+html[data-oriel='ask'] #root .chat-panel__log > * {
+  align-self: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #143b40;
+}
+
+html[data-oriel='ask'] #root .chat-panel__log:has(> :nth-child(2)) {
+  display: none;
+}
+
+html[data-oriel='ask'] #root .chat-panel__ask {
+  margin: 0;
+  padding: 7px;
+  padding-inline: 20px 51px;
+  border-radius: 20px;
+  box-shadow: 0 16px 60px rgb(0 30 70 / 19%), 0 0 0 5px rgb(221 248 245 / 25%);
+}
+
+html[data-oriel='ask'] #root .chat-panel__head {
+  inset-block: auto 6px;
+  inset-inline-end: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oriel *,
+  html[data-oriel] #root .chat-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
