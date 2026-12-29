@@ -1,0 +1,57 @@
+{
+  "b01": {
+    "path": "previews/b01-464a1c2a.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b03": {
+    "path": "previews/b03-dece389b.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b04": {
+    "path": "previews/b04-946fe60b.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b05": {
+    "path": "previews/b05-ed56cd69.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b06": {
+    "path": "previews/b06-3b7c9c3f.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b07": {
+    "path": "previews/b07-b5b94c69.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b08": {
+    "path": "previews/b08-c1e0d777.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b09": {
+    "path": "previews/b09-689543db.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b10": {
+    "path": "previews/b10-6184e26b.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "b11": {
+    "path": "previews/b11-1a1f70fe.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "project": {
+    "path": "previews/project-7faca9bb.jpg",
+    "width": 1200,
+    "height": 630
+  }
+}

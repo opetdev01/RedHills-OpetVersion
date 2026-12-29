@@ -8496,10 +8496,13 @@
         "#root .meeting-open svg",
         ".book-meeting",
         ".book-meeting__panel",
+        ".unit-pdf",
+        ".unit-pdf__panel",
+        ".unit-pdf__button",
         ".book-meeting__button",
         "html .floor-plans .scene-floor-plan__card .scene-floor-plan__actions",
         "html .floor-plans .scene-floor-plan__actions .scene-floor-plan__action",
-        "html:not([data-call]) .floor-plans .scene-floor-plan__actions .scene-floor-plan__action:nth-last-child(-n + 1)"
+        "html:not([data-call]) .floor-plans .scene-floor-plan__actions .scene-floor-plan__action:nth-last-child(-n + 3)"
       ]
     },
     {

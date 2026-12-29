@@ -24,6 +24,7 @@
     "scenes": "map-scenes",
     "cards": "map-cards",
     "chat-check": "map-chat-check",
+    "previews": "map-previews",
     "ui": "map-ui",
     "prepare": "node .githooks/enable.mjs",
     "buildings": "map-buildings"

@@ -334,6 +334,13 @@ export const redHillsMapPresentation = {
     groups: ['residential'], // the button on a building's card too; a flat has it on its own
   },
   /**
+   * One flat's PDF, made in the visitor's browser and sent nowhere, and a link that opens
+   * the map on one flat (2026-12-29). Neither says a price or what is for sale: the map
+   * has neither to give them. The sales team's contacts are still to come: `contact`.
+   */
+  unitPdf: { nameKey: 'app.shell.name' },
+  homeLink: { preview: true },
+  /**
    * The chat (2026-12-29): a visitor types what they look for, and the map finds, opens
    * or compares the homes. Answered by api/chat.ts, with the AI account set on the
    * deployment; until one is set it says it cannot answer. It never knows what is for

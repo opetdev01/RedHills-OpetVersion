@@ -368,5 +368,6 @@
   "manage.picture.unreadable": "Ce fichier n’a pas pu être lu comme une image.",
   "manage.picture.heavy": "Cette image est trop lourde à envoyer, même allégée. Essayez-en une plus petite.",
   "manage.picture.choose": "Choisissez un bâtiment, ou touchez-le sur le plan, pour voir les images de sa fiche.",
-  "manage.picture.also": "Les images après la première apparaissent aussi sur {names} : un changement s’y voit aussi."
+  "manage.picture.also": "Les images après la première apparaissent aussi sur {names} : un changement s’y voit aussi.",
+  "unit.pdf.may-change": "Les détails peuvent changer."
 }

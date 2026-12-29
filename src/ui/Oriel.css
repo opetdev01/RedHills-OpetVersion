@@ -178,9 +178,9 @@ html[data-oriel='ask'] #root :is(.view-orbit, .rh-onward) {
   visibility: hidden;
 }
 
-/* The zoom buttons stand clear of it. */
+/* The zoom buttons and a building's card stand clear of it. */
 @media (min-width: 40.0625rem) {
-  html[data-oriel] #root .corner-column {
+  html[data-oriel] #root :is(.corner-column, .unit-card) {
     inset-inline-end: calc(var(--wg-edge) + var(--oriel-size) + 2 * var(--wg-gap) + var(--map-safe-inline, 0px));
   }
 }
