@@ -5505,3 +5505,37 @@ html .unit-page .unit-page__row:first-child dt {
   font-size: var(--wg-type-secondary);
   color: rgb(255 255 255 / 85%);
 }
+
+/*
+ * The trial payment plan (2026-12-30, project/presentation.ts): no sale status is shown, and
+ * the payment plan's button and window wear the map's own look, as the review film had them.
+ */
+.scene-floor-plan__status,
+.scene-floor-plan__mark,
+.scene-floor-plan__filter {
+  display: none !important;
+}
+
+html:not([data-call]) .floor-plans .scene-floor-plan__actions .scene-floor-plan__action:nth-last-child(4) {
+  display: block;
+  flex: 1 1 100%;
+  color: var(--rh-navy);
+  background: #e3f1f7;
+  border: 1px solid rgb(0 82 124 / 22%);
+}
+
+.payment-plan {
+  --payment-accent: #00537c;
+  --payment-ink: #00334d;
+  --payment-note: #e3f1f7;
+  font-family: Poppins, sans-serif;
+}
+
+.payment-plan__panel {
+  border-radius: 1.25rem;
+}
+
+.payment-plan__close,
+.payment-plan__plan {
+  border-radius: 999px;
+}

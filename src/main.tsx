@@ -103,13 +103,20 @@ const qa = qaDoor({
 })
 
 /*
- * No `availability` is handed to the map, nor asked for (the client, 2026-12-14): the
- * links go to clients and brokers, who must not see what is for sale.
+ * No real `availability` is handed to the map, nor asked for (the client, 2026-12-14): the
+ * links go to clients and brokers, who must not see what is for sale. TRIAL (the user,
+ * 2026-12-30): one made-up price, as the review film had it, so the sample payment plan
+ * (project/presentation.ts) can be tried. Never the sales sheet.
  */
+const TRIAL_PRICES = {
+  generatedAt: new Date().toISOString(),
+  records: [{ scope: 'building' as const, id: 'b07', available: 1, reserved: 0, total: 1 }],
+  units: [{ building: 'b07', level: 'G', flat: 2, status: 'available' as const, price: { amount: 5000000, currency: 'EGP' } }],
+}
 const draw = () => {
   root.render(
     <StrictMode>
-      <App {...composition} analytics={analytics} language={language} qa={qa} />
+      <App {...composition} availability={TRIAL_PRICES} analytics={analytics} language={language} qa={qa} />
     </StrictMode>,
   )
 }

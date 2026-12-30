@@ -367,5 +367,13 @@
   "manage.picture.heavy": "This picture is too heavy to send, even made lighter. Try a smaller one.",
   "manage.picture.choose": "Pick a building, or tap it on the map, to see the pictures on its card.",
   "manage.picture.also": "The pictures after the first also show on {names}: a change shows there too.",
-  "unit.pdf.may-change": "Details may change."
+  "unit.pdf.may-change": "Details may change.",
+  "sales.status.available": "Available",
+  "sales.status.reserved": "Reserved",
+  "sales.status.sold": "Sold",
+  "sales.filter.available": "Available only",
+  "sales.view.status": "Sale status",
+  "sales.price.from": "From {price}",
+  "sales.homes.available.one": "{available} of {count} home available",
+  "sales.homes.available.other": "{available} of {count} homes available"
 }

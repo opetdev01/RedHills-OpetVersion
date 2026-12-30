@@ -314,8 +314,9 @@ export const redHillsMapPresentation = {
     ],
   },
   /*
-   * No `availability` here (the client, 2026-12-14): the links go to clients and brokers,
-   * who must not see what is available, reserved, sold or blocked. The sales sheet, its
+   * No real `availability` (the client, 2026-12-14): the links go to clients and brokers,
+   * who must not see what is available, reserved, sold or blocked. The trial payment plan
+   * below hands the map one made-up price, and never the sales sheet. The sales sheet, its
    * refresh job and the dashboard behind its password still keep it for the team.
    */
   /**
@@ -338,6 +339,24 @@ export const redHillsMapPresentation = {
    * the map on one flat (2026-12-29). Neither says a price or what is for sale: the map
    * has neither to give them. The sales team's contacts are still to come: `contact`.
    */
+  /*
+   * TRIAL (the user, 2026-12-30): the payment plan as the review film showed it, with made-up
+   * figures and `sample` set, so the window says they are an example. One flat has a price
+   * (src/main.tsx); its sale status stays hidden (src/theme/red-hills.css). Replace with the
+   * client's own plans and prices, or take out, before the client relies on it.
+   */
+  availability: { staleAfterMinutes: 1440 },
+  paymentPlans: {
+    sample: true,
+    delivery: '2029-12',
+    maintenancePct: 8,
+    plans: ([
+      { id: 'down10-8y', downPct: 10, years: 8, perYear: 4 },
+      { id: 'down20-5y', downPct: 20, years: 5, perYear: 12 },
+      { id: 'cash', cashDiscountPct: 20 },
+      // A copy: the engine takes a list it may hold, and this file is read-only (`as const`).
+    ] as const).slice(),
+  },
   unitPdf: { nameKey: 'app.shell.name' },
   homeLink: { preview: true },
   /**

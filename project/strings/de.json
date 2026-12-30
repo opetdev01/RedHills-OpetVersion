@@ -368,5 +368,13 @@
   "manage.picture.heavy": "Dieses Bild ist zu schwer zum Senden, auch verkleinert. Versuchen Sie ein kleineres.",
   "manage.picture.choose": "Wählen Sie ein Gebäude oder tippen Sie es auf dem Plan an, um die Bilder seiner Karte zu sehen.",
   "manage.picture.also": "Die Bilder nach dem ersten erscheinen auch bei {names}: eine Änderung zeigt sich auch dort.",
-  "unit.pdf.may-change": "Änderungen vorbehalten."
+  "unit.pdf.may-change": "Änderungen vorbehalten.",
+  "sales.status.available": "Verfügbar",
+  "sales.status.reserved": "Reserviert",
+  "sales.status.sold": "Verkauft",
+  "sales.filter.available": "Nur verfügbare",
+  "sales.view.status": "Verkaufsstatus",
+  "sales.price.from": "Ab {price}",
+  "sales.homes.available.one": "{available} von {count} Wohnung verfügbar",
+  "sales.homes.available.other": "{available} von {count} Wohnungen verfügbar"
 }

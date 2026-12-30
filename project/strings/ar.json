@@ -376,5 +376,13 @@
   "manage.picture.heavy": "هذه الصورة ثقيلة جدًا للإرسال حتى بعد تخفيفها. جرّب صورة أصغر.",
   "manage.picture.choose": "اختر مبنى، أو اضغط عليه في الخريطة، لترى صور بطاقته.",
   "manage.picture.also": "الصور بعد الأولى تظهر أيضًا في {names}: أي تغيير يظهر هناك أيضًا.",
-  "unit.pdf.may-change": "قد تتغير التفاصيل."
+  "unit.pdf.may-change": "قد تتغير التفاصيل.",
+  "sales.status.available": "متاح",
+  "sales.status.reserved": "محجوز",
+  "sales.status.sold": "مباع",
+  "sales.filter.available": "المتاح فقط",
+  "sales.view.status": "حالة البيع",
+  "sales.price.from": "من {price}",
+  "sales.homes.available.one": "{available} من {count} وحدة متاحة",
+  "sales.homes.available.other": "{available} من {count} وحدات متاحة"
 }
