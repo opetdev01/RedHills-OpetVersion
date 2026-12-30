@@ -15,6 +15,7 @@ import { contentLayerSchema } from '../node_modules/map-engine/dist/src/engine/s
 import panoramaAssets from '../project/data/panorama-assets.json' with { type: 'json' }
 import { redHillsMapPresentation } from '../project/presentation.ts'
 import { GALLERY_KEY, isSitePicture, PANORAMA_KEY, type SwappedPicture } from '../src/site-pictures.ts'
+import { overwritingFetch } from '../src/overwriting-fetch.ts'
 import { blobSnapshotArchive } from 'map-engine/adapters/blob-snapshot-store'
 import { blobSummaryStore, blobVisitArchive, visitMemory } from 'map-engine/adapters/blob-visit-store'
 import brokerList from '../project/data/brokers.json' with { type: 'json' }
@@ -132,7 +133,8 @@ export async function POST(request: Request): Promise<Response> {
   }
   const asked = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>
   if (asked['action'] !== 'site-picture' && bytes > 1024 * 1024) return Response.json({ problem: 'too large' }, { status: 413, headers })
-  const store = blobContentStore({ token, access }, { fetch })
+  // Asks to write over the pointer the map reads, which Vercel now refuses otherwise (src/overwriting-fetch.ts).
+  const store = blobContentStore({ token, access }, { fetch: overwritingFetch })
   const password = request.headers.get('x-edit-password')
 
   if (asked['action'] === 'site-picture') {
