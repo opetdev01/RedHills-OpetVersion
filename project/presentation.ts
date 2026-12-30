@@ -341,8 +341,8 @@ export const redHillsMapPresentation = {
    */
   /*
    * TRIAL (the user, 2026-12-30): the payment plan as the review film showed it, with made-up
-   * figures and `sample` set, so the window says they are an example. One flat has a price
-   * (src/main.tsx); its sale status stays hidden (src/theme/red-hills.css). Replace with the
+   * figures and `sample` set, so the window says they are an example. Every flat has a made-up
+   * price (src/trial-prices.ts); no sale status is shown (src/theme/red-hills.css). Replace with the
    * client's own plans and prices, or take out, before the client relies on it.
    */
   availability: { staleAfterMinutes: 1440 },

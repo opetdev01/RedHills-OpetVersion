@@ -10,6 +10,7 @@ import { compose, project } from './composition.ts'
 import { startMapBehaviours } from './map-behaviours.ts'
 import { sitePicturesOf, withSwappedPanoramas } from './site-pictures.ts'
 import { setGallerySwaps } from './ui/galleries.ts'
+import { TRIAL_PRICES } from './trial-prices.ts'
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
 import './ui/Chat.css'
@@ -105,14 +106,9 @@ const qa = qaDoor({
 /*
  * No real `availability` is handed to the map, nor asked for (the client, 2026-12-14): the
  * links go to clients and brokers, who must not see what is for sale. TRIAL (the user,
- * 2026-12-30): one made-up price, as the review film had it, so the sample payment plan
- * (project/presentation.ts) can be tried. Never the sales sheet.
+ * 2026-12-30): a made-up price on every flat (src/trial-prices.ts), so the sample payment
+ * plan (project/presentation.ts) can be tried. Never the sales sheet.
  */
-const TRIAL_PRICES = {
-  generatedAt: new Date().toISOString(),
-  records: [{ scope: 'building' as const, id: 'b07', available: 1, reserved: 0, total: 1 }],
-  units: [{ building: 'b07', level: 'G', flat: 2, status: 'available' as const, price: { amount: 5000000, currency: 'EGP' } }],
-}
 const draw = () => {
   root.render(
     <StrictMode>
