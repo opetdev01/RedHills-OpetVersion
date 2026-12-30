@@ -147,6 +147,50 @@
       ]
     },
     {
+      "source": "/m/:token",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/meetings",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/previews/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/h/:home*",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -159,7 +203,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          "value": "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()"
         }
       ]
     }
@@ -168,6 +212,14 @@
     {
       "source": "/b/:code",
       "destination": "/index.html"
+    },
+    {
+      "source": "/h/:home*",
+      "destination": "/api/home?home=:home*"
+    },
+    {
+      "source": "/m/:token",
+      "destination": "/meeting.html"
     }
   ],
   "crons": [

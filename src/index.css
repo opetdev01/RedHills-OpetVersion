@@ -35,6 +35,15 @@ body {
   overflow: clip;
 }
 
+/* The sales team's own pages, and a visitor's meeting, are documents: as long as their lists, and read by scrolling. */
+html:has(.meeting-page) {
+  overflow: auto;
+}
+
+html:has(.meeting-page) body {
+  overflow: visible;
+}
+
 body {
   /* Behind the render while its tiles arrive. Dark rather than white: a light
      page flashes against imagery that is mostly not, and the flash reads as a
@@ -870,4 +879,18 @@ body {
 html[data-rh-settling] #root .mapview .leaflet-map-pane {
   opacity: 0;
   transition: none;
+}
+
+/* The engine's meeting pages and booking window, in this project's navy. */
+:root {
+  --meeting-ink: #00537c;
+  --meeting-accent: #00537c;
+  --meeting-accent-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+  .meeting-page,
+  .meeting-room {
+    --meeting-main: #00537c;
+  }
 }

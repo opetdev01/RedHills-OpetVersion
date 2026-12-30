@@ -319,6 +319,44 @@ export const redHillsMapPresentation = {
    * refresh job and the dashboard behind its password still keep it for the team.
    */
   /**
+   * PROVISIONAL, until the sales team gives its own (2026-12-29): the days, the hours and
+   * the length are made up. A visitor books a time with the sales team, meets them by video
+   * on their own link and looks at the same map with them. Kept 30 days, then deleted.
+   */
+  meetings: {
+    timeZone: 'Africa/Cairo',
+    days: [0, 1, 2, 3, 4], // Sunday to Thursday
+    opens: '10:00',
+    closes: '18:00',
+    minutes: 45,
+    keepDays: 30,
+    video: true,
+    groups: ['residential'], // the button on a building's card too; a flat has it on its own
+  },
+  /**
+   * One flat's PDF, made in the visitor's browser and sent nowhere, and a link that opens
+   * the map on one flat (2026-12-29). Neither says a price or what is for sale: the map
+   * has neither to give them. The sales team's contacts are still to come: `contact`.
+   */
+  unitPdf: { nameKey: 'app.shell.name' },
+  homeLink: { preview: true },
+  /**
+   * The chat (2026-12-29): a visitor types what they look for, and the map finds, opens
+   * or compares the homes. Answered by api/chat.ts, with the AI account set on the
+   * deployment; until one is set it says it cannot answer. It never knows what is for
+   * sale: no availability is handed to it, as none is handed to the map.
+   */
+  chat: {
+    openKey: 'chat.panel.open',
+    closeKey: 'chat.panel.close',
+    placeholderKey: 'chat.panel.placeholder',
+    sendKey: 'chat.panel.send',
+    waitingKey: 'chat.status.waiting',
+    unavailableKey: 'chat.status.unavailable',
+    declinedKey: 'chat.status.declined',
+    greetingKey: 'chat.guide.greeting',
+  },
+  /**
    * The masterplan's views stay put at their opening zoom (the user,
    * 2026-11-24): square renders on a wide screen, so a drag slid them up and
    * down. Zoomed in, a visitor moves round the picture; the swipe between

@@ -14,6 +14,7 @@ import { pictureAndTypeOnly, redHillsMapPresentation, waysInDimmed } from '@proj
 import { tourModelOf } from '@project/tour.ts'
 import { tour } from '../tour.ts'
 import { UnitPage } from './UnitPage.tsx'
+import { MeetAction } from './MeetAction.tsx'
 import { TourFloorPlan, afterTourCloses, coverTheSwitch, pickPlanFloor } from './TourFloorPlan.tsx'
 import { nudgeTo } from './choose-nudge.ts'
 import { cardGallery, pictureAddress, useGallerySwaps } from './galleries.ts'
@@ -56,7 +57,7 @@ function kindCounts(homes: readonly { readonly type?: string | undefined }[]): [
   return [...counts].sort(([a], [b]) => rank(a) - rank(b))
 }
 
-export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin }: SelectedBuildingProps) {
+export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin, onMeet, meetLabel }: SelectedBuildingProps) {
   const label = useLabel()
   const [touring, setTouring] = useState(false)
   const closeTour = useCallback(() => setTouring(false), [])
@@ -233,6 +234,7 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
           </svg>
           <span className="unit-card__action-words">{label('unit.card.tour')}</span>
         </button>
+        {onMeet && meetLabel ? <MeetAction label={meetLabel} onMeet={onMeet} /> : null}
       </div>
       )}
       {discovering ? (
@@ -252,6 +254,15 @@ export function UnitCard({ id, name, building, type, onDismiss, onPlans, onSpin 
             if (tourKey) openTour()
             else onSpin?.()
           }}
+          {...(onMeet && meetLabel
+            ? {
+                meetLabel,
+                onMeet: () => {
+                  setDiscovering(false)
+                  onMeet()
+                },
+              }
+            : {})}
           from={card.current}
         />
       ) : null}

@@ -17,7 +17,7 @@ import { SITE_PATHS, siteRoute } from 'map-engine/api/edit-host'
  * answers. Runs only on the few paths that need it, so the map's tiles,
  * pictures and films never pass through it.
  */
-export const config = { matcher: ['/', '/index.html', '/dashboard', '/dashboard.html', '/api/dashboard', '/edit', '/edit.html', '/api/edit'] }
+export const config = { matcher: ['/', '/index.html', '/dashboard', '/dashboard.html', '/api/dashboard', '/meetings', '/meetings.html', '/edit', '/edit.html', '/api/edit'] }
 
 export default function middleware(request: Request): Response {
   // Written out above because Vercel reads the matcher without running this file; these must agree.

@@ -12,6 +12,7 @@ import { sitePicturesOf, withSwappedPanoramas } from './site-pictures.ts'
 import { setGallerySwaps } from './ui/galleries.ts'
 // Red Hills shapes and sea, after every other stylesheet.
 import './theme/red-hills.css'
+import './ui/Chat.css'
 import './ui/motion.css'
 
 /* Everything this project adds to the map beyond the engine. */

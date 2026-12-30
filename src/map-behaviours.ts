@@ -36,6 +36,7 @@ import { startPlanFlatZoom } from './ui/plan-flat-zoom.ts'
 import { startRoadThicken } from './ui/road-thicken.ts'
 import { startLoadingLook } from './ui/ripple.ts'
 import { startTouchRoom } from './ui/touch-room.ts'
+import { onPage } from './ui/page-watch.ts'
 
 /**
  * Everything this project adds to the map beyond the engine — its places'
@@ -120,4 +121,11 @@ export function startMapBehaviours(): void {
   startLoadingLook()
   // Touch areas of close-set buttons reach halfway to the next, never over it (2026-12-03).
   startTouchRoom()
+  // ORIEL, the chat's guide (the user, 2026-12-29): its face and moves, fetched once the chat is on the page.
+  let called = false
+  onPage('.chat-panel__open', () => {
+    if (called) return
+    called = true
+    void import('./ui/oriel.ts').then(({ startOriel }) => startOriel())
+  })
 }

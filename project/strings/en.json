@@ -108,6 +108,14 @@
   "building.b09.name": "Building 9",
   "building.b10.name": "Building 10",
   "building.b11.name": "Hotel",
+  "chat.panel.open": "Ask ORIEL",
+  "chat.panel.close": "Close ORIEL",
+  "chat.panel.placeholder": "Type your question here…",
+  "chat.panel.send": "Send",
+  "chat.status.waiting": "ORIEL is thinking…",
+  "chat.status.unavailable": "ORIEL cannot answer right now. Please try again in a moment.",
+  "chat.status.declined": "ORIEL cannot answer that. Try a question about Red Hills.",
+  "chat.guide.greeting": "Hello, I am ORIEL, the map’s AI guide. Tell me what you are looking for, for example “two bedrooms, over 90 m²”, and I will show it on the map.",
   "unit.type.type-a": "Type A",
   "unit.type.type-b": "Type B",
   "unit.type.type-c": "Type C",
@@ -358,5 +366,6 @@
   "manage.picture.unreadable": "This file could not be read as a picture.",
   "manage.picture.heavy": "This picture is too heavy to send, even made lighter. Try a smaller one.",
   "manage.picture.choose": "Pick a building, or tap it on the map, to see the pictures on its card.",
-  "manage.picture.also": "The pictures after the first also show on {names}: a change shows there too."
+  "manage.picture.also": "The pictures after the first also show on {names}: a change shows there too.",
+  "unit.pdf.may-change": "Details may change."
 }

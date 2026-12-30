@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 // The map beside the names wears the visitors' map's own look.
 import './theme/red-hills.css'
+import './ui/Chat.css'
 import './ui/motion.css'
 import { project } from './composition.ts'
 import { startMapBehaviours } from './map-behaviours.ts'

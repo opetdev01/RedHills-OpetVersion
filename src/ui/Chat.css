@@ -1,0 +1,104 @@
+/*
+ * The chat and the homes it finds (2026-12-29), stood among this project's own
+ * controls. The panel's look is in src/index.css; this is where it stands, and the
+ * list's look: the filter card's white, its lines and its words.
+ */
+:root {
+  --rh-chat-w: clamp(20rem, calc(760 * var(--chrome-u)), 26rem);
+  --rh-found-line: rgb(0 82 124 / 10%);
+}
+
+html:not([data-oriel]) #root .chat-panel {
+  inline-size: var(--rh-chat-w);
+}
+
+/* The list: under the trail, in the filter's place, which waits until it is closed. */
+html .homes-found {
+  inset-block-start: calc(var(--wg-edge) + var(--wg-control) + 2 * var(--wg-gap) + var(--map-safe-top, 0px));
+  inset-inline-start: calc(var(--wg-edge) + var(--map-safe-inline, 0px));
+  max-block-size: calc(100dvh - 2 * var(--wg-edge) - var(--wg-control) - 2 * var(--wg-gap) - var(--map-safe-top, 0px) - var(--map-safe-bottom, 0px));
+  font-family: var(--wg-font);
+  font-size: max(14px, calc(15 * var(--map-unit)));
+  color: var(--rh-navy);
+  background: #ffffff;
+  border-radius: var(--wg-radius-group);
+  box-shadow: var(--wg-shadow);
+}
+
+html:has(.homes-found) #root .unit-filters {
+  visibility: hidden;
+}
+
+/* A home's floor plan has the whole window: the list waits under it, and is there again once it closes. */
+html:has(.floor-plans, .unit-page) .homes-found {
+  visibility: hidden;
+}
+
+html .homes-found__head,
+html .homes-found__home,
+html .homes-found__table :is(th, td) {
+  border-color: var(--rh-found-line);
+}
+
+html .homes-found__home:hover {
+  background: #f3f7f9;
+}
+
+html .homes-found__button {
+  color: var(--rh-navy);
+  border: 1px solid rgb(0 82 124 / 22%);
+  border-radius: var(--rh-radius);
+}
+
+/* The larger home of those compared: the pale blue of a chosen row, its words in full navy. */
+html .homes-found__best {
+  background: #e6f1f6;
+}
+
+html .homes-found__best-mark {
+  font-weight: 600;
+  color: var(--rh-navy);
+}
+
+/* A building's card stands beside the open chat, not under it. ORIEL (Oriel.css) goes to the card instead. */
+@media (min-width: 40.0625rem) {
+  html:not([data-oriel]) #root:has(.chat-panel) .unit-card {
+    inset-inline-end: calc(var(--wg-edge) + var(--rh-chat-w) + var(--wg-gap) + var(--map-safe-inline, 0px));
+  }
+}
+
+@media (max-width: 40rem) {
+  html .homes-found,
+  html .homes-found[data-compare] {
+    inset-block-start: calc(8px + var(--map-safe-top, 0px));
+    inset-inline: 8px;
+    max-block-size: 48dvh;
+  }
+
+  /* Once it has moved the map the chat keeps to the foot, and what was asked for is seen above it. */
+  #root .chat-panel {
+    inline-size: auto;
+  }
+
+  #root .chat-panel[data-moved] {
+    inset-block-start: auto;
+    max-block-size: 45dvh;
+    padding-block-start: 0;
+    border-radius: var(--wg-radius-group) var(--wg-radius-group) 0 0;
+  }
+
+  /* Its button: above View masterplan on the first page, away while a sheet has the foot. */
+  html:has(.rh-onward:not([hidden])) #root .chat-panel__open {
+    inset-block-end: calc(0.75rem + 3.25rem + 0.5rem + var(--map-safe-bottom, 0px));
+    inset-inline-end: calc(0.75rem + var(--map-safe-inline, 0px));
+  }
+
+  html:has(.unit-card, .rh-place-sheet:not([hidden])) #root .chat-panel__open {
+    visibility: hidden;
+  }
+
+  /* The top row and the two lists wait under the chat and the homes it found. */
+  html:is(:not([data-oriel]):has(.chat-panel), :has(.homes-found)) :is(.flat-lists, .rh-language-globe) {
+    visibility: hidden;
+  }
+}

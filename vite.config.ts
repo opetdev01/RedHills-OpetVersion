@@ -123,7 +123,7 @@ export default defineConfig(({ command }) => {
       outDir: 'dist',
       assetsDir: 'assets',
       // Two pages: the map, and the client's dashboard, which a visitor to the map never downloads.
-      rollupOptions: { input: { map: 'index.html', dashboard: 'dashboard.html', edit: 'edit.html' } },
+      rollupOptions: { input: { map: 'index.html', dashboard: 'dashboard.html', edit: 'edit.html', meeting: 'meeting.html', meetings: 'meetings.html' } },
     },
   }
 })
