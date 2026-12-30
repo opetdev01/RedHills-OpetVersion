@@ -5516,7 +5516,8 @@ html .unit-page .unit-page__row:first-child dt {
   display: none !important;
 }
 
-html:not([data-call]) .floor-plans .scene-floor-plan__actions .scene-floor-plan__action:nth-last-child(4) {
+/* Only on a flat with a price, where the payment plan is the fourth button from the end (2026-12-30). */
+html:not([data-call]) .floor-plans .scene-floor-plan__card:has(.scene-floor-plan__price) .scene-floor-plan__actions .scene-floor-plan__action:nth-last-child(4) {
   display: block;
   flex: 1 1 100%;
   color: var(--rh-navy);
