@@ -1,14 +1,18 @@
 import { asProjectData } from 'map-engine/api/chat'
+import { leadSettings, leadStoreDays } from 'map-engine/api/serve-leads'
 import { callServers, meetingsResponse, storeDays } from 'map-engine/api/serve-meetings'
 import { blobCallStore } from 'map-engine/adapters/blob-call-store'
+import { blobLeadStore } from 'map-engine/adapters/blob-lead-store'
 import { blobMeetingStore } from 'map-engine/adapters/blob-meeting-store'
 import { webhookAlert } from 'map-engine/adapters/webhook-alert'
 import brokers from '../project/data/brokers.json' with { type: 'json' }
+import held from '../project/data/leads.json' with { type: 'json' }
 import { redHillsMap } from '../project/index.ts'
 
 /**
  * Meetings with the sales team: the free times, a booking, a visitor's look at
  * their own, and the team's list. The hours are `presentation.meetings`.
+ * A visitor who books by a broker’s link is that broker’s client once the team confirms it, at /leads.
  *
  * What the deployment needs, all server-side and never in the browser:
  *
@@ -33,6 +37,7 @@ async function answer(request: Request): Promise<Response> {
   if (process.env['BLOB_ACCESS'] === 'public') return Response.json({ reason: 'store', problem: 'meetings need a private blob store' }, { status: 503, headers })
 
   const settings = asProjectData(redHillsMap).presentation.meetings
+  const holds = leadSettings(held)
   return meetingsResponse(request, {
     settings,
     store: blobMeetingStore({ token, days: storeDays(settings) }, { fetch }),
@@ -41,6 +46,7 @@ async function answer(request: Request): Promise<Response> {
     password: process.env['MEETINGS_PASSWORD'],
     host: process.env['DASHBOARD_HOST'],
     brokers,
+    leads: { store: blobLeadStore({ token, days: leadStoreDays(holds) }, { fetch }), settings: holds },
     ...(alertUrl ? { alert: webhookAlert({ url: alertUrl, project: 'Red Hills' }, { fetch }) } : {}),
   })
 }
